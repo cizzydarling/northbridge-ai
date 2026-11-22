@@ -285,6 +285,14 @@ def create_app() -> FastAPI:
                   "document_storage": document_storage_healthcheck}
         for name, check in checks.items():
             task = readiness_tasks.get(name)
+            # Storage is deliberately not awaited by core readiness. Retain a
+            # recent successful result so each fast request does not discard it
+            # and report the replacement probe as unavailable forever. Failures
+            # are retried immediately; a hung probe is never duplicated.
+            if (name == "document_storage" and task is not None and task.done()
+                    and not task.cancelled() and task.exception() is None
+                    and time.perf_counter() - readiness_timings[name].enqueued < 5):
+                continue
             if task is None or task.done():
                 if task is not None and not task.cancelled():
                     task.exception()  # consume any previous failed probe

@@ -278,7 +278,11 @@ def build_payment_confirmation_email(
     amount: str,
     billing_email: str,
     receipt_url: str | None = None,
+    language: str = "en", agreement: str = "", version: str = "", renews_at: str | None = None,
 ) -> tuple[str, str, str]:
+    if language == "fr":
+        return _localized_billing("confirmation", plan_name=plan_name, amount=amount,
+            agreement=agreement, version=version, date=renews_at, receipt_url=receipt_url)
     safe_name = (customer_name or "there").strip()
     receipt_line = f"Receipt: {receipt_url}" if receipt_url else "Receipt: available in your billing portal."
 
@@ -334,7 +338,10 @@ You can continue using your {BRAND_NAME} workspace right away.
         cta_url=f"{_frontend_url()}/dashboard",
     )
 
-    return subject, text_body, html_body
+    extra = f"Next confirmed period end: {renews_at or 'See your billing page'}."
+    if plan_name == "NorthBridgeAI Pro": extra = "Renewal: CAD 39 every 30 days. " + extra
+    if agreement: extra += f"\nAccepted agreement {version}:\n{agreement}"
+    return subject, text_body + "\n" + extra, html_body + "<p>" + html.escape(extra).replace("\n", "<br />") + "</p>"
 
 
 def build_subscription_cancellation_email(
@@ -343,7 +350,10 @@ def build_subscription_cancellation_email(
     plan_name: str,
     billing_email: str,
     access_until: str | None = None,
+    language: str = "en",
 ) -> tuple[str, str, str]:
+    if language == "fr":
+        return _localized_billing("cancellation", plan_name=plan_name, date=access_until)
     safe_name = (customer_name or "there").strip()
     access_line = (
         f"You will keep access until {access_until}."
@@ -401,7 +411,10 @@ def build_billing_issue_email(
     plan_name: str,
     billing_email: str,
     hosted_invoice_url: str | None = None,
+    language: str = "en",
 ) -> tuple[str, str, str]:
+    if language == "fr":
+        return _localized_billing("failure", plan_name=plan_name)
     safe_name = (customer_name or "there").strip()
     action_line = (
         f"Update payment: {hosted_invoice_url}"
@@ -515,3 +528,34 @@ This link expires soon. If you did not request it, you can ignore this email.
         cta_url=reset_url,
     )
     return subject, text_body, html_body
+
+
+
+def _localized_billing(kind, *, plan_name="Pro", amount="", agreement="", version="", date=None, receipt_url=None):
+    """Pure template: contains no transport or customer record writes."""
+    titles = {"confirmation": "Paiement confirmé", "cancellation": "Annulation confirmée", "failure": "Échec du paiement"}
+    if kind == "confirmation":
+        body = f"Votre paiement {amount} pour {plan_name} est confirmé. Fin de période confirmée : {date or 'voir la facturation'}."
+        if plan_name == "NorthBridgeAI Pro": body += " Pro : 39 CAD tous les 30 jours."
+        if agreement: body += f"\nConditions acceptées {version} :\n{agreement}"
+        if receipt_url: body += f"\nReçu : {receipt_url}"
+    elif kind == "cancellation":
+        body = f"Le renouvellement de {plan_name} est annulé. L’accès payé confirmé demeure jusqu’au {date or 'terme affiché dans la facturation'}. Vos renseignements gratuits sont conservés."
+    else:
+        body = "Le paiement n’a pas été confirmé. Vérifiez votre moyen de paiement dans la facturation. L’accès payé dépend de l’état confirmé de l’abonnement. Vos renseignements gratuits sont conservés."
+    body += "\nFacturation et soutien : billing@northbridgeia.com. Ne transmettez pas de données de carte, de mot de passe ou de documents d’immigration."
+    return "NorthBridgeAI — " + titles[kind], body, "<div lang=fr><h1>" + titles[kind] + "</h1><p>" + html.escape(body).replace("\n", "<br />") + "</p></div>"
+
+
+def build_refund_status_email(*, status, amount, language="en", access_effect="human_review_required"):
+    allowed = {"pending", "succeeded", "failed", "canceled", "requires_action"}
+    if status not in allowed or access_effect != "human_review_required":
+        raise ValueError("Refund communication requires a supported state and human policy review")
+    if language == "fr":
+        labels = {"pending": "en attente", "succeeded": "confirmé", "failed": "échoué", "canceled": "annulé", "requires_action": "action requise"}
+        subject = "NorthBridgeAI — État du remboursement"
+        body = f"Remboursement {amount} : {labels[status]}. Le soutien confirme séparément les effets sur l’accès. Les délais bancaires varient. Contact : billing@northbridgeia.com."
+    else:
+        subject = "NorthBridgeAI refund status"
+        body = f"Refund {amount}: {status}. Support confirms access consequences separately. Bank processing times vary. Contact: billing@northbridgeia.com."
+    return subject, body, "<p>" + html.escape(body) + "</p>"

@@ -34,6 +34,20 @@ for(const language of ['en','fr']){
   await expect(programs.getByText('QC · quebec_selection',{exact:true})).toBeVisible();
   await expect(programs.getByText(/· pnp/)).toHaveCount(0);
   await expect(programs).toContainText('UNDER_REVIEW');
+  let available=true;
+  await page.route('**/immigration-intelligence/draws?**',route=>route.fulfill({json:{
+   available,status:available?'available':'unavailable',draws:[],total:0,
+   partial_history:available,excluded_historical_records:available?2:0,
+   source_url:'https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/rounds-invitations.html',
+  }}));
+  const history=page.getByRole('region',{name:fr?'Actualités historiques sur l’immigration':'Historical immigration updates'});
+  await history.getByRole('button',{name:fr?'Rechercher dans l’historique':'Search history',exact:true}).click();
+  await expect(history).toContainText(fr?'Fiches exclues : 2':'Excluded records: 2');
+  await expect(history).toContainText(fr?'Aucune fiche historique correspondante.':'No matching historical records.');
+  available=false;
+  await history.getByRole('button',{name:fr?'Rechercher dans l’historique':'Search history',exact:true}).click();
+  await expect(history).toContainText(fr?'Les fiches historiques sont indisponibles.':'Historical source records are unavailable.');
+  await expect(history.getByText(fr?'Aucune fiche historique correspondante.':'No matching historical records.',{exact:true})).toHaveCount(0);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
  });
  test('In-app DLI shortlist and paid ownership '+language,async({page,request})=>{

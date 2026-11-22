@@ -1,5 +1,47 @@
 # CRS scoring and scenario preparation release contract
 
+## November 22 local recovery candidate (supersedes numerical status below)
+
+`current_crs.py` implements conditional deterministic ranking for supported
+November 3/17 declarations, using the unchanged literal-tested factor tables and
+the controlling Instructions sections 8–30 reviewed November 22. Section 8(2)
+sets the overall cap at 1270; core maxima are 570 without an accompanying spouse
+and 530 with one. Labour market integration replaces the old Canadian-work
+factor with max(work-length + qualifying high-wage experience, qualifying offer).
+It never adds both options. Transferability continues to use work duration.
+
+The current high-wage source was compared against every stored code: all 31/89/66
+codes in the three levels match. The list is based on 2023–2025 data, effective
+November 3. Personal salary does not classify an occupation. Current-list estimates
+are not a substitute for the occupation list locked at an actual invitation.
+
+Public assessment replaces client language benchmarks with owned selected current
+tests. Unknown offer claims and Canadian occupation evidence withhold the score.
+The simple UI declaration covers all claimed Canadian work in one NOC; mixed
+histories require dated work periods through the typed contract. Simultaneous
+Canadian histories remain review-required because the controlling subsection
+15.1(9) and the explanatory changes page need specialist reconciliation for that
+case. Unsupported exceptional histories remain withheld, never zero-filled.
+
+Qualified work/offer declarations must reflect the November 17 extension for
+NOC 41200 non-wage remuneration from a Canadian entity, in addition to the current
+medical-service exceptions and ordinary wage/commission requirements. The engine
+does not infer these qualifications, validate an employer or make an officer's
+genuineness decision. NOC 41201's removal from the researcher category concerns
+program/category eligibility; it is not a blanket loss of CRS work points.
+
+Outputs are explicitly conditional estimates based on declared qualifying
+evidence, not government-certified individual scores or immigration decisions.
+No independent human sign-off is claimed. Earlier offline/pending rules registry
+entries remain historical review artifacts. The new candidate is not deployed.
+Saved preparation still stores facts, never scores; paid scenario persistence
+remains gated and existing Free saving/account ownership are unchanged.
+
+Local tests contain literal expected totals and factor/cap boundaries, EN/FR API
+evidence ownership and detached scenarios; browser evidence is recorded separately
+in the November 22 release artifacts. Future updates require a new source review
+and regression evidence, not an automatic date-triggered rules activation.
+
 ## Scope and release status
 
 This package completes local deterministic review and evidence contracts. It does

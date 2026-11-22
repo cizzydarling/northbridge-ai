@@ -1,6 +1,9 @@
 from app.services.product_analytics import emit as emit_product_event
 import os
 import logging
+import time
+import json
+from app.services import pro_billing_contract as pro_contract
 from datetime import datetime, timezone
 from typing import Any
 
@@ -36,6 +39,7 @@ from app.services.email_service import (
 from app.services.promo_code_service import normalize_promo_code, redeem_promo_code
 
 stripe.api_key = os.getenv("STRIPE_SECRET_KEY")
+stripe.api_version = pro_contract.API_VERSION
 
 logger = logging.getLogger(__name__)
 
@@ -434,10 +438,10 @@ def _safe_record_checkout_transaction(
         return _record_checkout_transaction(db, user=user, session=session, plan=plan)
     except SQLAlchemyError:
         db.rollback()
-        logger.exception("Unable to persist Stripe checkout billing transaction.")
+        logger.warning("Unable to persist Stripe checkout billing transaction.")
     except Exception:
         db.rollback()
-        logger.exception("Unexpected checkout billing transaction persistence error.")
+        logger.warning("Unexpected checkout billing transaction persistence error.")
     return None
 
 
@@ -478,10 +482,10 @@ def _safe_record_invoice_transaction(db: Session, *, user: User, invoice: Any) -
         return _record_invoice_transaction(db, user=user, invoice=invoice)
     except SQLAlchemyError:
         db.rollback()
-        logger.exception("Unable to persist Stripe invoice billing transaction.")
+        logger.warning("Unable to persist Stripe invoice billing transaction.")
     except Exception:
         db.rollback()
-        logger.exception("Unexpected invoice billing transaction persistence error.")
+        logger.warning("Unexpected invoice billing transaction persistence error.")
     return None
 
 
@@ -491,6 +495,9 @@ def _send_payment_confirmation_email(
     user: User,
     transaction: BillingTransaction,
 ) -> None:
+    if transaction is None:
+        return
+    transaction = db.query(BillingTransaction).filter_by(id=transaction.id).populate_existing().with_for_update().one()
     if transaction.confirmation_email_sent_at:
         return
 
@@ -510,6 +517,8 @@ def _send_payment_confirmation_email(
         amount=_format_transaction_amount(transaction.amount, transaction.currency),
         billing_email=to_email,
         receipt_url=transaction.receipt_url or transaction.invoice_pdf,
+        **pro_contract.consent_details(db, user.id),
+        renews_at=_format_billing_date(user.subscription_current_period_end),
     )
 
     result = send_email(
@@ -540,13 +549,14 @@ def _safe_send_payment_confirmation_email(
         _send_payment_confirmation_email(db, user=user, transaction=transaction)
     except SQLAlchemyError:
         db.rollback()
-        logger.exception("Unable to update billing confirmation email status.")
+        logger.warning("Unable to update billing confirmation email status.")
     except Exception:
         db.rollback()
-        logger.exception("Unable to send billing confirmation email.")
+        logger.warning("Unable to send billing confirmation email.")
 
 
 def _send_cancellation_confirmation_email(db: Session, *, user: User) -> str:
+    user = db.query(User).filter_by(id=user.id).populate_existing().with_for_update().one()
     if (
         user.subscription_cancel_at_period_end
         and user.cancellation_email_sent_at
@@ -566,6 +576,7 @@ def _send_cancellation_confirmation_email(db: Session, *, user: User) -> str:
         plan_name=_plan_display_name(user.plan),
         billing_email=to_email,
         access_until=_format_billing_date(user.subscription_current_period_end),
+        language=pro_contract.consent_details(db, user.id)["language"],
     )
 
     result = send_email(
@@ -589,10 +600,10 @@ def _safe_send_cancellation_confirmation_email(db: Session, *, user: User) -> st
         return _send_cancellation_confirmation_email(db, user=user)
     except SQLAlchemyError:
         db.rollback()
-        logger.exception("Unable to update cancellation email status.")
+        logger.warning("Unable to update cancellation email status.")
     except Exception:
         db.rollback()
-        logger.exception("Unable to send cancellation confirmation email.")
+        logger.warning("Unable to send cancellation confirmation email.")
     return "failed"
 
 
@@ -602,6 +613,9 @@ def _send_billing_issue_email(
     user: User,
     invoice: Any,
 ) -> str:
+    user = db.query(User).filter_by(id=user.id).populate_existing().with_for_update().one()
+    if user.billing_issue_email_status == "sent" and user.billing_issue_email_sent_at:
+        return "already_sent"
     to_email = _first_present(_stripe_get(invoice, "customer_email"), _latest_billing_email(db, user), user.email)
     if not to_email:
         user.billing_issue_email_status = "missing_recipient"
@@ -617,6 +631,7 @@ def _send_billing_issue_email(
     ) or get_raw_user_plan(user)
 
     subject, text_body, html_body = build_billing_issue_email(
+        language=pro_contract.consent_details(db, user.id)["language"],
         customer_name=_stripe_get(invoice, "customer_name") or _user_display_name(user),
         plan_name=_plan_display_name(plan),
         billing_email=to_email,
@@ -644,10 +659,10 @@ def _safe_send_billing_issue_email(db: Session, *, user: User, invoice: Any) -> 
         return _send_billing_issue_email(db, user=user, invoice=invoice)
     except SQLAlchemyError:
         db.rollback()
-        logger.exception("Unable to update billing issue email status.")
+        logger.warning("Unable to update billing issue email status.")
     except Exception:
         db.rollback()
-        logger.exception("Unable to send billing issue email.")
+        logger.warning("Unable to send billing issue email.")
     return "failed"
 
 
@@ -667,19 +682,26 @@ def get_or_create_stripe_customer(user: User, db: Session) -> str:
 
     if user.stripe_customer_id:
         try:
-            stripe.Customer.modify(
-                user.stripe_customer_id,
-                email=user.email,
-                metadata={"user_id": str(user.id)},
-            )
-        except Exception:
-            logger.exception("Unable to refresh Stripe customer email.")
+            customer = stripe.Customer.retrieve(user.stripe_customer_id)
+        except Exception as exc:
+            raise HTTPException(503, "Unable to verify billing customer.") from exc
+        if (_stripe_id(customer) != user.stripe_customer_id or _stripe_get(customer, "deleted")
+                or str(_stripe_get(_stripe_get(customer, "metadata", {}), "user_id")) != str(user.id)
+                or _stripe_get(customer, "livemode") is not provider_livemode()
+                or db.query(User).filter_by(stripe_customer_id=user.stripe_customer_id).count() != 1):
+            raise HTTPException(403, "Billing customer ownership could not be verified.")
         return user.stripe_customer_id
 
-    customer = stripe.Customer.create(
-        email=user.email,
-        metadata={"user_id": str(user.id)},
-    )
+    try:
+        customer = stripe.Customer.create(
+            email=user.email,
+            metadata={"user_id": str(user.id)},
+            idempotency_key=pro_contract.idempotency_key("nbai-customer", user.id, user.email, provider_livemode()),
+        )
+    except Exception as exc:
+        raise HTTPException(503, "Unable to prepare billing customer.") from exc
+    if not _stripe_id(customer) or _stripe_get(customer, "livemode") is not provider_livemode():
+        raise HTTPException(503, "Billing customer mode could not be verified.")
 
     user.stripe_customer_id = customer.id
     db.commit()
@@ -702,36 +724,45 @@ def get_price_id_for_plan(plan: str) -> str:
     )
 
 
+def provider_livemode():
+    key = str(stripe.api_key or "")
+    if key.startswith(("sk_live_", "rk_live_")):
+        return True
+    if key.startswith(("sk_test_", "rk_test_")) and os.getenv("APP_ENV") in {"test", "local", "development"}:
+        from sqlalchemy.engine import make_url
+        from pathlib import Path
+        from urllib.parse import urlsplit
+        from app.rules.monitor_cli import safe_local_database
+        url = make_url(os.getenv("DATABASE_URL", ""))
+        origin = urlsplit(FRONTEND_URL)
+        if origin.scheme != "http" or origin.hostname not in {"localhost", "127.0.0.1", "::1"} or origin.username or origin.password:
+            raise HTTPException(503, "Isolated test origin required.")
+        if (url.get_backend_name() == "sqlite" and url.database in (None, "", ":memory:") and not url.query) or safe_local_database(url, Path(__file__).resolve().parents[3]):
+            return False
+    raise HTTPException(503, "Provider mode and environment are not verified.")
+
+
+def verified_pro_price():
+    config = STRIPE_PLAN_CONFIG["individual_pro"]
+    price_id = config.get("price_id")
+    if not price_id:
+        raise HTTPException(503, "The approved Pro price is not configured.")
+    live = provider_livemode()
+    if live and FRONTEND_URL != "https://www.northbridgeia.com":
+        raise HTTPException(503, "Approved billing return origin required.")
+    try:
+        price = stripe.Price.retrieve(price_id)
+    except Exception as exc:
+        raise HTTPException(503, "Unable to verify the approved price.") from exc
+    pro_contract.validate_price(price, price_id, config.get("product_id"), live=live)
+    return price
+
+
 def get_checkout_line_item_for_plan(plan: str) -> dict:
-    selected_plan = _normalize_plan(plan)
-    plan_config = STRIPE_PLAN_CONFIG.get(selected_plan)
-
-    if not plan_config:
-        raise HTTPException(status_code=400, detail="Invalid billing plan.")
-
-    product_id = plan_config.get("product_id")
-    if product_id:
-        return {
-            "price_data": {
-                "currency": plan_config["currency"],
-                "product": product_id,
-                "unit_amount": plan_config["unit_amount"],
-                "recurring": {
-                    "interval": plan_config["interval"],
-                    "interval_count": plan_config["interval_count"],
-                },
-            },
-            "quantity": 1,
-        }
-
-    price_id = plan_config.get("price_id")
-    if price_id:
-        return {"price": price_id, "quantity": 1}
-
-    raise HTTPException(
-        status_code=500,
-        detail="Stripe product or price is not configured for this plan.",
-    )
+    if _normalize_plan(plan) != "individual_pro":
+        raise HTTPException(403, "Only the approved Pro pilot is offered for sale.")
+    price = verified_pro_price()
+    return {"price": price["id"], "quantity": 1}
 
 
 def map_price_to_plan(
@@ -853,6 +884,11 @@ def _sync_subscription(
     items = _subscription_items(subscription)
     price = _subscription_price(subscription)
     plan = map_price_to_plan(_stripe_get(price, "id"), price=price)
+    if user.id == pro_contract.pilot_id():
+        approved = verified_pro_price()
+        if (_stripe_get(price, "id") != approved["id"]
+                or _stripe_get(subscription, "livemode") is not provider_livemode()):
+            raise HTTPException(409, "Subscription price or mode does not match the approved pilot.")
     metadata_plan = _normalize_plan(_stripe_get(metadata, "plan"))
     status = _stripe_get(subscription, "status")
     if not isinstance(status, str):
@@ -888,6 +924,12 @@ def _sync_subscription(
             or _invoice_subscription_id(invoice) != subscription_id):
         return _deny_subscription(db, user)
 
+    if user.id == pro_contract.pilot_id() and (
+            _stripe_get(subscription, "discounts") or _stripe_get(invoice, "discounts")
+            or _stripe_get(invoice, "total_discount_amounts")
+            or type(_stripe_get(invoice, "amount_paid")) is not int or _stripe_get(invoice, "amount_paid") < 3900
+            or _stripe_get(invoice, "currency") != "cad"):
+        return _deny_subscription(db, user)
     cancel_at_period_end = _stripe_get(subscription, "cancel_at_period_end")
     if not isinstance(cancel_at_period_end, bool):
         return _deny_subscription(db, user)
@@ -954,6 +996,8 @@ def _user_payload(user: User) -> dict:
         "role": user.role,
         "plan": get_user_plan(user),
         "raw_plan": get_raw_user_plan(user),
+        "pilot_checkout_eligible": bool(pro_contract.checkout_identity_allowed(user)
+            and pro_contract.terms()["approved"] and paid_checkout_enabled()),
         "subscription_status": user.subscription_status,
         "subscription_cancel_at_period_end": user.subscription_cancel_at_period_end,
         "subscription_current_period_end": user.subscription_current_period_end,
@@ -994,6 +1038,7 @@ def paid_checkout_enabled() -> bool:
 def list_billing_plans():
     return {
         "checkout_available": paid_checkout_enabled(),
+        "commercial_terms": pro_contract.terms(),
         "payment_mode": "test" if test_checkout_enabled() else "live_disabled" if not paid_checkout_enabled() else "live",
         "offers": [{"plan": p, "amount_cad_cents": STRIPE_PLAN_CONFIG[p]["unit_amount"], "period_days": STRIPE_PLAN_CONFIG[p]["interval_count"], "recurring": True, "available_for_purchase": paid_checkout_enabled() and p == "individual_pro"} for p in ("individual_pro", "individual_premium")],
         "reason": None if paid_checkout_enabled() else "beta_checkout_disabled",
@@ -1012,7 +1057,7 @@ def list_billing_plans():
                 "key": "pro",
                 "backend_plan": "individual_pro",
                 "checkout_enabled": bool(
-                    paid_checkout_enabled() and stripe.api_key
+                    paid_checkout_enabled() and pro_contract.terms()["approved"] and pro_contract.pilot_id() is not None and stripe.api_key
                     and (
                         STRIPE_PLAN_CONFIG["individual_pro"].get("price_id")
                         or STRIPE_PLAN_CONFIG["individual_pro"].get("product_id")
@@ -1022,13 +1067,7 @@ def list_billing_plans():
             {
                 "key": "premium",
                 "backend_plan": "individual_premium",
-                "checkout_enabled": bool(
-                    paid_checkout_enabled() and stripe.api_key
-                    and (
-                        STRIPE_PLAN_CONFIG["individual_premium"].get("price_id")
-                        or STRIPE_PLAN_CONFIG["individual_premium"].get("product_id")
-                    )
-                ),
+                "checkout_enabled": False,
             },
         ],
     }
@@ -1163,6 +1202,7 @@ def create_checkout_session(
     ensure_stripe_configured()
     ensure_confirmed_email(current_user)
     require_global_disclosures_accepted(db, current_user)
+    pro_contract.require_pilot(current_user)
 
     if selected_plan == "free":
         raise HTTPException(status_code=400, detail="Free plan does not require checkout.")
@@ -1182,32 +1222,47 @@ def create_checkout_session(
             raise HTTPException(409, detail={"code": "existing_subscription",
                 "message": "Manage your existing subscription before starting another checkout."})
 
-    customer_id = get_or_create_stripe_customer(current_user, db)
     line_item = get_checkout_line_item_for_plan(selected_plan)
+    consent = pro_contract.reserve_consent(db, current_user, payload, line_item["price"])
+    customer_id = get_or_create_stripe_customer(current_user, db)
+    accepted_at = consent.accepted_at.replace(tzinfo=timezone.utc) if consent.accepted_at.tzinfo is None else consent.accepted_at
+    expires_at = int(accepted_at.timestamp()) + 3600
+    if expires_at < int(time.time()) + 1800:
+        # Returning the same completed/pending attempt is handled by Stripe's
+        # idempotency key; don't issue a new potentially chargeable session.
+        raise HTTPException(409, "The purchase attempt must expire before starting another.")
 
-    session = stripe.checkout.Session.create(
-        mode="subscription",
-        payment_method_types=["card"],
-        customer=customer_id,
-        customer_update={"name": "auto", "address": "auto"},
-        client_reference_id=str(current_user.id),
-        line_items=[line_item],
-        success_url=f"{FRONTEND_URL}/pricing?success=true&session_id={{CHECKOUT_SESSION_ID}}",
-        cancel_url=f"{FRONTEND_URL}/pricing?cancelled=true",
-        allow_promotion_codes=True,
-        metadata={
-            "user_id": str(current_user.id),
-            "plan": selected_plan,
-        },
-        subscription_data={
-            "metadata": {
+    try:
+        session = stripe.checkout.Session.create(
+            mode="subscription",
+            payment_method_types=["card"],
+            customer=customer_id,
+            customer_update={"name": "auto", "address": "auto"},
+            client_reference_id=str(current_user.id),
+            line_items=[line_item],
+            success_url=f"{FRONTEND_URL}/pricing?success=true&session_id={{CHECKOUT_SESSION_ID}}",
+            cancel_url=f"{FRONTEND_URL}/pricing?cancelled=true",
+            automatic_tax={"enabled": pro_contract.terms()["tax_collection_mode"] == "automatic"},
+            billing_address_collection="required" if pro_contract.terms()["tax_collection_mode"] == "automatic" else "auto",
+            allow_promotion_codes=False,
+            consent_collection={"terms_of_service": "required"},
+            locale=payload["language"],
+            expires_at=expires_at,
+            idempotency_key=pro_contract.idempotency_key("nbai-pro", current_user.id, consent.id, line_item["price"], accepted_at.isoformat()),
+            metadata={
                 "user_id": str(current_user.id),
                 "plan": selected_plan,
             },
-        },
-    )
+            subscription_data={
+                "metadata": {"user_id": str(current_user.id), "plan": selected_plan,
+                             "terms_version": pro_contract.VERSION, "acceptance_id": str(consent.id)},
+            },
+        )
+    except Exception as exc:
+        logger.warning("billing_checkout_failure class=%s", type(exc).__name__)
+        raise HTTPException(503, "Checkout is temporarily unavailable; contact billing support.") from exc
 
-    if test_checkout_enabled() and _stripe_get(session, "livemode") is not False:
+    if _stripe_get(session, "livemode") is not provider_livemode():
         raise HTTPException(502, "Test-mode checkout response was not verified")
     emit_product_event(current_user.id, "checkout_started", plan=current_user.plan, idempotency_key=session.id)
     return {"id": session.id, "url": session.url}
@@ -1242,16 +1297,41 @@ def sync_checkout_session(
 @router.post("/create-portal-session")
 def create_portal_session(current_user: User = Depends(get_current_user)):
     ensure_stripe_configured()
-
+    configuration = os.getenv("STRIPE_BILLING_PORTAL_CONFIGURATION_ID", "")
+    if (not test_checkout_enabled() and os.getenv("PRO_BILLING_PORTAL_ENABLED") != "true") or not configuration:
+        raise HTTPException(403, "Billing portal access is not enabled.")
     if not current_user.stripe_customer_id:
-        raise HTTPException(status_code=400, detail="No Stripe customer found.")
-
-    session = stripe.billing_portal.Session.create(
-        customer=current_user.stripe_customer_id,
-        return_url=f"{FRONTEND_URL}/dashboard",
-    )
-
-    return {"url": session.url}
+        raise HTTPException(400, "No Stripe customer is bound to this account.")
+    try:
+        customer = stripe.Customer.retrieve(current_user.stripe_customer_id)
+        if (_stripe_id(customer) != current_user.stripe_customer_id
+                or str(_stripe_get(_stripe_get(customer, "metadata", {}), "user_id")) != str(current_user.id)
+                or _stripe_get(customer, "livemode") is not provider_livemode()):
+            raise HTTPException(403, "Billing customer ownership could not be verified.")
+        live = provider_livemode()
+        if live and FRONTEND_URL != "https://www.northbridgeia.com":
+            raise HTTPException(503, "Approved portal return origin required.")
+        config = stripe.billing_portal.Configuration.retrieve(configuration)
+        features = _stripe_get(config, "features", {})
+        cancel = _stripe_get(features, "subscription_cancel", {})
+        if (_stripe_id(config) != configuration or _stripe_get(config, "active") is not True
+                or _stripe_get(config, "livemode") is not live
+                or _stripe_get(config, "default_return_url") != f"{FRONTEND_URL}/pricing"
+                or _stripe_get(cancel, "proration_behavior") != "none" or _stripe_get(cancel, "retention")
+                or _stripe_get(_stripe_get(cancel, "cancellation_reason", {}), "enabled", False) is not False
+                or _stripe_get(_stripe_get(features, "customer_update", {}), "enabled", False) is not False
+                or _stripe_get(cancel, "enabled") is not True or _stripe_get(cancel, "mode") != "at_period_end"
+                or _stripe_get(_stripe_get(features, "subscription_update", {}), "enabled") is not False
+                or _stripe_get(_stripe_get(features, "payment_method_update", {}), "enabled") is not True
+                or _stripe_get(_stripe_get(features, "invoice_history", {}), "enabled") is not True):
+            raise HTTPException(503, "The approved portal configuration could not be verified.")
+        session = stripe.billing_portal.Session.create(customer=current_user.stripe_customer_id,
+            configuration=configuration, return_url=f"{FRONTEND_URL}/pricing")
+        return {"url": session.url}
+    except HTTPException:
+        raise
+    except Exception as exc:
+        raise HTTPException(503, "Billing portal is temporarily unavailable.") from exc
 
 
 @router.post("/cancel-subscription")
@@ -1269,9 +1349,13 @@ def cancel_subscription(
     except Exception as exc:
         raise HTTPException(
             status_code=400,
-            detail=f"Unable to retrieve Stripe subscription: {str(exc)}",
+            detail="Unable to retrieve Stripe subscription.",
         )
 
+    if (_stripe_id(subscription) != current_user.stripe_subscription_id
+            or _stripe_get(subscription, "customer") != current_user.stripe_customer_id
+            or str(_stripe_get(_stripe_get(subscription, "metadata", {}), "user_id")) != str(current_user.id)):
+        raise HTTPException(403, "Subscription ownership could not be verified.")
     if _stripe_get(subscription, "status") == "canceled":
         current_user.plan = "free"
         current_user.subscription_status = "canceled"
@@ -1300,7 +1384,7 @@ def cancel_subscription(
         except Exception as exc:
             raise HTTPException(
                 status_code=400,
-                detail=f"Unable to schedule subscription cancellation: {str(exc)}",
+                detail="Unable to schedule subscription cancellation; contact billing support.",
             )
 
     updated_user = _sync_subscription(db, current_user, current_user.stripe_subscription_id)
@@ -1318,72 +1402,112 @@ def cancel_subscription(
 async def stripe_webhook(request: Request, db: Session = Depends(get_db)):
     ensure_webhook_configured()
 
-    payload = await request.body()
+    payload = b""
+    async for chunk in request.stream():
+        if len(payload) + len(chunk) > 512 * 1024:
+            raise HTTPException(413, "Webhook payload is too large.")
+        payload += chunk
     sig_header = request.headers.get("stripe-signature")
-
     if not sig_header:
-        raise HTTPException(status_code=400, detail="Missing Stripe signature.")
-
+        raise HTTPException(400, "Missing Stripe signature.")
+    secrets = [STRIPE_WEBHOOK_SECRET]
+    previous = os.getenv("STRIPE_WEBHOOK_SECRET_PREVIOUS")
     try:
-        event = stripe.Webhook.construct_event(
-            payload,
-            sig_header,
-            STRIPE_WEBHOOK_SECRET,
-        )
-    except Exception as e:
-        raise HTTPException(status_code=400, detail=str(e))
-
-    if os.getenv("TEST_CHECKOUT_ENABLED") == "true" and (not test_checkout_enabled() or event.get("livemode") is not False):
-        raise HTTPException(400, "Test webhook mode mismatch")
-    event_type = event["type"]
-    data = event["data"]["object"]
-
-    if event_type in {"checkout.session.completed", "checkout.session.async_payment_succeeded"}:
-        # Retrieve the current session too, so a replay cannot reuse stale payment state.
-        session_id = _stripe_id(data)
-        if not session_id:
-            raise HTTPException(status_code=400, detail="Missing checkout identity.")
-        session = stripe.checkout.Session.retrieve(session_id)
-        if _stripe_id(session) != session_id:
-            raise HTTPException(status_code=400, detail="Checkout identity mismatch.")
+        until = int(os.getenv("STRIPE_WEBHOOK_SECRET_PREVIOUS_EXPIRES_AT", "0"))
+    except ValueError:
+        until = 0
+    if previous and time.time() < until <= time.time() + 86400:
+        secrets.append(previous)
+    event = None
+    for secret in secrets:
         try:
-            _apply_checkout_session(db, session)
-        except HTTPException as exc:
-            if exc.status_code != 409:
+            event = stripe.Webhook.construct_event(payload, sig_header, secret, tolerance=300)
+            break
+        except Exception:
+            continue
+    if event is None:
+        raise HTTPException(400, "Invalid Stripe signature or payload.")
+    if (event.get("api_version") != pro_contract.API_VERSION
+            or event.get("livemode") is not provider_livemode()):
+        raise HTTPException(400, "Stripe event version or mode mismatch.")
+    if (not isinstance(event.get("id"), str) or not event["id"].startswith("evt_") or len(event["id"]) > 255
+            or not isinstance(event.get("type"), str) or not isinstance(event.get("data"), dict)
+            or not isinstance(event["data"].get("object"), dict)):
+        raise HTTPException(400, "Invalid Stripe event identity or structure.")
+    logger.info("billing_webhook event=%s type=%s version=%s mode=%s",
+                pro_contract.reference(event.get("id")), event.get("type") if event.get("type") in pro_contract.WEBHOOK_EVENTS else "ignored",
+                pro_contract.API_VERSION, "test" if test_checkout_enabled() else "live")
+    started = time.monotonic()
+    outcome = "accepted"
+    try:
+        event_type = event["type"]
+        data = event["data"]["object"]
+
+        if event_type in {"checkout.session.completed", "checkout.session.async_payment_succeeded"}:
+            # Retrieve the current session too, so a replay cannot reuse stale payment state.
+            session_id = _stripe_id(data)
+            if not session_id:
+                raise HTTPException(status_code=400, detail="Missing checkout identity.")
+            session = stripe.checkout.Session.retrieve(session_id)
+            if _stripe_id(session) != session_id:
+                raise HTTPException(status_code=400, detail="Checkout identity mismatch.")
+            try:
+                _apply_checkout_session(db, session)
+            except HTTPException as exc:
+                if exc.status_code != 409:
+                    raise
+                # Pending/invalid checkouts grant nothing; later payment events can retry.
+
+        elif event_type in {
+            "customer.subscription.created", "customer.subscription.updated",
+            "customer.subscription.resumed", "customer.subscription.deleted",
+            "customer.subscription.paused",
+        }:
+            _apply_subscription_event(db, data)
+
+        elif event_type in {"invoice.payment_succeeded", "invoice.paid", "invoice.payment_failed"}:
+            customer_id = _stripe_id(_stripe_get(data, "customer"))
+            subscription_id = _invoice_subscription_id(data)
+            user = _find_user_for_customer(db, customer_id=customer_id)
+            if user and subscription_id and (
+                not user.stripe_subscription_id or user.stripe_subscription_id == subscription_id
+            ):
+                user = _sync_subscription(db, user, subscription_id)
+                if event_type == "invoice.payment_failed":
+                    if user.subscription_status in {"past_due", "unpaid", "incomplete"}:
+                        _safe_send_billing_issue_email(db, user=user, invoice=data)
+                elif user.plan != "free":
+                    user.billing_issue_email_status = None
+                    user.billing_issue_email_error = None
+                    user.billing_issue_email_sent_at = None
+                    db.commit()
+                    transaction = _safe_record_invoice_transaction(db, user=user, invoice=data)
+                    _safe_send_payment_confirmation_email(db, user=user, transaction=transaction)
+
+        elif event_type in {"charge.refunded", "refund.created", "refund.updated", "refund.failed",
+                            "charge.dispute.created", "charge.dispute.updated", "charge.dispute.closed"}:
+            from app.services.billing_reconciliation import record_financial_review
+            try:
+                record_financial_review(db, event, retrieve_charge=stripe.Charge.retrieve,
+                    retrieve_refund=stripe.Refund.retrieve, retrieve_dispute=stripe.Dispute.retrieve)
+            except HTTPException:
                 raise
-            # Pending/invalid checkouts grant nothing; later payment events can retry.
+            except Exception as exc:
+                db.rollback()
+                logger.warning("billing_review_failure class=%s", type(exc).__name__)
+                raise HTTPException(503, "Billing review temporarily unavailable.") from exc
 
-    elif event_type in {
-        "customer.subscription.created", "customer.subscription.updated",
-        "customer.subscription.resumed", "customer.subscription.deleted",
-        "customer.subscription.paused",
-    }:
-        _apply_subscription_event(db, data)
-
-    elif event_type in {"invoice.payment_succeeded", "invoice.paid", "invoice.payment_failed"}:
-        customer_id = _stripe_id(_stripe_get(data, "customer"))
-        subscription_id = _invoice_subscription_id(data)
-        user = _find_user_for_customer(db, customer_id=customer_id)
-        if user and subscription_id and (
-            not user.stripe_subscription_id or user.stripe_subscription_id == subscription_id
-        ):
-            user = _sync_subscription(db, user, subscription_id)
-            if event_type == "invoice.payment_failed":
-                if user.subscription_status in {"past_due", "unpaid", "incomplete"}:
-                    _safe_send_billing_issue_email(db, user=user, invoice=data)
-            elif user.plan != "free":
-                user.billing_issue_email_status = None
-                user.billing_issue_email_error = None
-                user.billing_issue_email_sent_at = None
-                db.commit()
-                transaction = _safe_record_invoice_transaction(db, user=user, invoice=data)
-                _safe_send_payment_confirmation_email(db, user=user, transaction=transaction)
-
-    elif event_type in {"charge.refunded", "refund.updated"}:
-        from app.services.billing_reconciliation import record_refund_review
-        record_refund_review(db, event, retrieve_charge=stripe.Charge.retrieve)
-
-    return JSONResponse({"received": True})
+        return JSONResponse({"received": True})
+    except HTTPException as exc:
+        outcome = "http_" + str(exc.status_code)
+        raise
+    except Exception as exc:
+        db.rollback()
+        outcome = type(exc).__name__
+        raise HTTPException(503, "Billing processing temporarily unavailable.") from exc
+    finally:
+        logger.info("billing_webhook_result correlation=%s outcome=%s duration_ms=%s",
+                    pro_contract.reference(event.get("id")), outcome, round((time.monotonic()-started)*1000))
 
 
 @router.get("/admin/reconciliation")

@@ -21,6 +21,8 @@ from app.data.db import Base, get_db
 from app.models.billing_transaction_model import BillingTransaction
 from app.models.promo_code_model import PromoCode, PromoCodeRedemption
 from app.models.user_models import User
+from app.models.disclosure_acceptance_model import DisclosureAcceptance
+from app.services import pro_billing_contract as contract
 from app.routes import billing_routes as billing
 from app.routes.auth_routes import create_access_token
 from app.routes.forms_routes import _can_download_forms, _can_export_forms_pdf
@@ -30,10 +32,15 @@ from app.services.promo_code_service import redeem_promo_code
 
 @pytest.fixture
 def env(monkeypatch):
+    monkeypatch.setenv("APP_ENV", "test")
+    monkeypatch.setenv("DATABASE_URL", "sqlite://")
+    monkeypatch.delenv("TEST_CHECKOUT_ENABLED", raising=False)
+    monkeypatch.delenv("PRO_PILOT_USER_ID", raising=False)
+    monkeypatch.setattr(billing, "FRONTEND_URL", "http://localhost:5173")
     engine = create_engine("sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool)
     sessions = sessionmaker(bind=engine)
     Base.metadata.create_all(engine, tables=[User.__table__, BillingTransaction.__table__,
-                                            PromoCode.__table__, PromoCodeRedemption.__table__])
+                                            PromoCode.__table__, PromoCodeRedemption.__table__, DisclosureAcceptance.__table__])
     with sessions() as db:
         db.add_all([User(id=i, email=f"billing{i}@example.com", password="unused", role="individual",
                          plan="free", stripe_customer_id=f"cus_{i}",
@@ -104,12 +111,31 @@ def sync(env, user_id=1):
 
 
 def webhook(env, kind, data):
-    body = json.dumps({"id": "evt_replay", "type": kind, "data": {"object": data}})
+    body = json.dumps({"id": "evt_replay", "api_version": contract.API_VERSION, "livemode": False, "type": kind, "data": {"object": data}})
     timestamp = int(time.time())
     signature = hmac.new(b"whsec_test_local_only", f"{timestamp}.{body}".encode(), hashlib.sha256).hexdigest()
     return env.client.post("/billing/webhook", content=body,
                            headers={"stripe-signature": f"t={timestamp},v1={signature}"})
 
+
+
+def configure_pilot(env, monkeypatch):
+    for key, value in {"PRO_PILOT_USER_ID": "1", "PRO_COMMERCIAL_TERMS_VERSION": contract.VERSION,
+                       "PRO_SELLER_LEGAL_NAME": "Synthetic Seller", "PRO_SELLER_ADDRESS": "Synthetic address",
+                       "PRO_TAX_BEHAVIOR": "exclusive", "PRO_TAX_COLLECTION_MODE": "not_registered"}.items():
+        monkeypatch.setenv(key, value)
+    config = billing.STRIPE_PLAN_CONFIG["individual_pro"]
+    price = {"id": config["price_id"], "product": config["product_id"], "active": True, "livemode": False,
+             "type": "recurring", "currency": "cad", "unit_amount": 3900, "billing_scheme": "per_unit",
+             "tax_behavior": "exclusive", "recurring": {"interval": "day", "interval_count": 30, "usage_type": "licensed"}}
+    monkeypatch.setattr(billing.stripe.Price, "retrieve", Mock(return_value=price))
+    monkeypatch.setattr(billing.stripe.Customer, "retrieve", Mock(return_value={"id":"cus_1","metadata":{"user_id":"1"},"livemode":False}))
+    env.subscription["latest_invoice"].update(amount_paid=3900,currency="cad")
+    env.subscription["livemode"] = False
+    env.session["livemode"] = False
+    env.subscription["items"]["data"][0]["price"] = price
+    env.checkout_payload = {"plan": "pro", "recurring_consent": True, "language": "en", "terms_version": contract.VERSION}
+    return price
 
 def assert_no_access(env, user_id=1):
     with env.db() as db:
@@ -352,16 +378,19 @@ def test_matching_inline_price_supported(env):
 
 
 def test_checkout_creation_never_grants_access(env, monkeypatch):
+    configure_pilot(env, monkeypatch)
     monkeypatch.setenv("PAID_CHECKOUT_ENABLED", "true")
     monkeypatch.setattr(billing, "require_global_disclosures_accepted", lambda *args: None)
     monkeypatch.setattr(billing.stripe.Customer, "modify", Mock())
-    create = Mock(return_value=SimpleNamespace(id="cs_open", url="https://checkout.stripe.com/test"))
+    create = Mock(return_value=SimpleNamespace(id="cs_open", url="https://checkout.stripe.com/test", livemode=False))
     monkeypatch.setattr(billing.stripe.checkout.Session, "create", create)
-    response = env.client.post("/billing/create-checkout-session", headers=headers(), json={"plan": "pro"})
+    response = env.client.post("/billing/create-checkout-session", headers=headers(), json=env.checkout_payload)
     assert response.status_code == 200
     assert create.call_args.kwargs["customer"] == "cus_1"
     assert create.call_args.kwargs["mode"] == "subscription"
-    assert create.call_args.kwargs["subscription_data"]["metadata"] == {"user_id": "1", "plan": "individual_pro"}
+    metadata = create.call_args.kwargs["subscription_data"]["metadata"]
+    assert metadata == {"user_id": "1", "plan": "individual_pro", "terms_version": contract.VERSION, "acceptance_id": "1"}
+    assert create.call_args.kwargs["line_items"] == [{"price": "price_pro", "quantity": 1}]
     assert_no_access(env)
 
 

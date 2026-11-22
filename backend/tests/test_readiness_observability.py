@@ -156,6 +156,29 @@ def test_storage_error_then_recovery_not_stale(monkeypatch, caplog):
     assert len(events(caplog, "storage_recovered")) == 1
 
 
+def test_completed_storage_probe_visible_and_success_cache_expires(monkeypatch):
+    app, checks = make_app(monkeypatch)
+    async def exercise():
+        await request(app)
+        await asyncio.sleep(.05)
+        for _ in range(3):
+            response = await request(app)
+            assert response.json()["components"]["document_storage"] == "ok"
+            assert response.json()["features"]["document_storage"]["status"] == "healthy"
+        checks["document_storage"].assert_called_once()
+        # Advance only the monotonic probe clock: no five-second test sleep.
+        clock = main.time.perf_counter
+        monkeypatch.setattr(main.time, "perf_counter", lambda: clock() + 6)
+        checks["document_storage"].side_effect = PermissionError(SECRET)
+        await request(app)
+        await asyncio.sleep(.05)
+        response = await request(app)
+        assert response.json()["features"]["document_storage"]["status"] == "degraded"
+        assert response.json()["components"]["document_storage"] == "unavailable"
+        assert checks["document_storage"].call_count >= 2
+    asyncio.run(exercise())
+
+
 def test_each_request_keeps_its_probe_generation(monkeypatch):
     app, checks = make_app(monkeypatch)
     async def exercise():

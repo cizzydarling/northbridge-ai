@@ -43,7 +43,7 @@ class DisclosureAcceptanceResponse(BaseModel):
     user_id: int
     client_id: Optional[int] = None
     matter_id: Optional[int] = None
-    disclosure_type: AllowedDisclosureType
+    disclosure_type: AllowedDisclosureType | Literal["pro_subscription_terms"]
     disclosure_version: str
     accepted_text_snapshot: str
     accepted_at: datetime

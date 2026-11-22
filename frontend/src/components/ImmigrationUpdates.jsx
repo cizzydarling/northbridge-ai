@@ -33,6 +33,7 @@ export default function ImmigrationUpdates(){
   {data&&<OfficialResourceCard title={tr('Official historical reference','Référence historique officielle')} source={source}>
    <p role="status">{data.available?tr('Published historical records; compare only within the same rules and category.','Fiches historiques publiées ; comparez uniquement selon les mêmes règles et catégories.'):tr('Historical source records are unavailable. Use the official verification link.','Les fiches historiques sont indisponibles. Utilisez le lien officiel de vérification.')}</p>
    <p>{tr('Draw dates describe events, not the feed’s publication or retrieval date.','Les dates des rondes décrivent des événements, pas la publication ou la récupération du flux.')}</p>
+   {data.partial_history&&<p role="status">{tr('Some older source records contain conflicting metadata and are excluded from this history. Excluded records: ','Certaines anciennes fiches sources contiennent des métadonnées contradictoires et sont exclues de cet historique. Fiches exclues : ')}{data.excluded_historical_records}</p>}
   </OfficialResourceCard>}
   <div className="grid min-w-0 gap-4 md:grid-cols-2">{data?.draws?.map(draw=><OfficialResourceCard key={draw.round} title={'#'+draw.round+' · '+draw.round_type} source={{...data,source_url:draw.source_url}}>
    <dl className="space-y-2 break-words">

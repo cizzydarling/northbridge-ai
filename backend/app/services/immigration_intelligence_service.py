@@ -1291,16 +1291,31 @@ def normalize_official_draws(payload, language, *, acquired_at=None):
         value = clean(value, limit=100)
         # Official feeds use localized month text. An explicit UTC suffix is
         # required before assigning any timezone; absent suffix is not inferred.
-        match = re.fullmatch(r'(.+?) (?:at|à) (\d{2}:\d{2}:\d{2})( UTC)?', value)
+        value = re.sub(r'\s+', ' ', value)
+        # Historical IRCC records contain an explicit missing-clock placeholder.
+        # Keep the dated round, but never manufacture a UTC instant.
+        if value == 'Invalid Date à undefined' or re.fullmatch(r'.+ à undefined', value):
+            if value != 'Invalid Date à undefined':
+                _publisher_date(value.removesuffix(' à undefined'))
+            return None
+        match = re.fullmatch(r'(.+?)(?: (?:at|à)\s*| )(?:([0-9]{4}-[0-9]{2}-[0-9]{2}) )?(\d{1,2}:\d{2}:\d{2})(?: (AM|PM))?( UTC)?', value)
         if not match: raise SnapshotRejected('draw_timestamp_format')
-        day = _publisher_date(match[1])
+        date_text = match[1].rstrip(',')
+        date_text = re.sub(r'(\d)(?:st|nd|rd|th)\b', r'\1', date_text)
+        date_text = re.sub(r'([A-Za-z]+ \d{1,2})[.,]?\s*(\d{4})$', r'\1, \2', date_text)
+        day = _publisher_date(re.sub(r',\s*', ', ', date_text))
         if day is None: raise SnapshotRejected('draw_timestamp_format')
+        if match[2] and match[2] != day.date().isoformat():
+            raise SnapshotRejected('draw_date_disagreement')
         try:
-            clock = datetime.strptime(match[2], '%H:%M:%S').time()
+            clock = datetime.strptime(match[3], '%H:%M:%S').time()
         except ValueError: raise SnapshotRejected('draw_timestamp_format') from None
+        # Some historical rows mix a 24h clock and AM/PM (e.g.15:48 AM).
+        # The source is ambiguous; retain raw metadata and leave UTC unknown.
+        if match[4]: return None
         instant = day.replace(hour=clock.hour, minute=clock.minute, second=clock.second)
         if acquired_at is not None and instant > acquired_at: raise SnapshotRejected('draw_future_timestamp')
-        return instant.isoformat() if match[3] else None
+        return instant.isoformat() if match[5] else None
     for raw in source_rows:
         if not isinstance(raw, dict) or not required <= set(raw) or not set(raw) <= fields:
             raise SnapshotRejected('draw_row_schema')

@@ -12,7 +12,7 @@ from app.rules.crs_versions import REGISTRY
 from app.rules.registry import RuleUnavailable
 from app.services.product_analytics import Activity, emit, cohort_summary
 from backend.tests.test_sprint2_language_preparation import sprint_api  # noqa: F401
-from backend.tests.test_billing_entitlements import env, headers, sync, webhook, assert_no_access  # noqa: F401
+from backend.tests.test_billing_entitlements import env, headers, sync, webhook, assert_no_access, configure_pilot  # noqa: F401
 from backend.tests.test_sprint2_billing_reconciliation import refunds  # noqa: F401
 
 VECTORS = json.loads((Path(__file__).parents[1]/"app/rules/fixtures/crs_vectors.json").read_text())["vectors"]
@@ -230,7 +230,7 @@ def test_equivalence_preparation_has_no_false_conflict_or_numerical_output():
     facts = copy.deepcopy(BASE | {'canadian_work_years': 1, 'foreign_work_years': 0,
         'canadian_work_qualified': True, 'work_periods': [equivalence_period()]})
     original = copy.deepcopy(facts)
-    language = {'en': {'usable': True, 'skills': {k: {'benchmark': v} for k, v in facts['english'].items()}}, 'fr': None}
+    language = {'en': {'usable': True, 'test_date':date(2026,10,1), 'skills': {k: {'benchmark': v} for k, v in facts['english'].items()}}, 'fr': None}
     result = review_crs_inputs({'ranking_facts': facts}, language, as_of=date(2026, 11, 2))
     assert result['missing_inputs'] == []
     assert result['status'] == 'verification_required'
@@ -480,6 +480,7 @@ def test_admin_validation_report_is_not_activation(sprint_api):
 
 
 def test_local_checkout_and_signed_test_webhook(env, monkeypatch):
+    configure_pilot(env, monkeypatch)
     import time, hmac, hashlib
     from types import SimpleNamespace
     from unittest.mock import Mock
@@ -490,14 +491,14 @@ def test_local_checkout_and_signed_test_webhook(env, monkeypatch):
     monkeypatch.setattr(billing.stripe.Customer,'modify',Mock(return_value={'id':'cus_1'}))
     create=Mock(return_value=SimpleNamespace(id='cs_1',url='https://checkout.stripe.com/synthetic-test-only',livemode=False))
     monkeypatch.setattr(billing.stripe.checkout.Session,'create',create)
-    response=env.client.post('/billing/create-checkout-session',headers=headers(),json={'plan':'pro'})
+    response=env.client.post('/billing/create-checkout-session',headers=headers(),json=env.checkout_payload)
     assert response.status_code==200
     assert create.call_args.kwargs['mode']=='subscription'
     assert create.call_args.kwargs['client_reference_id']=='1'
     env.session['livemode']=False
     assert sync(env).status_code==200
     for live, expected in [(True,400),(False,200)]:
-        body=json.dumps({'id':'evt_synthetic_test','livemode':live,'type':'invoice.paid','data':{'object':{'id':'in_1','customer':'cus_1','subscription':'sub_1','status':'paid'}}})
+        body=json.dumps({'id':'evt_synthetic_test','api_version':billing.pro_contract.API_VERSION,'livemode':live,'type':'invoice.paid','data':{'object':{'id':'in_1','customer':'cus_1','subscription':'sub_1','status':'paid'}}})
         timestamp=int(time.time())
         signature=hmac.new(b'whsec_test_local_only',f'{timestamp}.{body}'.encode(),hashlib.sha256).hexdigest()
         result=env.client.post('/billing/webhook',content=body,headers={'stripe-signature':f't={timestamp},v1={signature}'})
@@ -738,6 +739,7 @@ def test_premium_sale_is_deferred_without_revoking_existing_entitlements(env,mon
 
 @pytest.mark.parametrize('provider_status,expected',[('active',409),('past_due',409),('canceled',200),('incomplete_expired',200),('provider_unavailable',503),('foreign_customer',409)])
 def test_new_checkout_does_not_charge_an_existing_nonterminal_subscription(env,monkeypatch,provider_status,expected):
+    configure_pilot(env,monkeypatch)
     from app.routes import billing_routes as billing
     from app.models.user_models import User
     from types import SimpleNamespace
@@ -755,7 +757,7 @@ def test_new_checkout_does_not_charge_an_existing_nonterminal_subscription(env,m
         env.subscription['customer']='cus_2'
     else:
         env.subscription['status']=provider_status
-    response=env.client.post('/billing/create-checkout-session',headers=headers(),json={'plan':'pro'})
+    response=env.client.post('/billing/create-checkout-session',headers=headers(),json=env.checkout_payload)
     assert response.status_code==expected
     assert create.call_count==(1 if expected==200 else 0)
     assert 'synthetic-provider-detail-not-for-client' not in response.text

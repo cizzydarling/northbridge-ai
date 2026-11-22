@@ -60,6 +60,8 @@ class WorkPeriod(BaseModel):
     self_employed: bool | None = None
     duties_match: bool | None = None
     exception_claimed: bool = False
+    remuneration: Literal['wages_commission', 'publicly_funded_medical', 'canadian_entity_non_wage'] | None = None
+    temporary_resident_status: bool | None = None
 
     @field_validator("start_date", "end_date")
     @classmethod
@@ -109,6 +111,11 @@ class RankingFacts(BaseModel):
     sibling_in_canada: bool | None = None
     additional_evidence_qualified: bool | None = None
     work_periods: list[WorkPeriod] | None = Field(default=None, max_length=120)
+    # Conditional ranking declarations, never an officer's genuineness finding.
+    has_qualifying_offer: bool | None = None
+    qualifying_offer_noc: str | None = Field(default=None, pattern=r"^[0-9]{5}$")
+    qualifying_offer_requirements_confirmed: bool | None = None
+    canadian_work_single_noc: str | None = Field(default=None, pattern=r"^[0-9]{5}$")
 
 
 def normalize_work_periods(periods, *, as_of):

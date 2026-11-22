@@ -11,3 +11,20 @@ from app.models.rule_monitor_model import RuleSourceCheck, RuleSourceSnapshot, R
 from app.models.resource_shortlist_model import ResourceShortlist
 
 from app.models.official_resource_snapshot_model import OfficialResourceSnapshot, OfficialResourceHead
+
+# Register relationship targets explicitly instead of relying on route imports.
+from app.models.user_models import User
+from app.models.profile_model import Profile
+from app.models.client_model import Client
+from app.models.client_document_model import ClientDocument
+from app.models.matter_model import Matter
+from app.models.simulation_model import SavedSimulationScenario
+from app.models.disclosure_acceptance_model import DisclosureAcceptance
+from app.models.recommendation import Recommendation
+from app.models.self_application_model import SelfApplication
+from app.models.self_document_model import SelfDocument
+from app.models.generated_document_model import GeneratedDocument
+from app.models.career_match_models import SavedCareerJob
+from app.models.citizenship_models import (
+    CitizenshipQuestion, CitizenshipQuizAttempt, CitizenshipAnswer, LanguagePracticeSession,
+)

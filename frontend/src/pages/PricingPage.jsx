@@ -1,5 +1,5 @@
 import useBillingAccess from "../hooks/useBillingAccess";
-import { createContext, useContext, useCallback, useEffect, useMemo, useState } from "react";
+import { createContext, useContext, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import Layout from "../components/Layout";
@@ -12,6 +12,7 @@ import {
   getBillingAccess,
   getBillingPlans,
   getBillingStatus,
+  getCurrentUserLocal,
   getBillingTransactions,
   redeemPromoCode,
   refreshCurrentUser,
@@ -23,11 +24,11 @@ const CheckoutContext = createContext({ available: false, label: "Beta access by
 function CheckoutButton({ paid = true, plan = "pro", children, ...props }) {
   const { i18n } = useTranslation();
   const { available, label } = useContext(CheckoutContext);
-  if (paid && !available) {
-    return <p data-testid="beta-checkout-disabled" className="rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-900">{label}</p>;
-  }
   if (paid && plan === "premium") {
     return <p data-testid="premium-offer-unavailable" className="rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700">{i18n.language === "fr" ? "Premium n’est pas proposé à la vente." : "Premium is not offered for sale."}</p>;
+  }
+  if (paid && !available) {
+    return <p data-testid="beta-checkout-disabled" className="rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-900">{label}</p>;
   }
   return <Button {...props}>{children}</Button>;
 }
@@ -632,6 +633,10 @@ export default function PricingPage() {
   const language = normalizeLanguage(i18n.language);
 
   const [billingStatus, setBillingStatus] = useState(null);
+  const [commercialTerms, setCommercialTerms] = useState(null);
+  const [recurringConsent, setRecurringConsent] = useState(false);
+  const loadGeneration = useRef(0);
+  const billingIdentity = useRef(null);
   const { access } = useBillingAccess();
   const [availablePlans, setAvailablePlans] = useState([]);
   const [transactions, setTransactions] = useState([]);
@@ -662,9 +667,14 @@ export default function PricingPage() {
     isLocalDev && import.meta.env.VITE_BILLING_MODE === "dev";
 
   const loadBillingPage = useCallback(async () => {
+    const generation = ++loadGeneration.current;
+    const identity = getCurrentUserLocal()?.id;
+    billingIdentity.current = identity;
     try {
       setLoading(true);
       setCheckoutAvailable(false);
+      setRecurringConsent(false);
+      setCommercialTerms(null);
       const [statusRes, _accessRes, plansRes, transactionsRes] =
         await Promise.allSettled([
           getBillingStatus(),
@@ -673,13 +683,17 @@ export default function PricingPage() {
           getBillingTransactions(),
         ]);
 
+      if (generation !== loadGeneration.current || getCurrentUserLocal()?.id !== identity) return;
       if (statusRes.status === "fulfilled") {
         setBillingStatus(statusRes.value.data);
       }
 
       if (plansRes.status === "fulfilled") {
         setAvailablePlans(plansRes.value.data?.available_plans || []);
-        setCheckoutAvailable(plansRes.value.data?.checkout_available === true);
+        const contract = plansRes.value.data?.commercial_terms || null;
+        setCommercialTerms(contract);
+        setCheckoutAvailable(plansRes.value.data?.checkout_available === true && contract?.approved === true
+          && statusRes.status === "fulfilled" && statusRes.value.data?.pilot_checkout_eligible === true);
       }
 
       if (transactionsRes.status === "fulfilled") {
@@ -697,13 +711,22 @@ export default function PricingPage() {
           : "Unable to load pricing information."
       );
     } finally {
-      setLoading(false);
+      if (generation === loadGeneration.current) setLoading(false);
     }
   }, [language]);
 
+  const invalidateBillingRequests = useCallback(() => { ++loadGeneration.current; }, []);
   useEffect(() => {
+    const refresh = () => {
+      if (getCurrentUserLocal()?.id !== billingIdentity.current) {
+        setBillingStatus(null);
+        loadBillingPage();
+      }
+    };
+    window.addEventListener("userUpdated", refresh);
     loadBillingPage();
-  }, [loadBillingPage]);
+    return () => { invalidateBillingRequests(); window.removeEventListener("userUpdated", refresh); };
+  }, [loadBillingPage, invalidateBillingRequests]);
 
   useEffect(() => {
     const handleStripeReturn = async () => {
@@ -802,7 +825,12 @@ export default function PricingPage() {
         return;
       }
 
-      const res = await createCheckoutSession({ plan: backendPlan });
+      if (!recurringConsent || commercialTerms?.approved !== true) {
+        setMessage(language === "fr" ? "Acceptez les conditions de renouvellement." : "Accept the recurring-payment terms.");
+        return;
+      }
+      const res = await createCheckoutSession({ plan: backendPlan, recurring_consent: true,
+        terms_version: commercialTerms.version, language });
       const url = res?.data?.url;
       if (!url) throw new Error("Missing checkout URL");
       window.location.href = url;
@@ -1298,7 +1326,7 @@ export default function PricingPage() {
     const planList = [
       {key:"free",title:text.freeTitle,price:text.freePrice,description:text.freeDesc,audience:text.explore,cta:text.startFree,fitNote:text.freeFit,features:language === "fr" ? ["Profil et preuves linguistiques", "Ménage et dossiers", "Réponses de formulaires enregistrées", "Références officielles sans décision d’admissibilité"] : ["Profile and language evidence", "Household and cases", "Saved Forms answers", "Official references without eligibility findings"]},
       {key:"pro",title:text.proTitle,price:text.proPrice,subprice:text.proSubprice,description:language === "fr" ? "Brouillons de préparation enregistrés et exportations DOCX avec un accès payé actuel confirmé." : "Saved preparation drafts and DOCX exports with verified current paid access.",audience:text.build,featured:true,cta:text.upgradeToPro,fitNote:text.proFit,features:language === "fr" ? ["Fonctions gratuites incluses", "Brouillons de dossier enregistrés", "Export DOCX de brouillon", "IA selon la disponibilité du fournisseur; aucun avis juridique"] : ["Free features included", "Saved case drafts", "Draft DOCX export", "AI depends on provider availability; no legal advice"]},
-      {key:"premium",title:text.premiumTitle,price:text.premiumPrice,subprice:language === "fr" ? "Hypothèse commerciale; avantages à vérifier" : "Pricing hypothesis; benefits under review",description:language === "fr" ? "Aucune promesse de SCG numérique, de volet admissible ou de dossier prêt à soumettre." : "No numerical CRS, eligible-stream or submission-readiness promise.",audience:text.accelerate,cta:text.upgradeToPremium,fitNote:text.premiumFit,badge:text.premiumBadge,features:language === "fr" ? ["Fonctions Pro incluses", "Période proposée de 90 jours", "Avantages supplémentaires à confirmer avant vente"] : ["Pro features included", "Proposed 90-day period", "Additional benefits must be confirmed before sale"]},
+      {key:"premium",title:text.premiumTitle,price:text.premiumPrice,subprice:language === "fr" ? "Hypothèse commerciale; avantages à vérifier" : "Pricing hypothesis; benefits under review",description:language === "fr" ? "Une estimation SCG ne confirme ni l’admissibilité à un volet ni la préparation au dépôt." : "A CRS estimate does not establish stream eligibility or submission readiness.",audience:text.accelerate,cta:text.upgradeToPremium,fitNote:text.premiumFit,badge:text.premiumBadge,features:language === "fr" ? ["Fonctions Pro incluses", "Période proposée de 90 jours", "Avantages supplémentaires à confirmer avant vente"] : ["Pro features included", "Proposed 90-day period", "Additional benefits must be confirmed before sale"]},
     ];
 
     return planList.filter((plan) => {
@@ -1312,7 +1340,7 @@ export default function PricingPage() {
     {label:language === "fr" ? "Profil, ménage et dossiers" : "Profile, household and cases",free:text.yes,pro:text.yes,premium:text.yes},
     {label:language === "fr" ? "Réponses de formulaires enregistrées" : "Saved Forms answers",free:text.yes,pro:text.yes,premium:text.yes},
     {label:language === "fr" ? "Brouillons de dossier et DOCX" : "Case drafts and DOCX",free:text.no,pro:text.yes,premium:text.yes},
-    {label:language === "fr" ? "SCG numérique" : "Numerical CRS",free:text.notAvailable,pro:text.notAvailable,premium:text.notAvailable},
+    {label:language === "fr" ? "SCG numérique" : "Numerical CRS",free:language === "fr" ? "Estimation conditionnelle" : "Conditional estimate",pro:language === "fr" ? "Estimation conditionnelle" : "Conditional estimate",premium:language === "fr" ? "Estimation conditionnelle" : "Conditional estimate"},
     {label:language === "fr" ? "Décision d’admissibilité à un volet" : "Stream eligibility finding",free:text.notAvailable,pro:text.notAvailable,premium:text.notAvailable},
   ], [language,text]);
 
@@ -1352,13 +1380,23 @@ export default function PricingPage() {
   }
 
   return (
-    <CheckoutContext.Provider value={{ available: checkoutAvailable, label: betaLabel }}>
+    <CheckoutContext.Provider value={{ available: checkoutAvailable && recurringConsent,
+      label: checkoutAvailable ? (language === "fr" ? "Acceptez les conditions de renouvellement" : "Accept recurring-payment terms") : betaLabel }}>
     <Layout>
       {!checkoutAvailable && <p role="status" className="mb-5 rounded-lg bg-blue-50 p-4 text-blue-900">{language === "fr" ? "Accès bêta sur invitation. Le paiement est indisponible pendant la bêta; les tarifs affichés restent les tarifs prévus." : "Beta access by invitation. Paid checkout is unavailable during beta; displayed prices remain the planned prices."}</p>}
-      <section className="nb-card mb-5 space-y-2 p-4" aria-label={language === "fr" ? "Conditions de paiement" : "Payment terms"}>
-        <p>{language === "fr" ? "Les tarifs prévus sont des abonnements récurrents : Pro 39 CAD tous les 30 jours, Premium 99 CAD tous les 90 jours. Ce ne sont pas des laissez-passer à paiement unique. L’annulation arrête le renouvellement ; l’accès dépend de la période payée confirmée." : "Planned prices are recurring subscriptions: Pro CAD 39 every 30 days, Premium CAD 99 every 90 days. They are not one-time access passes. Cancellation stops renewal; access depends on the verified paid period."}</p>
-        <p>{language === "fr" ? "Les événements de remboursement sont signalés pour examen humain. Les conditions commerciales de remboursement et leurs effets sur l’accès restent à approuver avant le lancement payant. Le paiement reste désactivé pendant la bêta." : "Refund events are flagged for operator review. Commercial refund terms and their effect on access still require approval before paid launch. Checkout remains disabled during beta."}</p>
-        <p>{language === "fr" ? "Pour une question de facturation bêta, utilisez le bouton Commentaires bêta de votre compte, sans données de carte. La politique de remboursement doit être finalisée avant le lancement payant." : "For beta billing questions, use Beta Feedback inside your account, without card details. Refund policy must be finalized before paid launch."} <Link to="/dashboard" className="underline">{language === "fr" ? "Ouvrir mon espace" : "Open my workspace"}</Link></p>
+      <section className="nb-card mb-5 space-y-3 p-4" aria-label={language === "fr" ? "Conditions de paiement" : "Payment terms"}>
+        <p>{language === "fr" ? "Pro : 39 CAD tous les 30 jours, avec renouvellement automatique jusqu’à l’annulation. Premium n’est pas proposé à la vente." : "Pro: CAD 39 every 30 days, renewing automatically until cancelled. Premium is not offered for sale."}</p>
+        <p>{commercialTerms?.[language] || (language === "fr" ? "Les conditions commerciales restent indisponibles ou en cours d’examen. Aucun paiement ne peut commencer." : "Commercial terms are unavailable or under review. No purchase can start.")}</p>
+        {commercialTerms && <p role="status">{commercialTerms.approved
+          ? (language === "fr" ? `Version des conditions : ${commercialTerms.version}` : `Terms version: ${commercialTerms.version}`)
+          : (language === "fr" ? "Projet : approbation juridique et fiscale requise." : "Draft: legal and tax approval required.")}</p>}
+        {commercialTerms?.approved && <p>{commercialTerms.seller} — {commercialTerms.address}. {commercialTerms.tax_behavior === "exclusive"
+          ? (language === "fr" ? "39 CAD plus les taxes applicables; total affiché avant paiement." : "CAD 39 plus applicable taxes; total shown before payment.")
+          : (language === "fr" ? "Taxes incluses selon le contrat approuvé; détail affiché avant paiement." : "Taxes included under the approved contract; breakdown shown before payment.")}</p>}
+        <p><Link to="/terms#pro-subscription" className="underline">{language === "fr" ? "Conditions Pro" : "Pro terms"}</Link> · <Link to="/privacy" className="underline">{language === "fr" ? "Confidentialité" : "Privacy"}</Link> · <a className="underline" href="mailto:billing@northbridgeia.com">billing@northbridgeia.com</a></p>
+        {checkoutAvailable && <label className="flex items-start gap-3"><input type="checkbox" checked={recurringConsent}
+          onChange={event => setRecurringConsent(event.target.checked)} />
+          <span>{language === "fr" ? "J’accepte les conditions Pro affichées et le paiement récurrent de 39 CAD tous les 30 jours, avec les taxes indiquées avant paiement, jusqu’à l’annulation." : "I accept the displayed Pro terms and recurring CAD 39 payment every 30 days, with taxes disclosed before payment, until cancelled."}</span></label>}
       </section>
       {message ? (
         <div className="mb-5 rounded-lg border border-blue-200 bg-blue-50 px-5 py-4 text-sm text-blue-800">

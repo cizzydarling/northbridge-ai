@@ -1,7 +1,7 @@
-"""Explicitly unavailable numerical CRS until the complete source/fixture release is approved.
+"""Owned evidence review and deterministic conditional November ranking.
 
-Never calls the retained heuristic calculators. Future dates cannot silently select
-the announced Labour Market Integration changes. Scenarios are detached snapshots.
+Never uses AI totals or the retained heuristic calculators. Incomplete,
+unsupported and future-dated inputs withhold totals. Scenarios remain detached.
 """
 from copy import deepcopy
 from datetime import date
@@ -69,13 +69,27 @@ def review_crs_inputs(facts, language_context, *, as_of, profile_context=None):
     candidate = candidate_for(as_of)
     if as_of >= date(2026, 11, 3) and not snapshot.get("occupation_classification"):
         missing.append("qualifying_work_and_occupation_classification")
-    ranking, provenance = authoritative_ranking_facts(snapshot, language_context, profile_context=profile_context)
-    ranking, work, work_blockers = qualified_facts(ranking, as_of=as_of)
+    dated_language = deepcopy(language_context)
+    for record in dated_language.values():
+        if record is None:
+            continue
+        taken = record.get('test_date')
+        if isinstance(taken, str):
+            try: taken = date.fromisoformat(taken)
+            except ValueError: taken = None
+        if type(taken) is not date or taken > as_of:
+            record['usable'] = False
+    ranking, provenance = authoritative_ranking_facts(snapshot, dated_language, profile_context=profile_context)
+    # November qualification must run before work normalization: the old wage
+    # and self-employment filter cannot erase newly qualifying remuneration.
+    work, work_blockers = None, []
+    if as_of < date(2026,11,3):
+        ranking, work, work_blockers = qualified_facts(ranking, as_of=as_of)
     if snapshot.get("ranking_facts") is not None:
         missing = missing_evidence(ranking) + work_blockers
     else:
         missing.extend(work_blockers)
-    return {"status": "incomplete" if missing else "verification_required", "score": None,
+    result = {"status": "incomplete" if missing else "verification_required", "score": None,
             "missing_inputs": missing, "calculation_date": as_of,
             "evidence_status": "user_reported_not_independently_verified", "program_eligibility": "not_assessed",
             "ruleset_version": candidate.version, "ruleset_policy": policy_metadata(as_of),
@@ -89,3 +103,22 @@ def review_crs_inputs(facts, language_context, *, as_of, profile_context=None):
             "sources": [CRS_SOURCE, INSTRUCTIONS, FUTURE_SOURCE],
             "official_handoff": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/check-score.html",
             "snapshot_hash": hashlib.sha256(json.dumps({"facts": snapshot, "language": language_context}, sort_keys=True, default=str).encode()).hexdigest()}
+    if as_of >= date(2026, 11, 3) and as_of <= date.today():
+        from app.services.current_crs import calculate_current_crs
+        calculated = calculate_current_crs(ranking, as_of=as_of)
+        result.update(calculated)
+        result.update(numerical_activation=calculated['score'] is not None,
+                      validation_status='DETERMINISTIC_CONDITIONAL_ESTIMATE',
+                      independent_arithmetic_acceptance='LITERAL_REGRESSION_VECTORS',
+                      blocker=None if calculated['score'] is not None else 'Complete qualifying evidence is required; unsupported cases are withheld.')
+        result['effective_from'] = date(2026,11,17) if as_of >= date(2026,11,17) else date(2026,11,3)
+        result['ruleset_policy'] = {
+            'candidate_version':calculated['ruleset_version'], 'active':True,
+            'overall_cap':1270, 'source_checked_on':calculated['source_checked_on'],
+            'eligibility_assessed':False, 'personal_salary_is_classification':False,
+            'occupation_list_digest':calculated['occupation_list_digest'],
+            'ita_occupation_list_date_lock_required':True,
+            'offer_genuineness_review_required':True,
+            'conditional_on_declared_qualifying_evidence':True,
+        }
+    return result

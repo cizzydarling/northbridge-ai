@@ -14,7 +14,7 @@ import uuid
 from sqlalchemy import select, delete, text
 
 SCHEMA_VERSION = 1
-PARSER_VERSION = 'official-resources-v2'
+PARSER_VERSION = 'official-resources-v3'
 SOURCE_IDS = frozenset(('dli', 'processing_en', 'processing_fr', 'draws_en', 'draws_fr'))
 MAX_BYTES = 2_000_000
 MAX_RECORDS = 10_000
@@ -250,9 +250,43 @@ def _parse(source_id, payloads, acquired_at=None):
         dates['dli'] = None  # Do not infer publication dates from retrieval or footer dates.
     elif source_id in {'draws_en', 'draws_fr'}:
         from app.services.immigration_intelligence_service import normalize_official_draws
-        rows = normalize_official_draws(loads(payloads[source_id]), source_id[-2:], acquired_at=acquired_at)
+        payload = loads(payloads[source_id])
+        # Validate the complete envelope before considering a bounded historical
+        # exclusion. Recent records and unknown schema/security failures remain
+        # strict. Historical source contradictions must not erase current rounds.
+        if (not isinstance(payload, dict) or not set(payload) <= {'classes', 'rounds'}
+                or not isinstance(payload.get('rounds'), list)
+                or not 0 < len(payload['rounds']) <= MAX_RECORDS
+                or ('classes' in payload and (not isinstance(payload['classes'], str) or len(payload['classes']) > 100))):
+            raise SnapshotRejected('draw_component_schema')
+        rows, excluded, identities = [], 0, set()
+        for raw in payload['rounds']:
+            if not isinstance(raw, dict):
+                raise SnapshotRejected('draw_row_schema')
+            identity = raw.get('drawNumber')
+            if not isinstance(identity, str) or identity in identities:
+                raise SnapshotRejected('duplicate_source_record')
+            identities.add(identity)
+            try:
+                rows.extend(normalize_official_draws({'rounds':[raw]}, source_id[-2:], acquired_at=acquired_at))
+            except SnapshotRejected as error:
+                # Exact observed old-source defects only; never silently accept
+                # a malformed current row or a link outside the official host.
+                code = str(error)
+                historical_date = raw.get('drawDateISO') or raw.get('drawDate')
+                try:
+                    historical = datetime.strptime(historical_date, '%Y-%m-%d').date().isoformat() < '2026-01-01'
+                except (TypeError, ValueError):
+                    historical = False
+                allowed = code in {'draw_date_disagreement', 'invalid_publisher_date', 'draw_detail_identity'}
+                allowed |= code == 'draw_integer_format' and identity in {'91a', '91b'}
+                if not historical or not allowed:
+                    raise
+                excluded += 1
+        rows.sort(key=lambda row:(row['date'], int(row['round'])), reverse=True)
         dates[source_id] = None  # Draw dates are event dates, never feed publication dates.
-        normalization = {'source_record_count': len(rows), 'collapsed_source_variants': 0}
+        normalization = {'source_record_count': len(payload['rounds']), 'collapsed_source_variants': 0,
+                         'excluded_historical_records': excluded}
     else:
         from app.services.immigration_intelligence_service import normalize_official_processing
         feeds = {}
@@ -437,7 +471,9 @@ def read_snapshot(source_id, *, session_factory=None, observed_at=None):
                 'retrieved_at':m['retrieved_at'], 'expires_at':m['fresh_until'],
                 'review_status':'SOURCE_RECORD_NOT_ELIGIBILITY_REVIEW', 'coverage':'supported_source_subset',
                 'content_sha256':m['components']['dli']['content_sha256'] if source_id == 'dli' else checksum(canonical({k:v['content_sha256'] for k,v in m['components'].items()})),
-                'snapshot_id':item.id}
+                'snapshot_id':item.id,
+                'excluded_historical_records':m.get('normalization', {}).get('excluded_historical_records', 0),
+                'partial_history':bool(m.get('normalization', {}).get('excluded_historical_records', 0))}
     except Exception:
         _LOG.warning('official_resource_snapshot_read_unavailable', extra={'source_id':source_id, 'failure_class':'snapshot_store_or_integrity'})
         return result

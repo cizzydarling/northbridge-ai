@@ -165,14 +165,14 @@ def test_case_answers_edit_review_export_return_and_revision_isolation(sprint_ap
         assert saved.intake_payload["server_only"] == "preserve"
 
 
-def test_crs_incomplete_scenario_isolation_and_future_rules_not_activated(sprint_api):
+def test_crs_incomplete_scenario_isolation_under_current_rules(sprint_api):
     c, sessions = sprint_api
     body = {"baseline": {"age": 30}, "scenario": {"age": 29}, "as_of": "2026-11-03"}
     response = c.post("/assessments/crs", headers={"X-Test-User": "1"}, json=body)
     assert response.status_code == 200
     result = response.json()
     assert result["baseline"]["score"] is None and result["score_difference"] is None
-    assert result["baseline"]["ruleset_version"] == "crs-2026-11-03.pending"
+    assert result["baseline"]["ruleset_version"] == "crs-2026-11-03.v1"
     assert result["baseline"]["snapshot_hash"] != result["scenario"]["snapshot_hash"]
     assert body["baseline"]["age"] == 30 and not result["writes"]
     with sessions() as db:

@@ -57,4 +57,6 @@ def assess_inputs(payload: ScenarioRequest, db: Session = Depends(get_db), user=
     profile_context = {key: getattr(profile, key, None) for key in ("age", "education")} if profile else {}
     baseline = review_crs_inputs(payload.baseline.model_dump(), evidence, as_of=as_of, profile_context=profile_context)
     scenario = review_crs_inputs(payload.scenario.model_dump(), evidence, as_of=as_of, profile_context=profile_context) if payload.scenario else None
-    return {"baseline": baseline, "scenario": scenario, "score_difference": None, "writes": False}
+    difference = (scenario['score'] - baseline['score'] if scenario and
+                  scenario['score'] is not None and baseline['score'] is not None else None)
+    return {"baseline": baseline, "scenario": scenario, "score_difference": difference, "writes": False}

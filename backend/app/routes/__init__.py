@@ -1,32 +1,5 @@
-from . import ai_routes
-from . import app_routes
-from . import auth_routes
-from . import billing_routes
-from . import career_match_routes
-from . import client_document_routes
-from . import client_profile_routes
-from . import client_routes
-from . import client_simulation_routes
-from . import client_strategy_routes
-from . import citizenship_routes
-from . import crs_routes
-from . import disclosure_routes
-from . import document_review_routes
-from . import express_entry_routes
-from . import forms_routes
-from . import generated_document_routes
-from . import immigration_intelligence_routes
-from . import journey_routes
-from . import matter_routes
-from . import noc_routes
-from . import pnp_routes
-from . import profile_routes
-from . import program_routes
-from . import recommendation_routes
-from . import self_document_routes
-from . import self_routes
-from . import simulation_routes
-from . import strategy_routes
+"""Route modules load on demand, including standalone operator entry points."""
+from importlib import import_module
 
 __all__ = [
     "ai_routes",
@@ -59,3 +32,11 @@ __all__ = [
     "simulation_routes",
     "strategy_routes",
 ]
+
+
+def __getattr__(name):
+    if name not in __all__:
+        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+    module = import_module(f"{__name__}.{name}")
+    globals()[name] = module
+    return module

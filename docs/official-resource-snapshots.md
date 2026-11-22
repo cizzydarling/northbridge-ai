@@ -1,5 +1,32 @@
 # Official resource snapshots
 
+## November 22 parser recovery candidate
+
+Parser version is now `official-resources-v3`. Recollect and validate bundles
+with this version before import; older parser envelopes fail closed. No schema
+migration is needed. No production source import or scheduler was performed.
+
+Observed IRCC historical draw metadata includes repeated spaces, single-digit
+hours, ordinal dates, repeated ISO dates and missing-clock placeholders. Safe
+format variants are normalized; a conflicting duplicate ISO date is rejected.
+AM/PM combined with a 24-hour clock remains unknown rather than inventing an
+instant. Raw timestamp metadata remains preserved in normalized records.
+
+Some pre-2026 records have contradictory dates, malformed publisher dates or
+detail identity errors; historic rounds91a/91b also use an unsupported identifier
+shape. These bounded historical defects are excluded, counted explicitly in the
+manifest's `excluded_historical_records`, and disclosed through `partial_history`
+in the public response and EN/FR UI. Current records, unknown schemas, duplicate
+identifiers and off-domain links still fail validation. This is a supported
+historical subset, never a complete-history claim or a future-score prediction.
+
+Fresh collection November22 succeeded for DLI, EN/FR processing and EN/FR draws.
+Artifacts record acquisition, publisher dates when supplied, exact counts,
+integrity hashes and expiry. These bundles must be refreshed at release: fresh
+for one hour, stale-but-labeled up to24hours, then unavailable. Collect/validate
+are read-only; production import still requires source-reuse confirmation,
+explicit host/database guards and prior-head CAS authorization.
+
 This package changes delivery of DLI and official processing references only. It
 creates no scheduler, public import API, startup job, rule activation, feature
 activation, paid account change or external service. Collection and promotion are

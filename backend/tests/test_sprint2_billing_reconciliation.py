@@ -1,5 +1,6 @@
 """Real signed webhook/parser and isolated DB; Stripe API boundary is synthetic."""
 import copy
+from app.services.pro_billing_contract import reference
 import pytest
 from sqlalchemy import select
 from app.models.billing_review_model import BillingReviewEvent
@@ -17,6 +18,10 @@ def refunds(env, monkeypatch):
         db.commit()
     env.charge = {"id": "ch_synthetic", "customer": "cus_1", "payment_intent": "pi_synthetic", "amount_refunded": 3900, "currency": "cad"}
     monkeypatch.setattr("app.routes.billing_routes.stripe.Charge.retrieve", lambda _id: copy.deepcopy(env.charge))
+    env.refund = {"id": "re_synthetic", "charge": "ch_synthetic", "status": "pending"}
+    monkeypatch.setattr("app.routes.billing_routes.stripe.Refund.retrieve", lambda _id: copy.deepcopy(env.refund))
+    env.dispute = {"id": "dp_synthetic", "charge": "ch_synthetic", "status": "needs_response"}
+    monkeypatch.setattr("app.routes.billing_routes.stripe.Dispute.retrieve", lambda _id: copy.deepcopy(env.dispute))
     return env
 
 
@@ -65,7 +70,11 @@ def test_pending_or_invalid_refund_never_changes_access(refunds, amount):
     response = webhook(refunds, "refund.updated", {"id": "re_synthetic", "charge": "ch_synthetic"})
     assert response.status_code == (200 if amount == 0 else 400)
     with refunds.db() as db:
-        assert db.scalars(select(BillingReviewEvent)).all() == []
+        rows = db.scalars(select(BillingReviewEvent)).all()
+        if amount == 0:
+            assert len(rows) == 1 and rows[0].status == "refund_pending:" + reference("re_synthetic") and rows[0].refunded_amount == 0
+        else:
+            assert rows == []
     assert snapshot(refunds) == before
 
 
@@ -73,7 +82,53 @@ def test_provider_failure_is_retryable_without_false_audit(refunds, monkeypatch)
     def failed(_id):
         raise ConnectionError("synthetic provider failure")
     monkeypatch.setattr("app.routes.billing_routes.stripe.Charge.retrieve", failed)
-    with pytest.raises(ConnectionError):
-        webhook(refunds, "charge.refunded", {"id": "ch_synthetic"})
+    assert webhook(refunds, "charge.refunded", {"id": "ch_synthetic"}).status_code == 503
     with refunds.db() as db:
         assert db.scalars(select(BillingReviewEvent)).all() == []
+
+
+@pytest.mark.parametrize("status", ["pending", "requires_action", "succeeded", "failed", "canceled"])
+def test_current_refund_lifecycle_is_audited_without_revocation(refunds, status):
+    before = snapshot(refunds)
+    refunds.refund["status"] = status
+    for _ in range(2):
+        assert webhook(refunds, "refund.updated", {"id": "re_synthetic", "charge": "ch_synthetic", "status": "succeeded"}).status_code == 200
+    assert snapshot(refunds) == before
+    with refunds.db() as db:
+        row = db.scalars(select(BillingReviewEvent)).one()
+        assert row.status == "refund_" + status + ":" + reference("re_synthetic") and row.refunded_amount == 3900
+
+
+@pytest.mark.parametrize("status", ["needs_response", "under_review", "won", "lost"])
+def test_current_dispute_is_review_only(refunds, status):
+    before = snapshot(refunds)
+    refunds.dispute["status"] = status
+    for _ in range(2):
+        assert webhook(refunds, "charge.dispute.created", {"id": "dp_synthetic", "charge": "ch_synthetic"}).status_code == 200
+    assert snapshot(refunds) == before
+    with refunds.db() as db:
+        row = db.scalars(select(BillingReviewEvent)).one()
+        assert row.status == "dispute_" + status + ":" + reference("dp_synthetic") and row.refunded_amount == 0
+
+
+def test_financial_object_substitution_rejected(refunds):
+    refunds.refund["charge"] = "ch_other"
+    assert webhook(refunds, "refund.updated", {"id": "re_synthetic", "charge": "ch_synthetic"}).status_code == 400
+    with refunds.db() as db:
+        assert db.scalars(select(BillingReviewEvent)).all() == []
+
+
+
+@pytest.mark.parametrize("amount", [100, 3900])
+@pytest.mark.parametrize("kind,object_id", [("charge.refunded","ch_synthetic"),("refund.updated","re_synthetic"),("charge.dispute.created","dp_synthetic")])
+def test_financial_events_preserve_current_paid_access(refunds,kind,object_id,amount):
+    refunds.charge["amount_refunded"]=amount
+    from backend.tests.test_billing_entitlements import sync
+    from app.core.access_control import has_active_paid_access
+    assert sync(refunds).status_code==200
+    before=snapshot(refunds)
+    data={"id":object_id}
+    if kind!="charge.refunded":data["charge"]="ch_synthetic"
+    assert webhook(refunds,kind,data).status_code==200
+    assert snapshot(refunds)==before
+    with refunds.db() as db:assert has_active_paid_access(db.get(User,1))

@@ -1,9 +1,19 @@
+import { useEffect, useState } from "react";
+import { getBillingPlans } from "../api";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { REQUIRED_DISCLOSURES } from "../data/legalDisclosures";
 
 export default function LegalPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const language = String(i18n.resolvedLanguage || i18n.language).startsWith("fr") ? "fr" : "en";
+  const [commercial, setCommercial] = useState(null);
+  useEffect(() => {
+    let active = true;
+    getBillingPlans().then(response => { if (active) setCommercial(response.data?.commercial_terms || null); },
+      () => { if (active) setCommercial(null); });
+    return () => { active = false; };
+  }, []);
 
   return (
     <main className="min-h-screen bg-slate-50 px-4 py-10 text-slate-900">
@@ -26,6 +36,15 @@ export default function LegalPage() {
           </p>
         </section>
 
+        <section id="pro-subscription" className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 space-y-4">
+          <h2 className="text-xl font-semibold">{language === "fr" ? "Conditions d’abonnement Pro" : "Pro subscription terms"}</h2>
+          <p role="status">{commercial?.approved
+            ? `${commercial.seller} — ${commercial.address} · ${commercial.version}`
+            : (language === "fr" ? "Projet non approuvé : examen juridique et fiscal requis. Paiement indisponible." : "Unapproved draft: legal and tax review required. Checkout unavailable.")}</p>
+          <p>{commercial?.[language] || (language === "fr" ? "Les conditions commerciales sont actuellement indisponibles." : "Commercial terms are currently unavailable.")}</p>
+          <p>{language === "fr" ? "Facturation, annulation et remboursement, même sans connexion : " : "Billing, cancellation and refund support, including when signed out: "}
+            <a className="underline" href="mailto:billing@northbridgeia.com">billing@northbridgeia.com</a></p>
+        </section>
         <section className="mt-6 space-y-4">
           {REQUIRED_DISCLOSURES.map((item) => (
             <article
