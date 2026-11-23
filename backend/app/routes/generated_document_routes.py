@@ -173,8 +173,7 @@ def delete_document(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
-    ensure_document_generator_full(current_user)
-
+    # Removing owned saved data is independent of paid generation/export access.
     doc = _get_owned_document_or_404(db, doc_id, current_user.id)
 
     db.delete(doc)

@@ -6,6 +6,7 @@ November17 expands qualifying remuneration for NOC41200; unsupported work
 exceptions and simultaneous high-wage histories are withheld, never guessed.
 """
 from datetime import date
+from app.services.language_assessment_service import today
 from app.rules.crs_versions import CHANGE_DATE, NOC_LIST_DIGEST, noc_level
 from app.services.official_crs import (
     RankingFacts, evaluate_candidate, qualified_facts, missing_evidence,
@@ -18,7 +19,7 @@ NOVEMBER17 = date(2026, 11, 17)
 
 def calculate_current_crs(raw, *, as_of):
     facts = raw if isinstance(raw, RankingFacts) else RankingFacts.model_validate(raw)
-    if type(as_of) is not date or not CHANGE_DATE <= as_of <= date.today():
+    if type(as_of) is not date or not CHANGE_DATE <= as_of <= today():
         raise ValueError('Unsupported current CRS evaluation date')
     work_qualification_blockers = []
     if facts.work_periods is not None:

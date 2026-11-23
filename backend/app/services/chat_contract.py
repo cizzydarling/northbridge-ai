@@ -20,11 +20,12 @@ import logging
 import os
 import re
 import unicodedata
+from datetime import date, datetime
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from app.services.content_scope import AI_SCOPE, CRS_URL
+from app.services.content_scope import AI_SCOPE, CRS_URL, crs_disclosure
 
 logger = logging.getLogger(__name__)
 ActionType = Literal['crs', 'express_entry', 'cec', 'funds', 'noc', 'processing', 'ircc',
@@ -184,8 +185,8 @@ BOUNDARIES = {
         'Conservez le conjoint dans le ménage et enregistrez sa participation séparément. Le statut non accompagnant ne l’exclut pas automatiquement de la composition familiale pertinente, des examens, des formulaires ou des documents, et ne signifie pas un traitement plus simple ou rapide. Vérifiez les instructions du programme applicable et conservez les renseignements inconnus comme tels. Je peux organiser les faits et les questions à vérifier.',
         ['household', 'ircc']),
     'crs': (
-        'NorthBridgeAI’s integrated CRS calculation is disabled while being verified. Use the official Government of Canada CRS calculator with your verified information. I can explain its questions and help organize the information you need.',
-        'Le calcul SCG intégré de NorthBridgeAI est désactivé pendant sa vérification. Utilisez le calculateur officiel du gouvernement du Canada avec vos renseignements vérifiés. Je peux expliquer ses questions et vous aider à organiser les renseignements nécessaires.',
+        crs_disclosure('en'),
+        crs_disclosure('fr'),
         ['crs', 'profile']),
     'funds': (
         'NorthBridgeAI is not calculating a personalized proof-of-funds amount. The applicable program and legally relevant family composition must first be verified; the Household count alone does not establish this. Keep unknown participation or dependency marked unknown. Review the official proof-of-funds page for Express Entry, or the applicable program’s IRCC instructions for another route. I can help organize facts to check, without giving a numerical requirement.',
@@ -405,6 +406,13 @@ def recorded_experience_note(context, language, message):
              f'User-reported total experience: {value:g} year(s). Occupation-specific and immigration-qualifying durations are not verified.')]
 
 
+def serialize_context_date(value):
+    """Normalize dates at the wire boundary; unknown objects still fail closed."""
+    if isinstance(value, (date, datetime)):
+        return value.isoformat()
+    raise TypeError('Unsupported AI context value type')
+
+
 def generate(*, message, language, context, client_factory):
     intent = boundary_intent(message)
     if intent:
@@ -420,7 +428,8 @@ def generate(*, message, language, context, client_factory):
                 'name': 'northbridge_chat', 'strict': True, 'schema': ProviderReply.model_json_schema()}},
             messages=[{'role': 'system', 'content': system_prompt(language)},
                       {'role': 'user', 'content': json.dumps({'unverified_recorded_context': provider_context(context),
-                                                            'request': message}, ensure_ascii=False)}],
+                                                            'request': message}, ensure_ascii=False,
+                                                           default=serialize_context_date)}],
         )
         from app.services.product_analytics import record_provider_usage
         record_provider_usage(getattr(completion, "usage", None))

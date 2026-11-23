@@ -13,7 +13,10 @@ Do not calculate, estimate, reconstruct or repeat CRS totals or point gains,
 personal eligibility/qualification judgments, provincial rankings/chances,
 approval probabilities or invitation/PR forecasts, even if requested or present
 in user text, prior messages, documents or historical results. Refer CRS questions
-to the official IRCC calculator. Explain official criteria generally without
+to the separate deterministic preparation tool and official IRCC calculator.
+The deterministic tool provides conditional estimates and withholds results for
+incomplete or ambiguous evidence; do not describe it as disabled. The AI must
+never calculate or repeat its scores. Explain official criteria generally without
 deciding whether this person qualifies. User-entered facts are unverified.
 Do not provide Student Direct Stream (SDS) scoring or application guidance.
 NOC matches are suggestions requiring duties review. Unknown family participation
@@ -30,10 +33,18 @@ come from the official effective-dated list, never the user's salary.
 """
 
 
-def notice(language="en"):
-    return ("Aide à la préparation uniquement. Les calculs et conclusions d’admissibilité intégrés sont en cours de vérification. Vérifiez les critères, formulaires et listes officiels d’IRCC."
+def crs_disclosure(language="en"):
+    """Shared description of the deterministic tool, separate from AI prose."""
+    return ("NorthBridgeAI fournit des estimations conditionnelles du SCG calculées de façon déterministe dans Évaluer mes options. Elles dépendent des preuves déclarées; les scores sont retenus si les renseignements sont incomplets ou les historiques ambigus. Il ne s’agit ni de résultats officiels d’IRCC ni de décisions d’admissibilité. L’assistant IA ne calcule ni ne reproduit les scores. Vérifiez avec le calculateur officiel du gouvernement du Canada."
             if language == "fr" else
-            "Preparation assistance only. Integrated calculations and eligibility conclusions are being verified. Check official IRCC criteria, forms and checklists.")
+            "NorthBridgeAI provides deterministic conditional CRS estimates in Assess My Options. Estimates depend on declared evidence; scores are withheld for incomplete information or ambiguous histories. They are not official IRCC results or eligibility decisions. The AI Assistant does not calculate or reproduce scores. Verify with the official Government of Canada calculator.")
+
+
+def notice(language="en"):
+    preparation = ("Aide à la préparation uniquement. Vérifiez les critères, formulaires et listes officiels d’IRCC."
+                   if language == "fr" else
+                   "Preparation assistance only. Check official IRCC criteria, forms and checklists.")
+    return preparation + ' ' + crs_disclosure(language)
 
 
 def planning_result(language="en"):

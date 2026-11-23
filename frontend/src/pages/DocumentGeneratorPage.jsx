@@ -2218,6 +2218,17 @@ export default function DocumentGeneratorPage() {
                 </div>
               )}
             </div>
+            {selectedDraftId && (
+              <div className="mt-4">
+                <Button
+                  variant="secondary"
+                  onClick={handleDeleteDraft}
+                  disabled={deletingDraft}
+                >
+                  {deletingDraft ? pageText.deleting : pageText.delete}
+                </Button>
+              </div>
+            )}
           </Card>
 
           <Card padding="lg">
@@ -2307,14 +2318,6 @@ export default function DocumentGeneratorPage() {
                     disabled={duplicatingDraft || !selectedDraftId}
                   >
                     {duplicatingDraft ? pageText.duplicating : pageText.duplicate}
-                  </Button>
-
-                  <Button
-                    variant="secondary"
-                    onClick={handleDeleteDraft}
-                    disabled={deletingDraft || !selectedDraftId}
-                  >
-                    {deletingDraft ? pageText.deleting : pageText.delete}
                   </Button>
 
                   {canReviewDocumentsFull ? (

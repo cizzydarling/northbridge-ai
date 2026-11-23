@@ -9,6 +9,7 @@ import hashlib
 import json
 from app.rules.crs_versions import candidate_for, policy_metadata
 from app.services.official_crs import RankingFacts, missing_evidence, qualified_facts, EDUCATION, TABLE_DIGEST
+from app.services.language_assessment_service import today
 
 CRS_SOURCE = "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/check-score/crs-criteria.html"
 INSTRUCTIONS = "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/mandate/policies-operational-instructions-agreements/ministerial-instructions/express-entry-application-management-system/current.html"
@@ -103,7 +104,7 @@ def review_crs_inputs(facts, language_context, *, as_of, profile_context=None):
             "sources": [CRS_SOURCE, INSTRUCTIONS, FUTURE_SOURCE],
             "official_handoff": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/check-score.html",
             "snapshot_hash": hashlib.sha256(json.dumps({"facts": snapshot, "language": language_context}, sort_keys=True, default=str).encode()).hexdigest()}
-    if as_of >= date(2026, 11, 3) and as_of <= date.today():
+    if as_of >= date(2026, 11, 3) and as_of <= today():
         from app.services.current_crs import calculate_current_crs
         calculated = calculate_current_crs(ranking, as_of=as_of)
         result.update(calculated)

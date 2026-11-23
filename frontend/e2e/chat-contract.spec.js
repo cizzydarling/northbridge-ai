@@ -36,6 +36,10 @@ for (const language of ['en', 'fr']) {
     const body = await (await responsePromise).json();
     expect(body.ai_status).toBe('not_requested');
     expect(body.response_mode).toBe('official_handoff');
+    expect(body.reply).toContain(language === 'fr' ? 'déterministe' : 'deterministic');
+    expect(body.reply).toContain(language === 'fr' ? 'incomplets' : 'incomplete');
+    expect(body.reply).not.toContain(language === 'fr' ? 'désactivé pendant' : 'disabled while');
+    await expect(page.getByText(body.reply, { exact: true })).toBeVisible();
     await page.getByRole('button', { name: language === 'fr' ? 'Calculateur officiel du SCG' : 'Official CRS calculator', exact: true }).click();
     expect(await page.evaluate(() => window.chatOpenedAction)).toEqual([
       'https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/check-score.html', '_blank', 'noopener,noreferrer',
