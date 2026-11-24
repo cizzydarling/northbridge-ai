@@ -1,10 +1,10 @@
 import { test, expect } from "./fixtures";
 const api = "http://127.0.0.1:8010";
 const contract = {
-  version: "pro-30d-v1", approved: true, status: "approved_for_configured_pilot",
+  version: "pro-30d-v2", approved: true, status: "approved_for_configured_pilot",
   seller: "Synthetic Seller", address: "Synthetic address", tax_behavior: "exclusive",
-  en: "CAD 39 every 30 days. Preparation drafts, review and DOCX. No numerical CRS or eligibility decisions.",
-  fr: "39 CAD tous les 30 jours. Brouillons, révision et DOCX. Aucun calcul numérique du SCG ni décision d’admissibilité.",
+  en: "CAD 39 every 30 days. Preparation drafts, review and DOCX. Deterministic CRS requires sufficient evidence and is not an official IRCC result.",
+  fr: "39 CAD tous les 30 jours. Brouillons, révision et DOCX. Une estimation déterministe du SCG exige des preuves suffisantes et ne constitue pas un résultat officiel d’IRCC.",
 };
 async function setup(page, request, language, eligible) {
   const email = `pilot-${language}-${Date.now()}@example.com`, password = "Synthetic-Pilot-2026!";
@@ -33,6 +33,8 @@ for (const language of ["en", "fr"]) {
     await page.goto("/pricing");
     const consent = page.getByRole("checkbox", { name: language === "fr" ? /J’accepte les conditions Pro/ : /I accept the displayed Pro terms/ });
     await expect(consent).toBeVisible(); await expect(consent).not.toBeChecked();
+    await expect(page.getByText("pro-30d-v2", { exact: false }).first()).toBeVisible();
+    await expect(page.locator("article").filter({ has: page.getByRole("heading", { name: "Premium", exact: true }) })).toContainText(language === "fr" ? "Indisponible" : "Unavailable");
     await expect(page.getByRole("button", { name: language === "fr" ? "Choisir Pro" : "Choose Pro", exact: true })).toHaveCount(0);
     await consent.check();
     const choices = page.getByRole("button", { name: language === "fr" ? "Choisir Pro" : "Choose Pro", exact: true });
@@ -88,5 +90,17 @@ for (const language of ["en", "fr"]) {
     await expect(section).toContainText(language === "fr" ? "39 CAD tous les 30 jours" : "CAD 39 every 30 days");
     await expect(section).toContainText(language === "fr" ? "Projet non approuvé" : "Unapproved draft");
     await expect(section.getByRole("link", { name: "billing@northbridgeia.com" })).toHaveAttribute("href", "mailto:billing@northbridgeia.com");
+  });
+}
+
+for (const language of ["en", "fr"]) {
+  test(`Versioned Pro agreement ${language} does not substitute another version`, async ({ page }) => {
+    await page.addInitScript(language => { localStorage.setItem("language", language); localStorage.setItem("i18nextLng", language); }, language);
+    await page.route("**/billing/plans", r => r.fulfill({ json: { checkout_available: false, commercial_terms: contract } }));
+    await page.goto("/terms?billing_terms=unavailable-version#pro-subscription");
+    const section = page.locator("#pro-subscription");
+    await expect(section).toContainText(language === "fr" ? "Cette version des conditions est indisponible" : "This terms version is unavailable");
+    await expect(section.getByRole("button", { name: language === "fr" ? "Imprimer ou enregistrer une copie" : "Print or save a copy" })).toBeVisible();
+    await expect(section).not.toContainText(contract[language]);
   });
 }

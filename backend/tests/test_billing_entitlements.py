@@ -121,7 +121,9 @@ def webhook(env, kind, data):
 
 def configure_pilot(env, monkeypatch):
     for key, value in {"PRO_PILOT_USER_ID": "1", "PRO_COMMERCIAL_TERMS_VERSION": contract.VERSION,
-                       "PRO_SELLER_LEGAL_NAME": "Synthetic Seller", "PRO_SELLER_ADDRESS": "Synthetic address",
+                       "PRO_SELLER_LEGAL_NAME": "Synthetic Seller", "PRO_SELLER_ADDRESS": "Synthetic address", "PRO_SELLER_PHONE": "+1 514 555 0100",
+                       "PRO_SELLER_IDENTITY_VERIFIED": "true", "PRO_REGISTRATION_REVIEW_CONFIRMED": "true",
+                       "PRO_TAX_REVIEW_CONFIRMED": "true", "PRO_REFUND_POLICY_VERSION": "courtesy-7d-48h-v1",
                        "PRO_TAX_BEHAVIOR": "exclusive", "PRO_TAX_COLLECTION_MODE": "not_registered"}.items():
         monkeypatch.setenv(key, value)
     config = billing.STRIPE_PLAN_CONFIG["individual_pro"]

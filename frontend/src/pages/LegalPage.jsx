@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { getBillingPlans } from "../api";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { REQUIRED_DISCLOSURES } from "../data/legalDisclosures";
 
@@ -8,6 +8,9 @@ export default function LegalPage() {
   const { t, i18n } = useTranslation();
   const language = String(i18n.resolvedLanguage || i18n.language).startsWith("fr") ? "fr" : "en";
   const [commercial, setCommercial] = useState(null);
+  const [searchParams] = useSearchParams();
+  const requestedVersion = searchParams.get("billing_terms");
+  const versionAvailable = !requestedVersion || requestedVersion === commercial?.version;
   useEffect(() => {
     let active = true;
     getBillingPlans().then(response => { if (active) setCommercial(response.data?.commercial_terms || null); },
@@ -41,7 +44,8 @@ export default function LegalPage() {
           <p role="status">{commercial?.approved
             ? `${commercial.seller} — ${commercial.address} · ${commercial.version}`
             : (language === "fr" ? "Projet non approuvé : examen juridique et fiscal requis. Paiement indisponible." : "Unapproved draft: legal and tax review required. Checkout unavailable.")}</p>
-          <p>{commercial?.[language] || (language === "fr" ? "Les conditions commerciales sont actuellement indisponibles." : "Commercial terms are currently unavailable.")}</p>
+          <p>{(versionAvailable && commercial?.[language]) || (language === "fr" ? "Cette version des conditions est indisponible. Consultez la copie acceptée reçue par courriel ou contactez la facturation." : "This terms version is unavailable. Refer to your accepted agreement email or contact billing support.")}</p>
+          <button type="button" className="underline" onClick={() => window.print()}>{language === "fr" ? "Imprimer ou enregistrer une copie" : "Print or save a copy"}</button>
           <p>{language === "fr" ? "Facturation, annulation et remboursement, même sans connexion : " : "Billing, cancellation and refund support, including when signed out: "}
             <a className="underline" href="mailto:billing@northbridgeia.com">billing@northbridgeia.com</a></p>
         </section>

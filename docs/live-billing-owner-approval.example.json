@@ -1,0 +1,22 @@
+{
+  "account": "acct_1TBhuaQs9evFSeXH",
+  "terms_version": "pro-30d-v2",
+  "refund_policy_version": "courtesy-7d-48h-v1",
+  "tax_collection_mode": "not_registered",
+  "tax_behavior": "exclusive",
+  "seller_legal_name": "",
+  "seller_address": "",
+  "seller_phone": "",
+  "operator": "",
+  "approval_reference": "",
+  "customer_markets": "",
+  "seller_identity_verified": false,
+  "registration_deadline_and_name_compliance_confirmed": false,
+  "small_supplier_eligibility_and_unregistered_status_confirmed": false,
+  "customer_markets_tax_reviewed": false,
+  "refund_policy_approved": false,
+  "en_fr_contract_approved": false,
+  "billing_support_owned": false,
+  "production_checkout_disabled_verified": false,
+  "live_resource_configuration_authorized": false
+}

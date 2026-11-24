@@ -511,13 +511,45 @@ def _send_payment_confirmation_email(
         db.commit()
         return
 
+    # Bind the retained agreement to this transaction's verified subscription,
+    # not a later purchase attempt or the user's currently selected subscription.
+    details = {"language": "en"}
+    if transaction.stripe_subscription_id:
+        subscription = stripe.Subscription.retrieve(transaction.stripe_subscription_id)
+        metadata = _stripe_get(subscription, "metadata", {}) or {}
+        if (_stripe_id(subscription) != transaction.stripe_subscription_id
+                or _stripe_id(_stripe_get(subscription, "customer")) != transaction.stripe_customer_id
+                or transaction.stripe_customer_id != user.stripe_customer_id
+                or str(_stripe_get(metadata, "user_id")) != str(user.id)
+                or _stripe_get(subscription, "livemode") is not provider_livemode()):
+            raise ValueError("Agreement subscription ownership mismatch")
+        acceptance_id = _stripe_get(metadata, "acceptance_id")
+        if acceptance_id:
+            details = pro_contract.consent_details(db, user.id, acceptance_id=acceptance_id)
+            invoice = stripe.Invoice.retrieve(transaction.stripe_invoice_id) if transaction.stripe_invoice_id else None
+            if (not invoice or _stripe_id(invoice) != transaction.stripe_invoice_id
+                    or _stripe_id(_stripe_get(invoice, "customer")) != transaction.stripe_customer_id
+                    or _invoice_subscription_id(invoice) != transaction.stripe_subscription_id
+                    or _stripe_get(invoice, "livemode") is not provider_livemode()):
+                raise ValueError("Agreement invoice identity mismatch")
+            buyer_address = _stripe_get(invoice, "customer_address", {}) or {}
+            address_text = ", ".join(str(_stripe_get(buyer_address, key)) for key in
+                ("line1", "line2", "city", "state", "postal_code", "country") if _stripe_get(buyer_address, key))
+            buyer_name = _stripe_get(invoice, "customer_name") or transaction.customer_name
+            if not address_text or not buyer_name:
+                raise ValueError("Retained agreement purchaser details unavailable")
+            label = "Acheteur" if details["language"] == "fr" else "Purchaser"
+            details["agreement"] += f"\n{label}: {buyer_name}; {address_text}; {to_email}."
+            details["agreement"] += f"\n{transaction.paid_at.isoformat() if transaction.paid_at else ''}; {_format_transaction_amount(transaction.amount, transaction.currency)}."
+        elif _stripe_get(metadata, "terms_version") == pro_contract.VERSION:
+            raise ValueError("Agreement reference unavailable")
     subject, text_body, html_body = build_payment_confirmation_email(
         customer_name=_customer_display_name(user, transaction),
         plan_name=_plan_display_name(transaction.plan),
         amount=_format_transaction_amount(transaction.amount, transaction.currency),
         billing_email=to_email,
         receipt_url=transaction.receipt_url or transaction.invoice_pdf,
-        **pro_contract.consent_details(db, user.id),
+        **details,
         renews_at=_format_billing_date(user.subscription_current_period_end),
     )
 
@@ -552,6 +584,14 @@ def _safe_send_payment_confirmation_email(
         logger.warning("Unable to update billing confirmation email status.")
     except Exception:
         db.rollback()
+        try:
+            row = db.query(BillingTransaction).filter_by(id=transaction.id, user_id=user.id).with_for_update().one()
+            if not row.confirmation_email_sent_at:
+                row.confirmation_email_status = "failed"
+                row.confirmation_email_error = "Agreement or email delivery unavailable; operator review required."
+                db.commit()
+        except SQLAlchemyError:
+            db.rollback()
         logger.warning("Unable to send billing confirmation email.")
 
 
@@ -1243,7 +1283,7 @@ def create_checkout_session(
             success_url=f"{FRONTEND_URL}/pricing?success=true&session_id={{CHECKOUT_SESSION_ID}}",
             cancel_url=f"{FRONTEND_URL}/pricing?cancelled=true",
             automatic_tax={"enabled": pro_contract.terms()["tax_collection_mode"] == "automatic"},
-            billing_address_collection="required" if pro_contract.terms()["tax_collection_mode"] == "automatic" else "auto",
+            billing_address_collection="required",
             allow_promotion_codes=False,
             consent_collection={"terms_of_service": "required"},
             locale=payload["language"],
@@ -1574,3 +1614,9 @@ def dev_set_plan(
         "user": _user_payload(current_user),
         "access": build_access_response(user=current_user),
     }
+
+
+@router.get("/admin/revenue-monitoring")
+def billing_revenue_monitoring(db: Session = Depends(get_db), _admin=Depends(require_admin)):
+    from app.services.billing_revenue_monitoring import revenue_summary
+    return revenue_summary(db)

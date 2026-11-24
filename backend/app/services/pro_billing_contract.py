@@ -7,7 +7,7 @@ from datetime import datetime, timezone, timedelta
 
 from fastapi import HTTPException
 
-VERSION = "pro-30d-v1"
+VERSION = "pro-30d-v2"
 API_VERSION = "2026-02-25.clover"
 SUPPORT = "billing@northbridgeia.com"
 DISCLOSURE_TYPE = "pro_subscription_terms"
@@ -38,33 +38,61 @@ def checkout_identity_allowed(user):
 
 
 def terms():
+    """Only explicitly reviewed configuration can authorize a purchase.
+
+    No NEQ is required by the software: the operator must confirm the actual
+    registration obligation/deadline independently of issuance of a number.
+    """
     seller = os.getenv("PRO_SELLER_LEGAL_NAME", "").strip()
     address = os.getenv("PRO_SELLER_ADDRESS", "").strip()
+    phone = os.getenv("PRO_SELLER_PHONE", "").strip()
     tax = os.getenv("PRO_TAX_BEHAVIOR", "")
+    tax_mode = os.getenv("PRO_TAX_COLLECTION_MODE", "")
+    refund_approved = os.getenv("PRO_REFUND_POLICY_VERSION") == "courtesy-7d-48h-v1"
     approved = (os.getenv("PRO_COMMERCIAL_TERMS_VERSION") == VERSION
-                and bool(seller and address) and tax in {"inclusive", "exclusive"}
-                and os.getenv("PRO_TAX_COLLECTION_MODE") in {"automatic", "not_registered"})
-    en = (
-        "Pro costs CAD 39 every 30 days and renews automatically until cancelled; this is not a calendar-month subscription. "
-        "Applicable taxes and the total are shown before payment. Pro provides supported saved preparation drafts, review and DOCX export during verified paid access. "
-        "AI features depend on provider availability. Numerical CRS, eligibility decisions, invitation predictions and restricted official datasets are not active paid benefits. "
-        "Cancel through Pricing or the billing portal; future renewals stop and verified access continues through the confirmed paid period. Free information is preserved. "
-        "Proposed, subject to legal approval: request a full first-payment refund within 7 calendar days, or a renewal courtesy refund within 48 hours. "
-        "Mandatory rights, duplicate/unauthorized charges and material service failures are not limited by these windows. Refunds and access consequences require human confirmation; no automatic blanket revocation. "
-        f"Contact {SUPPORT}, including when signed out. Never send passwords, card data or immigration documents. See /terms and /privacy."
-    )
-    fr = (
-        "Pro coûte 39 CAD tous les 30 jours et se renouvelle automatiquement jusqu’à l’annulation; il ne s’agit pas d’un abonnement par mois civil. "
-        "Les taxes applicables et le total sont affichés avant le paiement. Pro comprend les brouillons de préparation enregistrés pris en charge, leur révision et l’exportation DOCX pendant l’accès payé confirmé. "
-        "L’assistance IA dépend du fournisseur. Le calcul numérique du SCG, les décisions d’admissibilité, les prédictions d’invitation et les données officielles soumises à restriction ne sont pas des avantages payants actifs. "
-        "Annulez dans Tarification ou le portail de facturation; les renouvellements futurs cessent et l’accès confirmé demeure jusqu’à la fin de la période payée. Les renseignements gratuits sont conservés. "
-        "Proposition soumise à l’approbation juridique : demandez le remboursement intégral du premier paiement sous 7 jours civils, ou un remboursement de courtoisie du renouvellement sous 48 heures. "
-        "Les droits impératifs, paiements en double ou non autorisés et défaillances importantes ne sont pas limités par ces délais. Le soutien confirme le remboursement et ses effets sur l’accès; aucun retrait automatique systématique. "
-        f"Contactez {SUPPORT}, même sans connexion. Ne transmettez jamais de mot de passe, de données de carte ou de documents d’immigration. Consultez /terms et /privacy."
-    )
+                and bool(seller and address and phone) and tax in {"inclusive", "exclusive"}
+                and tax_mode in {"automatic", "not_registered"} and refund_approved
+                and all(os.getenv(key) == "true" for key in (
+                    "PRO_SELLER_IDENTITY_VERIFIED", "PRO_REGISTRATION_REVIEW_CONFIRMED",
+                    "PRO_TAX_REVIEW_CONFIRMED")))
+    identity_en = (f"Seller: {seller}, an individual operating NorthBridgeAI, Montréal, Québec. "
+                   f"Business/service address: {address}. Telephone: {phone}. "
+                   if seller and address and phone else "Individual seller identity and contact details await verification. ")
+    identity_fr = (f"Vendeur : {seller}, une personne physique exploitant NorthBridgeAI à Montréal, au Québec. "
+                   f"Adresse professionnelle ou de service : {address}. Téléphone : {phone}. "
+                   if seller and address and phone else "L’identité et les coordonnées du vendeur individuel restent à vérifier. ")
+    if tax_mode == "not_registered":
+        tax_en = "No GST/HST or QST is collected under the seller’s confirmed current unregistered small-supplier treatment; this does not mean the service is tax-exempt. "
+        tax_fr = "Aucune TPS/TVH ni TVQ n’est perçue selon le statut actuel de petit fournisseur non inscrit confirmé par le vendeur; le service n’est pas pour autant exonéré. "
+    elif tax == "inclusive":
+        tax_en = "The CAD 39 price includes applicable taxes; the tax breakdown and total are shown before payment. "
+        tax_fr = "Le prix de 39 CAD comprend les taxes applicables; leur ventilation et le total sont affichés avant le paiement. "
+    elif tax == "exclusive":
+        tax_en = "Applicable taxes are added to CAD 39; their amount and the final total are shown before payment. "
+        tax_fr = "Les taxes applicables s’ajoutent aux 39 CAD; leur montant et le total final sont affichés avant le paiement. "
+    else:
+        tax_en, tax_fr = "Tax treatment awaits approval. ", "Le traitement fiscal reste à approuver. "
+    refund_en = ("Request a full refund of the first subscription payment within 7 days (168 hours) of that payment, or a full courtesy refund of a renewal payment within 48 hours of that payment. Deadlines run from the payment timestamp; contact billing support. "
+                 if refund_approved else "Proposed refund policy, approval pending: full first-payment refund within 7 calendar days and full renewal refund within 48 hours of payment. ")
+    refund_fr = ("Demandez le remboursement intégral du premier paiement dans les 7 jours (168 heures) suivant ce paiement, ou le remboursement intégral de courtoisie d’un renouvellement dans les 48 heures suivant ce paiement. Les délais courent à partir de l’horodatage du paiement; contactez le soutien à la facturation. "
+                 if refund_approved else "Politique proposée, approbation en attente : remboursement intégral du premier paiement sous 7 jours civils et du renouvellement sous 48 heures suivant le paiement. ")
+    en = (identity_en + "Pro costs CAD 39 every 30 days, charged at the start of each period, and renews automatically until cancelled; this is not a calendar-month subscription. No setup fee or other non-recurring fee applies to this offer. "
+          + tax_en + "Pro provides supported saved preparation drafts, review and DOCX export during verified paid access. AI features depend on provider availability. Deterministic CRS estimates require sufficient evidence, are independent of AI totals and are not official IRCC results or guarantees of eligibility, invitation or approval. Restricted official datasets are not paid benefits. Premium is unavailable for purchase. "
+          "Before paying, review and correct your information or leave Checkout without purchasing. Your separate unchecked consent accepts this version and recurring payments. A retained agreement copy is emailed after payment. "
+          "To stop future renewals, sign in, open Pricing and select Cancel subscription, confirm the request, or use Manage billing and cancel in the portal. Ordinary cancellation preserves access through the confirmed paid period. If signed out or unable to use these controls, contact billing support. Statutory cancellation notices and their effective dates are not conditional on support acknowledgement or use of one channel. "
+          + refund_en + "Mandatory consumer rights, including any earlier termination or refund rights, prevail over this policy and ordinary period-end cancellation. Duplicate or unauthorized charges and material service failures are not limited by the courtesy windows. Refund and access consequences require individual review; no automatic blanket revocation. "
+          f"Billing, cancellation and refunds: {SUPPORT}. Never send passwords, card data or immigration documents. See /terms#pro-subscription and /privacy.")
+    fr = (identity_fr + "Pro coûte 39 CAD tous les 30 jours, facturés au début de chaque période, et se renouvelle automatiquement jusqu’à l’annulation; il ne s’agit pas d’un abonnement par mois civil. Aucun frais d’ouverture ni autre frais non périodique ne s’applique à cette offre. "
+          + tax_fr + "Pro comprend les brouillons de préparation enregistrés pris en charge, leur révision et l’exportation DOCX pendant l’accès payé confirmé. L’assistance IA dépend du fournisseur. Les estimations déterministes du SCG exigent des preuves suffisantes, sont indépendantes des totaux de l’IA et ne constituent ni des résultats officiels d’IRCC ni une garantie d’admissibilité, d’invitation ou d’approbation. Les données officielles soumises à restriction ne sont pas des avantages payants. Premium n’est pas proposé à la vente. "
+          "Avant de payer, vérifiez et corrigez vos renseignements ou quittez le paiement sans acheter. Votre consentement distinct, non précoché, accepte cette version et les paiements récurrents. Une copie conservable du contrat est envoyée par courriel après le paiement. "
+          "Pour arrêter les renouvellements futurs, connectez-vous, ouvrez Tarification, sélectionnez Annuler l’abonnement et confirmez, ou utilisez Gérer la facturation puis annulez dans le portail. L’annulation ordinaire conserve l’accès jusqu’à la fin de la période payée confirmée. Sans connexion ou si ces commandes sont inaccessibles, contactez le soutien à la facturation. Un avis d’annulation prévu par la loi et sa date d’effet ne dépendent pas d’un accusé de réception du soutien ni d’un canal unique. "
+          + refund_fr + "Les droits impératifs des consommateurs, y compris tout droit de résiliation ou de remboursement anticipé, prévalent sur cette politique et sur l’annulation ordinaire en fin de période. Les paiements en double ou non autorisés et les défaillances importantes ne sont pas limités par ces délais de courtoisie. Le remboursement et ses effets sur l’accès exigent un examen individuel; aucun retrait automatique systématique. "
+          f"Facturation, annulation et remboursement : {SUPPORT}. Ne transmettez jamais de mot de passe, de données de carte ou de documents d’immigration. Consultez /terms#pro-subscription et /privacy.")
     return {"version": VERSION, "status": "approved_for_configured_pilot" if approved else "legal_review_required",
-            "approved": approved, "seller": seller, "address": address, "tax_behavior": tax,
-            "support": SUPPORT, "tax_collection_mode": os.getenv("PRO_TAX_COLLECTION_MODE", ""), "offer": dict(OFFER), "en": en, "fr": fr}
+            "approved": approved, "seller": seller, "address": address, "phone": phone,
+            "seller_structure": "individual", "tax_behavior": tax, "support": SUPPORT,
+            "refund_policy_version": "courtesy-7d-48h-v1" if refund_approved else None,
+            "tax_collection_mode": tax_mode, "offer": dict(OFFER), "en": en, "fr": fr}
 
 
 def require_pilot(user):
@@ -102,7 +130,7 @@ def reserve_consent(db, user, payload, price_id):
     contract = terms()
     snapshot = json.dumps({"version": VERSION, "language": language, "text": contract[language],
                            "offer": OFFER, "price_id": price_id, "seller": contract["seller"],
-                           "address": contract["address"], "tax_behavior": contract["tax_behavior"], "tax_collection_mode": contract["tax_collection_mode"]}, sort_keys=True, ensure_ascii=False)
+                           "address": contract["address"], "phone": contract["phone"], "refund_policy_version": contract["refund_policy_version"], "tax_behavior": contract["tax_behavior"], "tax_collection_mode": contract["tax_collection_mode"]}, sort_keys=True, ensure_ascii=False)
     now = datetime.now(timezone.utc)
     previous = db.query(DisclosureAcceptance).filter_by(user_id=user.id, disclosure_type=DISCLOSURE_TYPE,
                disclosure_version=VERSION, acceptance_scope="billing").order_by(DisclosureAcceptance.id.desc()).first()
@@ -119,16 +147,45 @@ def reserve_consent(db, user, payload, price_id):
     return record
 
 
-def consent_details(db, user_id):
+def consent_details(db, user_id, *, acceptance_id=None):
+    """Payment emails require the owned acceptance bound by provider metadata.
+
+    Without an explicit binding this returns language only, never an unrelated
+    latest agreement. Legacy subscriptions retain management access.
+    """
     from app.models.disclosure_acceptance_model import DisclosureAcceptance
-    row = db.query(DisclosureAcceptance).filter_by(user_id=user_id, disclosure_type=DISCLOSURE_TYPE,
-           acceptance_scope="billing").order_by(DisclosureAcceptance.id.desc()).first()
+    query = db.query(DisclosureAcceptance).filter_by(user_id=user_id,
+        disclosure_type=DISCLOSURE_TYPE, acceptance_scope="billing")
+    if acceptance_id is not None:
+        if not re.fullmatch(r"[1-9][0-9]{0,18}", str(acceptance_id)):
+            raise ValueError("Invalid agreement reference")
+        row = query.filter_by(id=int(acceptance_id)).first()
+        if not row:
+            raise ValueError("Owned agreement unavailable")
+    else:
+        row = query.order_by(DisclosureAcceptance.id.desc()).first()
     if not row:
         return {"language": "en"}
     try:
         value = json.loads(row.accepted_text_snapshot)
-        return {"language": value.get("language", "en"), "agreement": value.get("text", ""), "version": row.disclosure_version}
-    except (ValueError, TypeError):
+        language = value.get("language", "en")
+        if language not in {"en", "fr"}:
+            raise ValueError("Invalid agreement language")
+        if acceptance_id is None:
+            return {"language": language}
+        if value.get("version") != row.disclosure_version or not isinstance(value.get("text"), str):
+            raise ValueError("Invalid agreement snapshot")
+        # Identity, offer and policy are in the retained text; also preserve
+        # explicit identity fields for older accepted snapshot formats.
+        identity = (f"Vendeur : {value.get('seller', '')} — {value.get('address', '')}."
+                    if language == "fr" else f"Seller: {value.get('seller', '')} — {value.get('address', '')}.")
+        accepted = row.accepted_at.isoformat() if row.accepted_at else ""
+        agreement = identity + "\n" + value["text"] + "\n" + (
+            "Accepté le : " if language == "fr" else "Accepted at: ") + accepted
+        return {"language": language, "agreement": agreement, "version": row.disclosure_version}
+    except (ValueError, TypeError, AttributeError):
+        if acceptance_id is not None:
+            raise ValueError("Invalid retained agreement") from None
         return {"language": "en"}
 
 

@@ -1031,7 +1031,7 @@ export default function PricingPage() {
         brand: "NorthBridgeAI",
         title: "Choisissez le plan qui fait avancer votre dossier",
         subtitle:
-          "Commencez gratuitement. Pro ajoute les brouillons enregistrés et les exportations DOCX. Premium, proposé à 99 CAD pour 90 jours, n’est pas en vente.",
+          "Commencez gratuitement. Pro ajoute les brouillons enregistrés et les exportations DOCX. Premium n’est pas proposé à la vente.",
         currentPlan: "Plan actuel",
         billingStatus: "Statut",
         manageBilling: "Gérer ma facturation",
@@ -1070,7 +1070,7 @@ export default function PricingPage() {
         premiumTitle: "Premium",
         freePrice: "0 $",
         proPrice: "39 $ / 30 jours",
-        premiumPrice: "99 $ / 90 jours",
+        premiumPrice: "Indisponible",
         proSubprice: "Pour débloquer l’exécution",
         premiumSubprice: "Pour finaliser le dossier",
         freeDesc:
@@ -1131,7 +1131,7 @@ export default function PricingPage() {
           },
           {
             title: "Contrôle",
-            body: "Pro ajoute les brouillons enregistrés et les exportations DOCX. Premium reste une proposition et n’est pas en vente.",
+            body: "Pro ajoute les brouillons enregistrés et les exportations DOCX. Premium n’est pas proposé à la vente.",
           },
         ],
         ctaTitle: "Quel plan choisir",
@@ -1147,12 +1147,12 @@ export default function PricingPage() {
         bestFitLabel: "Idéal si",
         freeFit: "vous voulez explorer avant de payer.",
         proFit: "vous êtes prêt à agir maintenant.",
-        premiumFit: "l’offre proposée de 90 jours; les avantages supplémentaires restent à vérifier.",
+        premiumFit: "une offre indisponible à l’achat.",
         recommendedPlanLabel: "Recommandation",
         recommendedPro:
           "Pro ajoute les brouillons de préparation enregistrés et les exportations DOCX.",
         recommendedPremium:
-          "Premium reste une offre proposée de 90 jours et n’est pas en vente.",
+          "Premium n’est pas proposé à la vente.",
         recommendationPill: "Recommandé",
         targetedTitle: "Parcours recommandé",
         targetedPro:
@@ -1177,7 +1177,7 @@ export default function PricingPage() {
       brand: "NorthBridgeAI",
       title: "Choose the plan that moves your case forward",
       subtitle:
-        "Start free. Pro adds saved preparation drafts and DOCX exports. Premium is a CAD 99 per 90-day proposal and is not offered for sale.",
+        "Start free. Pro adds saved preparation drafts and DOCX exports. Premium is not offered for sale.",
       currentPlan: "Current plan",
       billingStatus: "Status",
       manageBilling: "Manage billing",
@@ -1216,7 +1216,7 @@ export default function PricingPage() {
       premiumTitle: "Premium",
       freePrice: "$0",
       proPrice: "$39 / 30 days",
-      premiumPrice: "$99 / 90 days",
+      premiumPrice: "Unavailable",
       proSubprice: "For unlocking execution",
       premiumSubprice: "For final output",
       freeDesc:
@@ -1276,7 +1276,7 @@ export default function PricingPage() {
         },
         {
           title: "Control",
-          body: "Pro adds saved preparation drafts and DOCX exports. Premium remains a proposal and is not offered for sale.",
+          body: "Pro adds saved preparation drafts and DOCX exports. Premium is not offered for sale.",
         },
       ],
       ctaTitle: "Which plan should you choose",
@@ -1297,7 +1297,7 @@ export default function PricingPage() {
       recommendedPro:
         "Pro adds saved preparation drafts and DOCX exports.",
       recommendedPremium:
-        "Premium remains a proposed 90-day offer and is not offered for sale.",
+        "Premium is not offered for sale.",
       recommendationPill: "Recommended",
       targetedTitle: "Suggested path",
       targetedPro:
@@ -1326,7 +1326,7 @@ export default function PricingPage() {
     const planList = [
       {key:"free",title:text.freeTitle,price:text.freePrice,description:text.freeDesc,audience:text.explore,cta:text.startFree,fitNote:text.freeFit,features:language === "fr" ? ["Profil et preuves linguistiques", "Ménage et dossiers", "Réponses de formulaires enregistrées", "Références officielles sans décision d’admissibilité"] : ["Profile and language evidence", "Household and cases", "Saved Forms answers", "Official references without eligibility findings"]},
       {key:"pro",title:text.proTitle,price:text.proPrice,subprice:text.proSubprice,description:language === "fr" ? "Brouillons de préparation enregistrés et exportations DOCX avec un accès payé actuel confirmé." : "Saved preparation drafts and DOCX exports with verified current paid access.",audience:text.build,featured:true,cta:text.upgradeToPro,fitNote:text.proFit,features:language === "fr" ? ["Fonctions gratuites incluses", "Brouillons de dossier enregistrés", "Export DOCX de brouillon", "IA selon la disponibilité du fournisseur; aucun avis juridique"] : ["Free features included", "Saved case drafts", "Draft DOCX export", "AI depends on provider availability; no legal advice"]},
-      {key:"premium",title:text.premiumTitle,price:text.premiumPrice,subprice:language === "fr" ? "Hypothèse commerciale; avantages à vérifier" : "Pricing hypothesis; benefits under review",description:language === "fr" ? "Une estimation SCG ne confirme ni l’admissibilité à un volet ni la préparation au dépôt." : "A CRS estimate does not establish stream eligibility or submission readiness.",audience:text.accelerate,cta:text.upgradeToPremium,fitNote:text.premiumFit,badge:text.premiumBadge,features:language === "fr" ? ["Fonctions Pro incluses", "Période proposée de 90 jours", "Avantages supplémentaires à confirmer avant vente"] : ["Pro features included", "Proposed 90-day period", "Additional benefits must be confirmed before sale"]},
+      {key:"premium",title:text.premiumTitle,price:language === "fr" ? "Indisponible" : "Unavailable",subprice:language === "fr" ? "Non proposé à la vente" : "Not offered for sale",description:language === "fr" ? "Une estimation SCG ne confirme ni l’admissibilité à un volet ni la préparation au dépôt." : "A CRS estimate does not establish stream eligibility or submission readiness.",audience:text.accelerate,cta:text.upgradeToPremium,fitNote:text.premiumFit,badge:text.premiumBadge,features:language === "fr" ? ["Fonctions Pro incluses", "Aucun achat Premium disponible", "Aucun paiement Premium ne peut commencer"] : ["Pro features included", "No Premium purchase available", "No Premium payment can start"]},
     ];
 
     return planList.filter((plan) => {
