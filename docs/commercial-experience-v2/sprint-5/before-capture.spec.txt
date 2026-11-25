@@ -1,0 +1,10 @@
+import {test} from './fixtures';
+import {commandAccount,commandLogin} from './command-fixtures';
+import fs from 'node:fs';import path from 'node:path';
+const out=path.resolve('../docs/commercial-experience-v2/sprint-5');
+for(const language of ['en','fr'])for(const width of [390,1440])test(`Sprint 5 before ${language} ${width}`,async({page,request})=>{
+ test.setTimeout(180000);const a=await commandAccount(request,'sprint5-before-'+language+width);await commandLogin(page,a.session,language);await page.setViewportSize({width,height:width===390?844:1000});fs.mkdirSync(path.join(out,'before'),{recursive:true});let calls=[];const rows=[];page.on('request',r=>{if(r.url().startsWith('http://127.0.0.1:8010'))calls.push({path:new URL(r.url()).pathname,method:r.method()});});
+ for(const [name,url]of [['explore','/strategy'],['learning','/profile?section=language#language-evidence'],['career','/career-match'],['practice','/language-practice'],['citizenship','/citizenship']]){
+  calls=[];const start=Date.now();const match=name==='career'?page.waitForResponse(r=>new URL(r.url()).pathname==='/career-match/match'):null;await page.goto(url);if(match)await match;await page.waitForLoadState('networkidle');await page.locator('main').first().waitFor();await page.screenshot({path:path.join(out,'before',`${language}-${width}-${name}.png`),fullPage:true});rows.push({name,calls:[...calls],readyAndCaptureMs:Date.now()-start,condition:'Synthetic Free; recorded general profile; no selected language test, practice, quiz attempts or saved jobs'});
+ }fs.writeFileSync(path.join(out,`before-${language}-${width}.json`),JSON.stringify(rows,null,2));
+});

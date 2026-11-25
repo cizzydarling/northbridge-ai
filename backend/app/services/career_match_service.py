@@ -5,7 +5,7 @@ import os
 import re
 import time
 from typing import Any, Optional
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlparse
 from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
 
@@ -125,6 +125,13 @@ OCCUPATION_SIGNALS = {
     "french": ["french", "bilingual", "francais", "français"],
 }
 
+# Discovery includes territories; this does not assert a nomination stream exists.
+PROVINCES.extend([
+    {"code": "NT", "name": "Northwest Territories", "fr": "Territoires du Nord-Ouest"},
+    {"code": "NU", "name": "Nunavut", "fr": "Nunavut"},
+    {"code": "YT", "name": "Yukon", "fr": "Yukon"},
+])
+
 PROVINCE_NAME_BY_CODE = {item["code"]: item for item in PROVINCES}
 JOB_BANK_XML_FEED_URL = os.getenv("JOB_BANK_XML_FEED_URL", "").strip()
 JOB_BANK_XML_CACHE_SECONDS = int(os.getenv("JOB_BANK_XML_CACHE_SECONDS", "900") or "900")
@@ -204,7 +211,7 @@ def normalize_input(
     ]
 
     return NormalizedCareerInput(
-        occupation=_clean(payload.occupation or defaults.get("occupation") or "Project Coordinator"),
+        occupation=_clean(payload.occupation or defaults.get("occupation") or ""),
         noc_code=_clean(payload.noc_code or defaults.get("noc_code") or ""),
         education=_clean(payload.education or defaults.get("education") or ""),
         years_of_experience=int(payload.years_of_experience if payload.years_of_experience is not None else defaults.get("years_of_experience") or 0),
@@ -294,14 +301,15 @@ def _parse_job_bank_xml(xml_bytes: bytes) -> list[dict[str, str]]:
         noc_code = _find_first_text(item, {"noc", "noccode", "noc_code"})
         noc_code = noc_code if re.fullmatch(r"\d{5}", noc_code or "") else _extract_noc(title, description)
         employer = _find_first_text(item, {"employer", "company", "organization"})
-        if not title and not url:
+        parsed_url = urlparse(url)
+        if not title or parsed_url.scheme != "https" or not parsed_url.netloc or parsed_url.username or parsed_url.password:
             continue
         province = PROVINCE_NAME_BY_CODE.get(province_code, {}).get("name", location or "Canada")
         postings.append(
             {
-                "title": title or "Job posting",
-                "url": url or "https://www.jobbank.gc.ca/jobsearch/jobsearch",
-                "description": description[:240] if description else "Live posting from a configured Job Bank XML feed.",
+                "title": title,
+                "url": url,
+                "description": description[:240] if description else "Listing reference from the configured feed; availability must be verified.",
                 "province": province,
                 "province_code": province_code,
                 "noc_code": noc_code,
@@ -371,7 +379,7 @@ def _matching_live_jobs(
     terms = _occupation_terms(occupation, noc_title)
     scored = []
     for posting in postings:
-        if posting.get("province_code") and posting["province_code"] != province_code:
+        if posting.get("province_code") != province_code:
             continue
 
         haystack = f"{posting.get('title', '')} {posting.get('description', '')}".lower()
@@ -408,7 +416,9 @@ def _score_province(
     province: dict[str, Any],
     career_input: NormalizedCareerInput,
     categories: set[str],
-) -> tuple[int, list[str]]:
+) -> tuple[Optional[int], list[str]]:
+    if "base" not in province:
+        return None, []  # No unsupported weights are assigned to newly covered territories.
     score = int(province["base"])
     why = []
 
@@ -479,152 +489,49 @@ def _localize_demand(value: str, language: str) -> str:
 
 
 def build_career_match(payload: CareerMatchRequest, profile: Optional[Profile]) -> dict[str, Any]:
+    """Owned occupational research and configured listings, never a suitability score.
+
+    The legacy arithmetic helpers remain import-compatible but are not used here:
+    static province weights and wage ranges are not evidence of market conditions.
+    """
     career_input = normalize_input(payload, profile)
-
-    noc_record = lookup_noc_by_code(career_input.noc_code) if career_input.noc_code else None
-    noc_title = noc_record.get("title") if noc_record else ""
+    fr = career_input.language == "fr"
     noc_code = career_input.noc_code
-
-    if not noc_code:
-        suggestion = suggest_noc_matches(
-            occupation=career_input.occupation,
-            job_description="",
-            top_k=1,
-            language=career_input.language,
-        )
+    noc_record = lookup_noc_by_code(noc_code) if noc_code else None
+    noc_title = (noc_record or {}).get("title") or ""
+    suggested = False
+    if not noc_code and career_input.occupation:
+        suggestion = suggest_noc_matches(occupation=career_input.occupation, job_description="", top_k=1, language=career_input.language)
         noc_code = suggestion.get("suggested_noc") or ""
-        noc_title = suggestion.get("suggested_title") or noc_title
-
-    categories = _occupation_categories(career_input.occupation, noc_title)
-    provinces = PROVINCES
-    if career_input.preferred_provinces:
-        preferred = [item for item in PROVINCES if item["code"] in career_input.preferred_provinces]
-        others = [item for item in PROVINCES if item["code"] not in career_input.preferred_provinces]
-        provinces = preferred + others
-
+        noc_title = suggestion.get("suggested_title") or ""
+        suggested = bool(noc_code)
+    query = career_input.occupation or noc_title
+    provinces = sorted(PROVINCES, key=lambda item: (item["code"] not in career_input.preferred_provinces, item["fr"] if fr else item["name"]))
     matches = []
-    for province in provinces:
-        score, why = _score_province(province, career_input, categories)
-        live_links, live_status, live_error = _matching_live_jobs(
-            career_input.occupation,
-            noc_title,
-            noc_code,
-            province["code"],
-            career_input.language,
-        )
-        if live_links:
-            score = min(score + min(len(live_links) * 2, 6), 98)
-            why = [
-                *why,
-                (
-                    f"Live Job Bank XML feed found {len(live_links)} matched posting(s)."
-                    if career_input.language == "en"
-                    else f"Le flux XML Job Bank configure a trouve {len(live_links)} offre(s) correspondante(s)."
-                ),
-            ][:4]
-        low, high = province["wage"]
-        wage_adjustment = min(career_input.years_of_experience, 8)
-        wage_range = f"${low + wage_adjustment}-${high + wage_adjustment}/hr"
-        province_name = province["fr"] if career_input.language == "fr" else province["name"]
-        demand = _demand_level(score)
-        official_links = [
-            {
-                "title": "Job Bank search" if career_input.language == "en" else "Recherche Guichet-Emplois",
-                "province": province_name,
-                "source": "Job Bank",
-                "url": _job_bank_url(career_input.occupation, province["code"], career_input.language),
-                "description": "Official Canadian job search by occupation and province."
-                if career_input.language == "en"
-                else "Recherche officielle par profession et province.",
-            },
-            {
-                "title": "Explore occupation" if career_input.language == "en" else "Explorer la profession",
-                "province": province_name,
-                "source": "Job Bank",
-                "url": _occupation_url(noc_code, career_input.occupation, career_input.language),
-                "description": "Official labour-market information, wages, prospects, and requirements."
-                if career_input.language == "en"
-                else "Information officielle sur le marche du travail, salaires, perspectives et exigences.",
-            },
-        ]
-        matches.append(
-            {
-                "province": province_name,
-                "province_code": province["code"],
-                "occupation": career_input.occupation,
-                "noc_code": noc_code,
-                "match_score": score,
-                "demand_level": _localize_demand(demand, career_input.language),
-                "estimated_wage_range": wage_range,
-                "related_pathway": " / ".join(province["pathways"][:2]),
-                "why": why
-                or [
-                    "The province has a broad labour market and related immigration pathways."
-                    if career_input.language == "en"
-                    else "La province offre un marché du travail diversifié et des voies d'immigration connexes."
+    if query:
+        for province in provinces[:6]:
+            name = province["fr"] if fr else province["name"]
+            live_links, live_status, _error = _matching_live_jobs(query, noc_title, noc_code, province["code"], career_input.language)
+            # Technical failures are not customer-facing source descriptions.
+            if live_status not in {"live", "empty", "not_configured", "failed"}: live_status = "unavailable"
+            for link in live_links:
+                link["kind"] = "posting"
+                if fr: link["description"] = "Annonce provenant du flux configuré ; disponibilité actuelle à vérifier."
+            matches.append({
+                "province": name, "province_code": province["code"], "occupation": query, "noc_code": noc_code,
+                "match_score": None, "demand_level": "unverified", "estimated_wage_range": "unverified", "related_pathway": "",
+                "why": ["Lieu sélectionné pour vos recherches." if fr else "Location selected for occupational research."],
+                "suggested_next_action": "Vérifiez les annonces et les exigences actuelles auprès des sources officielles." if fr else "Check actual listings and current requirements with the official sources.",
+                "available_jobs_count": len(live_links), "live_data_status": live_status,
+                "job_links": [*live_links,
+                    {"title": "Recherche Guichet-Emplois" if fr else "Job Bank search", "province": name, "source": "Job Bank", "kind": "official_search", "url": _job_bank_url(query, province["code"], career_input.language), "description": "Lien de recherche externe ; aucune annonce n’est reproduite." if fr else "External search link; no job posting is reproduced."},
+                    {"title": "Recherche sur la profession" if fr else "Occupation research", "province": name, "source": "Job Bank", "kind": "occupation_reference", "url": _occupation_url(noc_code, query, career_input.language), "description": "Consultez les salaires et les exigences dans la source officielle." if fr else "Check wages and requirements in the official source."},
                 ],
-                "suggested_next_action": _next_action(score, province, career_input.language),
-                "job_links": [
-                    {
-                        "title": "Job Bank search" if career_input.language == "en" else "Recherche Guichet-Emplois",
-                        "province": province_name,
-                        "source": "Job Bank",
-                        "url": _job_bank_url(career_input.occupation, province["code"], career_input.language),
-                        "description": "Official Canadian job search by occupation and province."
-                        if career_input.language == "en"
-                        else "Recherche officielle par profession et province.",
-                    },
-                    {
-                        "title": "Explore occupation" if career_input.language == "en" else "Explorer la profession",
-                        "province": province_name,
-                        "source": "Job Bank",
-                        "url": _occupation_url(noc_code, career_input.occupation, career_input.language),
-                        "description": "Official labour-market information, wages, prospects, and requirements."
-                        if career_input.language == "en"
-                        else "Information officielle sur le marché du travail, salaires, perspectives et exigences.",
-                    },
-                ],
-                "available_jobs_count": len(live_links),
-                "live_data_status": live_status if not live_error else f"{live_status}: {live_error}",
-                "job_links": [*live_links, *official_links],
-            }
-        )
-
-    matches = sorted(matches, key=lambda item: item["match_score"], reverse=True)[:6]
-
-    return {
-        "occupation": career_input.occupation,
-        "noc_code": noc_code,
-        "noc_title": noc_title,
-        "profile_used": {
-            "education": career_input.education,
-            "years_of_experience": career_input.years_of_experience,
-            "language_level": career_input.language_level,
-            "preferred_provinces": career_input.preferred_provinces,
-            "current_location": career_input.current_location,
-            "work_authorization_status": career_input.work_authorization_status,
-            "occupation_categories": sorted(categories),
-        },
-        "official_sources": [
-            {
-                "name": "Job Bank",
-                "url": "https://www.jobbank.gc.ca/",
-                "description": "Official Government of Canada job search and labour-market information.",
-            },
-            {
-                "name": "Statistics Canada / Open Government",
-                "url": "https://open.canada.ca/data/dataset/f0f63701-d4bd-416b-8ed2-7a09f74abc6e",
-                "description": "Wage-by-occupation data source planned for the next data-ingestion layer.",
-            },
-            {
-                "name": "Configured Job Bank XML feed",
-                "url": JOB_BANK_XML_FEED_URL or "https://www.jobbank.gc.ca/network",
-                "description": (
-                    "Live XML feed enrichment is active when JOB_BANK_XML_FEED_URL is configured."
-                    if JOB_BANK_XML_FEED_URL
-                    else "Configure JOB_BANK_XML_FEED_URL to enable live Job Bank XML postings."
-                ),
-            },
-        ],
-        "matches": matches,
-    }
+            })
+    return {"occupation": career_input.occupation, "noc_code": noc_code, "noc_title": noc_title, "noc_suggested": suggested,
+        "metrics_verified": False,
+        "profile_used": {"education": career_input.education, "years_of_experience": career_input.years_of_experience,
+            "language_level": career_input.language_level, "preferred_provinces": career_input.preferred_provinces,
+            "current_location": career_input.current_location, "work_authorization_status": career_input.work_authorization_status},
+        "official_sources": [{"name": "Job Bank", "url": "https://www.guichetemplois.gc.ca/" if fr else "https://www.jobbank.gc.ca/", "description": "Référence officielle externe." if fr else "External official reference."}],
+        "matches": matches}

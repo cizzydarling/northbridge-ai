@@ -1,5 +1,7 @@
+import DiscoveryNavigation from "../components/DiscoveryNavigation";
+import PreparationScope from "../components/PreparationScope";
 import useBillingAccess from "../hooks/useBillingAccess";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import Layout from "../components/Layout";
@@ -13,14 +15,16 @@ import {
   submitCitizenshipQuiz,
 } from "../api";
 import { normalizeFrenchText } from "../utils/frenchText";
-
-export default function CitizenshipQuizPage() {
+function QuizContent() {
   const navigate = useNavigate();
-  const { i18n } = useTranslation();
+  const {
+    i18n
+  } = useTranslation();
   const [searchParams] = useSearchParams();
   const language = i18n.language === "fr" ? "fr" : "en";
   const mode = searchParams.get("mode") || "practice";
   const section = searchParams.get("section") || "";
+  const epoch = useRef(0);
   const [questions, setQuestions] = useState([]);
   const [answers, setAnswers] = useState({});
   const [result, setResult] = useState(null);
@@ -28,16 +32,17 @@ export default function CitizenshipQuizPage() {
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [message, setMessage] = useState("");
-
   useEffect(() => {
     let mounted = true;
+    const counter = epoch;
+    const version = ++counter.current;
     async function load() {
       try {
         setLoading(true);
         setResult(null);
         setAnswers({});
         const accessRes = await getMyAccess();
-        if (!mounted) return;
+        if (!mounted || version !== epoch.current) return;
         if (mode === "mock" && !accessRes.data?.can_take_citizenship_mock_exam) {
           setQuestions([]);
           return;
@@ -48,12 +53,11 @@ export default function CitizenshipQuizPage() {
           limit: mode === "mock" ? 20 : 10,
           section,
         });
-        if (mounted) {
+        if (mounted && version === epoch.current) {
           setQuestions(language === "fr" ? normalizeFrenchText(res.data || []) : res.data || []);
         }
-      } catch (err) {
-        console.error(err);
-        if (mounted) {
+      } catch {
+        if (mounted && version === epoch.current) {
           setMessage(language === "fr" ? "Impossible de charger le quiz." : "Unable to load quiz.");
         }
       } finally {
@@ -63,20 +67,19 @@ export default function CitizenshipQuizPage() {
     load();
     return () => {
       mounted = false;
+      counter.current++;
     };
   }, [language, mode, section]);
-
   const complete = useMemo(
     () => questions.length > 0 && questions.every((q) => typeof answers[q.id] === "number"),
     [answers, questions]
   );
-
   async function handleSubmit() {
     if (!complete) {
       setMessage(language === "fr" ? "Répondez à toutes les questions." : "Answer every question first.");
       return;
     }
-
+    const version = ++epoch.current;
     try {
       setSubmitting(true);
       setMessage("");
@@ -89,45 +92,34 @@ export default function CitizenshipQuizPage() {
           option_order: question.option_order || [],
         })),
       });
-      setResult(language === "fr" ? normalizeFrenchText(res.data) : res.data);
-    } catch (err) {
-      console.error(err);
+      if (version === epoch.current) setResult(language === "fr" ? normalizeFrenchText(res.data) : res.data);
+    } catch {
       setMessage(language === "fr" ? "Impossible d'enregistrer le résultat." : "Unable to save result.");
     } finally {
-      setSubmitting(false);
+      if (version === epoch.current) setSubmitting(false);
     }
   }
-
-  const rawText =
-    language === "fr"
-      ? {
-          title: mode === "mock" ? "Examen blanc de citoyenneté" : "Quiz de citoyenneté",
-          subtitle: "Choisissez la meilleure réponse, puis consultez les explications.",
-          format:
-            mode === "mock"
-              ? "Format IRCC: 20 questions, 45 minutes, 15 bonnes réponses pour réussir."
-              : "Quiz de pratique court avec 10 questions aléatoires. Premium débloque l'examen blanc complet de 20 questions.",
-          submit: "Corriger le quiz",
-          score: "Score",
-          passed: "Réussi",
-          keepPracticing: "A pratiquer",
-          explanation: "Explication",
-          answered: "bonnes réponses",
-        }
-      : {
-          title: mode === "mock" ? "Citizenship mock exam" : "Citizenship quiz",
-          subtitle: "Choose the best answer, then review explanations.",
-          format:
-            mode === "mock"
-              ? "IRCC format: 20 questions, 45 minutes, 15 correct answers to pass."
-              : "Short 10-question practice quiz. Premium unlocks the full 20-question mock exam.",
-          submit: "Grade quiz",
-          score: "Score",
-          passed: "Passed",
-          keepPracticing: "Keep practicing",
-          explanation: "Explanation",
-          answered: "correct answers",
-        };
+  const rawText = language === "fr" ? {
+    title: mode === "mock" ? "Examen blanc de citoyenneté" : "Quiz de citoyenneté",
+    subtitle: "Choisissez la meilleure réponse, puis consultez les explications.",
+    format: mode === "mock" ? "Série de pratique de 20 questions. Il ne s’agit pas du test officiel de citoyenneté." : "Quiz de pratique court avec 10 questions aléatoires. Les droits Premium existants comprennent l’examen blanc de 20 questions ; l’achat Premium est indisponible.",
+    submit: "Corriger le quiz",
+    score: "Score",
+    passed: "Seuil de pratique atteint",
+    keepPracticing: "A pratiquer",
+    explanation: "Explication",
+    answered: "bonnes réponses"
+  } : {
+    title: mode === "mock" ? "Citizenship mock exam" : "Citizenship quiz",
+    subtitle: "Choose the best answer, then review explanations.",
+    format: mode === "mock" ? "20-question practice set. This is not the official citizenship test." : "Short 10-question practice quiz. Existing Premium access includes the 20-question mock practice; Premium is unavailable for purchase.",
+    submit: "Grade quiz",
+    score: "Score",
+    passed: "Practice threshold reached",
+    keepPracticing: "Keep practicing",
+    explanation: "Explanation",
+    answered: "correct answers"
+  };
   const text = language === "fr" ? normalizeFrenchText(rawText) : rawText;
   const premiumPath = buildPremiumPricingPath("citizenship", "mock");
   const mockLocked = mode === "mock" && !access?.can_take_citizenship_mock_exam;
@@ -142,17 +134,12 @@ export default function CitizenshipQuizPage() {
       ? "Premium débloque les examens blancs complets de 20 questions et une préparation plus approfondie."
       : "Premium unlocks full 20-question mock exams and deeper preparation.";
   const premiumCta = language === "fr" ? "Voir Premium" : "See Premium";
-
   if (loading) {
-    return (
-      <Layout>
+    return <Layout><DiscoveryNavigation learning />
         <p className="text-slate-600">{language === "fr" ? "Chargement..." : "Loading..."}</p>
-      </Layout>
-    );
+      </Layout>;
   }
-
-  return (
-    <Layout>
+  return <Layout><DiscoveryNavigation learning />
       <div className="mb-6">
         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-700">
           NorthBridgeAI
@@ -271,6 +258,12 @@ export default function CitizenshipQuizPage() {
       ) : null}
       </>
       ) : null}
-    </Layout>
-  );
+    </Layout>;
+}
+export default function CitizenshipQuizPage() {
+  const [params] = useSearchParams();
+  const {
+    i18n
+  } = useTranslation();
+  return <PreparationScope resetOnCase={false} viewKey={i18n.language + ":" + (params.get("mode") || "practice") + ":" + (params.get("section") || "")}><QuizContent /></PreparationScope>;
 }

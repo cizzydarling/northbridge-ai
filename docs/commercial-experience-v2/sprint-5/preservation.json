@@ -1,0 +1,30 @@
+{
+  "parent": "034e8b3b4bd30be8fe350ce3f5651f37b64d1ab3",
+  "branch": "codex/commercial-experience-v2",
+  "historicalEvidenceUnchanged": true,
+  "protectedOfficialResourcePatch": [
+    {
+      "path": "backend/app/routes/immigration_intelligence_routes.py",
+      "sha256": "ea539e434fa973cbc8246d6f1d7b53de17a28d36cafc185505624db5336d45b8",
+      "unchanged": true
+    },
+    {
+      "path": "backend/tests/test_official_resources.py",
+      "sha256": "add328d0ee805f6598373bbc22d48bf0ee6b265865b5d6bf25bc39474d068019",
+      "unchanged": true
+    },
+    {
+      "path": "docs/official-resource-snapshots.md",
+      "sha256": "8ba924b50bb38efcddee771701ce2ffe8ebf35a1f79be21da0829b82df29cdaf",
+      "unchanged": true
+    },
+    {
+      "path": "docs/resource-source-reuse.md",
+      "sha256": "4fac39db1f3f71001ee258dd84de3b7c1734ec603a19a9fed752a4d187c1134e",
+      "unchanged": true
+    }
+  ],
+  "noAppRouteChanges": true,
+  "noModelOrMigrationChanges": true,
+  "noBillingImplementationChanges": true
+}

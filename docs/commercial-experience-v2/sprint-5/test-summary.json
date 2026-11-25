@@ -1,0 +1,39 @@
+{
+  "backend": [
+    {
+      "tests": "517",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "39.694",
+      "timestamp": "2026-11-25T12:14:41.121189-05:00"
+    }
+  ],
+  "postgres": [
+    {
+      "tests": "16",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "45.663",
+      "timestamp": "2026-11-25T12:23:30.938024-05:00"
+    }
+  ],
+  "frontend": {
+    "passed": 42,
+    "failed": 0
+  },
+  "browser": {
+    "passed": 16,
+    "failed": 0
+  },
+  "lint": "passed",
+  "productionBuild": "passed as mandatory Playwright preview startup",
+  "historicalRoutes": 39,
+  "historicalNavigationTargets": 23,
+  "knownEarlierAttempts": [
+    "Initial new test selectors expected an assessment test id and quiz radio inputs that do not exist; corrected to existing UI.",
+    "One prior English mobile API GET failed with a local socket reset. Final bounded suite rerun is reported separately.",
+    "Node workers require local child-process permission in this Windows sandbox; EPERM attempt did not execute assertions."
+  ]
+}

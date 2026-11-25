@@ -1,0 +1,8 @@
+{
+  "postgresTestCluster": "stopped",
+  "productionTouched": false,
+  "syntheticAccounts": 25,
+  "database": "backend/e2e-test.sqlite3",
+  "databaseHadOnlySyntheticAccounts": true,
+  "localSyntheticDatabaseRemoved": true
+}

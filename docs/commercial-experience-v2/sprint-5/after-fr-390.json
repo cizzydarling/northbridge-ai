@@ -1,0 +1,85 @@
+[
+  {
+    "name": "explore",
+    "calls": [
+      {
+        "path": "/app/bootstrap",
+        "method": "GET"
+      },
+      {
+        "path": "/profiles/me",
+        "method": "GET"
+      }
+    ],
+    "readyAndCaptureMs": 1357,
+    "condition": "Synthetic Free, general profile, no selected language test, practice, quiz attempts or saved jobs; canonical case initialized"
+  },
+  {
+    "name": "learning",
+    "calls": [
+      {
+        "path": "/app/bootstrap",
+        "method": "GET"
+      },
+      {
+        "path": "/language-assessments",
+        "method": "GET"
+      },
+      {
+        "path": "/profiles/me",
+        "method": "GET"
+      }
+    ],
+    "readyAndCaptureMs": 1316,
+    "condition": "Synthetic Free, general profile, no selected language test, practice, quiz attempts or saved jobs; canonical case initialized"
+  },
+  {
+    "name": "career",
+    "calls": [
+      {
+        "path": "/app/bootstrap",
+        "method": "GET"
+      },
+      {
+        "path": "/profiles/me",
+        "method": "GET"
+      }
+    ],
+    "readyAndCaptureMs": 1092,
+    "condition": "Synthetic Free, general profile, no selected language test, practice, quiz attempts or saved jobs; canonical case initialized"
+  },
+  {
+    "name": "practice",
+    "calls": [
+      {
+        "path": "/app/bootstrap",
+        "method": "GET"
+      },
+      {
+        "path": "/profiles/me",
+        "method": "GET"
+      }
+    ],
+    "readyAndCaptureMs": 1030,
+    "condition": "Synthetic Free, general profile, no selected language test, practice, quiz attempts or saved jobs; canonical case initialized"
+  },
+  {
+    "name": "citizenship",
+    "calls": [
+      {
+        "path": "/app/bootstrap",
+        "method": "GET"
+      },
+      {
+        "path": "/citizenship/study-guide",
+        "method": "GET"
+      },
+      {
+        "path": "/profiles/me",
+        "method": "GET"
+      }
+    ],
+    "readyAndCaptureMs": 1066,
+    "condition": "Synthetic Free, general profile, no selected language test, practice, quiz attempts or saved jobs; canonical case initialized"
+  }
+]

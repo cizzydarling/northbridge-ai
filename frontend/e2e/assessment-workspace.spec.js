@@ -2,8 +2,9 @@ import { test, expect } from './fixtures';
 import { commandAccount, commandLogin } from './command-fixtures';
 import fs from 'node:fs';
 import path from 'node:path';
+import process from 'node:process';
 const api = 'http://127.0.0.1:8010';
-const evidence = path.resolve('../docs/commercial-experience-v2/sprint-3.1/screenshots');
+const evidence = path.resolve(process.env.NBAI_E2E_EVIDENCE_DIR || '../docs/commercial-experience-v2/sprint-3.1/screenshots');
 async function complete(request, a, language) {
   const exam = language === 'fr' ? {
     language: 'fr',

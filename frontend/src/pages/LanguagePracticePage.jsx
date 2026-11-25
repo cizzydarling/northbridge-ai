@@ -1,263 +1,108 @@
-import useBillingAccess from "../hooks/useBillingAccess";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from "react-i18next";
 import Layout from "../components/Layout";
-import UpgradePrompt from "../components/UpgradePrompt";
+import DiscoveryNavigation from '../components/DiscoveryNavigation';
+import PreparationScope from '../components/PreparationScope';
 import Button from "../components/ui/Button";
-import Card from "../components/ui/Card";
-import {
-  buildPremiumPricingPath,
-  createLanguagePracticeSession,
-  getLanguagePracticePrompts,
-  getLanguagePracticeSessions,
-  getMyAccess,
-} from "../api";
+import useBillingAccess from "../hooks/useBillingAccess";
+import { createLanguagePracticeSession, getLanguagePracticePrompts, getLanguagePracticeSessions, getCurrentUserLocal } from '../api';
+import { practiceSummary } from '../utils/discoveryWorkspace';
 import { normalizeFrenchText } from "../utils/frenchText";
-
-export default function LanguagePracticePage() {
-  const { i18n } = useTranslation();
-  const uiLanguage = i18n.language === "fr" ? "fr" : "en";
-  const [targetLanguage, setTargetLanguage] = useState(uiLanguage === "fr" ? "en" : "fr");
-  const [prompts, setPrompts] = useState([]);
-  const [prompt, setPrompt] = useState("");
-  const [responseText, setResponseText] = useState("");
-  const [selfScore, setSelfScore] = useState(70);
-  const [sessions, setSessions] = useState([]);
-  const { access } = useBillingAccess();
-  const [loading, setLoading] = useState(true);
-  const [message, setMessage] = useState("");
-
+function PracticeContent() {
+  const {
+      i18n
+    } = useTranslation(),
+    fr = i18n.language.startsWith('fr'),
+    tr = (en, french) => fr ? french : en,
+    [params, setParams] = useSearchParams(),
+    {
+      access
+    } = useBillingAccess();
+  const [defaultTarget] = useState(() => fr ? 'en' : 'fr');
+  const targetLanguage = ['en', 'fr'].includes(params.get('target_language')) ? params.get('target_language') : defaultTarget;
+  const [prompts, setPrompts] = useState(null),
+    [sessions, setSessions] = useState(null),
+    [prompt, setPrompt] = useState(''),
+    [responseText, setResponseText] = useState(""),
+    [selfScore, setSelfScore] = useState(''),
+    [message, setMessage] = useState(""),
+    [error, setError] = useState(false),
+    [busy, setBusy] = useState(false),
+    [revision, setRevision] = useState(0);
+  const epoch = useRef(0),
+    summary = practiceSummary(sessions);
   useEffect(() => {
-    let mounted = true;
-    async function load() {
-      setLoading(true);
-      const accessRes = await getMyAccess();
-      if (!mounted) return;
-      if (!accessRes.data?.can_use_language_practice) return;
-      const [promptRes, sessionRes] = await Promise.all([
+    let active = true;
+    const counter = epoch;
+    const version = ++counter.current;
+    setPrompts(null);
+    setSessions(null);
+    setError(false);
+    if (!access?.can_use_language_practice) return;
+    Promise.allSettled([
         getLanguagePracticePrompts(targetLanguage),
         getLanguagePracticeSessions(),
-      ]);
-      if (!mounted) return;
-      const nextPrompts =
-        targetLanguage === "fr"
-          ? normalizeFrenchText(promptRes.data?.prompts || [])
-          : promptRes.data?.prompts || [];
-      setPrompts(nextPrompts);
-      setPrompt((current) => current || nextPrompts[0] || "");
-      setSessions(uiLanguage === "fr" ? normalizeFrenchText(sessionRes.data || []) : sessionRes.data || []);
-    }
-    load().catch((err) => {
-      console.error(err);
-      if (mounted) {
-        setMessage(uiLanguage === "fr" ? "Chargement impossible." : "Unable to load practice.");
-      }
-    }).finally(() => {
-      if (mounted) setLoading(false);
+      ]).then(([p, s]) => {
+      if (!active || version !== epoch.current) return;
+      if (p.status === 'fulfilled' && Array.isArray(p.value.data?.prompts)) {
+        const rows = targetLanguage === 'fr' ? normalizeFrenchText(p.value.data.prompts) : p.value.data.prompts;
+        setPrompts(rows);
+        setPrompt(current => rows.includes(current) ? current : rows[0] || '');
+      } else setError(true);
+      if (s.status === 'fulfilled' && Array.isArray(s.value.data) && s.value.data.every(row => row.user_id === getCurrentUserLocal()?.id)) setSessions(s.value.data);else setError(true);
     });
     return () => {
-      mounted = false;
+      active = false;
+      counter.current++;
     };
-  }, [targetLanguage, uiLanguage]);
-
-  const feedback = useMemo(() => {
-    if (!responseText.trim()) return "";
-    if (selfScore >= 80) {
-      return targetLanguage === "fr"
-        ? "Bonne confiance. Continuez à ajouter des détails et des connecteurs."
-        : "Good confidence. Keep adding detail and linking words.";
+  }, [targetLanguage, access?.can_use_language_practice, revision]);
+  async function save() {
+    if (busy || !prompt.trim() || !responseText.trim()) return;
+    const version = ++epoch.current;
+    setBusy(true);
+    setMessage('');
+    try {
+      const result = await createLanguagePracticeSession({
+        target_language: targetLanguage,
+        practice_type: "citizenship_conversation",
+        prompt,
+        response_text: responseText,
+        self_score: selfScore === '' ? null : Number(selfScore),
+        feedback: selfScore === '' ? null : tr('Self-reported confidence only; not a qualifying test result.', 'Confiance autodéclarée seulement ; pas un résultat d’examen reconnu.')
+      });
+      if (version !== epoch.current) return;
+      if (result.data?.user_id !== getCurrentUserLocal()?.id) throw new Error('Unverified practice response');
+      setSessions(current => current ? [result.data, ...current].slice(0, 25) : null);
+      setResponseText('');
+      setSelfScore('');
+      setMessage(tr('Session saved on server.', 'Session enregistrée sur le serveur.'));
+    } catch {
+      if (version === epoch.current) setMessage(tr('Not saved. Your response remains here; retry when access is available.', 'Non enregistrée. Votre réponse reste ici ; réessayez lorsque l’accès sera disponible.'));
+    } finally {
+      if (version === epoch.current) setBusy(false);
     }
-    return targetLanguage === "fr"
-      ? "Reprenez la réponse lentement, corrigez les verbes, puis réessayez à voix haute."
-      : "Slow the answer down, check verbs, then try saying it aloud again.";
-  }, [responseText, selfScore, targetLanguage]);
-
-  async function saveSession() {
-    if (!prompt.trim() || !responseText.trim()) {
-      setMessage(uiLanguage === "fr" ? "Ajoutez une réponse avant d'enregistrer." : "Add a response before saving.");
-      return;
-    }
-    const res = await createLanguagePracticeSession({
-      target_language: targetLanguage,
-      practice_type: "citizenship_conversation",
-      prompt,
-      response_text: responseText,
-      self_score: Number(selfScore),
-      feedback,
+  }
+  function changeTarget(value) {
+    if (responseText.trim() && !window.confirm(tr('Discard the unsaved response and change practice language?', 'Abandonner la réponse non enregistrée et changer la langue de pratique ?'))) return;
+    setParams(current => {
+      const next = new URLSearchParams(current);
+      next.set('target_language', value);
+      return next;
     });
-    setSessions((prev) => [res.data, ...prev]);
-    setResponseText("");
-    setMessage(uiLanguage === "fr" ? "Session enregistrée." : "Session saved.");
   }
-
-  const rawText =
-    uiLanguage === "fr"
-      ? {
-          title: "Pratique linguistique",
-          subtitle: "Renforcez votre anglais ou votre français avec des invites liées à la citoyenneté.",
-          target: "Langue cible",
-          prompt: "Invite",
-          response: "Votre réponse",
-          score: "Confiance",
-          save: "Enregistrer",
-          recent: "Sessions récentes",
-          english: "Anglais",
-          french: "Français",
-          noPrompt: "Aucune invite disponible pour le moment.",
-          savedScore: "confiance",
-        }
-      : {
-          title: "Language practice",
-          subtitle: "Build English or French confidence with citizenship-focused prompts.",
-          target: "Target language",
-          prompt: "Prompt",
-          response: "Your response",
-          score: "Confidence",
-          save: "Save",
-          recent: "Recent sessions",
-          english: "English",
-          french: "French",
-          noPrompt: "No prompt available yet.",
-          savedScore: "confidence",
-        };
-  const text = uiLanguage === "fr" ? normalizeFrenchText(rawText) : rawText;
-  const premiumPath = buildPremiumPricingPath("language-practice", "coaching");
-  const lockedTitle =
-    uiLanguage === "fr" ? "La pratique linguistique est Premium" : "Language practice is Premium";
-  const lockedBody =
-    uiLanguage === "fr"
-      ? "Débloquez les invites guidées, les sessions sauvegardées et la préparation linguistique liée à la citoyenneté."
-      : "Unlock guided prompts, saved sessions, and citizenship-focused language preparation.";
-  const lockedCta = uiLanguage === "fr" ? "Voir Premium" : "See Premium";
-
-  if (loading) {
-    return (
-      <Layout>
-        <p className="text-slate-600">{uiLanguage === "fr" ? "Chargement..." : "Loading..."}</p>
-      </Layout>
-    );
-  }
-
-  return (
-    <Layout>
-      <div className="mb-6">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-700">
-          NorthBridgeAI
-        </p>
-        <h1 className="mt-2 text-4xl font-semibold tracking-tight text-slate-950">
-          {text.title}
-        </h1>
-        <p className="mt-2 text-sm text-slate-600">{text.subtitle}</p>
-      </div>
-
-      {message ? (
-        <div className="mb-5 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700">
-          {message}
-        </div>
-      ) : null}
-
-      {!access?.can_use_language_practice ? (
-        <UpgradePrompt
-          title={lockedTitle}
-          body={lockedBody}
-          buttonLabel={lockedCta}
-          pricingPath={premiumPath}
-        />
-      ) : null}
-
-      {access?.can_use_language_practice ? (
-      <section className="grid gap-5 lg:grid-cols-[1fr_0.75fr]">
-        <Card>
-          <div className="grid gap-4 md:grid-cols-2">
-            <label className="block">
-              <span className="text-sm font-medium text-slate-700">{text.target}</span>
-              <select
-                className="input mt-2"
-                value={targetLanguage}
-                onChange={(event) => {
-                  setTargetLanguage(event.target.value);
-                  setPrompt("");
-                }}
-              >
-                <option value="en">{text.english}</option>
-                <option value="fr">{text.french}</option>
-              </select>
-            </label>
-
-            <label className="block">
-              <span className="text-sm font-medium text-slate-700">{text.prompt}</span>
-              <select
-                className="input mt-2"
-                value={prompt}
-                onChange={(event) => setPrompt(event.target.value)}
-              >
-                {prompts.map((item) => (
-                  <option key={item} value={item}>
-                    {item}
-                  </option>
-                ))}
-                {!prompts.length ? (
-                  <option value="">{text.noPrompt}</option>
-                ) : null}
-              </select>
-            </label>
-          </div>
-
-          <label className="mt-5 block">
-            <span className="text-sm font-medium text-slate-700">{text.response}</span>
-            <textarea
-              className="input mt-2 min-h-40"
-              value={responseText}
-              onChange={(event) => setResponseText(event.target.value)}
-            />
-          </label>
-
-          <label className="mt-5 block">
-            <span className="text-sm font-medium text-slate-700">
-              {text.score}: {selfScore}%
-            </span>
-            <input
-              type="range"
-              min="0"
-              max="100"
-              value={selfScore}
-              onChange={(event) => setSelfScore(event.target.value)}
-              className="mt-3 w-full"
-            />
-          </label>
-
-          {feedback ? (
-            <div className="mt-5 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-900">
-              {feedback}
-            </div>
-          ) : null}
-
-          <div className="mt-5 flex justify-end">
-            <Button onClick={saveSession}>{text.save}</Button>
-          </div>
-        </Card>
-
-        <Card>
-          <h2 className="text-2xl font-semibold text-slate-950">{text.recent}</h2>
-          <div className="mt-5 space-y-3">
-            {sessions.length ? (
-              sessions.slice(0, 8).map((session) => (
-                <div key={session.id} className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3">
-                  <p className="text-sm font-semibold text-slate-950">
-                    {session.target_language === "fr" ? text.french : text.english} - {session.self_score || 0}% {text.savedScore}
-                  </p>
-                  <p className="mt-1 line-clamp-2 text-sm text-slate-600">{session.prompt}</p>
-                </div>
-              ))
-            ) : (
-              <p className="text-sm text-slate-500">
-                {uiLanguage === "fr" ? "Aucune session pour le moment." : "No sessions yet."}
-              </p>
-            )}
-          </div>
-        </Card>
-      </section>
-      ) : null}
-    </Layout>
-  );
+  return <Layout><div className="discovery-workspace" data-testid="language-practice-workspace"><header><p className="discovery-eyebrow">{tr('Practice, then reflect', 'Pratiquez, puis réfléchissez')}</p><h1>{tr('Language practice', 'Pratique linguistique')}</h1><p className="discovery-lead">{tr('Existing citizenship-conversation prompts, your responses and your own confidence notes. No official language level is assigned.', 'Invites existantes de conversation sur la citoyenneté, vos réponses et votre confiance déclarée. Aucun niveau linguistique officiel n’est attribué.')}</p></header><DiscoveryNavigation learning />
+ <p className="discovery-note">{tr('Practice records never become qualifying IELTS, CELPIP, PTE Core, TEF Canada or TCF Canada evidence. Self-confidence is optional and is not CLB/NCLC.', 'Les séances de pratique ne deviennent jamais des résultats reconnus IELTS, CELPIP, PTE Core, TEF Canada ou TCF Canada. La confiance déclarée est facultative et n’est pas un niveau CLB/NCLC.')}</p>
+ {!access?.can_use_language_practice ? <section className="discovery-card"><h2>{tr('Existing Premium entitlement required', 'Droits Premium existants requis')}</h2><p>{tr('Guided language practice and saved sessions retain their existing access rules. Premium is unavailable for purchase and Checkout is disabled. Actual language evidence remains available separately.', 'La pratique guidée et les séances sauvegardées conservent leurs règles d’accès. L’achat Premium est indisponible et le paiement est désactivé. Les résultats linguistiques reconnus restent accessibles séparément.')}</p><a className="card-action" href="/profile?section=language#language-evidence">{tr('Review actual language evidence', 'Vérifier les résultats linguistiques reconnus')}</a></section> : <>
+ {error && <p role="alert" className="discovery-note">{tr('Some practice data is unavailable, not empty. No practice history was invented.', 'Certaines données de pratique sont indisponibles, pas vides. Aucun historique n’a été inventé.')} <button onClick={() => setRevision(n => n + 1)}>{tr('Retry', 'Réessayer')}</button></p>}
+ {message && <p role="status" className="discovery-note">{message}</p>}
+ <div className="discovery-split"><section className="discovery-card"><h2>{tr('Start or continue a response', 'Commencer ou poursuivre une réponse')}</h2><div className="discovery-form-grid"><label>{tr('Target language', 'Langue cible')}<select aria-label={tr('Target language', 'Langue cible')} value={targetLanguage} disabled={busy} onChange={e => changeTarget(e.target.value)}><option value="en">{tr('English', 'Anglais')}</option><option value="fr">{tr('French', 'Français')}</option></select></label><label>{tr('Prompt', 'Invite')}<select aria-label={tr('Prompt', 'Invite')} value={prompt} disabled={!prompts?.length || busy} onChange={e => setPrompt(e.target.value)}>{prompts?.map(item => <option key={item} value={item}>{item}</option>)}{!prompts?.length && <option value="">{prompts === null ? tr('Prompts unavailable or loading', 'Invites indisponibles ou en chargement') : tr('No supported prompts', 'Aucune invite prise en charge')}</option>}</select></label></div><label>{tr('Your response', 'Votre réponse')}<textarea aria-label={tr('Your response', 'Votre réponse')} rows={8} value={responseText} disabled={busy || !prompts?.length} onChange={e => setResponseText(e.target.value)} /></label><label>{tr('Optional self-confidence, 0–100 (not a test score)', 'Confiance facultative, 0–100 (pas un résultat d’examen)')}<input type="number" min={0} max={100} value={selfScore} disabled={busy} onChange={e => setSelfScore(e.target.value)} /></label><p role="status">{responseText.trim() ? tr('Unsaved response. Save before leaving this workspace.', 'Réponse non enregistrée. Enregistrez-la avant de quitter cet espace.') : tr('Ready to practice. No response has been recorded by this form.', 'Prêt à pratiquer. Aucune réponse n’a été enregistrée par ce formulaire.')}</p><div className="discovery-actions"><Button disabled={busy || !prompt || !responseText.trim() || selfScore !== '' && (!Number.isInteger(Number(selfScore)) || Number(selfScore) < 0 || Number(selfScore) > 100)} onClick={save}>{busy ? tr('Saving…', 'Enregistrement…') : tr('Save session', 'Enregistrer la séance')}</Button></div></section>
+ <section className="discovery-card"><h2>{tr('Saved practice history', 'Historique de pratique enregistré')}</h2><p>{tr('Up to 25 recent saved sessions; not an all-time learning total. Expand a session to review your recorded response.', 'Jusqu’à 25 séances récentes ; pas un total d’apprentissage. Développez une séance pour revoir votre réponse enregistrée.')}</p>{summary ? <><p className="discovery-source">{summary.recorded} {tr('recent records', 'séances récentes')} · EN {summary.english} · FR {summary.french}</p>{sessions.length ? <ul className="discovery-history">{sessions.map(session => <li key={session.id}><strong>{session.target_language === 'fr' ? tr('French', 'Français') : tr('English', 'Anglais')}</strong><p>{session.prompt}</p><p className="discovery-source">{new Date(session.created_at).toLocaleDateString(i18n.language)} · {session.self_score == null ? tr('No self-confidence recorded', 'Aucune confiance déclarée') : tr('User-reported confidence', 'Confiance déclarée') + ': ' + session.self_score + '/100'}</p><details><summary>{tr('Review saved response', 'Revoir la réponse enregistrée')}</summary><p style={{
+                      whiteSpace: 'pre-wrap'
+                    }}>{session.response_text || tr('No response recorded', 'Aucune réponse enregistrée')}</p>{session.feedback && <p>{session.feedback}</p>}</details></li>)}</ul> : <p className="discovery-empty">{tr('No saved sessions yet. Saving is an explicit action.', 'Aucune séance enregistrée. L’enregistrement est une action explicite.')}</p>}</> : <p role="status">{tr('Practice history unavailable or loading. No zero total is inferred.', 'Historique indisponible ou en chargement. Aucun total de zéro n’est déduit.')}</p>}</section></div></>}
+ </div></Layout>;
+}
+export default function LanguagePracticePage() {
+  const [params] = useSearchParams();
+  return <PreparationScope resetOnCase={false} viewKey={params.get('target_language') || ''}><PracticeContent /></PreparationScope>;
 }

@@ -1,3 +1,5 @@
+import LearningWorkspace from "../components/LearningWorkspace";
+import DiscoveryNavigation from "../components/DiscoveryNavigation";
 import PreparationJourney from "../components/PreparationJourney";
 import LanguageBenchmarks from "../components/LanguageBenchmarks";
 import { profileLanguagePayload } from "../utils/languageBenchmarks";
@@ -14,13 +16,11 @@ import {
   refreshCurrentUser,
   suggestNOC,
 } from "../api";
-
 import Input from "../components/ui/Input";
 import Button from "../components/ui/Button";
 import Card from "../components/ui/Card";
 import AICopilotCard from "../components/AICopilotCard";
 import { getCountryNames } from "../utils/countries";
-
 const defaultForm = {
   first_name: "",
   last_name: "",
@@ -47,7 +47,6 @@ const defaultForm = {
   job_duties: "",
   preferred_province: "",
 };
-
 const PROVINCES = [
   "Ontario",
   "Quebec",
@@ -60,7 +59,6 @@ const PROVINCES = [
   "Prince Edward Island",
   "Newfoundland and Labrador",
 ];
-
 function SectionIntro({ eyebrow, title, body }) {
   return (
     <div className="flex flex-col gap-2">
@@ -76,7 +74,6 @@ function SectionIntro({ eyebrow, title, body }) {
     </div>
   );
 }
-
 function hydrateProfileForm(data) {
   const merged = {
     ...defaultForm,
@@ -92,19 +89,18 @@ function hydrateProfileForm(data) {
 
   return merged;
 }
-
 function normalizeNumber(value) {
   if (value === "" || value === null || typeof value === "undefined") return null;
   const parsed = Number(value);
   return Number.isNaN(parsed) ? null : parsed;
 }
-
-export default function ProfilePage() {
+function ProfileDetails() {
   const navigate = useNavigate();
   const location = useLocation();
-  const { i18n } = useTranslation();
+  const {
+    i18n
+  } = useTranslation();
   const language = i18n.language === "fr" ? "fr" : "en";
-
   const [form, setForm] = useState(defaultForm);
   const originalProfile = useRef(null);
   const [message, setMessage] = useState("");
@@ -114,13 +110,11 @@ export default function ProfilePage() {
   useEffect(() => {
     if (new URLSearchParams(location.search).get("section") === "language") setActiveSection("immigration");
   }, [location.search]);
-
   const [nocDescription, setNocDescription] = useState("");
   const [nocDutyInput, setNocDutyInput] = useState("");
   const [nocResult, setNocResult] = useState(null);
   const [nocLoading, setNocLoading] = useState(false);
   const countryNames = useMemo(() => getCountryNames(), []);
-
   const isOnboarding = useMemo(() => {
     return (
       !form.first_name ||
@@ -129,7 +123,6 @@ export default function ProfilePage() {
       !form.preferred_province
     );
   }, [form]);
-
   useEffect(() => {
     if (originalProfile.current !== null) return;
     const fetchProfile = async () => {
@@ -177,7 +170,6 @@ export default function ProfilePage() {
 
     fetchProfile();
   }, [navigate, language]);
-
   const pageText = useMemo(() => {
     if (language === "fr") {
       return {
@@ -377,7 +369,6 @@ export default function ProfilePage() {
         "Job description and responsibilities will be saved in your profile.",
     };
   }, [language, isOnboarding]);
-
   const quickFillPresets = useMemo(() => {
     if (language === "fr") {
       return [
@@ -459,7 +450,6 @@ export default function ProfilePage() {
       },
     ];
   }, [language]);
-
   const sections = useMemo(
     () => [
       { id: "personal", label: pageText.personalInfo },
@@ -469,9 +459,7 @@ export default function ProfilePage() {
     ],
     [pageText]
   );
-
   const alternativesReviewId = useId();
-
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
 
@@ -480,14 +468,12 @@ export default function ProfilePage() {
       [name]: type === "checkbox" ? checked : value,
     }));
   };
-
   const applyQuickFill = (values) => {
     setForm((prev) => ({
       ...prev,
       ...values,
     }));
   };
-
   const handleSuggestNoc = async () => {
     const duties = nocDutyInput
       .split("\n")
@@ -534,7 +520,6 @@ export default function ProfilePage() {
       setNocLoading(false);
     }
   };
-
   const applySuggestedNoc = (noc, options = {}) => {
     if (!noc) return;
 
@@ -561,7 +546,6 @@ export default function ProfilePage() {
 
     setActiveSection("immigration");
   };
-
   const handleSubmit = async (e) => {
     e.preventDefault();
     setMessage("");
@@ -645,21 +629,18 @@ export default function ProfilePage() {
       setLoading(false);
     }
   };
-
   if (pageLoading) {
-    return (
-      <Layout>
+    return <Layout>
+      {new URLSearchParams(location.search).get("section") === "language" && <DiscoveryNavigation learning />}
         <div className="flex justify-center py-24">
           <div className="rounded-[28px] border border-slate-200 bg-white px-10 py-8 shadow-[0_12px_40px_rgba(15,23,42,0.06)]">
             <p className="text-lg font-medium text-slate-700">{pageText.loading}</p>
           </div>
         </div>
-      </Layout>
-    );
+      </Layout>;
   }
-
-  return (
-    <Layout>
+  return <Layout>
+      {new URLSearchParams(location.search).get("section") === "language" && <DiscoveryNavigation learning />}
       <PreparationJourney />
       <div className="mx-auto max-w-6xl space-y-8 px-4 py-10">
         {isOnboarding && (
@@ -1338,6 +1319,9 @@ Return:
           </div>
         </form>
       </div>
-    </Layout>
-  );
+    </Layout>;
+}
+export default function ProfilePage() {
+  const location = useLocation();
+  return new URLSearchParams(location.search).get("section") === "learning" ? <LearningWorkspace /> : <ProfileDetails />;
 }

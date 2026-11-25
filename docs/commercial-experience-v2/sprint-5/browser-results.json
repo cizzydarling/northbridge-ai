@@ -1,0 +1,204 @@
+{
+  "scope": "Local synthetic Chromium; external network blocked; no live provider/payment calls",
+  "stats": {
+    "expected": 16,
+    "unexpected": 0,
+    "flaky": 0,
+    "skipped": 0,
+    "duration": 297109.49199999997
+  },
+  "cases": [
+    {
+      "title": "assessment invalidates profile, language, case, account and delayed calculation on logout",
+      "file": "assessment-workspace.spec.js",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 11096
+        }
+      ]
+    },
+    {
+      "title": "newer assessment wins; case and language changes discard old results",
+      "file": "assessment-workspace.spec.js",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 7265
+        }
+      ]
+    },
+    {
+      "title": "Sprint 5 malformed language evidence stays unavailable en",
+      "file": "discovery-boundaries.spec.js",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 4084
+        }
+      ]
+    },
+    {
+      "title": "Sprint 5 malformed language evidence stays unavailable fr",
+      "file": "discovery-boundaries.spec.js",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 4226
+        }
+      ]
+    },
+    {
+      "title": "Sprint 5 tablet navigation and preserved eight six eight requests en",
+      "file": "discovery-boundaries.spec.js",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 9497
+        }
+      ]
+    },
+    {
+      "title": "Sprint 5 tablet navigation and preserved eight six eight requests fr",
+      "file": "discovery-boundaries.spec.js",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 9331
+        }
+      ]
+    },
+    {
+      "title": "Sprint 5 failed career and saved-job sources remain unavailable without fabricated results",
+      "file": "discovery-boundaries.spec.js",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 5925
+        }
+      ]
+    },
+    {
+      "title": "Sprint 5 unavailable practice history is never a zero learning total",
+      "file": "discovery-boundaries.spec.js",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 4485
+        }
+      ]
+    },
+    {
+      "title": "Sprint 5 delayed practice history cannot cross accounts success",
+      "file": "discovery-boundaries.spec.js",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 9330
+        }
+      ]
+    },
+    {
+      "title": "Sprint 5 delayed practice history cannot cross accounts error",
+      "file": "discovery-boundaries.spec.js",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 8194
+        }
+      ]
+    },
+    {
+      "title": "Sprint 5 connected discovery and learning en 390",
+      "file": "discovery-learning.spec.js",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 33539
+        }
+      ]
+    },
+    {
+      "title": "Sprint 5 connected discovery and learning en 1440",
+      "file": "discovery-learning.spec.js",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 35034
+        }
+      ]
+    },
+    {
+      "title": "Sprint 5 connected discovery and learning fr 390",
+      "file": "discovery-learning.spec.js",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 42800
+        }
+      ]
+    },
+    {
+      "title": "Sprint 5 connected discovery and learning fr 1440",
+      "file": "discovery-learning.spec.js",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 35384
+        }
+      ]
+    },
+    {
+      "title": "Sprint 4 document response cannot cross an account switch success",
+      "file": "preparation-boundaries.spec.js",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 8466
+        }
+      ]
+    },
+    {
+      "title": "Sprint 4 document response cannot cross an account switch error",
+      "file": "preparation-boundaries.spec.js",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 8164
+        }
+      ]
+    }
+  ]
+}

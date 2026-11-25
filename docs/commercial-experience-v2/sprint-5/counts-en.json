@@ -1,0 +1,105 @@
+[
+  {
+    "name": "dashboard",
+    "calls": [
+      {
+        "path": "/app/bootstrap",
+        "method": "GET"
+      },
+      {
+        "path": "/profiles/me",
+        "method": "GET"
+      },
+      {
+        "path": "/application-cases/context",
+        "method": "GET"
+      },
+      {
+        "path": "/self/application/saved",
+        "method": "GET"
+      },
+      {
+        "path": "/preparation/cases/7/drafts",
+        "method": "GET"
+      },
+      {
+        "path": "/self-documents/",
+        "method": "GET"
+      },
+      {
+        "path": "/language-assessments",
+        "method": "GET"
+      },
+      {
+        "path": "/application-cases/context",
+        "method": "GET"
+      }
+    ]
+  },
+  {
+    "name": "assessment",
+    "calls": [
+      {
+        "path": "/app/bootstrap",
+        "method": "GET"
+      },
+      {
+        "path": "/profiles/me",
+        "method": "GET"
+      },
+      {
+        "path": "/application-cases/context",
+        "method": "GET"
+      },
+      {
+        "path": "/language-assessments",
+        "method": "GET"
+      },
+      {
+        "path": "/preparation/cases/7/crs-inputs",
+        "method": "GET"
+      },
+      {
+        "path": "/application-cases/context",
+        "method": "GET"
+      }
+    ]
+  },
+  {
+    "name": "preparation",
+    "calls": [
+      {
+        "path": "/app/bootstrap",
+        "method": "GET"
+      },
+      {
+        "path": "/profiles/me",
+        "method": "GET"
+      },
+      {
+        "path": "/application-cases/context",
+        "method": "GET"
+      },
+      {
+        "path": "/self/application/saved",
+        "method": "GET"
+      },
+      {
+        "path": "/preparation/cases/7/drafts",
+        "method": "GET"
+      },
+      {
+        "path": "/self-documents/",
+        "method": "GET"
+      },
+      {
+        "path": "/language-assessments",
+        "method": "GET"
+      },
+      {
+        "path": "/application-cases/context",
+        "method": "GET"
+      }
+    ]
+  }
+]

@@ -166,12 +166,13 @@ window.addEventListener('nbai-active-case-updated', () => {
 window.addEventListener('nbai-workspace-data-updated', event => {
   if (event.detail?.domains?.includes('context')) preparationScopeRevision++;
 });
-const isPreparationRead = path => /^\/(self-documents|documents|forms|ai\/generate-document|preparation|households|application-cases)(?:\/|$)/.test(path);
+const isPreparationRead = path => /^\/(self-documents|documents|forms|ai\/generate-document|preparation|households|application-cases|career-match|citizenship|language-assessments)(?:\/|$)/.test(path);
 const currentPreparationCase = () => new URLSearchParams(window.location.search).get('case_id') || '';
 api.interceptors.request.use(config => {
   if (isPreparationRead(config.url || '')) config.preparationScope = {
     token: getToken(),
     owner: getCurrentUserLocal()?.id,
+    accountOnly: /^\/(career-match|citizenship|language-assessments)(?:\/|$)/.test(config.url || ""),
     revision: preparationScopeRevision,
     case: currentPreparationCase()
   };
@@ -205,7 +206,7 @@ api.interceptors.request.use(config => {
 
 api.interceptors.response.use(response => {
   const scope = response.config.preparationScope;
-  if (scope && (scope.token !== getToken() || scope.owner !== getCurrentUserLocal()?.id || scope.revision !== preparationScopeRevision || scope.case !== currentPreparationCase())) throw new Error('Preparation context changed');
+  if (scope && (scope.token !== getToken() || scope.owner !== getCurrentUserLocal()?.id || !scope.accountOnly && (scope.revision !== preparationScopeRevision || scope.case !== currentPreparationCase()))) throw new Error("Preparation context changed");
   if (response.config.workspaceMutation && response.config.headers?.Authorization === `Bearer ${getToken()}`) {
     for (const domain of response.config.workspaceDomains) workspaceReads.invalidate(domain);
     if (response.config.workspaceDomains.includes('profile')) window.dispatchEvent(new Event('nbai-profile-updated'));

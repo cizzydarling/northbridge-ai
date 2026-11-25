@@ -1,3 +1,5 @@
+import PreparationScope from "../components/PreparationScope";
+import DiscoveryWorkspace from "../components/DiscoveryWorkspace";
 import AssessmentWorkspace from "../components/AssessmentWorkspace";
 import {assessmentEntry} from "../utils/assessmentWorkspace";
 import { WorkspaceHeading, WorkflowLinks } from '../components/PremiumWorkspacePrimitives';
@@ -14,14 +16,16 @@ import CommercialCrsWorkspace from "../components/CommercialCrsWorkspace";
 import CrsReadiness from "../components/CrsReadiness";
 import ProgramReferences from "../components/ProgramReferences";
 import ImmigrationUpdates from "../components/ImmigrationUpdates";
-
 export default function PlanningStrategyPage() {
-  const { i18n } = useTranslation();
+  const {
+    i18n
+  } = useTranslation();
   const fr = i18n.language.startsWith("fr");
   const copy = workspaceText(i18n.language);
   const location = useLocation();
   const simulator = location.pathname.endsWith("/simulator");
   if (assessmentEntry(location)) return <Layout><AssessmentWorkspace /></Layout>;
+  if (!simulator && !location.hash) return <Layout><PreparationScope resetOnCase={false}><DiscoveryWorkspace /></PreparationScope></Layout>;
   const sources = [
     [fr ? "Entrée express : critères officiels" : "Express Entry: official criteria", "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry.html"],
     [fr ? "Programmes provinciaux : sources officielles" : "Provincial programs: official sources", "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/provincial-nominees.html"],

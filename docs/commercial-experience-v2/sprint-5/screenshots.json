@@ -1,0 +1,567 @@
+[
+  {
+    "path": "before/en-1440-career.png",
+    "sha256": "1f1921c66d43fbbc1b999a8b45a4b96f5959e184008ca7200a46be65d6be2ecd",
+    "condition": "Baseline 034e8b3: synthetic Free account with recorded general profile; no selected language test, saved job, practice session or quiz attempt."
+  },
+  {
+    "path": "before/en-1440-citizenship.png",
+    "sha256": "78d7da5f3f7cfd63ac44bc4254fd638c17614b5beb8e52e16086a45a90a7ea18",
+    "condition": "Baseline 034e8b3: synthetic Free account with recorded general profile; no selected language test, saved job, practice session or quiz attempt."
+  },
+  {
+    "path": "before/en-1440-explore.png",
+    "sha256": "cfd0d9c764a02b81f0af1caff5326e3ea123a3e8e7795a859d11785a06c68638",
+    "condition": "Baseline 034e8b3: synthetic Free account with recorded general profile; no selected language test, saved job, practice session or quiz attempt."
+  },
+  {
+    "path": "before/en-1440-learning.png",
+    "sha256": "393bada6946b11013c491b3437fbefd79f17c9e760f216d2d78ed6354a438c38",
+    "condition": "Baseline 034e8b3: synthetic Free account with recorded general profile; no selected language test, saved job, practice session or quiz attempt."
+  },
+  {
+    "path": "before/en-1440-practice.png",
+    "sha256": "72f9ad331131d97ccc6e4d7fa78283667431149e306cc5427375620b0b35f466",
+    "condition": "Baseline 034e8b3: synthetic Free account with recorded general profile; no selected language test, saved job, practice session or quiz attempt."
+  },
+  {
+    "path": "before/en-390-career.png",
+    "sha256": "f04e349991392677561c504c46030a38e643ee5b0363394cc770b3fe5b2c1fde",
+    "condition": "Baseline 034e8b3: synthetic Free account with recorded general profile; no selected language test, saved job, practice session or quiz attempt."
+  },
+  {
+    "path": "before/en-390-citizenship.png",
+    "sha256": "0ce75208273ce1b8e4ac093fe7543fbcb035cca61c3b93c247b7e2d818d3b183",
+    "condition": "Baseline 034e8b3: synthetic Free account with recorded general profile; no selected language test, saved job, practice session or quiz attempt."
+  },
+  {
+    "path": "before/en-390-explore.png",
+    "sha256": "9616fdf62e342273de7f70e929ba2bd0f03a865f2e26ae619c7098141b52e163",
+    "condition": "Baseline 034e8b3: synthetic Free account with recorded general profile; no selected language test, saved job, practice session or quiz attempt."
+  },
+  {
+    "path": "before/en-390-learning.png",
+    "sha256": "a18308d26ff54c70dc47e316f2424c9327bfc6596211525dcee0ddfeaf67c5a3",
+    "condition": "Baseline 034e8b3: synthetic Free account with recorded general profile; no selected language test, saved job, practice session or quiz attempt."
+  },
+  {
+    "path": "before/en-390-practice.png",
+    "sha256": "a72052794b08578a18ad7666eb79cc0e0ae3ab45a38ff9ad047c3390caf88173",
+    "condition": "Baseline 034e8b3: synthetic Free account with recorded general profile; no selected language test, saved job, practice session or quiz attempt."
+  },
+  {
+    "path": "before/fr-1440-career.png",
+    "sha256": "f289c1edbc0d2096cd0da0916a6a66e47b97721364d76b743226f2dd5dad3264",
+    "condition": "Baseline 034e8b3: synthetic Free account with recorded general profile; no selected language test, saved job, practice session or quiz attempt."
+  },
+  {
+    "path": "before/fr-1440-citizenship.png",
+    "sha256": "57cb900b6331e6550d5dceb1a336fe8eb6aab5991500dcd6af2e9432faebd6c1",
+    "condition": "Baseline 034e8b3: synthetic Free account with recorded general profile; no selected language test, saved job, practice session or quiz attempt."
+  },
+  {
+    "path": "before/fr-1440-explore.png",
+    "sha256": "0a7f7fdba304256b818e676a9ff0f65e639b759558a762ca092841df6249f142",
+    "condition": "Baseline 034e8b3: synthetic Free account with recorded general profile; no selected language test, saved job, practice session or quiz attempt."
+  },
+  {
+    "path": "before/fr-1440-learning.png",
+    "sha256": "ad8aca3c07f0234e6bba3bab4d7ea61b07613618cfac2b79b0d4c401ad8235d7",
+    "condition": "Baseline 034e8b3: synthetic Free account with recorded general profile; no selected language test, saved job, practice session or quiz attempt."
+  },
+  {
+    "path": "before/fr-1440-practice.png",
+    "sha256": "1a21231e948347399b6d976bd72f8dee21fd99a8629d5f1965e8f0d88c347266",
+    "condition": "Baseline 034e8b3: synthetic Free account with recorded general profile; no selected language test, saved job, practice session or quiz attempt."
+  },
+  {
+    "path": "before/fr-390-career.png",
+    "sha256": "a45f0b5ef17a0bc93b9f571a0252cf654633eaec5757a32759d3d2ee33790ef7",
+    "condition": "Baseline 034e8b3: synthetic Free account with recorded general profile; no selected language test, saved job, practice session or quiz attempt."
+  },
+  {
+    "path": "before/fr-390-citizenship.png",
+    "sha256": "92be96a6f3db6b8385962cabdacbd5b6577b5ad6d428b5d7463a3f03d431d080",
+    "condition": "Baseline 034e8b3: synthetic Free account with recorded general profile; no selected language test, saved job, practice session or quiz attempt."
+  },
+  {
+    "path": "before/fr-390-explore.png",
+    "sha256": "a0cd8e5ee6656bad154344b79295a9a1b7825817d509f0eec4be22c01d7bb970",
+    "condition": "Baseline 034e8b3: synthetic Free account with recorded general profile; no selected language test, saved job, practice session or quiz attempt."
+  },
+  {
+    "path": "before/fr-390-learning.png",
+    "sha256": "0fb943ad6d34d36111b236e0fe440b2bd9523bc301d759c38cc8bb3c59f696b7",
+    "condition": "Baseline 034e8b3: synthetic Free account with recorded general profile; no selected language test, saved job, practice session or quiz attempt."
+  },
+  {
+    "path": "before/fr-390-practice.png",
+    "sha256": "f942cd85dcc52c8ceda4bd05e46b8ab993db8841b21189366b1fb21480b5011b",
+    "condition": "Baseline 034e8b3: synthetic Free account with recorded general profile; no selected language test, saved job, practice session or quiz attempt."
+  },
+  {
+    "path": "after/en-1440-actual-language-evidence.png",
+    "sha256": "13b10b065cd417ee7aaa55bf891e3a7a1e1350c73cb428cda907cb1ff0e226df",
+    "condition": "Synthetic Pro; explicitly saved and selected IELTS evidence. Practice does not populate or replace this record."
+  },
+  {
+    "path": "after/en-1440-career-empty-filter.png",
+    "sha256": "6bf15ab0178354058314ab155eaa0c7664e3d0ece1ffbca3608ab7b18841a587",
+    "condition": "Synthetic Free; posting-only filter has no listing records. Official searches are not counted as postings."
+  },
+  {
+    "path": "after/en-1440-career-free-results.png",
+    "sha256": "1b1b1a1f87037d42f6fa83096fcb0aecfbea4f97f622e34b85838eba71c5e5a7",
+    "condition": "Synthetic Free; explicit occupational research; official references, no configured live job feed, unsupported metrics omitted."
+  },
+  {
+    "path": "after/en-1440-citizenship.png",
+    "sha256": "4c9391428772cde2fbcaea8a69120558c8db2f4b2bbfcea0440c4d953b2b8f9d",
+    "condition": "Existing Premium synthetic fixture after upgrade; question bank unchanged; no prior attempt until explicit quiz submission."
+  },
+  {
+    "path": "after/en-1440-destinations.png",
+    "sha256": "507d5e56bd238cadc3333bf553d2942f1d8f88d9ee40d3078d145c7ba280468c",
+    "condition": "Original editorial destination references. Region filters and Québec notice do not rank immigration suitability."
+  },
+  {
+    "path": "after/en-1440-dli-reference.png",
+    "sha256": "bf5e058910707d46fafcedc67bb46b2dc45756b05bbd3dab5bbf2ea8854c420e",
+    "condition": "Local source availability/reference state. No restricted dataset imported and no appointment inventory fabricated."
+  },
+  {
+    "path": "after/en-1440-education.png",
+    "sha256": "36d4b6056b6dc47f768ef709edb1054823f1c7223487f355dbaded0d87425938",
+    "condition": "Local synthetic account and existing application data only; no production customer records."
+  },
+  {
+    "path": "after/en-1440-initial-career.png",
+    "sha256": "768658b7251e146cd68e4f1746eebda666875df1eb5b680a17f21cf9b54da0d1",
+    "condition": "Synthetic Free account; recorded general profile; no selected test, saved jobs, practice sessions or quiz attempts. Existing email-verification reminder is intentional."
+  },
+  {
+    "path": "after/en-1440-initial-citizenship.png",
+    "sha256": "b531b30a75fcde9bcdf4c5cde6e3d53fb0343d4bd39c668977aa82375ebf8ee5",
+    "condition": "Synthetic Free account; recorded general profile; no selected test, saved jobs, practice sessions or quiz attempts. Existing email-verification reminder is intentional."
+  },
+  {
+    "path": "after/en-1440-initial-explore.png",
+    "sha256": "72a112fbc820d394a205f91ef7e560c66d4622afcf1b562b8d66baea3e0e7cbf",
+    "condition": "Synthetic Free account; recorded general profile; no selected test, saved jobs, practice sessions or quiz attempts. Existing email-verification reminder is intentional."
+  },
+  {
+    "path": "after/en-1440-initial-learning.png",
+    "sha256": "9e3cdcfd23dfc50251a8217f308da9047c3ff2f491230279e00adc9310f4d094",
+    "condition": "Synthetic Free account; recorded general profile; no selected test, saved jobs, practice sessions or quiz attempts. Existing email-verification reminder is intentional."
+  },
+  {
+    "path": "after/en-1440-initial-practice.png",
+    "sha256": "8337add5a59b049507bd50675c2f6cc8b6640cffd39d4e3d8dbb6274caddff0f",
+    "condition": "Synthetic Free account; recorded general profile; no selected test, saved jobs, practice sessions or quiz attempts. Existing email-verification reminder is intentional."
+  },
+  {
+    "path": "after/en-1440-learning-progress.png",
+    "sha256": "92381138da5339ea71e9b5fa032a9ec2f9ce0f22465c55c5d3812d0f73a23459",
+    "condition": "Synthetic existing Premium; actual local quiz submission and saved attempt. Practice performance only."
+  },
+  {
+    "path": "after/en-1440-north.png",
+    "sha256": "9ae035ae9b5b079e2ad9972adc8033cd135e3bc61f353310a7a1e22bf54673db",
+    "condition": "Original editorial destination references. Region filters and Québec notice do not rank immigration suitability."
+  },
+  {
+    "path": "after/en-1440-practice-en.png",
+    "sha256": "34320dcef9d257e85d7379c8c5927ac4625db3e03818a871f9171421bff25db4",
+    "condition": "Synthetic existing Premium; explicit saved response in the target language; optional confidence omitted. Not a qualifying test result."
+  },
+  {
+    "path": "after/en-1440-practice-fr.png",
+    "sha256": "a26ce463cdd9ce09162dbce618a77b3be06bdc10c742990e7eed671e7054d2a9",
+    "condition": "Synthetic existing Premium; explicit saved response in the target language; optional confidence omitted. Not a qualifying test result."
+  },
+  {
+    "path": "after/en-1440-practice-locked.png",
+    "sha256": "cc1c4c9372e3eba709ad4d915f13351673d7db37ebfab028401de4145e186353",
+    "condition": "Synthetic Pro; Premium-only practice is locked. Premium purchase is unavailable."
+  },
+  {
+    "path": "after/en-1440-quebec-detail.png",
+    "sha256": "67abec64352a2864ab0954dc43c18c2afd3023cd70eb814ca0d300a084c19414",
+    "condition": "Original editorial destination references. Region filters and Québec notice do not rank immigration suitability."
+  },
+  {
+    "path": "after/en-1440-quiz-result.png",
+    "sha256": "c6c0c8cf5558ed38f37680f8fea0c68440cbe39681edc5dabe90421643ba5367",
+    "condition": "Synthetic existing Premium; actual local quiz submission and saved attempt. Practice performance only."
+  },
+  {
+    "path": "after/en-1440-saved-empty.png",
+    "sha256": "ab3418a02babfee60c4a259e61e2e5910f42e39f9d4e59cedcc52c41f47a6948",
+    "condition": "Synthetic Pro; saved reference explicitly removed; successful empty server response."
+  },
+  {
+    "path": "after/en-1440-saved-job.png",
+    "sha256": "62c230faed25b30292dc8192df8c7460daee349fbb8946d3180028f0da7a7206",
+    "condition": "Synthetic Pro; saved official search reference, not an invented employer or job posting. Server persistence checked."
+  },
+  {
+    "path": "after/en-1440-test-centres.png",
+    "sha256": "2e0505637fb9cc6b2d55a87ae179de93f36c004c8e4ec03f6f2c9d0a43669b87",
+    "condition": "Local source availability/reference state. No restricted dataset imported and no appointment inventory fabricated."
+  },
+  {
+    "path": "after/en-390-actual-language-evidence.png",
+    "sha256": "8b3f0bf39b51852dc387ae38a0e1a5464706a4f90daf2f50c7bbb6e996f4ac5d",
+    "condition": "Synthetic Pro; explicitly saved and selected IELTS evidence. Practice does not populate or replace this record."
+  },
+  {
+    "path": "after/en-390-career-empty-filter.png",
+    "sha256": "0125004010f21f0f6fdced906372d9088436c50d856f06862e41b23bf01f35a1",
+    "condition": "Synthetic Free; posting-only filter has no listing records. Official searches are not counted as postings."
+  },
+  {
+    "path": "after/en-390-career-free-results.png",
+    "sha256": "4e06c941d1cdc2891a7ee92c05c28f8a3a5efb7269fabd47cd5289158d74f582",
+    "condition": "Synthetic Free; explicit occupational research; official references, no configured live job feed, unsupported metrics omitted."
+  },
+  {
+    "path": "after/en-390-citizenship.png",
+    "sha256": "75cfd8b780cbabef90b25e2381c6ff0f064b19c06d36a4886dea853018ce309a",
+    "condition": "Existing Premium synthetic fixture after upgrade; question bank unchanged; no prior attempt until explicit quiz submission."
+  },
+  {
+    "path": "after/en-390-destinations.png",
+    "sha256": "9dab221b97c6a4f222fce6f96c404a5457250420ed218d6e0bccd5ddb1359a86",
+    "condition": "Original editorial destination references. Region filters and Québec notice do not rank immigration suitability."
+  },
+  {
+    "path": "after/en-390-dli-reference.png",
+    "sha256": "8423634bc66d4cd487d530af475f6fa6036ca9fdc46b3e83056be5c2b62d340e",
+    "condition": "Local source availability/reference state. No restricted dataset imported and no appointment inventory fabricated."
+  },
+  {
+    "path": "after/en-390-education.png",
+    "sha256": "3fa14d2a666322432d07381fced422e226656245a6c2e530c100c0494ee03762",
+    "condition": "Local synthetic account and existing application data only; no production customer records."
+  },
+  {
+    "path": "after/en-390-initial-career.png",
+    "sha256": "0ecdcdc4bfedb80e093b12ab17e96ac994488338c2af341616d7c2a931a94002",
+    "condition": "Synthetic Free account; recorded general profile; no selected test, saved jobs, practice sessions or quiz attempts. Existing email-verification reminder is intentional."
+  },
+  {
+    "path": "after/en-390-initial-citizenship.png",
+    "sha256": "1a766c38b6ad709ee6a185882a57a6ec318449117f2c0718ea620b59c76ca39e",
+    "condition": "Synthetic Free account; recorded general profile; no selected test, saved jobs, practice sessions or quiz attempts. Existing email-verification reminder is intentional."
+  },
+  {
+    "path": "after/en-390-initial-explore.png",
+    "sha256": "6bae920bb3b7dabc95edf21cd452e88f08db48d670d6fa387f81c851c1b93498",
+    "condition": "Synthetic Free account; recorded general profile; no selected test, saved jobs, practice sessions or quiz attempts. Existing email-verification reminder is intentional."
+  },
+  {
+    "path": "after/en-390-initial-learning.png",
+    "sha256": "78e6a0e69f48160dabed0d36e3d5c83c928963ab59a7f38903cc55e42bf5e5e8",
+    "condition": "Synthetic Free account; recorded general profile; no selected test, saved jobs, practice sessions or quiz attempts. Existing email-verification reminder is intentional."
+  },
+  {
+    "path": "after/en-390-initial-practice.png",
+    "sha256": "abd512cd322a3c14d9eef0c8b806f1c8b062c31580404923ae37be68511d2fc6",
+    "condition": "Synthetic Free account; recorded general profile; no selected test, saved jobs, practice sessions or quiz attempts. Existing email-verification reminder is intentional."
+  },
+  {
+    "path": "after/en-390-learning-progress.png",
+    "sha256": "c843c4efd3b75ddfeab6e34b313ec1f745dbe12c7760247ed76824ac0afc0426",
+    "condition": "Synthetic existing Premium; actual local quiz submission and saved attempt. Practice performance only."
+  },
+  {
+    "path": "after/en-390-north.png",
+    "sha256": "b97b75c08ea86a79f890fd27e808e6ef761e28532797fb56dcfa830ad0e4cfe9",
+    "condition": "Original editorial destination references. Region filters and Québec notice do not rank immigration suitability."
+  },
+  {
+    "path": "after/en-390-practice-en.png",
+    "sha256": "b82a3756fccae51bd1cd5c8ef74ce1627d54e8acdbdd4fd669f65d88c34d5503",
+    "condition": "Synthetic existing Premium; explicit saved response in the target language; optional confidence omitted. Not a qualifying test result."
+  },
+  {
+    "path": "after/en-390-practice-fr.png",
+    "sha256": "1d85df6923e020b4e796ae45e8301a4c7471df0e6e0081f9163d3044039320ab",
+    "condition": "Synthetic existing Premium; explicit saved response in the target language; optional confidence omitted. Not a qualifying test result."
+  },
+  {
+    "path": "after/en-390-practice-locked.png",
+    "sha256": "fb56de603b2788ac2d554350105732ded0290ae204143347479469f65e4e00cb",
+    "condition": "Synthetic Pro; Premium-only practice is locked. Premium purchase is unavailable."
+  },
+  {
+    "path": "after/en-390-quebec-detail.png",
+    "sha256": "2eba1109fee13750ebd89e1e09777956708dd453c50c2e1be54388605f576608",
+    "condition": "Original editorial destination references. Region filters and Québec notice do not rank immigration suitability."
+  },
+  {
+    "path": "after/en-390-quiz-result.png",
+    "sha256": "df16c5a2fa325df4ce5e0ef2641d72eb014960d1ef0643ac30877752db578766",
+    "condition": "Synthetic existing Premium; actual local quiz submission and saved attempt. Practice performance only."
+  },
+  {
+    "path": "after/en-390-saved-empty.png",
+    "sha256": "e17915c8e5691eaa53d820bd17f2b9787e7aa6d26ec7830a98d91de1d9c45d6d",
+    "condition": "Synthetic Pro; saved reference explicitly removed; successful empty server response."
+  },
+  {
+    "path": "after/en-390-saved-job.png",
+    "sha256": "46c50394f869c12a228d2d79c9441b93e9cc3361249a1fd3dc231f9aebe71bf7",
+    "condition": "Synthetic Pro; saved official search reference, not an invented employer or job posting. Server persistence checked."
+  },
+  {
+    "path": "after/en-390-test-centres.png",
+    "sha256": "41b2b729431bfc5fc182f6b61ff8edc8626ef102e667465cd22f1acfb3dfaea1",
+    "condition": "Local source availability/reference state. No restricted dataset imported and no appointment inventory fabricated."
+  },
+  {
+    "path": "after/en-768-explore.png",
+    "sha256": "b9b1aca9160ca278cec8c155ff576e9f03f6cd7b27374588da6cf02b2ef55ae3",
+    "condition": "Local synthetic account and existing application data only; no production customer records."
+  },
+  {
+    "path": "after/en-768-learning.png",
+    "sha256": "8434fd301009d6dbb77291978984119c4505525d286ff452d3a9ca2f789552e1",
+    "condition": "Local synthetic account and existing application data only; no production customer records."
+  },
+  {
+    "path": "after/fr-1440-actual-language-evidence.png",
+    "sha256": "c257f647fbb898a2d51712ede6d34da9f9943c5059b56325568fd7b0e8da4733",
+    "condition": "Synthetic Pro; explicitly saved and selected IELTS evidence. Practice does not populate or replace this record."
+  },
+  {
+    "path": "after/fr-1440-career-empty-filter.png",
+    "sha256": "8eaf35bd5c64a5f1a2f0db0cf1a9c7801d10ed470a53feb16828c92773def530",
+    "condition": "Synthetic Free; posting-only filter has no listing records. Official searches are not counted as postings."
+  },
+  {
+    "path": "after/fr-1440-career-free-results.png",
+    "sha256": "04a63d8fd83b5cb1a4da1f4ccee2f21e25711019b68e38155a7cedd389b836bf",
+    "condition": "Synthetic Free; explicit occupational research; official references, no configured live job feed, unsupported metrics omitted."
+  },
+  {
+    "path": "after/fr-1440-citizenship.png",
+    "sha256": "0eca3ad04b4c5ae48ec2a5d0d54e512b5a2a90b0636bca7fe16b5ade2f12c088",
+    "condition": "Existing Premium synthetic fixture after upgrade; question bank unchanged; no prior attempt until explicit quiz submission."
+  },
+  {
+    "path": "after/fr-1440-destinations.png",
+    "sha256": "a960d98e1bda6ec2e05bd57ef65683e9b439c75335b9b3098f23674169e2907a",
+    "condition": "Original editorial destination references. Region filters and Québec notice do not rank immigration suitability."
+  },
+  {
+    "path": "after/fr-1440-dli-reference.png",
+    "sha256": "88f506abe785709f397796d4df80bcc37dbc8f30e4d1b4d93213d625d87bb8c0",
+    "condition": "Local source availability/reference state. No restricted dataset imported and no appointment inventory fabricated."
+  },
+  {
+    "path": "after/fr-1440-education.png",
+    "sha256": "5916992bc7d4ba5fefe8dcabe1d8dc5a61535ceef4e13538464cc2606a2b9c3f",
+    "condition": "Local synthetic account and existing application data only; no production customer records."
+  },
+  {
+    "path": "after/fr-1440-initial-career.png",
+    "sha256": "685f34296ef61b72f901d6c23b4e005955ec24da774b8abb40e27f6e6177d167",
+    "condition": "Synthetic Free account; recorded general profile; no selected test, saved jobs, practice sessions or quiz attempts. Existing email-verification reminder is intentional."
+  },
+  {
+    "path": "after/fr-1440-initial-citizenship.png",
+    "sha256": "2c958c56436629f9cac0be173c8eab0818c34a84142643e89c0979ff57c45bf9",
+    "condition": "Synthetic Free account; recorded general profile; no selected test, saved jobs, practice sessions or quiz attempts. Existing email-verification reminder is intentional."
+  },
+  {
+    "path": "after/fr-1440-initial-explore.png",
+    "sha256": "63fb437c6a8bcedc617e024616e94681b69bc5df4ce2bfa4120eed14459b82d8",
+    "condition": "Synthetic Free account; recorded general profile; no selected test, saved jobs, practice sessions or quiz attempts. Existing email-verification reminder is intentional."
+  },
+  {
+    "path": "after/fr-1440-initial-learning.png",
+    "sha256": "a16557b98b93e1189070d678e16357c93f05cd7805025e76ec55d8d65c2604c1",
+    "condition": "Synthetic Free account; recorded general profile; no selected test, saved jobs, practice sessions or quiz attempts. Existing email-verification reminder is intentional."
+  },
+  {
+    "path": "after/fr-1440-initial-practice.png",
+    "sha256": "142f01ad9a6b4e428b826bf5f56107d534f59c9ef99de5d0a781879df2cc050f",
+    "condition": "Synthetic Free account; recorded general profile; no selected test, saved jobs, practice sessions or quiz attempts. Existing email-verification reminder is intentional."
+  },
+  {
+    "path": "after/fr-1440-learning-progress.png",
+    "sha256": "22e5f3d16cca4c0525051683d60cf070d4790ba8519f85c9b91def2fa1ee9aea",
+    "condition": "Synthetic existing Premium; actual local quiz submission and saved attempt. Practice performance only."
+  },
+  {
+    "path": "after/fr-1440-north.png",
+    "sha256": "f8b6d1fe1fcda4954c6bdab6996509c019cc41928f303b551db1a22f3222db55",
+    "condition": "Original editorial destination references. Region filters and Québec notice do not rank immigration suitability."
+  },
+  {
+    "path": "after/fr-1440-practice-en.png",
+    "sha256": "475e0a5ff92694bd0e43fc349ad178a09db97d845022849679a4b3293921cd68",
+    "condition": "Synthetic existing Premium; explicit saved response in the target language; optional confidence omitted. Not a qualifying test result."
+  },
+  {
+    "path": "after/fr-1440-practice-fr.png",
+    "sha256": "387c97629584a10bbd2588f0d0a606e42924d4b964cec8d1e51ce52716ffb8ad",
+    "condition": "Synthetic existing Premium; explicit saved response in the target language; optional confidence omitted. Not a qualifying test result."
+  },
+  {
+    "path": "after/fr-1440-practice-locked.png",
+    "sha256": "35aef54f359524bed5ed4f75d5934baa41e162a215a8b9df4a4fd4953e6bdcfb",
+    "condition": "Synthetic Pro; Premium-only practice is locked. Premium purchase is unavailable."
+  },
+  {
+    "path": "after/fr-1440-quebec-detail.png",
+    "sha256": "47578f00da5b85068fb583cc67b84b0d6cf268ce8d5d3f980f10e133bc31b97d",
+    "condition": "Original editorial destination references. Region filters and Québec notice do not rank immigration suitability."
+  },
+  {
+    "path": "after/fr-1440-quiz-result.png",
+    "sha256": "b65dc901fb8becbc1d92ce2d7cae70f6ed3956cfea2e4b1d99db7407bd42568e",
+    "condition": "Synthetic existing Premium; actual local quiz submission and saved attempt. Practice performance only."
+  },
+  {
+    "path": "after/fr-1440-saved-empty.png",
+    "sha256": "420ef412002346c845496d6c7502c07b5a47edaaea37090a774912958be8f64b",
+    "condition": "Synthetic Pro; saved reference explicitly removed; successful empty server response."
+  },
+  {
+    "path": "after/fr-1440-saved-job.png",
+    "sha256": "e954cc335c907287a14d1e52102bad9962a6e064d04f199e57e0d0d5c884845e",
+    "condition": "Synthetic Pro; saved official search reference, not an invented employer or job posting. Server persistence checked."
+  },
+  {
+    "path": "after/fr-1440-test-centres.png",
+    "sha256": "1dec4a15bd700986c59aa33635d4c3702db7fc55c0303ef66969a27438769909",
+    "condition": "Local source availability/reference state. No restricted dataset imported and no appointment inventory fabricated."
+  },
+  {
+    "path": "after/fr-390-actual-language-evidence.png",
+    "sha256": "15549f36b2194b7df2e89382a48e72c0c5625688f57f5fda95f1b748a3fccc5c",
+    "condition": "Synthetic Pro; explicitly saved and selected IELTS evidence. Practice does not populate or replace this record."
+  },
+  {
+    "path": "after/fr-390-career-empty-filter.png",
+    "sha256": "5372948a892e4678c1125b29fa8a6810dbf6ee8005f92c47042b1ac9277d0b8c",
+    "condition": "Synthetic Free; posting-only filter has no listing records. Official searches are not counted as postings."
+  },
+  {
+    "path": "after/fr-390-career-free-results.png",
+    "sha256": "e718d11e5d5d0de06407f4bde7b31b27afab5b0025ce92025aaa937c80585d69",
+    "condition": "Synthetic Free; explicit occupational research; official references, no configured live job feed, unsupported metrics omitted."
+  },
+  {
+    "path": "after/fr-390-citizenship.png",
+    "sha256": "6e817ee24f068b8b033ab69d982de26d744a4be9e5385e7780cfeb2221d4d048",
+    "condition": "Existing Premium synthetic fixture after upgrade; question bank unchanged; no prior attempt until explicit quiz submission."
+  },
+  {
+    "path": "after/fr-390-destinations.png",
+    "sha256": "afc4e3e145c73de78517873703fb4aa995020168ec94b7484a9b1bead28b7bc5",
+    "condition": "Original editorial destination references. Region filters and Québec notice do not rank immigration suitability."
+  },
+  {
+    "path": "after/fr-390-dli-reference.png",
+    "sha256": "5012e88680da6d24b054d4da2384b079ff0ca6f792e6850cadd12b6b71988baa",
+    "condition": "Local source availability/reference state. No restricted dataset imported and no appointment inventory fabricated."
+  },
+  {
+    "path": "after/fr-390-education.png",
+    "sha256": "a9c6616b54ba2eaf232ac33adefedada2b142d8f4b21f8948bff2618114933d4",
+    "condition": "Local synthetic account and existing application data only; no production customer records."
+  },
+  {
+    "path": "after/fr-390-initial-career.png",
+    "sha256": "b21a315e85417d410acd2024cfc9ad4d416322db2b42a964f09d30a72363f3e4",
+    "condition": "Synthetic Free account; recorded general profile; no selected test, saved jobs, practice sessions or quiz attempts. Existing email-verification reminder is intentional."
+  },
+  {
+    "path": "after/fr-390-initial-citizenship.png",
+    "sha256": "131bf99a8db7ec73100131d9cf48b447d1809dbff29862f2bfb320d35ff4c776",
+    "condition": "Synthetic Free account; recorded general profile; no selected test, saved jobs, practice sessions or quiz attempts. Existing email-verification reminder is intentional."
+  },
+  {
+    "path": "after/fr-390-initial-explore.png",
+    "sha256": "b651e1f02cc475ea5c507c9cc926cbc969944b8f27676abdbf0df43fe7eb6553",
+    "condition": "Synthetic Free account; recorded general profile; no selected test, saved jobs, practice sessions or quiz attempts. Existing email-verification reminder is intentional."
+  },
+  {
+    "path": "after/fr-390-initial-learning.png",
+    "sha256": "f49a69a5bb744f48c4918ffaa56d7c59e00eaa3b164ff94a3d1c4c18f85f3cce",
+    "condition": "Synthetic Free account; recorded general profile; no selected test, saved jobs, practice sessions or quiz attempts. Existing email-verification reminder is intentional."
+  },
+  {
+    "path": "after/fr-390-initial-practice.png",
+    "sha256": "17c37f113cfa07d5b018388e2ad3c4635a85bbca83d010d89804ac96fb86c472",
+    "condition": "Synthetic Free account; recorded general profile; no selected test, saved jobs, practice sessions or quiz attempts. Existing email-verification reminder is intentional."
+  },
+  {
+    "path": "after/fr-390-learning-progress.png",
+    "sha256": "412e32fd85c2d737bd8079918fb0085ef53803be6c8e1bb61fccda24a82ac3a1",
+    "condition": "Synthetic existing Premium; actual local quiz submission and saved attempt. Practice performance only."
+  },
+  {
+    "path": "after/fr-390-north.png",
+    "sha256": "d165de573529d1e91ba63d19d23f3d89bb31e24525a57cdd3b854a0b7e40bdc7",
+    "condition": "Original editorial destination references. Region filters and Québec notice do not rank immigration suitability."
+  },
+  {
+    "path": "after/fr-390-practice-en.png",
+    "sha256": "8633578c7df678c560db3121b0f15b12805e6ed8e47d2545a64ff72d9d2980f8",
+    "condition": "Synthetic existing Premium; explicit saved response in the target language; optional confidence omitted. Not a qualifying test result."
+  },
+  {
+    "path": "after/fr-390-practice-fr.png",
+    "sha256": "75afdf970514c2c64c6cb3a17edcf901df1191f70183dd3e2403d7e8e9fa4d8d",
+    "condition": "Synthetic existing Premium; explicit saved response in the target language; optional confidence omitted. Not a qualifying test result."
+  },
+  {
+    "path": "after/fr-390-practice-locked.png",
+    "sha256": "1cf6055aaf7e227ed16b88aa5cb8fc3b97bca41b498025b2fd68310786191f02",
+    "condition": "Synthetic Pro; Premium-only practice is locked. Premium purchase is unavailable."
+  },
+  {
+    "path": "after/fr-390-quebec-detail.png",
+    "sha256": "abec7d1e6fc4b0be52ee0efd0a3468de55134ea6d4b662a02e73bee07aef6ebf",
+    "condition": "Original editorial destination references. Region filters and Québec notice do not rank immigration suitability."
+  },
+  {
+    "path": "after/fr-390-quiz-result.png",
+    "sha256": "b85f1fe39067e452494104033120f13dfe383089c511f54d8e8ed16065aa7ee4",
+    "condition": "Synthetic existing Premium; actual local quiz submission and saved attempt. Practice performance only."
+  },
+  {
+    "path": "after/fr-390-saved-empty.png",
+    "sha256": "543725dd8114e60e48647c7acb54efe986d7fefe3280555c44c851a9200ec6cc",
+    "condition": "Synthetic Pro; saved reference explicitly removed; successful empty server response."
+  },
+  {
+    "path": "after/fr-390-saved-job.png",
+    "sha256": "27a62539cd9cd60f8056b6c196aff0fcf4c441f1697c87b9b06c85fe366c0614",
+    "condition": "Synthetic Pro; saved official search reference, not an invented employer or job posting. Server persistence checked."
+  },
+  {
+    "path": "after/fr-390-test-centres.png",
+    "sha256": "81f0adc6a681ca0299fce8b011598aa56c285ee8cfad2c255fdafd638e11adad",
+    "condition": "Local source availability/reference state. No restricted dataset imported and no appointment inventory fabricated."
+  },
+  {
+    "path": "after/fr-768-explore.png",
+    "sha256": "5cc7f80437b6fd9672c28794225ebea575a035cef3edefb59807ab6b5d4b7664",
+    "condition": "Local synthetic account and existing application data only; no production customer records."
+  },
+  {
+    "path": "after/fr-768-learning.png",
+    "sha256": "e650a0ab000b5641e31cadc86769f6ab9aaf226dbcaa72d0da3fee7254a2c1e6",
+    "condition": "Local synthetic account and existing application data only; no production customer records."
+  },
+  {
+    "path": "assessment-regressions/study-objective.png",
+    "sha256": "5ee5a1c314b71b58ba18eac11631eb1d9cdb78d99b609697bef1fd2c78c3b7ab",
+    "condition": "Local synthetic account and existing application data only; no production customer records."
+  }
+]

@@ -158,3 +158,23 @@ No confirmed P0 was established. Intentional unavailable simulator/resources and
 4. Prototype P1-03 read dedup behind characterization tests; ship only if identity/case race tests and measured reduction pass. Otherwise defer it without holding the navigation/copy release.
 
 Exit: all destinations reachable, no cross-user/case stale state, existing feature permissions intact, public Checkout still off, Premium still unsold, no migrations/backend scoring changes, no official imports, EN/FR keyboard and screenshot checks approved. Separate owner authorization required before any deployment. Do not bundle the large Forms/Documents extraction or a new overview endpoint into this sprint.
+
+
+## Sprint 5 carry-forward — local visual review, November 25, 2026
+
+Discovery and learning now compose the existing capabilities. This entry does not authorize deployment, billing activation or official-data redistribution. Keep the following bounded preparation refinements for Sprints 6–8; do not reopen the preparation architecture during Sprint 5.
+
+| Sprint | Refinement | Preservation / acceptance boundary |
+| --- | --- | --- |
+| 6 | Legacy Household and case-management styling | Preserve SELF, primary applicant, membership and explicit participation. |
+| 6 | Forms Studio information density | Keep existing definitions, save/resume, omission protection and export gates. |
+| 6 | Consistent Document Generator styling | Preserve every supported type, saved revision and export operation. |
+| 6 | Clear case versus standalone drafting context | Keep historical unassigned drafts separate; never silently rebind records. |
+| 6 | Participant names where authorized | Resolve only members of the owned case; keep unknown associations explicit. |
+| 7 | Consistent upload and file-removal controls | Actual file metadata differs from checklist status; preserve storage ownership. |
+| 7 | Shared roadmap presentation | Reuse the existing task selector; no new readiness scores or deadlines. |
+| 7 | Mobile information density | Improve touched surfaces without hiding supported actions or disclosures. |
+| 7 | French terminology and progressive copy consolidation | Review EN/FR intent and native-control wording; no invented eligibility meaning. |
+| 8 | Manual accessibility review | Screen reader, focus order, contrast, zoom and input methods; automated keyboard checks are not a substitute. |
+
+Premium remains unavailable for purchase and paid Checkout remains disabled. Existing valid entitlements remain authoritative.

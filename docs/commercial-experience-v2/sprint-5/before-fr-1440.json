@@ -1,0 +1,137 @@
+[
+  {
+    "name": "explore",
+    "calls": [
+      {
+        "path": "/app/bootstrap",
+        "method": "GET"
+      },
+      {
+        "path": "/immigration-intelligence/processing-times",
+        "method": "GET"
+      },
+      {
+        "path": "/language-assessments",
+        "method": "GET"
+      },
+      {
+        "path": "/immigration-intelligence/draws",
+        "method": "GET"
+      },
+      {
+        "path": "/program-registry",
+        "method": "GET"
+      },
+      {
+        "path": "/profiles/me",
+        "method": "GET"
+      },
+      {
+        "path": "/application-cases/context",
+        "method": "GET"
+      },
+      {
+        "path": "/preparation/cases/4/crs-inputs",
+        "method": "GET"
+      },
+      {
+        "path": "/application-cases/context",
+        "method": "GET"
+      },
+      {
+        "path": "/product/activity",
+        "method": "POST"
+      },
+      {
+        "path": "/product/activity",
+        "method": "POST"
+      }
+    ],
+    "readyAndCaptureMs": 2492,
+    "condition": "Synthetic Free; recorded general profile; no selected language test, practice, quiz attempts or saved jobs"
+  },
+  {
+    "name": "learning",
+    "calls": [
+      {
+        "path": "/app/bootstrap",
+        "method": "GET"
+      },
+      {
+        "path": "/profiles/me",
+        "method": "GET"
+      },
+      {
+        "path": "/language-assessments",
+        "method": "GET"
+      }
+    ],
+    "readyAndCaptureMs": 1336,
+    "condition": "Synthetic Free; recorded general profile; no selected language test, practice, quiz attempts or saved jobs"
+  },
+  {
+    "name": "career",
+    "calls": [
+      {
+        "path": "/app/bootstrap",
+        "method": "GET"
+      },
+      {
+        "path": "/billing/access",
+        "method": "GET"
+      },
+      {
+        "path": "/profiles/me",
+        "method": "GET"
+      },
+      {
+        "path": "/career-match/match",
+        "method": "POST"
+      }
+    ],
+    "readyAndCaptureMs": 1412,
+    "condition": "Synthetic Free; recorded general profile; no selected language test, practice, quiz attempts or saved jobs"
+  },
+  {
+    "name": "practice",
+    "calls": [
+      {
+        "path": "/app/bootstrap",
+        "method": "GET"
+      },
+      {
+        "path": "/billing/access",
+        "method": "GET"
+      },
+      {
+        "path": "/profiles/me",
+        "method": "GET"
+      }
+    ],
+    "readyAndCaptureMs": 1095,
+    "condition": "Synthetic Free; recorded general profile; no selected language test, practice, quiz attempts or saved jobs"
+  },
+  {
+    "name": "citizenship",
+    "calls": [
+      {
+        "path": "/app/bootstrap",
+        "method": "GET"
+      },
+      {
+        "path": "/billing/access",
+        "method": "GET"
+      },
+      {
+        "path": "/citizenship/study-guide",
+        "method": "GET"
+      },
+      {
+        "path": "/profiles/me",
+        "method": "GET"
+      }
+    ],
+    "readyAndCaptureMs": 1213,
+    "condition": "Synthetic Free; recorded general profile; no selected language test, practice, quiz attempts or saved jobs"
+  }
+]

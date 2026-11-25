@@ -1,0 +1,185 @@
+{
+  "method": "One cold navigation per EN/FR x 390/1440 surface, local synthetic Free profile. Includes bootstrap, all HTTP methods and ready/network-idle/screenshot time. Not a production latency benchmark. Before learning is the historical profile evidence entry; after is the learning overview, so workloads differ. Career after is idle until explicit submission.",
+  "samples": [
+    {
+      "language": "en",
+      "width": 390,
+      "surface": "explore",
+      "beforeRequests": 11,
+      "afterRequests": 2,
+      "beforeReadyAndCaptureMs": 26968,
+      "afterReadyAndCaptureMs": 1344
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "surface": "learning",
+      "beforeRequests": 3,
+      "afterRequests": 3,
+      "beforeReadyAndCaptureMs": 5508,
+      "afterReadyAndCaptureMs": 1130
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "surface": "career",
+      "beforeRequests": 4,
+      "afterRequests": 2,
+      "beforeReadyAndCaptureMs": 1960,
+      "afterReadyAndCaptureMs": 1069
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "surface": "practice",
+      "beforeRequests": 3,
+      "afterRequests": 2,
+      "beforeReadyAndCaptureMs": 1052,
+      "afterReadyAndCaptureMs": 1065
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "surface": "citizenship",
+      "beforeRequests": 4,
+      "afterRequests": 3,
+      "beforeReadyAndCaptureMs": 1190,
+      "afterReadyAndCaptureMs": 1088
+    },
+    {
+      "language": "en",
+      "width": 1440,
+      "surface": "explore",
+      "beforeRequests": 11,
+      "afterRequests": 2,
+      "beforeReadyAndCaptureMs": 7459,
+      "afterReadyAndCaptureMs": 1500
+    },
+    {
+      "language": "en",
+      "width": 1440,
+      "surface": "learning",
+      "beforeRequests": 3,
+      "afterRequests": 3,
+      "beforeReadyAndCaptureMs": 3069,
+      "afterReadyAndCaptureMs": 1203
+    },
+    {
+      "language": "en",
+      "width": 1440,
+      "surface": "career",
+      "beforeRequests": 4,
+      "afterRequests": 2,
+      "beforeReadyAndCaptureMs": 1414,
+      "afterReadyAndCaptureMs": 1146
+    },
+    {
+      "language": "en",
+      "width": 1440,
+      "surface": "practice",
+      "beforeRequests": 3,
+      "afterRequests": 2,
+      "beforeReadyAndCaptureMs": 1204,
+      "afterReadyAndCaptureMs": 1132
+    },
+    {
+      "language": "en",
+      "width": 1440,
+      "surface": "citizenship",
+      "beforeRequests": 4,
+      "afterRequests": 3,
+      "beforeReadyAndCaptureMs": 1716,
+      "afterReadyAndCaptureMs": 1146
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "surface": "explore",
+      "beforeRequests": 11,
+      "afterRequests": 2,
+      "beforeReadyAndCaptureMs": 1961,
+      "afterReadyAndCaptureMs": 1357
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "surface": "learning",
+      "beforeRequests": 3,
+      "afterRequests": 3,
+      "beforeReadyAndCaptureMs": 1318,
+      "afterReadyAndCaptureMs": 1316
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "surface": "career",
+      "beforeRequests": 4,
+      "afterRequests": 2,
+      "beforeReadyAndCaptureMs": 1407,
+      "afterReadyAndCaptureMs": 1092
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "surface": "practice",
+      "beforeRequests": 3,
+      "afterRequests": 2,
+      "beforeReadyAndCaptureMs": 1048,
+      "afterReadyAndCaptureMs": 1030
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "surface": "citizenship",
+      "beforeRequests": 4,
+      "afterRequests": 3,
+      "beforeReadyAndCaptureMs": 1093,
+      "afterReadyAndCaptureMs": 1066
+    },
+    {
+      "language": "fr",
+      "width": 1440,
+      "surface": "explore",
+      "beforeRequests": 11,
+      "afterRequests": 2,
+      "beforeReadyAndCaptureMs": 2492,
+      "afterReadyAndCaptureMs": 1592
+    },
+    {
+      "language": "fr",
+      "width": 1440,
+      "surface": "learning",
+      "beforeRequests": 3,
+      "afterRequests": 3,
+      "beforeReadyAndCaptureMs": 1336,
+      "afterReadyAndCaptureMs": 1127
+    },
+    {
+      "language": "fr",
+      "width": 1440,
+      "surface": "career",
+      "beforeRequests": 4,
+      "afterRequests": 2,
+      "beforeReadyAndCaptureMs": 1412,
+      "afterReadyAndCaptureMs": 1134
+    },
+    {
+      "language": "fr",
+      "width": 1440,
+      "surface": "practice",
+      "beforeRequests": 3,
+      "afterRequests": 2,
+      "beforeReadyAndCaptureMs": 1095,
+      "afterReadyAndCaptureMs": 1079
+    },
+    {
+      "language": "fr",
+      "width": 1440,
+      "surface": "citizenship",
+      "beforeRequests": 4,
+      "afterRequests": 3,
+      "beforeReadyAndCaptureMs": 1213,
+      "afterReadyAndCaptureMs": 1391
+    }
+  ]
+}

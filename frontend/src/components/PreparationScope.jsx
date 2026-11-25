@@ -4,7 +4,8 @@ import { getCurrentUserLocal, getToken } from '../api';
 // Lifecycle boundary only: the existing API/context/store remain authoritative.
 export default function PreparationScope({
   children,
-  resetOnCase = true
+  resetOnCase = true,
+  viewKey = ""
 }) {
   const location = useLocation(),
     [revision, setRevision] = useState(0);
@@ -24,6 +25,6 @@ export default function PreparationScope({
     };
   }, [resetOnCase]);
   return cloneElement(children, {
-    key: getCurrentUserLocal()?.id + ':' + getToken() + ':' + (resetOnCase ? new URLSearchParams(location.search).get('case_id') : '') + ':' + revision
+    key: getCurrentUserLocal()?.id + ':' + getToken() + ':' + (resetOnCase ? new URLSearchParams(location.search).get('case_id') : '') + ':' + revision + ':' + viewKey
   });
 }

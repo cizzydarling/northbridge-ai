@@ -23,6 +23,7 @@ class CareerMatchJobLink(BaseModel):
     source: str
     url: str
     description: str
+    kind: str = "official_search"
 
 
 class CareerMatchProvince(BaseModel):
@@ -30,7 +31,7 @@ class CareerMatchProvince(BaseModel):
     province_code: str
     occupation: str
     noc_code: str
-    match_score: int
+    match_score: Optional[int] = None
     demand_level: str
     estimated_wage_range: str
     related_pathway: str
@@ -45,6 +46,8 @@ class CareerMatchResponse(BaseModel):
     occupation: str
     noc_code: str
     noc_title: Optional[str] = None
+    noc_suggested: bool = False
+    metrics_verified: bool = False
     profile_used: dict
     official_sources: list[dict]
     matches: list[CareerMatchProvince]

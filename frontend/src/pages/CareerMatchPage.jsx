@@ -1,742 +1,153 @@
-import { benchmarkState } from "../utils/languageBenchmarks";
-import useBillingAccess from "../hooks/useBillingAccess";
-import { useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useRef, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from "react-i18next";
 import Layout from "../components/Layout";
-import UpgradePrompt from "../components/UpgradePrompt";
+import DiscoveryNavigation from '../components/DiscoveryNavigation';
+import PreparationScope from '../components/PreparationScope';
 import Button from "../components/ui/Button";
-import Card from "../components/ui/Card";
-import {
-  buildPremiumPricingPath,
-  buildProPricingPath,
-  getMyAccess,
-  getMyProfile,
-  runCareerMatch,
-  saveCareerJob,
-} from "../api";
-
-const PROVINCES = [
-  ["ON", "Ontario"],
-  ["BC", "British Columbia"],
-  ["AB", "Alberta"],
-  ["QC", "Quebec"],
-  ["MB", "Manitoba"],
-  ["SK", "Saskatchewan"],
-  ["NS", "Nova Scotia"],
-  ["NB", "New Brunswick"],
-  ["NL", "Newfoundland and Labrador"],
-  ["PE", "Prince Edward Island"],
-];
-
-const PROVINCE_DETAILS = {
-  ON: { base: 80, strengths: ["business", "administration", "technology", "finance", "health"], pathways: ["OINP", "Express Entry"], wage: [25, 48] },
-  BC: { base: 76, strengths: ["technology", "health", "trades", "tourism", "education"], pathways: ["BC PNP", "Express Entry BC"], wage: [24, 46] },
-  AB: { base: 74, strengths: ["trades", "construction", "energy", "health", "transport"], pathways: ["AAIP", "Express Entry"], wage: [25, 50] },
-  QC: { base: 72, strengths: ["french", "health", "education", "manufacturing", "technology"], pathways: ["Quebec Skilled Worker", "PEQ"], wage: [23, 43] },
-  MB: { base: 69, strengths: ["transport", "manufacturing", "health", "agriculture", "trades"], pathways: ["MPNP", "Skilled Worker in Manitoba"], wage: [22, 40] },
-  SK: { base: 68, strengths: ["agriculture", "health", "trades", "transport", "construction"], pathways: ["SINP", "Occupation In-Demand"], wage: [22, 41] },
-  NS: { base: 66, strengths: ["health", "education", "administration", "hospitality", "technology"], pathways: ["NSNP", "Atlantic Immigration Program"], wage: [21, 39] },
-  NB: { base: 64, strengths: ["bilingual", "french", "health", "customer service", "manufacturing"], pathways: ["NBPNP", "Atlantic Immigration Program"], wage: [20, 38] },
-  NL: { base: 61, strengths: ["health", "trades", "energy", "hospitality", "transport"], pathways: ["NLPNP", "Atlantic Immigration Program"], wage: [21, 40] },
-  PE: { base: 59, strengths: ["hospitality", "health", "agriculture", "food", "customer service"], pathways: ["PEI PNP", "Atlantic Immigration Program"], wage: [19, 35] },
-};
-
-const OCCUPATION_SIGNALS = {
-  technology: ["software", "developer", "programmer", "data", "it", "analyst", "cyber", "system"],
-  business: ["business", "coordinator", "project", "manager", "consultant", "operations"],
-  administration: ["admin", "administrative", "office", "coordinator", "assistant", "clerk"],
-  finance: ["accountant", "bookkeeper", "finance", "payroll", "auditor"],
-  health: ["nurse", "doctor", "care", "health", "medical", "personal support"],
-  trades: ["mechanic", "electrician", "welder", "plumber", "carpenter", "technician"],
-  construction: ["construction", "builder", "site", "foreman", "civil"],
-  education: ["teacher", "instructor", "professor", "education", "trainer"],
-  transport: ["driver", "truck", "logistics", "warehouse", "dispatcher", "transport"],
-  hospitality: ["cook", "food", "hotel", "restaurant", "server", "hospitality"],
-  agriculture: ["farm", "agriculture", "harvest", "greenhouse"],
-  manufacturing: ["manufacturing", "production", "machine", "assembler", "operator"],
-  "customer service": ["customer", "service", "sales", "retail", "call centre"],
-  french: ["french", "bilingual", "francais", "français"],
-};
-
-function occupationCategories(occupation) {
-  const text = String(occupation || "").toLowerCase();
-  const categories = Object.entries(OCCUPATION_SIGNALS)
-    .filter(([, terms]) => terms.some((term) => text.includes(term)))
-    .map(([category]) => category);
-  return categories.length ? categories : ["business"];
-}
-
-function jobBankUrl(occupation, provinceCode, language) {
-  const base =
-    language === "fr"
-      ? "https://www.guichetemplois.gc.ca/rechercheemplois"
-      : "https://www.jobbank.gc.ca/jobsearch/jobsearch";
-  const province = PROVINCES.find(([code]) => code === provinceCode)?.[1] || "Canada";
-  const params = new URLSearchParams({
-    searchstring: occupation || "",
-    locationstring: province,
-  });
-  return `${base}?${params.toString()}`;
-}
-
-function occupationUrl(nocCode, occupation, language) {
-  const base =
-    language === "fr"
-      ? "https://www.guichetemplois.gc.ca/rapportmarche"
-      : "https://www.jobbank.gc.ca/marketreport";
-  const params = new URLSearchParams({ occupation: nocCode || occupation || "" });
-  return `${base}?${params.toString()}`;
-}
-
-function demandLabel(score, language) {
-  if (score >= 82) return language === "fr" ? "Élevée" : "High";
-  if (score >= 70) return language === "fr" ? "Modérée" : "Moderate";
-  return language === "fr" ? "Émergente" : "Emerging";
-}
-
-function buildLocalCareerMatch(form, language, access = {}) {
-  const occupation = form.occupation || "Project Coordinator";
-  const nocCode = form.noc_code || "";
-  const experience = Number(form.years_of_experience || 0);
-  const languageLevel = benchmarkState(form.language_level) === "reported" ? Number(form.language_level) : null;
-  const preferred = new Set(form.preferred_provinces || []);
-  const categories = occupationCategories(occupation);
-  const ordered = [
-    ...PROVINCES.filter(([code]) => preferred.has(code)),
-    ...PROVINCES.filter(([code]) => !preferred.has(code)),
-  ];
-
-  const matches = ordered
-    .map(([code, name]) => {
-      const details = PROVINCE_DETAILS[code];
-      const categoryHits = categories.filter((item) => details.strengths.includes(item));
-      let score = details.base;
-      const why = [];
-      if (categoryHits.length) {
-        score += 8 + Math.min(categoryHits.length * 3, 9);
-        why.push(`Occupation signals align with ${categoryHits.join(", ")}.`);
-      }
-      if (preferred.has(code)) {
-        score += 8;
-        why.push("This province is in your preferred locations.");
-      }
-      if (languageLevel >= 7) {
-        score += 6;
-        why.push(language === "fr" ? "Votre niveau déclaré sert à cette comparaison exploratoire; il ne confirme pas votre admissibilité." : "Your user-reported benchmark informs this exploratory comparison; it is not verified eligibility.");
-      } else if (languageLevel >= 4) {
-        score += 3;
-        why.push(language === "fr" ? "Votre niveau déclaré est inclus dans cette comparaison exploratoire." : "Your user-reported benchmark is included in this exploratory comparison.");
-      }
-      if (experience >= 5) {
-        score += 6;
-        why.push("Your experience level supports stronger job-market credibility.");
-      } else if (experience >= 2) {
-        score += 3;
-        why.push("Your experience is relevant for entry-to-intermediate opportunities.");
-      }
-      const auth = String(form.work_authorization_status || "").toLowerCase();
-      if (auth.includes("authorized") || auth.includes("permit") || auth.includes("resident")) {
-        score += 5;
-        why.push("Work authorization can reduce hiring friction.");
-      }
-      const finalScore = Math.max(35, Math.min(score, 98));
-      const wageBump = Math.min(experience, 8);
-      return {
-        province: name,
-        province_code: code,
-        occupation,
-        noc_code: nocCode,
-        match_score: finalScore,
-        demand_level: demandLabel(finalScore, language),
-        estimated_wage_range: `$${details.wage[0] + wageBump}-${details.wage[1] + wageBump}/hr`,
-        related_pathway: details.pathways.join(" / "),
-        why: why.length ? why : ["This province has a broad labour market and related immigration pathways."],
-        suggested_next_action:
-          finalScore >= 82
-            ? `Prioritize ${name}: tailor your resume and review ${details.pathways[0]}.`
-            : `Compare active roles in ${name} and strengthen weaker profile signals.`,
-        available_jobs_count: 0,
-        live_data_status: "local_fallback",
-        job_links: [
-          {
-            title: language === "fr" ? "Recherche Guichet-Emplois" : "Job Bank search",
-            province: name,
-            source: "Job Bank",
-            url: jobBankUrl(occupation, code, language),
-            description:
-              language === "fr"
-                ? "Recherche officielle par profession et province."
-                : "Official Canadian job search by occupation and province.",
-          },
-          {
-            title: language === "fr" ? "Explorer la profession" : "Explore occupation",
-            province: name,
-            source: "Job Bank",
-            url: occupationUrl(nocCode, occupation, language),
-            description:
-              language === "fr"
-                ? "Information officielle sur le marché du travail, salaires, perspectives et exigences."
-                : "Official labour-market information, wages, prospects, and requirements.",
-          },
-        ],
-      };
-    })
-    .sort((left, right) => right.match_score - left.match_score)
-    .slice(0, access.can_use_full_career_match ? 6 : 2);
-
-  return {
-    occupation,
-    noc_code: nocCode,
-    noc_title: "",
-    profile_used: {
-      education: form.education,
-      years_of_experience: experience,
-      language_level: languageLevel,
-      preferred_provinces: form.preferred_provinces,
-      current_location: form.current_location,
-      work_authorization_status: form.work_authorization_status,
-      occupation_categories: categories,
-    },
-    official_sources: [
-      {
-        name: "Job Bank",
-        url: "https://www.jobbank.gc.ca/",
-        description: "Official Government of Canada job search and labour-market information.",
-      },
-    ],
-    matches,
-    access: {
-      preview: true,
-      full: Boolean(access.can_use_full_career_match),
-      saved_jobs: Boolean(access.can_save_career_jobs),
-      advanced_intelligence: Boolean(access.can_use_career_advanced_intelligence),
-      limited: !access.can_use_full_career_match,
-      minimum_plan_for_full: "pro",
-      minimum_plan_for_advanced: "premium",
-    },
-  };
-}
-
-function getApiErrorDetail(err) {
-  return (
-    err?.response?.data?.detail ||
-    err?.response?.data?.message ||
-    err?.message ||
-    ""
-  );
-}
-
-function normalizeProfile(profile = {}) {
-  return {
-    occupation: profile.occupation || "",
-    noc_code: profile.noc_code || "",
-    education: profile.education || "",
-    years_of_experience: profile.experience_years ?? "",
-    language_level: benchmarkState(profile.english_language_score) === "reported" ? profile.english_language_score : "",
-    preferred_provinces: profile.preferred_province ? [profile.preferred_province] : [],
-    current_location: [profile.current_city, profile.current_country].filter(Boolean).join(", "),
-    work_authorization_status: profile.has_job_offer ? "job offer or work pathway in progress" : "",
-    use_profile_defaults: true,
-  };
-}
-
-function ScoreRing({ score }) {
-  const value = Math.max(0, Math.min(Number(score || 0), 100));
-  return (
-    <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-amber-200 bg-amber-50 text-xl font-semibold text-slate-950">
-      {value}
-    </div>
-  );
-}
-
-export default function CareerMatchPage() {
-  const navigate = useNavigate();
-  const { i18n } = useTranslation();
-  const language = i18n.language === "fr" ? "fr" : "en";
+import useBillingAccess from "../hooks/useBillingAccess";
+import useDiscoveryProfile from '../hooks/useDiscoveryProfile';
+import { runCareerMatch, saveCareerJob } from '../api';
+import { benchmarkState } from "../utils/languageBenchmarks";
+import { canadaDestinations, destinationFor } from '../content/canadaDestinations';
+import { careerRecordKind, discoveryDestination, safeOfficialLink } from '../utils/discoveryWorkspace';
+function CareerResearch() {
+  const {
+      i18n
+    } = useTranslation(),
+    fr = i18n.language.startsWith('fr'),
+    language = fr ? 'fr' : 'en',
+    tr = (en, french) => fr ? french : en,
+    location = useLocation(),
+    params = new URLSearchParams(location.search),
+    {
+      access
+    } = useBillingAccess(),
+    profile = useDiscoveryProfile();
+  const dirty = useRef(new Set(['occupation', 'noc_code', 'preferred_provinces'].filter(key => params.has(key === 'noc_code' ? 'noc' : key === 'preferred_provinces' ? 'province' : key)))),
+    generation = useRef(0);
   const [form, setForm] = useState({
-    occupation: "",
-    noc_code: "",
-    education: "",
-    years_of_experience: "",
-    language_level: "",
-    preferred_provinces: [],
-    current_location: "",
-    work_authorization_status: "",
-    use_profile_defaults: true,
+    occupation: params.get('occupation') || '',
+    noc_code: params.get('noc') || '',
+    education: '',
+    years_of_experience: '',
+    language_level: '',
+    current_location: '',
+    work_authorization_status: '',
+    preferred_provinces: destinationFor(params.get('province')) ? [destinationFor(params.get('province')).code] : [],
+    use_profile_defaults: false
   });
-  const [result, setResult] = useState(null);
-  const { access } = useBillingAccess();
-  const [loading, setLoading] = useState(false);
-  const [savingUrl, setSavingUrl] = useState("");
-  const [message, setMessage] = useState("");
-  const preferredProvinceKey = form.preferred_provinces.join(",");
-
-  const text = useMemo(
-    () =>
-      language === "fr"
-        ? {
-            eyebrow: "Carrière",
-            title: "NorthBridgeAI Career Match",
-            subtitle:
-              "Comparez votre profil aux provinces, aux emplois et aux voies d'immigration.",
-            occupation: "Profession",
-            noc: "Code CNP",
-            education: "Éducation",
-            experience: "Années d'expérience",
-            language: "Niveau de référence déclaré",
-            location: "Localisation actuelle",
-            workAuth: "Autorisation de travail",
-            provinces: "Provinces préférées",
-            run: "Trouver les meilleures provinces",
-            saved: "Emplois sauvegardés",
-            source: "Sources officielles",
-            why: "Pourquoi",
-            pathway: "Voie suggérée",
-            next: "Prochaine action",
-            wage: "Salaire estimé",
-            demand: "Demande",
-            jobs: "Offres et données",
-            liveJobs: "Emplois en direct",
-            liveStatus: "Données",
-            save: "Sauvegarder",
-            open: "Ouvrir",
-            details: "Voir les emplois",
-            savedMessage: "Recherche sauvegardée.",
-            error: "Impossible de générer les correspondances.",
-          }
-        : {
-            eyebrow: "Career",
-            title: "NorthBridgeAI Career Match",
-            subtitle:
-              "Match your profile with provinces, job openings, wages, and immigration pathways.",
-            occupation: "Occupation",
-            noc: "NOC code",
-            education: "Education",
-            experience: "Years of experience",
-            language: "User-reported benchmark level",
-            location: "Current location",
-            workAuth: "Work authorization",
-            provinces: "Preferred provinces",
-            run: "Find best provinces",
-            saved: "Saved jobs",
-            source: "Official sources",
-            why: "Why",
-            pathway: "Suggested pathway",
-            next: "Next action",
-            wage: "Estimated wage",
-            demand: "Demand",
-            jobs: "Jobs and data",
-            liveJobs: "Live jobs",
-            liveStatus: "Data",
-            save: "Save",
-            open: "Open",
-            details: "View jobs",
-            savedMessage: "Search saved.",
-            error: "Unable to generate matches.",
-          },
-    [language]
-  );
-  const previewTitle = language === "fr" ? "Aperçu gratuit" : "Free preview";
-  const previewBody =
-    language === "fr"
-      ? "Passez à Pro pour voir toutes les provinces recommandées et sauvegarder vos recherches Job Bank."
-      : "Upgrade to Pro to see all recommended provinces and save Job Bank searches.";
-  const premiumTitle =
-    language === "fr"
-      ? "Intelligence carrière Premium"
-      : "Premium career intelligence";
-  const premiumBody =
-    language === "fr"
-      ? "Premium débloque l'enrichissement Job Bank XML en direct lorsqu'il est configuré, avec une analyse provinciale plus avancée."
-      : "Premium unlocks live Job Bank XML enrichment when configured, plus deeper provincial pathway analysis.";
-  const proPath = buildProPricingPath("career-match", "full");
-  const premiumPath = buildPremiumPricingPath("career-match", "advanced-intelligence");
-
+  const [result, setResult] = useState(null),
+    [state, setState] = useState('idle'),
+    [message, setMessage] = useState(""),
+    [saving, setSaving] = useState(''),
+    [query, setQuery] = useState(''),
+    [kind, setKind] = useState('');
   useEffect(() => {
-    let mounted = true;
-    getMyProfile()
-      .then((res) => {
-        if (!mounted) return;
-        const next = normalizeProfile(res.data);
-        setForm((current) => ({ ...current, ...next }));
-      })
-      .catch(() => {
-        if (mounted) {
-          setForm((current) => ({
-            ...current,
-            occupation: current.occupation || "Project Coordinator",
-            noc_code: current.noc_code || "13100",
-          }));
-        }
-      });
+    const p = profile.data;
+    if (!p) return;
+    const defaults = {
+      occupation: p.occupation || '',
+      noc_code: p.noc_code || '',
+      education: p.education || '',
+      years_of_experience: p.experience_years ?? '',
+      language_level: benchmarkState(p.english_language_score) === 'reported' ? p.english_language_score : '',
+      current_location: [p.current_city, p.current_country].filter(Boolean).join(', '),
+      preferred_provinces: destinationFor(p.preferred_province) ? [destinationFor(p.preferred_province).code] : []
+    };
+    setForm(current => ({
+      ...current,
+      ...Object.fromEntries(Object.entries(defaults).filter(([key]) => !dirty.current.has(key)))
+    }));
+  }, [profile.data]);
+  useEffect(() => {
+    const epoch = generation;
     return () => {
-      mounted = false;
+      epoch.current++;
     };
   }, []);
-
-  useEffect(() => { getMyAccess().catch(() => {}); }, []);
-
-  useEffect(() => {
-    if (!form.occupation && !form.noc_code) return;
-    const timer = window.setTimeout(() => {
-      handleRun();
-    }, 650);
-    return () => window.clearTimeout(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    form.occupation,
-    form.noc_code,
-    form.years_of_experience,
-    form.language_level,
-    form.current_location,
-    form.work_authorization_status,
-    preferredProvinceKey,
-    language,
-  ]);
-
-  function updateField(name, value) {
-    setForm((current) => ({ ...current, [name]: value }));
+  function update(key, value) {
+    dirty.current.add(key);
+    generation.current++;
+    setSaving('');
+    setForm(current => ({
+      ...current,
+      [key]: value
+    }));
+    setResult(null);
+    setState('idle');
   }
-
-  function toggleProvince(code) {
-    setForm((current) => {
-      const selected = new Set(current.preferred_provinces || []);
-      if (selected.has(code)) selected.delete(code);
-      else selected.add(code);
-      return { ...current, preferred_provinces: Array.from(selected) };
-    });
-  }
-
-  async function handleRun() {
+  async function run(event) {
+    event.preventDefault();
+    if (!form.occupation.trim() && !form.noc_code.trim()) {
+      setMessage(tr('Record an occupation or NOC to begin.', 'Indiquez une profession ou une CNP pour commencer.'));
+      return;
+    }
+    const epoch = ++generation.current;
+    setState('loading');
+    setResult(null);
+    setMessage('');
     try {
-      setLoading(true);
-      setMessage("");
-      const res = await runCareerMatch({
+      const response = await runCareerMatch({
         ...form,
         years_of_experience:
           form.years_of_experience === "" ? null : Number(form.years_of_experience),
         language_level: form.language_level === "" ? null : Number(form.language_level),
         language,
       });
-      setResult(res.data);
-    } catch (err) {
-      console.error(err);
-      setResult(buildLocalCareerMatch(form, language, access || {}));
-      const detail = getApiErrorDetail(err);
-      setMessage(
-        language === "fr"
-          ? `Le service backend Career Match n'est pas disponible pour le moment. Résultat dynamique local affiché.${detail ? ` (${detail})` : ""}`
-          : `Career Match backend is not available right now. Showing a dynamic local result.${detail ? ` (${detail})` : ""}`
-      );
-    } finally {
-      setLoading(false);
+      if (epoch !== generation.current) return;
+      if (!Array.isArray(response.data?.matches)) throw new Error('Invalid career response');
+      setResult(response.data);
+      setState('ready');
+    } catch {
+      if (epoch === generation.current) {
+        setState('unavailable');
+        setMessage(tr('Career research is unavailable. No substitute rankings, wages or job postings were invented.', 'La recherche de carrière est indisponible. Aucun classement, salaire ni annonce de remplacement n’a été inventé.'));
+      }
     }
   }
-
-  async function handleSave(match, link) {
-    if (!access?.can_save_career_jobs) {
-      navigate(buildProPricingPath("career-match", "saved-jobs"));
-      return;
-    }
-
+  async function save(match, link) {
+    if (!access?.can_save_career_jobs || saving) return;
+    const epoch = generation.current;
+    setSaving(link.url);
+    setMessage('');
     try {
-      setSavingUrl(link.url);
       await saveCareerJob({
-        title: `${match.occupation} - ${match.province}`,
+        title: link.title,
         province: match.province,
         noc_code: match.noc_code,
         occupation: match.occupation,
         job_url: link.url,
         source: link.source,
-        notes: match.suggested_next_action,
+        notes: careerRecordKind(link) === 'posting' ? tr('Saved listing reference; current availability must be verified.', 'Référence d’annonce enregistrée ; disponibilité actuelle à vérifier.') : tr('Official research link, not a job offer.', 'Lien de recherche officiel, pas une offre d’emploi.')
       });
-      setMessage(text.savedMessage);
-    } catch (err) {
-      console.error(err);
-      const detail = getApiErrorDetail(err);
-      setMessage(
-        language === "fr"
-          ? `Impossible de sauvegarder cette recherche tant que le backend Career Match n'est pas déployé.${detail ? ` (${detail})` : ""}`
-          : `This search cannot be saved until the Career Match backend is deployed.${detail ? ` (${detail})` : ""}`
-      );
+      if (epoch === generation.current) setMessage(tr('Saved on server.', 'Enregistré sur le serveur.'));
+    } catch {
+      if (epoch === generation.current) setMessage(tr('Save not confirmed. Retry when access is available.', 'Enregistrement non confirmé. Réessayez lorsque l’accès sera disponible.'));
     } finally {
-      setSavingUrl("");
+      if (epoch === generation.current) setSaving('');
     }
   }
-
-  return (
-    <Layout>
-      <section className="rounded-[30px] border border-slate-900/10 bg-[#172033] p-6 text-white shadow-[0_24px_80px_rgba(15,23,42,0.18)]">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-amber-200">
-          {text.eyebrow}
-        </p>
-        <div className="mt-4 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <h1 className="max-w-3xl text-4xl font-semibold tracking-tight">
-              {text.title}
-            </h1>
-            <p className="mt-4 max-w-2xl text-sm leading-7 text-white/70">
-              {text.subtitle}
-            </p>
-          </div>
-          <Button variant="white" onClick={() => navigate("/career-match/saved")}>
-            {text.saved}
-          </Button>
-        </div>
-      </section>
-
-      {message ? (
-        <div className="mt-5 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-          {message}
-        </div>
-      ) : null}
-
-      <Card className="mt-5">
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-          <label className="block">
-            <span className="text-sm font-medium text-slate-700">{text.occupation}</span>
-            <input
-              className="input mt-2"
-              value={form.occupation}
-              onChange={(event) => updateField("occupation", event.target.value)}
-              placeholder="Project Coordinator"
-            />
-          </label>
-          <label className="block">
-            <span className="text-sm font-medium text-slate-700">{text.noc}</span>
-            <input
-              className="input mt-2"
-              value={form.noc_code}
-              onChange={(event) => updateField("noc_code", event.target.value)}
-              placeholder="13100"
-            />
-          </label>
-          <label className="block">
-            <span className="text-sm font-medium text-slate-700">{text.experience}</span>
-            <input
-              className="input mt-2"
-              type="number"
-              min="0"
-              value={form.years_of_experience}
-              onChange={(event) => updateField("years_of_experience", event.target.value)}
-            />
-          </label>
-          <label className="block">
-            <span className="text-sm font-medium text-slate-700">{text.language}</span>
-            <select className="input mt-2" value={form.language_level} onChange={(event) => updateField("language_level", event.target.value)}>
-              <option value="">{language === "fr" ? "Pas encore testé / Inconnu" : "Not tested / Unknown"}</option>
-              {Array.from({length:12}, (_, index) => <option key={index+1} value={index+1}>{index+1}</option>)}
-            </select>
-          </label>
-          <label className="block xl:col-span-2">
-            <span className="text-sm font-medium text-slate-700">{text.education}</span>
-            <input
-              className="input mt-2"
-              value={form.education}
-              onChange={(event) => updateField("education", event.target.value)}
-            />
-          </label>
-          <label className="block">
-            <span className="text-sm font-medium text-slate-700">{text.location}</span>
-            <input
-              className="input mt-2"
-              value={form.current_location}
-              onChange={(event) => updateField("current_location", event.target.value)}
-            />
-          </label>
-          <label className="block">
-            <span className="text-sm font-medium text-slate-700">{text.workAuth}</span>
-            <select
-              className="input mt-2"
-              value={form.work_authorization_status}
-              onChange={(event) => updateField("work_authorization_status", event.target.value)}
-            >
-              <option value=""></option>
-              <option value="authorized">Authorized to work</option>
-              <option value="work permit">Work permit</option>
-              <option value="permanent resident">Permanent resident</option>
-              <option value="need sponsorship">Need sponsorship</option>
-              <option value="outside canada">Outside Canada</option>
-            </select>
-          </label>
-        </div>
-
-        <div className="mt-5">
-          <p className="text-sm font-medium text-slate-700">{text.provinces}</p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {PROVINCES.map(([code, label]) => (
-              <button
-                key={code}
-                type="button"
-                onClick={() => toggleProvince(code)}
-                className={`rounded-full border px-3 py-2 text-sm font-medium transition ${
-                  form.preferred_provinces.includes(code)
-                    ? "border-slate-950 bg-slate-950 text-white"
-                    : "border-slate-200 bg-white text-slate-700 hover:border-amber-300"
-                }`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="mt-5 flex justify-end">
-          <Button onClick={handleRun} loading={loading}>
-            {loading ? "..." : text.run}
-          </Button>
-        </div>
-      </Card>
-
-      {!access?.can_use_full_career_match || result?.access?.limited ? (
-        <UpgradePrompt
-          className="mt-5"
-          title={previewTitle}
-          body={previewBody}
-          buttonLabel={language === "fr" ? "Voir Pro" : "See Pro"}
-          pricingPath={proPath}
-          compact
-        />
-      ) : null}
-
-      {!access?.can_use_career_advanced_intelligence ? (
-        <UpgradePrompt
-          className="mt-5"
-          title={premiumTitle}
-          body={premiumBody}
-          buttonLabel={language === "fr" ? "Voir Premium" : "See Premium"}
-          pricingPath={premiumPath}
-          compact
-        />
-      ) : null}
-
-      {result?.official_sources?.length ? (
-        <div className="mt-5 flex flex-wrap gap-2">
-          {result.official_sources.map((source) => (
-            <a
-              key={source.url}
-              href={source.url}
-              target="_blank"
-              rel="noreferrer"
-              className="rounded-full border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 hover:border-amber-300"
-            >
-              {text.source}: {source.name}
-            </a>
-          ))}
-        </div>
-      ) : null}
-
-      <section className="mt-5 grid gap-5 xl:grid-cols-2">
-        {(result?.matches || []).map((match) => (
-          <Card key={match.province_code}>
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-blue-700">
-                  {match.province_code}
-                </p>
-                <h2 className="mt-2 text-2xl font-semibold text-slate-950">
-                  {match.province}
-                </h2>
-                <p className="mt-1 text-sm text-slate-500">
-                  {match.occupation} {match.noc_code ? `- ${match.noc_code}` : ""}
-                </p>
-              </div>
-              <ScoreRing score={match.match_score} />
-            </div>
-
-            <div className="mt-5 grid gap-3 sm:grid-cols-3">
-              <div className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3">
-                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-400">
-                  {text.demand}
-                </p>
-                <p className="mt-2 font-semibold text-slate-950">{match.demand_level}</p>
-              </div>
-              <div className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3">
-                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-400">
-                  {text.wage}
-                </p>
-                <p className="mt-2 font-semibold text-slate-950">
-                  {match.estimated_wage_range}
-                </p>
-              </div>
-              <div className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3">
-                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-400">
-                  {text.pathway}
-                </p>
-                <p className="mt-2 font-semibold text-slate-950">{match.related_pathway}</p>
-              </div>
-            </div>
-
-            <div className="mt-3 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600">
-              <span className="font-semibold text-slate-950">{text.liveJobs}: </span>
-              {match.available_jobs_count || 0}
-              <span className="mx-2 text-slate-300">|</span>
-              <span className="font-semibold text-slate-950">{text.liveStatus}: </span>
-              {match.live_data_status || "not_configured"}
-            </div>
-
-            <div className="mt-5">
-              <p className="text-sm font-semibold text-slate-950">{text.why}</p>
-              <ul className="mt-2 space-y-2 text-sm leading-6 text-slate-600">
-                {match.why.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="mt-5 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-950">
-              <span className="font-semibold">{text.next}: </span>
-              {match.suggested_next_action}
-            </div>
-
-            <div className="mt-5">
-              <p className="text-sm font-semibold text-slate-950">{text.jobs}</p>
-              <div className="mt-3 grid gap-2">
-                {match.job_links.map((link) => (
-                  <div
-                    key={link.url}
-                    className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
-                  >
-                    <div>
-                      <p className="font-semibold text-slate-950">{link.title}</p>
-                      <p className="text-sm text-slate-500">{link.description}</p>
-                    </div>
-                    <div className="flex gap-2">
-                      <Button
-                        size="sm"
-                        variant="secondary"
-                        onClick={() => handleSave(match, link)}
-                        loading={savingUrl === link.url}
-                      >
-                        {access?.can_save_career_jobs
-                          ? text.save
-                          : language === "fr"
-                          ? "Pro"
-                          : "Pro"}
-                      </Button>
-                      <Button
-                        size="sm"
-                        onClick={() =>
-                          navigate(
-                            `/career-match/province?province=${encodeURIComponent(
-                              match.province_code
-                            )}&occupation=${encodeURIComponent(match.occupation)}&noc=${encodeURIComponent(
-                              match.noc_code || ""
-                            )}`
-                          )
-                        }
-                      >
-                        {text.details}
-                      </Button>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </Card>
-        ))}
-      </section>
-    </Layout>
-  );
+  const shown = (result?.matches || []).map(match => ({
+    ...match,
+    job_links: match.job_links.filter(link => (!kind || careerRecordKind(link) === kind) && (!query || [link.title, match.province, match.occupation, match.noc_code].join(' ').toLocaleLowerCase().includes(query.toLocaleLowerCase())))
+  })).filter(match => match.job_links.length);
+  return <Layout><div className="discovery-workspace" data-testid="career-workspace"><header><p className="discovery-eyebrow">{tr('Work and opportunity research', 'Recherche sur le travail et les possibilités')}</p><h1>{tr('Career discovery', 'Découverte de carrières')}</h1><p className="discovery-lead">{tr('Connect your recorded occupation, NOC and preferred locations to official searches and supported listing references.', 'Reliez votre profession déclarée, votre CNP et les lieux préférés aux recherches officielles et aux références d’annonces prises en charge.')}</p></header><DiscoveryNavigation />
+ <p className="discovery-note">{tr('A search or match is not a job offer, work authorization, LMIA approval or immigration eligibility. Salaries, demand and province suitability are not verified here.', 'Une recherche ou une correspondance n’est ni une offre d’emploi, ni une autorisation de travail, une approbation EIMT ou une admissibilité à l’immigration. Les salaires, la demande et l’adéquation provinciale ne sont pas vérifiés ici.')}</p>
+ {profile.state === 'unavailable' && <p role="status">{tr('Recorded profile unavailable. Enter only your own known facts; no occupation or NOC was inferred.', 'Profil déclaré indisponible. Indiquez uniquement vos faits connus ; aucune profession ni CNP n’a été déduite.')}</p>}
+ <form onSubmit={run} className="discovery-card"><h2>{tr('Your research context', 'Votre contexte de recherche')}</h2><p>{tr('Recorded values are starting points, not verified qualifications. Editing this search never updates your profile.', 'Les valeurs déclarées sont des points de départ, pas des qualifications vérifiées. Modifier cette recherche ne modifie jamais votre profil.')}</p><div className="discovery-form-grid">{[['occupation', tr('Occupation', 'Profession')], ['noc_code', tr('NOC code', 'Code CNP')], ['education', tr('Recorded education', 'Formation déclarée')], ['years_of_experience', tr('Recorded years of experience', 'Années d’expérience déclarées')], ['current_location', tr('Current location', 'Lieu actuel')]].map(([key, label]) => <label key={key}>{label}<input type={key === 'years_of_experience' ? 'number' : 'text'} min={key === 'years_of_experience' ? 0 : undefined} max={key === 'years_of_experience' ? 60 : undefined} value={form[key]} onChange={e => update(key, e.target.value)} /></label>)}<label>{tr('User-reported benchmark level', 'Niveau de référence déclaré')}<select value={form.language_level} onChange={e => update('language_level', e.target.value)}><option value="">{tr('Not tested / Unknown', 'Pas encore testé / Inconnu')}</option>{Array.from({
+                length: 12
+              }, (_, i) => <option key={i + 1} value={i + 1}>{i + 1}</option>)}</select></label><label>{tr('Work authorization — explicit declaration only', 'Autorisation de travail — déclaration explicite seulement')}<select value={form.work_authorization_status} onChange={e => update('work_authorization_status', e.target.value)}>{[['', tr('Unknown / not declared', 'Inconnue / non déclarée')], ['authorized', tr('Authorized to work — user-reported', 'Autorisé à travailler — déclaré')], ['work permit', tr('Work permit — user-reported', 'Permis de travail — déclaré')], ['permanent resident', tr('Permanent resident — user-reported', 'Résident permanent — déclaré')], ['need sponsorship', tr('Employer support needed', 'Soutien de l’employeur nécessaire')], ['outside canada', tr('Outside Canada', 'À l’extérieur du Canada')]].map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label><fieldset><legend>{tr('Locations to research', 'Lieux à explorer')}</legend><div className="discovery-tags">{canadaDestinations.map(p => <button type="button" key={p.code} aria-pressed={form.preferred_provinces.includes(p.code)} onClick={() => update('preferred_provinces', form.preferred_provinces.includes(p.code) ? form.preferred_provinces.filter(c => c !== p.code) : [...form.preferred_provinces, p.code])}>{fr ? p.fr : p.en}</button>)}</div></fieldset></div><div className="discovery-actions"><Button type="submit" disabled={state === 'loading'}>{state === 'loading' ? tr('Searching…', 'Recherche…') : tr('Research opportunities', 'Explorer les possibilités')}</Button><Link to={discoveryDestination(location, '/career-match/saved')}>{tr('Saved jobs and searches', 'Emplois et recherches sauvegardés')}</Link><Link to="/profile">{tr('Review occupation and work history', 'Vérifier la profession et l’historique de travail')}</Link></div></form>
+ {message && <p role={state === 'unavailable' ? 'alert' : 'status'} className="discovery-note">{message}</p>}
+ {state === 'idle' && <p className="discovery-empty">{tr('Ready to research. Choose your context and run an explicit search; no postings are assumed to be available.', 'Prêt à explorer. Choisissez votre contexte puis lancez une recherche ; aucune annonce n’est supposée disponible.')}</p>}
+ {state === 'ready' && <><section className="discovery-card"><h2>{tr('Research results', 'Résultats de recherche')}</h2><p>{tr('Alphabetical browsing, with your chosen locations first. There is no province suitability ranking.', 'Navigation alphabétique, avec vos lieux choisis en premier. Aucun classement d’adéquation provinciale n’est établi.')}</p><p>{tr('NOC context', 'Contexte CNP')}: {result.noc_code || tr('Unknown', 'Inconnu')} {result.noc_title || ''}{result.noc_suggested ? ' · ' + tr('Suggested classification — verify actual duties', 'Classification suggérée — vérifiez les tâches réelles') : ''}</p>{result.access?.limited && <p>{tr('Free preview shows up to two research destinations. Existing Pro access includes the extended results and saved links. Checkout is disabled.', 'L’aperçu gratuit affiche jusqu’à deux destinations. Les droits Pro actuels comprennent les résultats étendus et les liens sauvegardés. Le paiement est désactivé.')}</p>}<div className="discovery-toolbar"><label>{tr('Filter research results', 'Filtrer les résultats')}<input type="search" value={query} onChange={e => setQuery(e.target.value)} /></label><label>{tr('Reference type', 'Type de référence')}<select value={kind} onChange={e => setKind(e.target.value)}>{[['', tr('All supported references', 'Toutes les références prises en charge')], ['official_search', tr('Official search links', 'Liens de recherche officiels')], ['occupation_reference', tr('Occupation references', 'Références sur les professions')], ['posting', tr('Configured-feed listings', 'Annonces du flux configuré')]].map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label></div></section>
+ {!shown.length && <p className="discovery-empty">{result.matches.length ? tr('No references match these filters. This is not a statement that no jobs exist.', 'Aucune référence ne correspond aux filtres. Cela ne signifie pas qu’aucun emploi n’existe.') : tr('No research context could be resolved. Review the occupation or NOC; no results were invented.', 'Aucun contexte de recherche n’a pu être établi. Vérifiez la profession ou la CNP ; aucun résultat n’a été inventé.')}</p>}
+ <div className="discovery-grid">{shown.map(match => <article className="discovery-card" key={match.province_code}><h3>{match.province}</h3><p>{match.occupation}</p><p className="discovery-source">{match.live_data_status === 'premium_locked' ? tr('Listing enrichment requires an existing Premium entitlement.', 'L’enrichissement des annonces nécessite des droits Premium existants.') : match.live_data_status === 'live' ? tr('Configured feed returned matching records; verify current availability.', 'Le flux configuré a fourni des fiches correspondantes ; vérifiez leur disponibilité actuelle.') : match.live_data_status === 'empty' ? tr('Configured feed returned no matching records; official searches remain available.', 'Le flux configuré n’a fourni aucune fiche correspondante ; les recherches officielles restent accessibles.') : tr('Listing data unavailable or not configured; these official links are not job postings.', 'Données d’annonces indisponibles ou non configurées ; ces liens officiels ne sont pas des annonces.')}</p>{match.job_links.map(link => {
+              const url = safeOfficialLink(link.url);
+              return <section className="discovery-history" key={link.url}><p><strong>{link.title}</strong></p><p>{careerRecordKind(link) === 'posting' ? tr('Configured-feed listing reference', 'Référence d’annonce du flux configuré') : careerRecordKind(link) === 'occupation_reference' ? tr('Occupation research, not a posting', 'Recherche sur la profession, pas une annonce') : tr('Official search link, not a posting', 'Lien de recherche officiel, pas une annonce')}</p><div className="discovery-actions">{url ? <a href={url} target="_blank" rel="noopener noreferrer">{tr('Open source ↗', 'Ouvrir la source ↗')}</a> : <p>{tr('Source link unavailable', 'Lien de source indisponible')}</p>}<Button variant="secondary" disabled={!access?.can_save_career_jobs || Boolean(saving) || !url} onClick={() => save(match, link)}>{tr('Save reference (Pro)', 'Sauvegarder la référence (Pro)')}</Button></div></section>;
+            })}<Link className="card-action" to={discoveryDestination(location, '/career-match/province?province=' + match.province_code + '&occupation=' + encodeURIComponent(match.occupation) + '&noc=' + encodeURIComponent(match.noc_code))}>{tr('Research this province', 'Explorer cette province')} →</Link></article>)}</div></>}
+ <p className="discovery-note">{tr('Premium is unavailable for purchase. Existing entitlements remain valid. Official sources and listing availability must be checked independently.', 'L’achat Premium est indisponible. Les droits existants restent valides. Les sources officielles et la disponibilité des annonces doivent être vérifiées séparément.')}</p></div></Layout>;
+}
+export default function CareerMatchPage() {
+  return <PreparationScope><CareerResearch /></PreparationScope>;
 }

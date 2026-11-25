@@ -28,7 +28,8 @@ export const workspaceNavigation = [
       {
         "id": "language",
         "labelKey": "shell.items.language",
-        "path": "/profile?section=language#language-evidence"
+        "path": "/profile?section=language#language-evidence",
+        "workspacePath": "/profile?section=learning"
       },
       {
         "id": "tests",
@@ -173,7 +174,9 @@ export function activeNavigation(location, groups = workspaceNavigation) {
   if (location.pathname === '/official-finders' && !new URLSearchParams(location.search).has('tab')) location = {...location, search: '?tab=tests'};
   const candidates = groups.flatMap(group => group.items.filter(item => item.path).map(item => ({...item, group})));
   const matches = candidates.map(item => {
-    const target = new URL(item.path, 'https://northbridge.invalid');
+    const alternate = item.workspacePath ? new URL(item.workspacePath, 'https://northbridge.invalid') : null;
+    const useAlternate = alternate && location.pathname === alternate.pathname && [...alternate.searchParams].every(([k, v]) => new URLSearchParams(location.search).get(k) === v);
+    const target = new URL(useAlternate ? item.workspacePath : item.path, 'https://northbridge.invalid');
     if (location.pathname !== target.pathname && !location.pathname.startsWith(target.pathname + '/')) return null;
     if (target.hash && target.hash !== location.hash) return null;
     if ([...target.searchParams].some(([k,v]) => new URLSearchParams(location.search).get(k) !== v)) return null;
