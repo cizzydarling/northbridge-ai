@@ -926,7 +926,7 @@
     "lastSaved": "Preparation saved {{date}}",
     "savedLimit": "Saved work is preparation, not a verified or submission-ready application.",
     "languageStates": {
-      "missing": "No language results selected",
+      "missing": "Language results not added",
       "unavailable": "Language information unavailable",
       "review": "Selected results need review",
       "recorded": "Language results added · user-reported"
@@ -1012,7 +1012,7 @@
       "residence": {
         "name": "Permanent residence",
         "assessmentTitle": "A clearer view of your assessment",
-        "assessmentAction": "Open deterministic assessment",
+        "assessmentAction": "View my assessment",
         "assessmentBody": "",
         "discoveryTitle": "Research permanent-residence pathways",
         "discoveryBody": "Start with program references and compare official requirements. Your workspace does not select a best pathway or promise eligibility."

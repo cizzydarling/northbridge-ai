@@ -1,12 +1,13 @@
 from datetime import date
+from copy import deepcopy
 from typing import Literal
 from fastapi import APIRouter, Depends
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 from sqlalchemy.orm import Session
 from app.data.db import get_db
 from app.models.language_assessment_model import LanguageAssessment, LanguageSelection
 from app.models.profile_model import Profile
-from app.services.official_crs import RankingFacts
+from app.services.official_crs import RankingFacts, Skills
 from app.routes.self_document_routes import require_self_user
 from app.services.language_assessment_service import assessment_payload, today
 from app.services.crs_assessment_service import review_crs_inputs
@@ -37,6 +38,14 @@ class ScenarioRequest(BaseModel):
     baseline: CRSInputs
     scenario: CRSInputs | None = None
     as_of: date | None = Field(default=None, ge=date(2025, 3, 25))
+    assumed_first_language: Skills | None = None
+
+    @model_validator(mode="after")
+    def assumption_requires_scenario(self):
+        if self.assumed_first_language is not None:
+            if self.scenario is None or self.scenario.ranking_facts is None or self.scenario.ranking_facts.first_language not in ("en", "fr"):
+                raise ValueError("Language assumptions require an explicit scenario and first language")
+        return self
 
 
 def language_context(db, user):
@@ -56,7 +65,19 @@ def assess_inputs(payload: ScenarioRequest, db: Session = Depends(get_db), user=
     profile = db.query(Profile).filter_by(user_id=user.id).first()
     profile_context = {key: getattr(profile, key, None) for key in ("age", "education")} if profile else {}
     baseline = review_crs_inputs(payload.baseline.model_dump(), evidence, as_of=as_of, profile_context=profile_context)
-    scenario = review_crs_inputs(payload.scenario.model_dump(), evidence, as_of=as_of, profile_context=profile_context) if payload.scenario else None
+    scenario_evidence = deepcopy(evidence)
+    if payload.assumed_first_language is not None:
+        skills = payload.assumed_first_language.model_dump()
+        # A detached benchmark assumption is never a stored test or current evidence.
+        scenario_evidence[payload.scenario.ranking_facts.first_language] = {
+            "id": None, "status": "hypothetical_assumption", "mapping_version": "assumed_benchmark_not_test",
+            "test_date": as_of, "usable": all(value is not None for value in skills.values()),
+            "skills": {key: {"benchmark": value} for key, value in skills.items()},
+        }
+    scenario = review_crs_inputs(payload.scenario.model_dump(), scenario_evidence, as_of=as_of, profile_context=profile_context) if payload.scenario else None
+    if scenario is not None:
+        scenario["evidence_status"] = "hypothetical_not_actual_evidence"
+        scenario["assumed_first_language"] = payload.assumed_first_language.model_dump() if payload.assumed_first_language else None
     difference = (scenario['score'] - baseline['score'] if scenario and
                   scenario['score'] is not None and baseline['score'] is not None else None)
     return {"baseline": baseline, "scenario": scenario, "score_difference": difference, "writes": False}

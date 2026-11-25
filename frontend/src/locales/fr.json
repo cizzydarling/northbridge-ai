@@ -926,7 +926,7 @@
     "lastSaved": "Préparation enregistrée le {{date}}",
     "savedLimit": "Les travaux enregistrés sont une préparation, pas une demande vérifiée ou prête à soumettre.",
     "languageStates": {
-      "missing": "Aucun résultat linguistique sélectionné",
+      "missing": "Résultats linguistiques non ajoutés",
       "unavailable": "Renseignements linguistiques indisponibles",
       "review": "Les résultats sélectionnés sont à vérifier",
       "recorded": "Résultats ajoutés · déclarés par vous"
@@ -1012,7 +1012,7 @@
       "residence": {
         "name": "Résidence permanente",
         "assessmentTitle": "Mieux comprendre votre évaluation",
-        "assessmentAction": "Ouvrir l’évaluation déterministe",
+        "assessmentAction": "Voir mon évaluation",
         "assessmentBody": "",
         "discoveryTitle": "Rechercher les voies de résidence permanente",
         "discoveryBody": "Commencez par les références de programmes et comparez les exigences officielles. Cet espace ne sélectionne pas la meilleure voie et ne promet aucune admissibilité."

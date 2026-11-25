@@ -67,8 +67,9 @@ for (const language of ['en','fr']) {
     await expect(page.locator('#language-evidence')).toBeFocused();
     await expect(page.getByRole('link',{name:fr?'Centres de tests officiels':'Official test centres',exact:true})).toHaveAttribute('href','/official-finders?tab=tests');
     await page.goto('/strategy/simulator');
-    await expect(page.getByRole('heading',{name:fr?'Simulateur temporairement indisponible':'Simulator temporarily unavailable',exact:true})).toBeVisible();
-    await expect(page.getByText(fr?'prévisions et rapports analytiques sont indisponibles':'forecasts and analytical reports are unavailable',{exact:false})).toBeVisible();
+    await expect(page.getByRole('heading',{name:fr?'Évaluer mes options':'Assess My Options',exact:true})).toBeVisible();
+    await expect(page.getByRole('group',{name:fr?'Changements hypothétiques — non enregistrés':'Hypothetical changes — not saved'})).toBeVisible();
+    await expect(page.locator('.assessment-content')).toContainText(fr?'n’est ni un score d’IRCC':'not an IRCC score');
   });
   test('Mobile navigation and paid boundaries ' + language, async ({page,request}) => {
     const {session,headers}=await account(request,'mobile-'+language);
@@ -79,10 +80,12 @@ for (const language of ['en','fr']) {
     await page.getByRole('button',{name:fr?'Ouvrir le menu':'Open menu',exact:true}).click();
     const menu=page.getByRole('dialog',{name:fr?'Menu principal':'Main menu'});
     await expect(menu).toBeVisible();
-    for (const label of fr?['Explorer le Canada','Langues et études','Ma préparation','Assistant IA']:['Explore Canada','Language & Education','My Preparation','AI Assistant']) await expect(menu.getByRole('paragraph').filter({hasText:label})).toBeVisible();
-    await expect(menu.getByRole('button',{name:fr?'Évaluer mes options':'Assess My Options',exact:true})).toBeVisible();
-    await expect(menu.getByRole('button',{name:fr?'Actualités d’immigration':'Immigration Updates',exact:true})).toBeVisible();
-    const centres=menu.getByRole('button',{name:fr?'Centres de tests':'Test centres',exact:true});
+    // The accepted Sprint 1 shell uses real links, rather than paragraph/button navigation.
+    for(const target of ['/strategy','/strategy#assess-my-options','/profile?section=language#language-evidence','/self/application','/strategy#immigration-updates','/chat']) await expect(menu.locator(`.nb-shell-primary a[href="${target}"]`)).toBeVisible();
+    const centres=menu.locator('a[href="/official-finders?tab=tests"]');
+    const group=centres.locator('xpath=ancestor::details');
+    if(!await group.evaluate(node=>node.open)) await group.locator('summary').click();
+    await expect(centres).toBeVisible();
     await centres.focus(); await page.keyboard.press('Enter');
     await expect(page).toHaveURL(/official-finders\?tab=tests$/);
     await expect(menu).toHaveCount(0);

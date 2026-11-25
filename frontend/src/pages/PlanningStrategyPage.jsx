@@ -1,3 +1,5 @@
+import AssessmentWorkspace from "../components/AssessmentWorkspace";
+import {assessmentEntry} from "../utils/assessmentWorkspace";
 import { WorkspaceHeading, WorkflowLinks } from '../components/PremiumWorkspacePrimitives';
 import { workspaceText } from '../content/premiumWorkspaceCopy';
 import ProcessingTimesExplorer from "../components/ProcessingTimesExplorer";
@@ -17,7 +19,9 @@ export default function PlanningStrategyPage() {
   const { i18n } = useTranslation();
   const fr = i18n.language.startsWith("fr");
   const copy = workspaceText(i18n.language);
-  const simulator = useLocation().pathname.endsWith("/simulator");
+  const location = useLocation();
+  const simulator = location.pathname.endsWith("/simulator");
+  if (assessmentEntry(location)) return <Layout><AssessmentWorkspace /></Layout>;
   const sources = [
     [fr ? "Entrée express : critères officiels" : "Express Entry: official criteria", "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry.html"],
     [fr ? "Programmes provinciaux : sources officielles" : "Provincial programs: official sources", "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/provincial-nominees.html"],

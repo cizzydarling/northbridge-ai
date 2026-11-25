@@ -1,0 +1,111 @@
+{
+  "stats": {
+    "startTime": "2026-11-25T13:36:01.116Z",
+    "duration": 117201.318,
+    "expected": 9,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "cases": [
+    {
+      "title": "household context follows the active work objective and preserves preparation case links",
+      "file": "assessment-boundaries.spec.js",
+      "ok": true,
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 5168
+        }
+      ]
+    },
+    {
+      "title": "connected assessment en 390: criteria, CRS, scenarios, NOC and preparation",
+      "file": "assessment-workspace.spec.js",
+      "ok": true,
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 9672
+        }
+      ]
+    },
+    {
+      "title": "connected assessment en 768: criteria, CRS, scenarios, NOC and preparation",
+      "file": "assessment-workspace.spec.js",
+      "ok": true,
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 9636
+        }
+      ]
+    },
+    {
+      "title": "connected assessment en 1440: criteria, CRS, scenarios, NOC and preparation",
+      "file": "assessment-workspace.spec.js",
+      "ok": true,
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 10009
+        }
+      ]
+    },
+    {
+      "title": "connected assessment fr 390: criteria, CRS, scenarios, NOC and preparation",
+      "file": "assessment-workspace.spec.js",
+      "ok": true,
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 8298
+        }
+      ]
+    },
+    {
+      "title": "connected assessment fr 768: criteria, CRS, scenarios, NOC and preparation",
+      "file": "assessment-workspace.spec.js",
+      "ok": true,
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 8637
+        }
+      ]
+    },
+    {
+      "title": "connected assessment fr 1440: criteria, CRS, scenarios, NOC and preparation",
+      "file": "assessment-workspace.spec.js",
+      "ok": true,
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 9837
+        }
+      ]
+    },
+    {
+      "title": "Mobile navigation and paid boundaries en",
+      "file": "feature-recovery.spec.js",
+      "ok": true,
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 5805
+        }
+      ]
+    },
+    {
+      "title": "Mobile navigation and paid boundaries fr",
+      "file": "feature-recovery.spec.js",
+      "ok": true,
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 6308
+        }
+      ]
+    }
+  ]
+}

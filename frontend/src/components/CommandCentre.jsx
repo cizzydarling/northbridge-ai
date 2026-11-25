@@ -39,7 +39,7 @@ export default function CommandCentre({facts,context}) {
     <p className="command-context-note">{copy('contextNote')}</p>
 
     <div className="command-priority-grid">
-      <NextActionPanel key={facts.userId+':'+facts.caseId} facts={facts} copy={priorities}/>
+      <NextActionPanel key={facts.userId+':'+facts.caseId} facts={facts} copy={{...priorities,specificActions:true}}/>
       <aside className="command-assistant"><WorkspaceGlyph name="assistant"/><p className="command-eyebrow">{copy('assistantEyebrow')}</p><h2>{copy('assistantTitle')}</h2><p>{copy('assistantBody')}</p><Link to="/chat">{copy('assistantAction')} <span aria-hidden="true">→</span></Link><small>{copy('assistantNote')}</small></aside>
     </div>
 

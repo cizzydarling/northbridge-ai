@@ -117,7 +117,7 @@ for (const lang of ['en', 'fr']) for (const width of [320, 390, 768, 1440]) {
     })).toBeVisible();
     await expect(page.locator('.premium-next-action .premium-primary-link')).toHaveCount(1);
     expect(await page.locator('.premium-secondary>a').count()).toBeLessThanOrEqual(3);
-    await expect(page.getByText(lang === 'fr' ? 'Aucun résultat linguistique sélectionné' : 'No language results selected', {
+    await expect(page.getByText(lang === 'fr' ? 'Résultats linguistiques non ajoutés' : 'Language results not added', {
       exact: true
     }).first()).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

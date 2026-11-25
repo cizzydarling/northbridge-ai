@@ -1,0 +1,14 @@
+{
+  "dashboard_samples": 35,
+  "dashboard_requests": [
+    8
+  ],
+  "dashboard_profile_reads": [
+    1
+  ],
+  "dashboard_median_ready_ms": 1038,
+  "dashboard_p95_ready_ms": 1077,
+  "assessment_requests": 6,
+  "assessment_ready_ms": 1048,
+  "tab_context_requests": 0
+}

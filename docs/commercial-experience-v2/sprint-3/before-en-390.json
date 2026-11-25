@@ -1,0 +1,284 @@
+{
+  "records": [
+    {
+      "name": "overview",
+      "path": "/strategy#assess-my-options",
+      "file": "before-en-390-overview.png",
+      "readyMs": 21447,
+      "overflow": false,
+      "condition": "LOCAL SYNTHETIC Free; required profile fields present, no selected tests or qualifying declarations"
+    },
+    {
+      "name": "simulations",
+      "path": "/strategy/simulator",
+      "file": "before-en-390-simulations.png",
+      "readyMs": 1801,
+      "overflow": false,
+      "condition": "LOCAL SYNTHETIC Free; required profile fields present, no selected tests or qualifying declarations"
+    },
+    {
+      "name": "pathways",
+      "path": "/strategy#program-references",
+      "file": "before-en-390-pathways.png",
+      "readyMs": 1901,
+      "overflow": false,
+      "condition": "LOCAL SYNTHETIC Free; required profile fields present, no selected tests or qualifying declarations"
+    },
+    {
+      "name": "dashboard",
+      "path": "/dashboard",
+      "file": "before-en-390-dashboard.png",
+      "readyMs": 3772,
+      "overflow": false,
+      "condition": "LOCAL SYNTHETIC Free; required profile fields present, no selected tests or qualifying declarations"
+    }
+  ],
+  "requests": [
+    {
+      "screen": "overview",
+      "method": "GET",
+      "path": "/app/bootstrap",
+      "status": 200
+    },
+    {
+      "screen": "overview",
+      "method": "GET",
+      "path": "/immigration-intelligence/processing-times",
+      "status": 200
+    },
+    {
+      "screen": "overview",
+      "method": "GET",
+      "path": "/immigration-intelligence/draws",
+      "status": 200
+    },
+    {
+      "screen": "overview",
+      "method": "GET",
+      "path": "/language-assessments",
+      "status": 200
+    },
+    {
+      "screen": "overview",
+      "method": "GET",
+      "path": "/profiles/me",
+      "status": 200
+    },
+    {
+      "screen": "overview",
+      "method": "GET",
+      "path": "/program-registry",
+      "status": 200
+    },
+    {
+      "screen": "overview",
+      "method": "GET",
+      "path": "/application-cases/context",
+      "status": 200
+    },
+    {
+      "screen": "overview",
+      "method": "GET",
+      "path": "/preparation/cases/1/crs-inputs",
+      "status": 200
+    },
+    {
+      "screen": "overview",
+      "method": "GET",
+      "path": "/application-cases/context",
+      "status": 200
+    },
+    {
+      "screen": "overview",
+      "method": "POST",
+      "path": "/product/activity",
+      "status": 200
+    },
+    {
+      "screen": "overview",
+      "method": "POST",
+      "path": "/product/activity",
+      "status": 200
+    },
+    {
+      "screen": "simulations",
+      "method": "GET",
+      "path": "/app/bootstrap",
+      "status": 200
+    },
+    {
+      "screen": "simulations",
+      "method": "GET",
+      "path": "/program-registry",
+      "status": 200
+    },
+    {
+      "screen": "simulations",
+      "method": "GET",
+      "path": "/immigration-intelligence/draws",
+      "status": 200
+    },
+    {
+      "screen": "simulations",
+      "method": "GET",
+      "path": "/immigration-intelligence/processing-times",
+      "status": 200
+    },
+    {
+      "screen": "simulations",
+      "method": "GET",
+      "path": "/language-assessments",
+      "status": 200
+    },
+    {
+      "screen": "simulations",
+      "method": "GET",
+      "path": "/profiles/me",
+      "status": 200
+    },
+    {
+      "screen": "simulations",
+      "method": "GET",
+      "path": "/application-cases/context",
+      "status": 200
+    },
+    {
+      "screen": "simulations",
+      "method": "GET",
+      "path": "/preparation/cases/1/crs-inputs",
+      "status": 200
+    },
+    {
+      "screen": "simulations",
+      "method": "GET",
+      "path": "/application-cases/context",
+      "status": 200
+    },
+    {
+      "screen": "simulations",
+      "method": "POST",
+      "path": "/product/activity",
+      "status": 200
+    },
+    {
+      "screen": "simulations",
+      "method": "POST",
+      "path": "/product/activity",
+      "status": 200
+    },
+    {
+      "screen": "pathways",
+      "method": "GET",
+      "path": "/app/bootstrap",
+      "status": 200
+    },
+    {
+      "screen": "pathways",
+      "method": "GET",
+      "path": "/immigration-intelligence/draws",
+      "status": 200
+    },
+    {
+      "screen": "pathways",
+      "method": "GET",
+      "path": "/profiles/me",
+      "status": 200
+    },
+    {
+      "screen": "pathways",
+      "method": "GET",
+      "path": "/immigration-intelligence/processing-times",
+      "status": 200
+    },
+    {
+      "screen": "pathways",
+      "method": "GET",
+      "path": "/program-registry",
+      "status": 200
+    },
+    {
+      "screen": "pathways",
+      "method": "GET",
+      "path": "/language-assessments",
+      "status": 200
+    },
+    {
+      "screen": "pathways",
+      "method": "GET",
+      "path": "/application-cases/context",
+      "status": 200
+    },
+    {
+      "screen": "pathways",
+      "method": "GET",
+      "path": "/preparation/cases/1/crs-inputs",
+      "status": 200
+    },
+    {
+      "screen": "pathways",
+      "method": "GET",
+      "path": "/application-cases/context",
+      "status": 200
+    },
+    {
+      "screen": "pathways",
+      "method": "POST",
+      "path": "/product/activity",
+      "status": 200
+    },
+    {
+      "screen": "pathways",
+      "method": "POST",
+      "path": "/product/activity",
+      "status": 200
+    },
+    {
+      "screen": "dashboard",
+      "method": "GET",
+      "path": "/app/bootstrap",
+      "status": 200
+    },
+    {
+      "screen": "dashboard",
+      "method": "GET",
+      "path": "/profiles/me",
+      "status": 200
+    },
+    {
+      "screen": "dashboard",
+      "method": "GET",
+      "path": "/application-cases/context",
+      "status": 200
+    },
+    {
+      "screen": "dashboard",
+      "method": "GET",
+      "path": "/preparation/cases/1/drafts",
+      "status": 200
+    },
+    {
+      "screen": "dashboard",
+      "method": "GET",
+      "path": "/language-assessments",
+      "status": 200
+    },
+    {
+      "screen": "dashboard",
+      "method": "GET",
+      "path": "/self-documents/",
+      "status": 200
+    },
+    {
+      "screen": "dashboard",
+      "method": "GET",
+      "path": "/self/application/saved",
+      "status": 404
+    },
+    {
+      "screen": "dashboard",
+      "method": "GET",
+      "path": "/application-cases/context",
+      "status": 200
+    }
+  ]
+}
