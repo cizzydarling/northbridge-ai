@@ -1,0 +1,21 @@
+{
+  "baseline": "d7fb60d5e7326f4b763b5ffddc00d86ee6dae12d",
+  "checks": {
+    "baseline_head": true,
+    "baseline_source_hashes": true,
+    "all_39_routes_mapped": true,
+    "all_23_navigation_targets_mapped": true,
+    "46_image_hashes": true,
+    "local_capture_4_passed": true,
+    "104_local_pages_settled_without_horizontal_overflow": true,
+    "12_production_public_pages": true,
+    "unapproved_official_patch_preserved": true,
+    "markdown_links_resolve": true
+  },
+  "broken_links": [],
+  "local_screenshots": 104,
+  "production_public_screenshots": 12,
+  "representative_images": 46,
+  "application_tests": "not repeated: documentation-only change",
+  "external_services_changed": false
+}
