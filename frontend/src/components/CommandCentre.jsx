@@ -17,7 +17,7 @@ export default function CommandCentre({facts,context}) {
   const priorities=Object.fromEntries(['next','why','continue','choose','suggested','secondary','retained','recordLanguage','missingLanguageReason','checkLanguage','unavailableLanguageReason','completeProfile','profileReason','reviewLanguage','languageReason','checkSources','sourceReason'].map(key=>[key,copy('priority.'+key)]));
   const workspaces=[
     ['explore','/strategy','explore'],['assess','/strategy#assess-my-options','assess'],
-    ['education','/profile?section=language#language-evidence','education'],['preparation','/self/application','preparation'],
+    ['education','/profile?section=learning','education'],['preparation','/self/application','preparation'],
     ['updates','/strategy#immigration-updates','updates'],['assistant','/chat','assistant']
   ];
   const timestamp=facts.updatedAt?new Date(facts.updatedAt):null;
@@ -29,7 +29,7 @@ export default function CommandCentre({facts,context}) {
     </header>
 
     <section className="command-context premium-case-hero" data-testid="active-workspace" aria-label={copy('contextTitle')}>
-      <div className="command-objective"><span className="command-context-icon"><WorkspaceGlyph name={objective.icon}/></span><div><p className="command-eyebrow">{copy('activeWorkspace')} #{facts.caseId}</p><h2>{context.case.case_title||objectiveName}</h2>{context.case.case_title&&<p>{objectiveName}</p>}</div></div>
+      <div className="command-objective"><span className="command-context-icon"><WorkspaceGlyph name={objective.icon}/></span><div><p className="command-eyebrow">{copy('activeWorkspace')}</p><h2>{context.case.case_title||objectiveName}</h2>{context.case.case_title&&<p>{objectiveName}</p>}</div></div>
       <div className="command-context-facts premium-facts">
         <div><span>{copy('profile')}</span><strong>{copy('profileStates.'+profile)}</strong><Link to="/profile">{copy('reviewDetails')}</Link></div>
         <div><span>{copy('household')}</span><strong>{facts.people===null?copy('state.unavailable'):t('command.people',{count:facts.people})}</strong><Link to="/household">{copy('reviewHousehold')}</Link></div>
@@ -50,7 +50,7 @@ export default function CommandCentre({facts,context}) {
         <Link className="command-text-link" to={objective.assessment}>{copy('objectives.'+objective.key+'.assessmentAction')} <span aria-hidden="true">→</span></Link>
       </section>
       <section className="command-section" data-testid="pathway-discovery">
-        <SectionTitle eyebrow={copy('discoveryEyebrow')}>{copy('objectives.'+objective.key+'.discoveryTitle')}</SectionTitle>
+        <SectionTitle>{copy('objectives.'+objective.key+'.discoveryTitle')}</SectionTitle>
         <p>{copy('objectives.'+objective.key+'.discoveryBody')}</p><p className="command-caption">{copy('sourceNote')}</p>
         <Link className="command-text-link" to={objective.resource}>{copy('exploreReferences')} <span aria-hidden="true">→</span></Link>
       </section>

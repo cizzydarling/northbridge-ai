@@ -1,0 +1,586 @@
+{
+  "conditions": "Local synthetic Chromium; loopback-only browser/server guards; actual no-key fallback and explicitly mocked provider success; no genuine provider, production records or transactions.",
+  "evidenceStrategy": "Bounded 41-case run plus 16 focused, 6 review and 2 standalone cases after corrections. Latest unique outcomes are counted, not a claim that every attempt passed or a single uninterrupted all-pass run.",
+  "priorOutcomesForFocusedCases": {
+    "connected assessment en 390: criteria, CRS, scenarios, NOC and preparation": [
+      "unexpected"
+    ],
+    "connected assessment fr 390: criteria, CRS, scenarios, NOC and preparation": [
+      "unexpected"
+    ],
+    "Sprint 7 rendered commercial en 390": [
+      "expected"
+    ],
+    "Sprint 7 rendered commercial en 1440": [
+      "expected"
+    ],
+    "Sprint 7 rendered commercial fr 390": [
+      "expected"
+    ],
+    "Sprint 7 rendered commercial fr 1440": [
+      "expected"
+    ],
+    "Sprint 6 trust and commercial states en 390": [
+      "expected"
+    ],
+    "Sprint 6 trust and commercial states en 1440": [
+      "expected"
+    ],
+    "Sprint 6 trust and commercial states fr 390": [
+      "expected"
+    ],
+    "Sprint 6 trust and commercial states fr 1440": [
+      "expected"
+    ],
+    "Sprint 6 connected assistance and references en 390": [
+      "expected"
+    ],
+    "Sprint 6 connected assistance and references en 1440": [
+      "expected"
+    ],
+    "Sprint 6 connected assistance and references fr 390": [
+      "expected"
+    ],
+    "Sprint 6 connected assistance and references fr 1440": [
+      "expected"
+    ],
+    "Sprint 4 connected preparation en 390": [
+      "expected"
+    ],
+    "Sprint 4 connected preparation en 1440": [
+      "expected"
+    ],
+    "Sprint 4 connected preparation fr 390": [
+      "expected"
+    ],
+    "Sprint 4 connected preparation fr 1440": [
+      "expected"
+    ]
+  },
+  "stats": {
+    "expected": 47,
+    "unexpected": 0,
+    "flaky": 0,
+    "skipped": 0,
+    "duration": 1160620.592
+  },
+  "cases": [
+    {
+      "title": "connected assessment en 390: criteria, CRS, scenarios, NOC and preparation",
+      "file": "assessment-workspace.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 15885
+        }
+      ]
+    },
+    {
+      "title": "connected assessment fr 390: criteria, CRS, scenarios, NOC and preparation",
+      "file": "assessment-workspace.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 10677
+        }
+      ]
+    },
+    {
+      "title": "assessment invalidates profile, language, case, account and delayed calculation on logout",
+      "file": "assessment-workspace.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 11213
+        }
+      ]
+    },
+    {
+      "title": "newer assessment wins; case and language changes discard old results",
+      "file": "assessment-workspace.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 7860
+        }
+      ]
+    },
+    {
+      "title": "Sprint 7 rendered commercial en 390",
+      "file": "commercial-experience.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 30381
+        }
+      ]
+    },
+    {
+      "title": "Sprint 7 rendered commercial en 1440",
+      "file": "commercial-experience.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 30227
+        }
+      ]
+    },
+    {
+      "title": "Sprint 7 rendered commercial fr 390",
+      "file": "commercial-experience.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 28419
+        }
+      ]
+    },
+    {
+      "title": "Sprint 7 rendered commercial fr 1440",
+      "file": "commercial-experience.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 28976
+        }
+      ]
+    },
+    {
+      "title": "Sprint 7 rendered registration and login en",
+      "file": "commercial-journeys.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 4949
+        }
+      ]
+    },
+    {
+      "title": "Sprint 7 rendered registration and login fr",
+      "file": "commercial-journeys.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 4555
+        }
+      ]
+    },
+    {
+      "title": "Sprint 7 progressive exploration and study en",
+      "file": "commercial-journeys.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 9379
+        }
+      ]
+    },
+    {
+      "title": "Sprint 7 progressive exploration and study fr",
+      "file": "commercial-journeys.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 9388
+        }
+      ]
+    },
+    {
+      "title": "Sprint 7 navigation file removal and failed profile read en",
+      "file": "commercial-journeys.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 7753
+        }
+      ]
+    },
+    {
+      "title": "Sprint 7 navigation file removal and failed profile read fr",
+      "file": "commercial-journeys.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 5998
+        }
+      ]
+    },
+    {
+      "title": "Sprint 7 focused editing and accessible assistance en 320",
+      "file": "commercial-journeys.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 8521
+        }
+      ]
+    },
+    {
+      "title": "Sprint 7 focused editing and accessible assistance en 768",
+      "file": "commercial-journeys.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 9910
+        }
+      ]
+    },
+    {
+      "title": "Sprint 7 focused editing and accessible assistance fr 320",
+      "file": "commercial-journeys.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 8635
+        }
+      ]
+    },
+    {
+      "title": "Sprint 7 focused editing and accessible assistance fr 768",
+      "file": "commercial-journeys.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 9236
+        }
+      ]
+    },
+    {
+      "title": "Sprint 6 trust and commercial states en 390",
+      "file": "connected-ai-boundaries.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 6502
+        }
+      ]
+    },
+    {
+      "title": "Sprint 6 trust and commercial states en 1440",
+      "file": "connected-ai-boundaries.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 6600
+        }
+      ]
+    },
+    {
+      "title": "Sprint 6 trust and commercial states fr 390",
+      "file": "connected-ai-boundaries.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 6330
+        }
+      ]
+    },
+    {
+      "title": "Sprint 6 trust and commercial states fr 1440",
+      "file": "connected-ai-boundaries.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 6391
+        }
+      ]
+    },
+    {
+      "title": "Sprint 6 pending assistant cleared on case",
+      "file": "connected-ai-boundaries.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 5123
+        }
+      ]
+    },
+    {
+      "title": "Sprint 6 pending assistant cleared on logout",
+      "file": "connected-ai-boundaries.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 3570
+        }
+      ]
+    },
+    {
+      "title": "Sprint 6 rapid submit produces one request and invalid case never falls back",
+      "file": "connected-ai-boundaries.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 3578
+        }
+      ]
+    },
+    {
+      "title": "Sprint 6 connected assistance and references en 390",
+      "file": "connected-ai.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 14092
+        }
+      ]
+    },
+    {
+      "title": "Sprint 6 connected assistance and references en 1440",
+      "file": "connected-ai.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 15259
+        }
+      ]
+    },
+    {
+      "title": "Sprint 6 connected assistance and references fr 390",
+      "file": "connected-ai.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 14805
+        }
+      ]
+    },
+    {
+      "title": "Sprint 6 connected assistance and references fr 1440",
+      "file": "connected-ai.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 15314
+        }
+      ]
+    },
+    {
+      "title": "Sprint 6 preserved initial request budgets en",
+      "file": "connected-ai.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 9448
+        }
+      ]
+    },
+    {
+      "title": "Sprint 6 preserved initial request budgets fr",
+      "file": "connected-ai.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 8794
+        }
+      ]
+    },
+    {
+      "title": "Sprint 6 stale assistant cannot cross accounts success",
+      "file": "connected-ai.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 6707
+        }
+      ]
+    },
+    {
+      "title": "Sprint 6 stale assistant cannot cross accounts error",
+      "file": "connected-ai.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 6721
+        }
+      ]
+    },
+    {
+      "title": "Sprint 4 keyboard navigation and honest unavailable documents en",
+      "file": "preparation-boundaries.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 7882
+        }
+      ]
+    },
+    {
+      "title": "Sprint 4 keyboard navigation and honest unavailable documents fr",
+      "file": "preparation-boundaries.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 7021
+        }
+      ]
+    },
+    {
+      "title": "Sprint 4 document response cannot cross an account switch success",
+      "file": "preparation-boundaries.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 6714
+        }
+      ]
+    },
+    {
+      "title": "Sprint 4 document response cannot cross an account switch error",
+      "file": "preparation-boundaries.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 8386
+        }
+      ]
+    },
+    {
+      "title": "Sprint 4 connected preparation en 390",
+      "file": "preparation-workspace.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 27687
+        }
+      ]
+    },
+    {
+      "title": "Sprint 4 connected preparation en 1440",
+      "file": "preparation-workspace.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 30710
+        }
+      ]
+    },
+    {
+      "title": "Sprint 4 connected preparation fr 390",
+      "file": "preparation-workspace.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 25535
+        }
+      ]
+    },
+    {
+      "title": "Sprint 4 connected preparation fr 1440",
+      "file": "preparation-workspace.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 26946
+        }
+      ]
+    },
+    {
+      "title": "Sprint 7 legacy advanced assistance gate en",
+      "file": "commercial-journeys.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 6999
+        }
+      ]
+    },
+    {
+      "title": "Sprint 7 legacy advanced assistance gate fr",
+      "file": "commercial-journeys.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 6720
+        }
+      ]
+    },
+    {
+      "title": "Sprint 7 review hierarchy en",
+      "file": "commercial-review.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 11876
+        }
+      ]
+    },
+    {
+      "title": "Sprint 7 review hierarchy fr",
+      "file": "commercial-review.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 6702
+        }
+      ]
+    },
+    {
+      "title": "Sprint 7 standalone generation never binds the selected case en",
+      "file": "commercial-standalone.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 5317
+        }
+      ]
+    },
+    {
+      "title": "Sprint 7 standalone generation never binds the selected case fr",
+      "file": "commercial-standalone.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 5466
+        }
+      ]
+    }
+  ]
+}

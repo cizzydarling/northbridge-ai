@@ -198,3 +198,6 @@ export const nestedTitles = {
   '/onboarding': 'shell.titles.onboarding',
   '/legal/disclosure': 'shell.titles.disclosures'
 };
+
+export const workspaceChildren={explore:['career'],assess:[],language:['tests','schools','practice','citizenship'],preparation:['roadmap','household','cases','forms','documents','saved','generator','review'],updates:['processing','resources'],assistant:[]};
+export function navigationParent(id){return Object.entries(workspaceChildren).find(([,children])=>children.includes(id))?.[0] || id;}

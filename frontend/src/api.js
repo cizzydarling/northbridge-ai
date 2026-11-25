@@ -176,7 +176,7 @@ api.interceptors.request.use(config => {
     revision: preparationScopeRevision,
     case: currentPreparationCase()
   };
-  if (config.data && /^(\/ai\/generate-document(?:\/docx)?|\/documents\/review)$/.test(config.url || '') && currentPreparationCase()) {
+  if (config.data && config.data.draft_scope !== 'standalone' && /^(\/ai\/generate-document(?:\/docx)?|\/documents\/review)$/.test(config.url || '') && currentPreparationCase()) {
     const id = Number(currentPreparationCase());
     if (!Number.isInteger(id) || id <= 0) throw new Error('Invalid case context');
     config.data = {
@@ -803,6 +803,7 @@ export const sendAIMessage = ({
 =============================== */
 
 export const generateAIDocument = async payload => {
+  if(payload.draft_scope==='standalone')return api.post("/ai/generate-document",{...payload,case_id:null});
   const token = getToken(),
     owner = getCurrentUserLocal()?.id,
     scope = currentPreparationCase();

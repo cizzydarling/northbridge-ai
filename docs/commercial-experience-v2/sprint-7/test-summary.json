@@ -1,0 +1,29 @@
+{
+  "passed": {
+    "backend": 1046,
+    "preparation-backend": 54,
+    "postgres": 16,
+    "frontend": 49,
+    "browser": 47
+  },
+  "lint": "passed",
+  "productionBuild": "passed by Playwright managed build/preview startup",
+  "routes": 39,
+  "historicalTargets": 23,
+  "earlierAttempts": [
+    "Initial Node test workers required local child-process permission; final contracts passed.",
+    "Before capture completed on Sprint 6 before source edits.",
+    "An early lint caught a missing useSearchParams setter; corrected.",
+    "Browser selection tests were updated to accessible combobox roles and stable expandable-menu iteration.",
+    "Retained preparation tests now explicitly reopen the saved-draft disclosure after refresh.",
+    "Visual inspection caught white-on-white Send/selected writing tab and navy-card foreground conflicts; corrected.",
+    "320px full-page AI composer was below viewport after banner wrapping; layout now flexes around actual content.",
+    "Intermediate browser runs were interrupted to rebuild corrected source; only the latest passing outcomes from the bounded run and focused reruns are acceptance evidence.",
+    "Two historical assessment assertions assumed a single Forms link; all matching links are now checked for the correct case, and both reruns passed.",
+    "The inherited generator helper bound all generation to cases. Explicit standalone scope now excludes case facts and association; thirty additional backend cases and two real local-fallback browser cases passed.",
+    "The first new standalone unit run lacked an imported dependency fixture; corrected before the final 54-check preparation run."
+  ],
+  "manualScreenReaderAcceptance": false,
+  "liveProviderAcceptance": false,
+  "productionAcceptance": false
+}

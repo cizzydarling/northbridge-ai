@@ -149,7 +149,7 @@ export default function CaseDraftWorkspace({
             if (window.confirm(tr("Delete this saved draft? This cannot be undone.", "Supprimer ce brouillon enregistré ? Cette action est irréversible."))) act(() => deleteDocument(draft.id), "delete");
           }}>{tr("Delete saved draft", "Supprimer le brouillon enregistré")}</Button>
         </div>
-        {review && <section aria-label={tr("Preparation review", "Révision de préparation")}><h3>{tr("Human review still required", "Révision humaine toujours requise")}</h3><ul>{review.actions.map(x => <li key={x}>{x}</li>)}</ul><p>{review.notice}</p></section>}
+        {review && <section aria-label={tr("Preparation review", "Révision de préparation")}><h3>{tr("Human review still required", "Révision humaine toujours requise")}</h3><p>{tr("Saved-text preparation checks; no AI provider was called. Recorded facts remain in your draft and require your verification.","Vérifications du texte enregistré, sans appel à un fournisseur IA. Les faits déclarés restent dans votre brouillon et doivent être vérifiés par vous.")}</p><h4>{tr("Drafting and verification tasks","Tâches de rédaction et de vérification")}</h4><ul>{review.actions.map(x => <li key={x}>{x}</li>)}</ul><p>{review.notice}</p></section>}
       </div>}
     </>}
     {message && <p role="status">{message}</p>}

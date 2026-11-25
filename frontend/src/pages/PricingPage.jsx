@@ -1,3 +1,4 @@
+import CommercialHeader from '../components/CommercialHeader';
 import PremiumAvailability from '../components/shell/PremiumAvailability';
 import useBillingAccess from "../hooks/useBillingAccess";
 import { createContext, useContext, useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -330,138 +331,7 @@ function TransactionHistory({ transactions, text, language }) {
   );
 }
 
-function PricingHero({
-  text,
-  language,
-  currentPlan,
-  subscriptionStatus,
-  recommendedPlan,
-  recommendedPlanMessage,
-  checkoutLoadingPlan,
-  hasStripeCustomer,
-  portalLoading,
-  onPortal,
-  onPro,
-  onPremium,
-  onDashboard,
-  onStrategy,
-}) {
-  const planLabel = getDisplayPlan(currentPlan, language);
-  const recommendationLabel = recommendedPlan
-    ? recommendedPlan === "premium"
-      ? text.premiumTitle
-      : text.proTitle
-    : planLabel;
-
-  return (
-    <section className="mb-6 overflow-hidden rounded-lg border border-blue-100 bg-blue-50/70 p-6 text-slate-950 shadow-[0_18px_60px_rgba(15,23,42,0.08)]">
-      <div className="grid gap-6 xl:grid-cols-[1.12fr_0.88fr]">
-        <div className="max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-700">
-            {text.brand}
-          </p>
-          <h1 className="mt-3 text-4xl font-semibold tracking-tight md:text-5xl">
-            {text.title}
-          </h1>
-          <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-600 md:text-base">
-            {text.subtitle}
-          </p>
-
-          <div className="mt-5 flex flex-wrap gap-2">
-            <StatusPill active={currentPlan === "free"}>
-              {text.freeTitle}
-            </StatusPill>
-            <StatusPill
-              active={currentPlan === "pro"}
-              featured={recommendedPlan === "pro"}
-            >
-              {text.proTitle}
-            </StatusPill>
-            <StatusPill
-              active={currentPlan === "premium"}
-              featured={recommendedPlan === "premium"}
-            >
-              {text.premiumTitle}
-            </StatusPill>
-          </div>
-
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            {currentPlan === "premium" ? (
-              <>
-                <Button onClick={onDashboard}>
-                  {text.openDashboard}
-                </Button>
-                <Button variant="secondary" onClick={onStrategy}>
-                  {text.openStrategy}
-                </Button>
-              </>
-            ) : (
-              <>
-                <CheckoutButton
-                  onClick={onPro}
-                  loading={checkoutLoadingPlan === "pro"}
-                  disabled={checkoutLoadingPlan === "pro"}
-                >
-                  {checkoutLoadingPlan === "pro"
-                    ? text.loading
-                    : text.quickDecisionCta}
-                </CheckoutButton>
-                <CheckoutButton
-                  variant="secondary"
-                  plan="premium"
-                  onClick={onPremium}
-                  loading={checkoutLoadingPlan === "premium"}
-                  disabled={checkoutLoadingPlan === "premium"}
-                >
-                  {checkoutLoadingPlan === "premium"
-                    ? text.loading
-                    : text.upgradeToPremium}
-                </CheckoutButton>
-              </>
-            )}
-          </div>
-        </div>
-
-        <div className="rounded-lg border border-slate-200 bg-white p-5 shadow-[0_12px_40px_rgba(15,23,42,0.06)]">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">
-            {text.summaryTitle}
-          </p>
-
-          <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-1">
-            <Metric
-              label={text.currentPlan}
-              value={planLabel}
-              detail={currentPlan !== "free" ? text.paymentConfirmed : ""}
-            />
-            <Metric
-              label={text.billingStatus}
-              value={subscriptionStatus || text.notAvailable}
-            />
-            <Metric
-              label={text.recommendedPlanLabel}
-              value={recommendationLabel}
-              detail={recommendedPlan ? recommendedPlanMessage : ""}
-            />
-          </div>
-
-          {hasStripeCustomer && currentPlan !== "free" ? (
-            <div className="mt-4">
-              <Button
-                variant="secondary"
-                onClick={onPortal}
-                disabled={portalLoading}
-                loading={portalLoading}
-                className="w-full"
-              >
-                {portalLoading ? text.opening : text.manageBilling}
-              </Button>
-            </div>
-          ) : null}
-        </div>
-      </div>
-    </section>
-  );
-}
+function PricingHero({language,currentPlan,hasStripeCustomer,portalLoading,onPortal}){const fr=language==='fr';return <><CommercialHeader eyebrow="NorthBridgeAI" title={fr?'Forfaits et facturation':'Plans and billing'}>{fr?'Choisissez les outils adaptés à votre préparation. Les droits existants et les conditions de paiement restent distincts.':'Understand your preparation tools, existing access and payment terms.'}</CommercialHeader><section className="nb-card p-5 mb-5"><h2>{fr?'Votre forfait':'Your plan'}: {currentPlan==='free'?(fr?'Gratuit':'Free'):currentPlan==='pro'?'Pro':'Premium'}</h2>{hasStripeCustomer&&<Button disabled={portalLoading} onClick={onPortal}>{fr?'Gérer la facturation et l’annulation':'Manage billing and cancellation'}</Button>}</section></>;}
 
 function DecisionPanel({ text, checkoutLoadingPlan, onPro }) {
   return (
@@ -499,7 +369,7 @@ function PlanCard({
 }) {
   const isRecommended = recommendedPlan === plan.key;
   const isPremium = plan.key === "premium";
-  const isDark = isRecommended;
+  const isDark = false;
 
   const frameClass = isDark
     ? "border-slate-950 bg-slate-950 text-white shadow-[0_24px_80px_rgba(15,23,42,0.22)]"
@@ -527,7 +397,7 @@ function PlanCard({
 
       {plan.badge ? (
         <div className="mb-4 inline-flex w-fit rounded-lg border border-amber-200 bg-amber-50 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-amber-800">
-          {plan.badge}
+          {isPremium?text.notAvailable:plan.badge}
         </div>
       ) : null}
 
@@ -551,7 +421,7 @@ function PlanCard({
             isDark ? "text-white" : "text-slate-950"
           }`}
         >
-          {plan.price}
+          {plan.key==='pro'?(text.freeTitle==='Gratuit'?'39 CAD / 30 jours':'CAD 39 / 30 days'):plan.price}
         </p>
         {plan.subprice ? (
           <p
@@ -570,7 +440,7 @@ function PlanCard({
           {plan.description}
         </p>
         {isRecommended ? (
-          <div className="mt-4 rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-sm text-stone-100">
+          <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700">
             {text.recommendedPro}
           </div>
         ) : null}
@@ -589,7 +459,7 @@ function PlanCard({
         </div>
       </div>
 
-      {plan.fitNote ? (
+      {plan.fitNote && !isPremium ? (
         <div
           className={`mb-5 rounded-lg border px-4 py-3.5 text-sm leading-6 ${
             isDark
@@ -600,7 +470,7 @@ function PlanCard({
           <span className={`font-semibold ${isDark ? "text-white" : "text-slate-900"}`}>
             {text.bestFitLabel}{" "}
           </span>
-          {plan.fitNote}
+          {isPremium?text.premiumFit:plan.fitNote}
         </div>
       ) : null}
 
@@ -1057,12 +927,12 @@ export default function PricingPage() {
         mostPopular: "Outils de préparation",
         startFree: "Commencer gratuitement",
         upgradeToPro: "Choisir Pro",
-        upgradeToPremium: "Choisir Premium",
+        upgradeToPremium: "Disponibilité Premium",
         current: "Plan actuel",
         devTools: "Outils de développement",
         switchToFree: "Passer à Gratuit",
         switchToPro: "Passer à Pro",
-        switchToPremium: "Passer à Premium",
+        switchToPremium: "Disponibilité Premium",
         explore: "Explorer",
         build: "Agir maintenant",
         accelerate: "Finaliser",
@@ -1219,7 +1089,7 @@ export default function PricingPage() {
       proPrice: "$39 / 30 days",
       premiumPrice: "Unavailable",
       proSubprice: "For unlocking execution",
-      premiumSubprice: "For final output",
+      premiumSubprice: "Unavailable for new purchases",
       freeDesc:
         "For structuring your profile, seeing the first signals, and understanding what is missing.",
       proDesc:
@@ -1293,7 +1163,7 @@ export default function PricingPage() {
       bestFitLabel: "Best when",
       freeFit: "you want to explore before paying.",
       proFit: "you are ready to act now.",
-      premiumFit: "the proposed 90-day offer; additional benefits remain under review.",
+      premiumFit: "existing valid entitlements only; unavailable for purchase.",
       recommendedPlanLabel: "Recommendation",
       recommendedPro:
         "Pro adds saved preparation drafts and DOCX exports.",
@@ -1369,6 +1239,7 @@ export default function PricingPage() {
   if (loading) {
     return (
       <CheckoutContext.Provider value={{ available: false, label: betaLabel }}><Layout>
+
         <div className="flex justify-center py-24">
           <div className="rounded-lg border border-slate-200 bg-white px-10 py-8 shadow-[0_12px_40px_rgba(15,23,42,0.06)]">
             <p className="text-lg font-medium text-slate-700">
@@ -1384,10 +1255,26 @@ export default function PricingPage() {
     <CheckoutContext.Provider value={{ available: checkoutAvailable && recurringConsent,
       label: checkoutAvailable ? (language === "fr" ? "Acceptez les conditions de renouvellement" : "Accept recurring-payment terms") : betaLabel }}>
     <Layout>
+      <PricingHero
+        text={text}
+        language={language}
+        currentPlan={currentPlan}
+        subscriptionStatus={subscriptionStatus}
+        recommendedPlan={recommendedPlan}
+        recommendedPlanMessage={recommendedPlanMessage}
+        checkoutLoadingPlan={checkoutLoadingPlan}
+        hasStripeCustomer={hasStripeCustomer}
+        portalLoading={portalLoading}
+        onPortal={handlePortal}
+        onPro={() => handleCheckout("pro")}
+        onPremium={() => handleCheckout("premium")}
+        onDashboard={() => navigate("/dashboard")}
+        onStrategy={() => navigate("/strategy")}
+      />
       {!checkoutAvailable && <p role="status" className="mb-5 rounded-lg bg-blue-50 p-4 text-blue-900">{language === "fr" ? "Accès bêta sur invitation. Le paiement est indisponible pendant la bêta; les tarifs affichés restent les tarifs prévus." : "Beta access by invitation. Paid checkout is unavailable during beta; displayed prices remain the planned prices."}</p>}
       <section className="nb-card mb-5 space-y-3 p-4" aria-label={language === "fr" ? "Conditions de paiement" : "Payment terms"}>
         <p>{language === "fr" ? "Pro : 39 CAD tous les 30 jours, avec renouvellement automatique jusqu’à l’annulation. Premium n’est pas proposé à la vente." : "Pro: CAD 39 every 30 days, renewing automatically until cancelled. Premium is not offered for sale."}</p>
-        <PremiumAvailability /><p>{commercialTerms?.[language] || (language === "fr" ? "Les conditions commerciales restent indisponibles ou en cours d’examen. Aucun paiement ne peut commencer." : "Commercial terms are unavailable or under review. No purchase can start.")}</p>
+        <PremiumAvailability /><details className="commercial-agreement" open={checkoutAvailable}><summary>{language==='fr'?'Lire l’accord complet et les conditions de remboursement':'Read the full agreement and refund terms'}</summary><p>{commercialTerms?.[language] || (language === "fr" ? "Les conditions commerciales restent indisponibles ou en cours d’examen. Aucun paiement ne peut commencer." : "Commercial terms are unavailable or under review. No purchase can start.")}</p></details>
         {commercialTerms && <p role="status">{commercialTerms.approved
           ? (language === "fr" ? `Version des conditions : ${commercialTerms.version}` : `Terms version: ${commercialTerms.version}`)
           : (language === "fr" ? "Projet : approbation juridique et fiscale requise." : "Draft: legal and tax approval required.")}</p>}
@@ -1451,22 +1338,7 @@ export default function PricingPage() {
         </SurfaceCard>
       ) : null}
 
-      <PricingHero
-        text={text}
-        language={language}
-        currentPlan={currentPlan}
-        subscriptionStatus={subscriptionStatus}
-        recommendedPlan={recommendedPlan}
-        recommendedPlanMessage={recommendedPlanMessage}
-        checkoutLoadingPlan={checkoutLoadingPlan}
-        hasStripeCustomer={hasStripeCustomer}
-        portalLoading={portalLoading}
-        onPortal={handlePortal}
-        onPro={() => handleCheckout("pro")}
-        onPremium={() => handleCheckout("premium")}
-        onDashboard={() => navigate("/dashboard")}
-        onStrategy={() => navigate("/strategy")}
-      />
+
 
       <SurfaceCard className="mb-6 border-amber-200 bg-amber-50/70">
         <div className="grid gap-4 lg:grid-cols-[1fr_0.8fr] lg:items-end">
@@ -1516,23 +1388,7 @@ export default function PricingPage() {
         </SurfaceCard>
       ) : null}
 
-      <div className="mb-6 grid gap-6 xl:grid-cols-[0.78fr_1.22fr]">
-        <DecisionPanel
-          text={text}
-          checkoutLoadingPlan={checkoutLoadingPlan}
-          onPro={() => handleCheckout("pro")}
-        />
-        <SurfaceCard>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">
-            {text.valueTitle}
-          </p>
-          <div className="mt-5 grid gap-4 md:grid-cols-3">
-            {text.valueCards.map((item) => (
-              <ValueCard key={item.title} title={item.title} body={item.body} />
-            ))}
-          </div>
-        </SurfaceCard>
-      </div>
+
 
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {plans.map((plan) => (
@@ -1560,23 +1416,15 @@ export default function PricingPage() {
       </div>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
-        <SurfaceCard className="border-stone-200 bg-stone-50">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-amber-700">
-            {text.ctaTitle}
-          </p>
-          <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-700">
-            {text.ctaBody}
-          </p>
-        </SurfaceCard>
+
         <SurfaceCard>
           <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">
             {text.currentPlan}
           </p>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             <Metric label={text.currentPlan} value={getDisplayPlan(currentPlan, language)} />
-            <Metric label={text.billingStatus} value={subscriptionStatus || text.notAvailable} />
-            <Metric label={text.roleLabel} value={currentRole} />
-            <Metric label={text.rawPlanLabel} value={rawPlan} />
+            <Metric label={text.billingStatus} value={({active:language==='fr'?'Actif':'Active',canceling:language==='fr'?'Annulation programmée':'Cancellation scheduled',canceled:language==='fr'?'Annulé':'Cancelled'})[subscriptionStatus]||text.notAvailable} />
+            <details><summary>{language==='fr'?'Détails du compte':'Account details'}</summary><Metric label={text.roleLabel} value={currentRole==='individual'?(language==='fr'?'Compte individuel':'Individual account'):currentRole} /><Metric label={text.rawPlanLabel} value={rawPlan} /></details>
           </div>
           {recommendedPlan ? (
             <div className="mt-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-900">
@@ -1669,34 +1517,7 @@ export default function PricingPage() {
         </div>
       </SurfaceCard>
 
-      {currentPlan === "free" || currentPlan === "pro" ? (
-      <SurfaceCard className="mt-8 border-blue-100 bg-blue-50/70 text-center">
-        <h2 className="text-3xl font-semibold tracking-tight">
-          {text.bottomCtaTitle}
-        </h2>
-        <p className="mt-3 text-sm text-slate-600">{text.bottomCtaBody}</p>
-        <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center">
-          <CheckoutButton
-            onClick={() => handleCheckout("pro")}
-            disabled={checkoutLoadingPlan === "pro"}
-            loading={checkoutLoadingPlan === "pro"}
-          >
-            {checkoutLoadingPlan === "pro" ? text.loading : text.bottomCtaPrimary}
-          </CheckoutButton>
-          <CheckoutButton
-            variant="secondary"
-            plan="premium"
-            onClick={() => handleCheckout("premium")}
-            disabled={checkoutLoadingPlan === "premium"}
-            loading={checkoutLoadingPlan === "premium"}
-            >
-              {checkoutLoadingPlan === "premium"
-                ? text.loading
-                : text.bottomCtaSecondary}
-            </CheckoutButton>
-          </div>
-        </SurfaceCard>
-      ) : null}
+      {null}
 
       {isLocalDev ? (
         <SurfaceCard className="mt-6">
@@ -1734,13 +1555,13 @@ export default function PricingPage() {
 
       <div className="mt-8 flex flex-wrap justify-center gap-4 text-sm text-slate-500">
         <Link className="hover:text-slate-900" to="/legal">
-          Legal disclosures
+          {language==="fr"?"Mentions légales":"Legal disclosures"}
         </Link>
         <Link className="hover:text-slate-900" to="/terms">
-          Terms
+          {language==="fr"?"Conditions":"Terms"}
         </Link>
         <Link className="hover:text-slate-900" to="/privacy">
-          Privacy
+          {language==="fr"?"Confidentialité":"Privacy"}
         </Link>
       </div>
     </Layout>

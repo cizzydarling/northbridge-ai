@@ -1,3 +1,4 @@
+import process from 'node:process';
 import { test, expect } from './fixtures';
 import { commandAccount, commandLogin } from './command-fixtures';
 const api = 'http://127.0.0.1:8010';
@@ -54,7 +55,7 @@ for (const language of ['en', 'fr']) test(`Sprint 4 keyboard navigation and hone
   await expect(library).toContainText(fr ? 'indisponibles, pas vides' : 'unavailable, not empty');
   await expect(library.locator('article')).toHaveCount(0);
   await page.screenshot({
-    path: '../docs/commercial-experience-v2/sprint-4/after/' + language + '-390-unavailable-documents.png',
+    path: (process.env.NBAI_PREPARATION_EVIDENCE_DIR||'../docs/commercial-experience-v2/sprint-4')+'/after/' + language + '-390-unavailable-documents.png',
     fullPage: true
   });
   await expect(library).not.toContainText(fr ? 'Aucune fiche pour ce dossier' : 'No document records for this case yet');

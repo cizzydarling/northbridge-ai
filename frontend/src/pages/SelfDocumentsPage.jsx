@@ -1,3 +1,4 @@
+import {getHouseholdMembers} from '../api';
 import PreparationScope from '../components/PreparationScope';
 import PreparationNavigation from '../components/PreparationNavigation';
 import PreparationNotice from "../components/PreparationNotice";
@@ -1042,8 +1043,9 @@ function SelfDocumentsPageContent() {
   const language = i18n.language === "fr" ? "fr" : "en";
   const [strategy, setStrategy] = useState(null);
   const [activeCaseId, setActiveCaseId] = useState(null);
+  const [participantNames,setParticipantNames]=useState({});
   useEffect(() => {
-    getApplicationContext(new URLSearchParams(location.search).get("case_id") || undefined).then(r => setActiveCaseId(r.data.case_id)).catch(error => {
+    Promise.allSettled([getApplicationContext(new URLSearchParams(location.search).get("case_id") || undefined),getHouseholdMembers()]).then(([context,members]) => {if(context.status!=="fulfilled")throw context.reason;setActiveCaseId(context.value.data.case_id);setParticipantNames(members.status==="fulfilled"?Object.fromEntries(members.value.data.map(m=>[m.id,[m.first_name,m.last_name].filter(Boolean).join(" ")])):{});}).catch(error => {
       setListError(error);
       setRecordsLoading(false);
       setUploadMessage(language === "fr" ? "Contexte indisponible" : "Application context unavailable");
@@ -1651,7 +1653,7 @@ function SelfDocumentsPageContent() {
       <PreparationNotice />
 
 
-      <PreparationDocumentLibrary records={documentRecords} caseId={activeCaseId} language={language} loading={recordsLoading} error={listError} onUpload={handleUploadEvidence} onDownload={handleDownloadEvidence} onRemove={handleRemoveEvidence} busy={uploadingDocumentId} />
+      <PreparationDocumentLibrary participantNames={participantNames} records={documentRecords} caseId={activeCaseId} language={language} loading={recordsLoading} error={listError} onUpload={handleUploadEvidence} onDownload={handleDownloadEvidence} onRemove={handleRemoveEvidence} busy={uploadingDocumentId} />
       {uploadMessage && <p role="status">{uploadMessage}</p>}
       {activeCaseId && <FamilyDocuments key={activeCaseId} caseId={activeCaseId} />}
       {listError && <Alert onRetry={loadUploadedDocuments} retryLabel={language === "fr" ? "Réessayer" : "Retry"}>{documentError(listError, "list", language === "fr")}</Alert>}

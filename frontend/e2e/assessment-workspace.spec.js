@@ -143,7 +143,7 @@ for (const lang of ['en', 'fr']) for (const width of [390, 768, 1440]) test(`con
       name: lang === 'fr' ? 'Ouvrir le menu' : 'Open menu',
       exact: true
     }).click();
-    await expect(page.locator('.nb-shell-navigation:visible .nb-shell-primary a')).toHaveCount(7);
+    await expect(page.locator('.nb-shell-navigation:visible .nb-nav-parent-row>a')).toHaveCount(7);
     await shot(page, `${lang}-${width}-navigation`);
     await page.keyboard.press('Escape');
   }
@@ -220,7 +220,9 @@ for (const lang of ['en', 'fr']) for (const width of [390, 768, 1440]) test(`con
   }).click();
   await expect(page.locator('.strategy-service-output')).toContainText(lang === 'fr' ? 'Renseignements de préparation disponibles' : 'Available planning information');
   await shot(page, `${lang}-${width}-strategy`);
-  await expect(page.locator('.assessment-content a[href^="/forms?case_id="]')).toHaveAttribute('href', '/forms?case_id=' + saved.context.case_id);
+  const preparationLinks=page.locator('.assessment-content a[href^="/forms?case_id="]');
+  expect(await preparationLinks.count()).toBeGreaterThan(0);
+  for(const link of await preparationLinks.all())await expect(link).toHaveAttribute('href', '/forms?case_id=' + saved.context.case_id);
   await page.goBack();
   await expect(tabs.getByRole('link').nth(5)).toHaveAttribute('aria-current', 'page');
   expect(new URL(page.url()).searchParams.get('source')).toBe('acceptance');

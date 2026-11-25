@@ -1,10 +1,11 @@
+import process from 'node:process';
 import { test, expect } from './fixtures';
 import { commandAccount, commandLogin } from './command-fixtures';
 import { Buffer } from 'node:buffer';
 import fs from 'node:fs';
 import path from 'node:path';
 const api = 'http://127.0.0.1:8010',
-  out = path.resolve('../docs/commercial-experience-v2/sprint-4');
+  out = path.resolve(process.env.NBAI_PREPARATION_EVIDENCE_DIR||'../docs/commercial-experience-v2/sprint-4');
 async function json(response) {
   expect(response.ok(), await response.text()).toBeTruthy();
   return response.json();
@@ -271,7 +272,7 @@ for (const lang of ['en', 'fr']) for (const width of [390, 1440]) test(`Sprint 4
   }).click();
   expect((await docx).suggestedFilename()).toMatch(/\.docx$/);
   await capture(page, prefix + '-pro-drafts');
-  await page.goto('/documents/review?case_id=' + id);
+  await page.goto('/documents/review?case_id=' + id);await page.locator('details summary').filter({hasText:fr?'Choisir un brouillon de dossier enregistré':'Choose a saved case draft'}).click();
   const saved = page.getByRole('region', {
     name: fr ? 'Préparation du dossier enregistrée' : 'Saved case preparation'
   });
@@ -298,7 +299,7 @@ for (const lang of ['en', 'fr']) for (const width of [390, 1440]) test(`Sprint 4
   expect(aiRequests).toBe(0);
   await capture(page, prefix + '-pro-review');
   await paid(request, a, 'premium');
-  await page.reload();
+  await page.reload();await page.locator('details summary').filter({hasText:fr?'Choisir un brouillon de dossier enregistré':'Choose a saved case draft'}).click();
   await expect(saved.getByRole('button', {
     name: fr ? 'Créer un brouillon depuis les réponses' : 'Create draft from saved answers',
     exact: true
@@ -315,7 +316,7 @@ for (const lang of ['en', 'fr']) for (const width of [390, 1440]) test(`Sprint 4
   expect((await premiumPdf).suggestedFilename()).toMatch(/\.pdf$/);
   await capture(page, prefix + '-premium-review');
   await paid(request, a, 'free');
-  await page.reload();
+  await page.reload();await page.locator('details summary').filter({hasText:fr?'Choisir un brouillon de dossier enregistré':'Choose a saved case draft'}).click();
   await saved.getByRole('button', {
     name: /Synthetic persisted draft/
   }).click();

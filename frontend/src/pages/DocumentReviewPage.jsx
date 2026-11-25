@@ -1,3 +1,4 @@
+import CommercialHeader from '../components/CommercialHeader';
 import CaseDraftWorkspace from "../components/CaseDraftWorkspace";
 import PreparationScope from '../components/PreparationScope';
 import PreparationNavigation from '../components/PreparationNavigation';
@@ -51,19 +52,7 @@ const FREE_REVIEW_LIMIT = 2;
 function buildPremiumPricingPath(source = "review", intent = "export") {
   return `/pricing?plan=premium&source=${source}&intent=${intent}`;
 }
-function PageHeader({ brand, title, subtitle }) {
-  return (
-    <div className="mb-8 max-w-3xl">
-      <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-blue-700">
-        {brand}
-      </p>
-      <h1 className="text-4xl font-semibold tracking-tight text-slate-900">
-        {title}
-      </h1>
-      <p className="mt-3 text-base leading-7 text-slate-600">{subtitle}</p>
-    </div>
-  );
-}
+function PageHeader({brand,title,subtitle}){return <CommercialHeader eyebrow={brand} title={title}>{subtitle}</CommercialHeader>;}
 function SectionIntro({ eyebrow, title, body }) {
   return (
     <div>
@@ -827,12 +816,16 @@ function DocumentReviewPageContent() {
       language,
     });
   }, [result, language, locked]);
-  return <Layout><PreparationNavigation /><CaseDraftWorkspace onUseDraft={text => {
+  return <Layout><PreparationNavigation /><PageHeader
+        brand={pageText.brand}
+        title={pageText.title}
+        subtitle={pageText.subtitle}
+      /><details className="nb-card p-5 mb-5"><summary>{language === "fr" ? "Choisir un brouillon de dossier enregistré" : "Choose a saved case draft"}</summary><CaseDraftWorkspace onUseDraft={text => {
       if (content.trim() && !window.confirm(language === "fr" ? "Remplacer le texte de révision non enregistré par ce brouillon ?" : "Replace the unsaved review text with this saved draft?")) return;
       setContent(text);
       setResult(null);
       window.requestAnimationFrame(() => document.getElementById("preparation-review-content")?.focus());
-    }} />
+    }} /></details>
       <PreparationNotice />
       {message && (
         <div className="mb-6 rounded-[24px] border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-800">
@@ -840,11 +833,7 @@ function DocumentReviewPageContent() {
         </div>
       )}
 
-      <PageHeader
-        brand={pageText.brand}
-        title={pageText.title}
-        subtitle={pageText.subtitle}
-      />
+
 
       {!canReviewDocumentsFull && (
         <>
@@ -939,7 +928,7 @@ function DocumentReviewPageContent() {
         </Card>
       )}
 
-      <AICopilotCard
+      <AICopilotCard contextual
         title={
           language === "fr"
             ? "Copilote IA de révision"

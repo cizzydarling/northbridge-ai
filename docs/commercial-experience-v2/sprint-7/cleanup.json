@@ -1,0 +1,38 @@
+[
+  {
+    "stage": "bounded-run",
+    "syntheticAccountsRemovedWithLocalDatabase": 50,
+    "currentDatabaseReferencedSyntheticFilesRemoved": 4,
+    "otherStorageFilesUntouched": true,
+    "testServicesStopped": true,
+    "isolatedPostgresStopped": true,
+    "productionTouched": false
+  },
+  {
+    "stage": "focused-run",
+    "syntheticAccountsRemovedWithLocalDatabase": 16,
+    "currentDatabaseReferencedSyntheticFilesRemoved": 0,
+    "otherStorageFilesUntouched": true,
+    "testServicesStopped": true,
+    "isolatedPostgresStopped": true,
+    "productionTouched": false
+  },
+  {
+    "stage": "review-run",
+    "syntheticAccountsRemovedWithLocalDatabase": 10,
+    "currentDatabaseReferencedSyntheticFilesRemoved": 4,
+    "otherStorageFilesUntouched": true,
+    "testServicesStopped": true,
+    "isolatedPostgresStopped": true,
+    "productionTouched": false
+  },
+  {
+    "stage": "standalone-final",
+    "syntheticAccountsRemovedWithLocalDatabase": 2,
+    "currentDatabaseReferencedSyntheticFilesRemoved": 0,
+    "otherStorageFilesUntouched": true,
+    "testServicesStopped": true,
+    "isolatedPostgresStopped": true,
+    "productionTouched": false
+  }
+]

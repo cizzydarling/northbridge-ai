@@ -1,7 +1,8 @@
+import process from 'node:process';
 import {test,expect} from './fixtures';
 import {commandAccount,commandLogin} from './command-fixtures';
 import fs from 'node:fs';
-const api='http://127.0.0.1:8010',out='../docs/commercial-experience-v2/sprint-6/screenshots';
+const api='http://127.0.0.1:8010',out=(process.env.NBAI_AI_EVIDENCE_DIR||'../docs/commercial-experience-v2/sprint-6')+'/screenshots';
 async function json(response){expect(response.ok(),await response.text()).toBeTruthy();return response.json();}
 for(const language of ['en','fr'])for(const width of [390,1440])test(`Sprint 6 trust and commercial states ${language} ${width}`,async({page,request})=>{
  const fr=language==='fr',a=await commandAccount(request,'sprint6-trust-'+language+width);await commandLogin(page,a.session,language);await json(await request.get(api+'/application-cases/context',{headers:a.headers}));await page.setViewportSize({width,height:width===390?844:1000});fs.mkdirSync(out,{recursive:true});

@@ -1,3 +1,4 @@
+import '../styles/commercial-system.css';
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -216,8 +217,8 @@ export default function AuthPage() {
 
   const heroSubtitle =
     i18n.language === "fr"
-      ? "NorthBridgeAI vous guide étape par étape avec une stratégie personnalisée, des actions concrètes et un accompagnement intelligent."
-      : "NorthBridgeAI guides you step-by-step with a personalized strategy, clear actions, and intelligent support.";
+      ? "Explorez, organisez vos renseignements et préparez vos documents dans un espace autonome bilingue. NorthBridgeAI est indépendant d’IRCC."
+      : "Explore, organize your evidence and prepare documents in one bilingual self-service workspace. NorthBridgeAI is independent of IRCC.";
 
   const isSuccessMessage =
     message &&
@@ -235,7 +236,7 @@ export default function AuthPage() {
 
   const formTitle = resetToken
     ? i18n.language === "fr"
-      ? "Reinitialiser le mot de passe"
+      ? "Réinitialiser le mot de passe"
       : "Reset password"
     : forgotMode
     ? i18n.language === "fr"
@@ -246,7 +247,7 @@ export default function AuthPage() {
     : t("auth.createAccount");
 
   return (
-    <div className="min-h-screen bg-stone-50">
+    <div className="nb-auth min-h-screen bg-stone-50">
       <div className="grid min-h-screen lg:grid-cols-[1.05fr_0.95fr]">
         <section className="relative hidden overflow-hidden bg-[#172033] lg:flex">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(251,191,36,0.14),transparent_32%),radial-gradient(circle_at_bottom_left,rgba(16,185,129,0.10),transparent_28%)]" />
@@ -285,24 +286,24 @@ export default function AuthPage() {
                   value="AI"
                   label={
                     i18n.language === "fr"
-                      ? "Stratégie intelligente"
-                      : "Smart strategy engine"
+                      ? "Assistance contextuelle"
+                      : "Contextual assistance"
                   }
                 />
                 <FeatureStat
-                  value="Step-by-step"
+                  value={i18n.language === "fr" ? "Étapes" : "Steps"}
                   label={
                     i18n.language === "fr"
-                      ? "Guidance claire"
-                      : "Clear guidance"
+                      ? "Préparation organisée"
+                      : "Organized preparation"
                   }
                 />
                 <FeatureStat
-                  value="Real-time"
+                  value="EN / FR"
                   label={
                     i18n.language === "fr"
-                      ? "Actions personnalisées"
-                      : "Personalized actions"
+                      ? "Interface bilingue"
+                      : "Bilingual interface"
                   }
                 />
               </div>
@@ -312,13 +313,13 @@ export default function AuthPage() {
               <PreviewCard
                 title={
                   i18n.language === "fr"
-                    ? "Votre stratégie complète"
-                    : "Your full strategy"
+                    ? "Votre préparation connectée"
+                    : "Your connected preparation"
                 }
                 text={
                   i18n.language === "fr"
-                    ? "Comprenez exactement où vous en êtes et ce que vous devez faire ensuite."
-                    : "Understand exactly where you stand and what to do next."
+                    ? "Distinguez les renseignements enregistrés, les preuves à vérifier et les prochaines tâches."
+                    : "Separate recorded information, evidence to verify and next preparation tasks."
                 }
               />
 
@@ -326,8 +327,8 @@ export default function AuthPage() {
                 title={i18n.language === "fr" ? "Copilote IA" : "AI Copilot"}
                 text={
                   i18n.language === "fr"
-                    ? "Posez vos questions et recevez des réponses adaptées à votre profil."
-                    : "Ask questions and get answers tailored to your profile."
+                    ? "Choisissez les renseignements à partager. Les réponses IA restent soumises à vérification et à disponibilité."
+                    : "Choose what to share. AI responses require your review and depend on provider availability."
                 }
                 featured
               />
@@ -511,6 +512,7 @@ export default function AuthPage() {
 
               {message && (
                 <div
+                  role={isSuccessMessage ? "status" : "alert"}
                   className={`mt-4 rounded-2xl px-4 py-3 text-sm ${
                     isSuccessMessage
                       ? "border border-green-200 bg-green-50 text-green-700"

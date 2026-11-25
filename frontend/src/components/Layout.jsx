@@ -1,4 +1,5 @@
 import '../styles/application-shell.css';
+import '../styles/commercial-system.css';
 import WorkspaceNavigation from './shell/WorkspaceNavigation';
 import WorkspaceLocation from './shell/WorkspaceLocation';
 import { navigationForRole } from '../navigation/workspaceNavigation';
@@ -374,7 +375,7 @@ function ResolvedLayout({ children, feedbackEnabled }) {
 
 
   return (
-    <div className="nb-workspace nb-premium-shell nb-command-shell min-h-screen bg-[var(--nb-page)] text-slate-950">
+    <div className={`nb-workspace nb-premium-shell nb-command-shell ${currentUser?.role === "agent" || currentUser?.plan === "agent_pro" ? "" : "nb-commercial"} min-h-screen bg-[var(--nb-page)] text-slate-950`}>
       <a href="#workspace-content" className="nb-skip-link">{language === "fr" ? "Aller au contenu" : "Skip to content"}</a>
       <div className="min-h-screen lg:flex" inert={mobileMenuOpen || undefined}>
         <aside className="fixed inset-y-0 left-0 z-40 hidden w-72 flex-col border-r border-white/10 bg-[var(--nb-navy)] text-white lg:flex">

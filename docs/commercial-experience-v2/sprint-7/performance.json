@@ -1,0 +1,121 @@
+{
+  "method": "Actual initial API requests after semantic ready state plus network idle; synthetic loopback local server; no AI call on arrival. Browser durations include test actions and screenshots, not production latency.",
+  "baselineAndRetainedBudgets": {
+    "dashboard": 8,
+    "assessment": 6,
+    "preparation": 8,
+    "explore": 2,
+    "learning": 3
+  },
+  "measurements": {
+    "en": [
+      {
+        "name": "dashboard",
+        "calls": [
+          "/app/bootstrap",
+          "/profiles/me",
+          "/application-cases/context",
+          "/self/application/saved",
+          "/preparation/cases/38/drafts",
+          "/self-documents/",
+          "/language-assessments",
+          "/application-cases/context"
+        ]
+      },
+      {
+        "name": "assessment",
+        "calls": [
+          "/app/bootstrap",
+          "/profiles/me",
+          "/application-cases/context",
+          "/language-assessments",
+          "/preparation/cases/38/crs-inputs",
+          "/application-cases/context"
+        ]
+      },
+      {
+        "name": "preparation",
+        "calls": [
+          "/app/bootstrap",
+          "/profiles/me",
+          "/application-cases/context",
+          "/self/application/saved",
+          "/preparation/cases/38/drafts",
+          "/self-documents/",
+          "/language-assessments",
+          "/application-cases/context"
+        ]
+      },
+      {
+        "name": "explore",
+        "calls": [
+          "/app/bootstrap",
+          "/profiles/me"
+        ]
+      },
+      {
+        "name": "learning",
+        "calls": [
+          "/app/bootstrap",
+          "/language-assessments",
+          "/profiles/me"
+        ]
+      }
+    ],
+    "fr": [
+      {
+        "name": "dashboard",
+        "calls": [
+          "/app/bootstrap",
+          "/profiles/me",
+          "/application-cases/context",
+          "/self/application/saved",
+          "/preparation/cases/39/drafts",
+          "/self-documents/",
+          "/language-assessments",
+          "/application-cases/context"
+        ]
+      },
+      {
+        "name": "assessment",
+        "calls": [
+          "/app/bootstrap",
+          "/profiles/me",
+          "/application-cases/context",
+          "/language-assessments",
+          "/preparation/cases/39/crs-inputs",
+          "/application-cases/context"
+        ]
+      },
+      {
+        "name": "preparation",
+        "calls": [
+          "/app/bootstrap",
+          "/profiles/me",
+          "/application-cases/context",
+          "/self/application/saved",
+          "/preparation/cases/39/drafts",
+          "/self-documents/",
+          "/language-assessments",
+          "/application-cases/context"
+        ]
+      },
+      {
+        "name": "explore",
+        "calls": [
+          "/app/bootstrap",
+          "/profiles/me"
+        ]
+      },
+      {
+        "name": "learning",
+        "calls": [
+          "/app/bootstrap",
+          "/language-assessments",
+          "/profiles/me"
+        ]
+      }
+    ]
+  },
+  "documentLibraryChange": "One existing owned-household metadata request added only to /documents for readable authorized participant names; no new model or AI context field."
+}

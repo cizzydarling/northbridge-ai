@@ -1,0 +1,13 @@
+{
+  "method": "WCAG sRGB relative luminance; declared shared token against white. Not an exhaustive computed-style or screen-reader audit.",
+  "ratios": {
+    "navy": 16.52,
+    "blue": 6.84,
+    "teal": 7.44,
+    "muted": 6.67,
+    "placeholder": 6.09,
+    "inputBorder": 3.8
+  },
+  "textMinimum": 4.5,
+  "nonTextBoundaryMinimum": 3
+}

@@ -16,6 +16,14 @@ from app.routes.disclosure_routes import (
 router = APIRouter(prefix="/app", tags=["App"])
 
 
+def is_workspace_ready(profile: Profile | None) -> bool:
+    """Entry identity only. Full evidence/profile completeness stays separate."""
+    return bool(profile and all(isinstance(getattr(profile, field, None), str) and
+        getattr(profile, field).strip() for field in
+        ('first_name', 'last_name', 'current_country', 'preferred_language')) and
+        profile.preferred_language in {'en', 'fr'})
+
+
 def is_profile_complete(profile: Profile | None) -> bool:
     if profile is None:
         return False
@@ -65,6 +73,7 @@ def get_app_bootstrap(
         "user": serialize_user(current_user),
         "profile_exists": profile_exists,
         "profile_complete": profile_complete,
+        "workspace_ready": is_agent or is_workspace_ready(profile),
         "disclosures": {
             "required": required_disclosure_items(),
             "accepted": not missing_disclosures,

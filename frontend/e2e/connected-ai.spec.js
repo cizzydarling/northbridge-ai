@@ -1,7 +1,8 @@
+import process from 'node:process';
 import {test,expect} from './fixtures';
 import {commandAccount,commandLogin} from './command-fixtures';
 import fs from 'node:fs';
-const api='http://127.0.0.1:8010',out='../docs/commercial-experience-v2/sprint-6';
+const api='http://127.0.0.1:8010',out=process.env.NBAI_AI_EVIDENCE_DIR||'../docs/commercial-experience-v2/sprint-6';
 async function json(response){expect(response.ok(),await response.text()).toBeTruthy();return response.json();}
 async function screenshot(page,name){fs.mkdirSync(out+'/screenshots',{recursive:true});await page.evaluate(()=>{document.activeElement?.blur();scrollTo(0,0);});await page.screenshot({path:out+'/screenshots/'+name+'.png',fullPage:true});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);}
 const mockReply=fr=>({reply:fr?'Explication pédagogique synthétique : comparez les renseignements déclarés et indiquez les questions à vérifier.':'Synthetic educational explanation: compare recorded information and identify questions to verify.',ai_status:'available',response_mode:'ai',insights:[],limitations:[],suggested_next_actions:[{label:fr?'Vérifier la source IRCC':'Review IRCC source',route:'https://www.canada.ca/en/immigration-refugees-citizenship.html'}]});

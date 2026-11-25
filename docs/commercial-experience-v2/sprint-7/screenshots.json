@@ -1,0 +1,1697 @@
+[
+  {
+    "path": "after/en-1440-assessment.png",
+    "sha256": "e4ff269938fed0d31e7ef05ed91615e85db26e440c0391dcb54077a33ad0318a",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/en-1440-assistant.png",
+    "sha256": "75f18162380f32e2308affa533b7c0736377cd8a4fb86ce8f5478d034393ff72",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/en-1440-career.png",
+    "sha256": "cc77bcb51d19f2bd1f59ee2be0b0e3da65670fdeb3bc8fd870ac400bc40ee273",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/en-1440-cases.png",
+    "sha256": "4e5bcd0df949a054f4544080744448bd26744cef459b4d454a2b39632f876ad8",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/en-1440-citizenship.png",
+    "sha256": "0d8ccb424a9a6dc09ddea8f5c0d3cbc8d68e920081e43cf5f58e12e915bee343",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/en-1440-dashboard.png",
+    "sha256": "628bf610600adc021fbf1ea0171c862a2740efbcab553d183d8d569cadbd4e04",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/en-1440-documents.png",
+    "sha256": "5313b36784d963f08494e99141e0124b248ce3faf4869d0f6bb864a9bb0ac9fc",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/en-1440-evidence.png",
+    "sha256": "e1435e0e53c2038715f6cc192852407d51e4f5f5941231792dfaf1c5ab758dec",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/en-1440-explore.png",
+    "sha256": "b05b9ec5a7dfdfff7563aed6c0b4c617c9cafe57e001d01e6f27f8ce40e9f832",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/en-1440-forms.png",
+    "sha256": "8efd2a0a219753977ec744b19c1274b3d9f10c1bb5f682a883905dfbc0027911",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/en-1440-household.png",
+    "sha256": "5deedf31c5874e82b01083e40cecbd612376585b1db09c25d1e7fbbaee53e888",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/en-1440-institutions.png",
+    "sha256": "7377b2038679193517511dbc1cc6aad784b2b6520ebefe0d9b6810cf203bce79",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/en-1440-landing.png",
+    "sha256": "8143181e59fb649a0c4179fa3f295596ae68d24e033bd3a9f38e69113a635a74",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/en-1440-learning.png",
+    "sha256": "f039aa422627e62e18ffddf601c9cc0506382b1914585503c1e7cc926b1378e6",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/en-1440-onboarding.png",
+    "sha256": "6411ad86bdd87a0ecf42ae7ec3351ebe2f698f33bc3541730b58ef9c40151159",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/en-1440-pricing.png",
+    "sha256": "9b6bc180c877e8752a466eecc9fb8859b020fbf890d8c4e0427cab4a2ce9d0f4",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/en-1440-registration.png",
+    "sha256": "5b16d717b8a5bf12d973c94b6f9dfa40d5009ccf241cb5254cf319e1702a9f1b",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/en-1440-review.png",
+    "sha256": "74512b0b143a265c1fda8c7f5c9e54b346fd49ab01af14e80b28af2236abf611",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/en-1440-simulations.png",
+    "sha256": "d4d7b2fbbdcc32ecf6510112d556b4255015c01e265c7b09c26cbc08a88a48b0",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/en-1440-test-centres.png",
+    "sha256": "68d53c6b6aed197c2dca74ec01a7acb306d8245a0b53ea9c31d460a76825f5e3",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/en-1440-updates.png",
+    "sha256": "cfa1016407fcfcd4b4da07a4fce9117b90353926c20d9e2cb482770b956b57c8",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/en-1440-writing.png",
+    "sha256": "93124bd04ecf8e780b242800306b29aae2f5d0c5744c3593063bf766e24d7da4",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/en-390-assessment.png",
+    "sha256": "f521637df53e93d414274e294a5d1f43bf4da5a346ab359be80b706ff4290c82",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/en-390-assistant.png",
+    "sha256": "79d24b328967cda35b0d25fb2be4a6ca63fa7b8200b3e6e43f02f494137484c6",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/en-390-career.png",
+    "sha256": "17da8ed496a2c554bb999e92bbcb26797d299218a6c940c3bfd40b9e0d51746c",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/en-390-cases.png",
+    "sha256": "0a25f3fc36c71790d62549eb36df82a3e838bb69685da5344def89eaf3474fc2",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/en-390-citizenship.png",
+    "sha256": "89103ec191702efa684f28b6829eda191d18129a98192cf7be7f80c1e186332e",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/en-390-dashboard.png",
+    "sha256": "68baf2ae067dedfd6c6a146755c7cc11b2535fcc5f1c2eab26b7aaa65bdcbdce",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/en-390-documents.png",
+    "sha256": "f01860268f972b1443bb9821f522bba6fed8fe9ab6734a04ed44c80bcfd35305",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/en-390-evidence.png",
+    "sha256": "3e99cbc4fc2e7249fce82896cd16ff5ea04ff0743edc038eba55acc3ef24d7bf",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/en-390-explore.png",
+    "sha256": "ad3794793e4683978faf44c2445c88441200ef164f5628efc0eba024efbc925c",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/en-390-forms.png",
+    "sha256": "bacc89cf9cc57957086e4dc0e8c5f6bfaf770dea2161d1cbe768416ed67c8a47",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/en-390-household.png",
+    "sha256": "2f6b02bfceb89a940302e8255a613fe245dd21a8600a2da944c88e1711e9055d",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/en-390-institutions.png",
+    "sha256": "023c86c6449a922bcbb761974743906052db5fefa13ea4451d97261f3f30ba60",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/en-390-landing.png",
+    "sha256": "52a81af5fc51b107182a544cd2829d8ded0d312b1ec917a19d068837651d5398",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/en-390-learning.png",
+    "sha256": "f24062e6fab75b1ff52a708ddae0665d6bf1ed600600a6b989f936b23457061b",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/en-390-onboarding.png",
+    "sha256": "e0b1999486eddd0dd687db62f9befcdbc14e842808b8ca0c82d44aff21beef60",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/en-390-pricing.png",
+    "sha256": "0f604f28c01d5a70e6efc4adb169a8fde10f3e0b253f9b733e8d6fca0079beb0",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/en-390-registration.png",
+    "sha256": "aa42ba76cbe7a28ef151b79af90b8ac028661f2e1d86265227ffcbf6100a5cb1",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/en-390-review.png",
+    "sha256": "9839a4809b8c6388bd1a2bfc6553165b174f017bd1549bd9ddd5f8c39433fcfd",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/en-390-simulations.png",
+    "sha256": "86a00cffef6555b676875a710b7a6d452dc7b42d55100fa91725a837074f3003",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/en-390-test-centres.png",
+    "sha256": "35b01a77f47349239527902c965378810892530a09ddd3d6cf3c3eceffa321c5",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/en-390-updates.png",
+    "sha256": "4cc7ae2b011addc39a298132d8320fff8104d1ef28846840862563fc0393574c",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/en-390-writing.png",
+    "sha256": "9b04a762215303aad9d806c2534c19eb20c47638efd5516a6aae8a31e413f7a1",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/fr-1440-assessment.png",
+    "sha256": "d9a769cdb647e28a66cc1743dcb4338cac8c5247ca1646b9df71445d9d4d5bb1",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/fr-1440-assistant.png",
+    "sha256": "f9f5ffaaeac06ef6428bc1a00dab00beef7b8ae95f7f4c3dfbfaa1cc6f6c15c0",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/fr-1440-career.png",
+    "sha256": "e70de07c8e87d20836914a564b7f70fab63cda921d93a3b2ddb981b4c47263bc",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/fr-1440-cases.png",
+    "sha256": "35c3cf8ba5148b49fa9807ed1938f15bd4a9a357647fe2c8885e3065526b3317",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/fr-1440-citizenship.png",
+    "sha256": "1898ab278e811190c418274dbad76fc0b1533968785f126bb8c38292a0268906",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/fr-1440-dashboard.png",
+    "sha256": "7b5c6cab5bf3d45269267da1bc22af0c1be8778b105365717ec3655df1acbcce",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/fr-1440-documents.png",
+    "sha256": "cec576de05bffe9c10fbe2b518826c8d07b5739e341433123c52865e6e8ad904",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/fr-1440-evidence.png",
+    "sha256": "9048dd9e7fcafa3b6414885d4cc1403f1edb2cc5a442f6679ceec8b5807437d3",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/fr-1440-explore.png",
+    "sha256": "ae4c9ccc9d1a670579624e850be68debe091b68a1d13afcc1db595a2b508ca97",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/fr-1440-forms.png",
+    "sha256": "4fd9ba4d6c3590641b16bd65b09efa8fd7eed5658a6c716cdcce809524aadd0f",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/fr-1440-household.png",
+    "sha256": "c7df4a644791f89b68dca135c474d21d4ecce5ee832000f4e283f5404e7904c0",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/fr-1440-institutions.png",
+    "sha256": "2d48627c7ecfdd491246eb596b77c8e4b4b923714b82a8606bc2851d2985490b",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/fr-1440-landing.png",
+    "sha256": "90f99141fe4720ead4d424bd2f11826f80ab61eb928736f75bbe13cff33c1b28",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/fr-1440-learning.png",
+    "sha256": "c2078d734cf2a11238b80028eaadf0ef3040271830222e7d276b299f0412ddee",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/fr-1440-onboarding.png",
+    "sha256": "99ea2a9ac988d2f5d09bd8d90f3576daf8d8ac03a7294ace69983013cb142da5",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/fr-1440-pricing.png",
+    "sha256": "33031a3b2cdab735ada7e026863846614eaa3aedcd7ab6e9c0ac89b5335bde99",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/fr-1440-registration.png",
+    "sha256": "1f65e43d2f2fc48004c58dcfbc31123ecfed937f3d7fb42b07f2188e613a995c",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/fr-1440-review.png",
+    "sha256": "bd6bfd3858d3f9af654c56216e2c7bf28b4e379774acba92e98f9051c55ffa4e",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/fr-1440-simulations.png",
+    "sha256": "549d9a917f7d11dc87f1f7a141f3145cdcee34e29d2bc8541e7b560c5833410d",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/fr-1440-test-centres.png",
+    "sha256": "de0ed144f21044acb7e0a54adf1fd71d51a58133c23d8851b26cccb5e3a41946",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/fr-1440-updates.png",
+    "sha256": "d5e8a4de11a3634d90b0ddbc1a8800efa6e611b61c42b5654e4c07ab86e384be",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/fr-1440-writing.png",
+    "sha256": "c05520efdbab8468bb1d45383a55c3f1df6c976e5e13d8fb024fabe590ac9603",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/fr-390-assessment.png",
+    "sha256": "b4bfa6ddbd9ba705331aeedbd65221017ec42459d909dfb04e6d3a3f633fa949",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/fr-390-assistant.png",
+    "sha256": "3e17f905a59addc394799c3223670df76ef04eeaaefb28a2ddb90329b6f4fdfe",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/fr-390-career.png",
+    "sha256": "3d9a3ac4919931505547dae2ccef093f2753f2e534084757ce42c06b4914d056",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/fr-390-cases.png",
+    "sha256": "49358936512dadaa7ce1f8ed7a2898ed53e124d43712b5b1bef36d916467a63c",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/fr-390-citizenship.png",
+    "sha256": "88970992a10b6263e5b7aa0656133a8c4ce599759134b7249ce04291f3e232f1",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/fr-390-dashboard.png",
+    "sha256": "439f6fa80544f67b78b08ce099162c5336d2a82eab231bddc205f5b63c9d807a",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/fr-390-documents.png",
+    "sha256": "d0b99e228c5a32a6d348f5003b54ca4da749433fe757e1a91668985acc41e3ae",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/fr-390-evidence.png",
+    "sha256": "0548c538881d0721af3081c0513a67a946806495e9726bc0c6004acaae69ffad",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/fr-390-explore.png",
+    "sha256": "c418ad3b214e502118ad5ced290b82e35b8a92a019ce688ab89d9420648ef14f",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/fr-390-forms.png",
+    "sha256": "a30a49dae38f85c749336c7d70cc9c51a46ee926314c62551e0560f55ae7b559",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/fr-390-household.png",
+    "sha256": "f572b50e913ab94c3ea155ae2370374ec17b320af15c4f5b93bb418850b61a01",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/fr-390-institutions.png",
+    "sha256": "cfa94ed5b0611b4ce9c2fd06316addf09f7e4cda564709c7def211750b80f3ba",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/fr-390-landing.png",
+    "sha256": "a3b8fd8eab027576c9edf082a18bf67872bec53809aaa4906f65279a635c2120",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/fr-390-learning.png",
+    "sha256": "6bc11005968afe4f8af7ee0abfe338f689682bb84a3c6641eec3d4b69b0664d0",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/fr-390-onboarding.png",
+    "sha256": "9e2596a80cd2339f8d9d90157d5a145032a1fd0d27a97e58f432c2c10626eeb6",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/fr-390-pricing.png",
+    "sha256": "abdb578a22a34a9fbc3ede5e965fe8d938c77c7a9dba3559de4ddb5dd62ef1b0",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/fr-390-registration.png",
+    "sha256": "e9dd36d8525d39bfcaae0ec92e025fcd11211ff71301e754540d3c6810eaec6b",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/fr-390-review.png",
+    "sha256": "bb02ea3a84b24b20124db2af2a7fc00e49f68f47e68ab4da4c5aa6f44dabe44a",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/fr-390-simulations.png",
+    "sha256": "188cae2cdc0c4644eae40f462c1eb4f4e14fb1dad63c9e5c9c2bda5c1ddb8cc4",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/fr-390-test-centres.png",
+    "sha256": "5792b521045f81947d5605ab2db73ab4a89c201160fa2174fdaec2c14e44f6b1",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/fr-390-updates.png",
+    "sha256": "6ad374bf42a872122e81b6d4fca273e97c2df8aa8d41d5eec5cf5b9d5a3f877d",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "after/fr-390-writing.png",
+    "sha256": "db66ea920fb353fc261679019eb818a5ceabfd695b4e264370336d7061344fe5",
+    "conditions": "After: same complete general-profile synthetic Pro baseline; no genuine provider or production data."
+  },
+  {
+    "path": "assessment-regressions/en-390-crs.png",
+    "sha256": "66861f12644f15c82058593a96ed152830221a322612b6551717c89674aecc51",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "assessment-regressions/en-390-eligibility.png",
+    "sha256": "be596172986bfc8c5e8fddd88e0da83cae1e6b694252a6f0e50ca40f2092b637",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "assessment-regressions/en-390-factor-breakdown.png",
+    "sha256": "656e3688167696fc45256680cd75db7f96ab01c444f3639f398c7bc9104e092a",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "assessment-regressions/en-390-navigation.png",
+    "sha256": "19ff3520dbd821681506fe1df6d63083db6223b4b6e28752bbdba32e920e7e96",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "assessment-regressions/en-390-noc.png",
+    "sha256": "652a8ef15b19e99f78561d35aaff2c1cef8ef4c93bf961db6548e478d551e4e7",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "assessment-regressions/en-390-overview-complete.png",
+    "sha256": "500e7f9578037016f8c30ac22554dfc13373ff34740ef2fd138293362b1f2e88",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "assessment-regressions/en-390-overview-incomplete.png",
+    "sha256": "3e7206502116289f9d0c2d0990bd16386ada73ca58c0594e168813dbf8c5e391",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "assessment-regressions/en-390-pathways.png",
+    "sha256": "5a75953459ce33797e95524df0414301fa4a8b7939a3a884bd73b8f22a5359b8",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "assessment-regressions/en-390-simulation.png",
+    "sha256": "0fd7a155d1bbf2c7d7fd1a3b397aa1a7f08a43eb4a53d2b1cbd2ae4d5873f93f",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "assessment-regressions/en-390-strategy.png",
+    "sha256": "7b3b5a91d54959ef01e8f7f24058ce7885e0ffa42d7d7811efb6e8315ee148c8",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "assessment-regressions/fr-390-crs.png",
+    "sha256": "b42b67abe3db35acf3d1e2f5e9cbeecb7ebe79941c74a86a115045a1d9ed7862",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "assessment-regressions/fr-390-eligibility.png",
+    "sha256": "13d924f4bdfb915820ef918b0210f2993e1dc785527c1c3ab36089b6141a25a0",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "assessment-regressions/fr-390-factor-breakdown.png",
+    "sha256": "c82d62d4c3eb2605d07d0ceedd692c39f2d034b1060e04bcaed2aa1f689b0b6e",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "assessment-regressions/fr-390-navigation.png",
+    "sha256": "b78577b5e47c5fe0db59c5c3f2e969b11373e3d9fc3ec6572590740910a62755",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "assessment-regressions/fr-390-noc.png",
+    "sha256": "5daa151d064b7fde75da3fd7490e0fe43302039bdf0bb76ccac4552106096f3f",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "assessment-regressions/fr-390-overview-complete.png",
+    "sha256": "175056024eae4e79fa8d97f1cc6243a13ae23b005d2d59cb3390933c489483a7",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "assessment-regressions/fr-390-overview-incomplete.png",
+    "sha256": "46e0fe121cb684af0c5ca3b8730f3c765a66737fd033daa9125d46cd45475a48",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "assessment-regressions/fr-390-pathways.png",
+    "sha256": "719f45356a093898204143d406623927987bd86660de0b388c2e514a1dbe0315",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "assessment-regressions/fr-390-simulation.png",
+    "sha256": "92a58cf8f26964a06986644a73f766a24c0e44920b89db3987ccbe1467457e2e",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "assessment-regressions/fr-390-strategy.png",
+    "sha256": "f25ddd298c1b4fa75b7ee0f89f7fcba71286d1ce292f3e46a0a03149747afd10",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "assessment-regressions/study-objective.png",
+    "sha256": "15331f704702d5f0bb6f1daa4f438804bc683d495dc3c8848849c26332fac770",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "before/en-1440-assessment.png",
+    "sha256": "f9b1dcac855707a03ebafcb99f76107aa937b4d7092f11fc8b98b6710d187b7d",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/en-1440-assistant.png",
+    "sha256": "72be0aafbeeefef4d199a769d57273b45f3b7675dab57edf2daf865db0f3c11e",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/en-1440-career.png",
+    "sha256": "815a0d7bfc6f3e82c3cd73e24489faf9b270386a11dfb875ce42a091cb169e59",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/en-1440-cases.png",
+    "sha256": "0938c807a9cbc16a1d7cc11e5a58684cf9e0b5b5262da3ea413d4aaa15605b33",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/en-1440-citizenship.png",
+    "sha256": "097ec7d87b3f217d9a6c8a0433c3e60a8ec7aa32d7c565b0a4464fe8d0a47525",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/en-1440-dashboard.png",
+    "sha256": "c5cf0b9169b5793101155307fa6bfa6f46912a10a3b75eced57e4e6d56e45759",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/en-1440-documents.png",
+    "sha256": "e5160b4c5f1207a398813b3727492797734cda4836e99e605fcf943f345c1184",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/en-1440-evidence.png",
+    "sha256": "4bfe99f0bf9f03ebfc0a27313089c1b858c299d15497b806dbaf8ea8f1163c35",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/en-1440-explore.png",
+    "sha256": "b1acc2b8c71c542486280b8b14a53347ec3a45ba76da64decfde2149eeead5a9",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/en-1440-forms.png",
+    "sha256": "f81727d8dd95625f4004da8106a5fec9fc0e939ab25f1d21b8ce5e2ed7ad6a7f",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/en-1440-household.png",
+    "sha256": "067115e1e5fe8150e8ca473e7158b91c25f5076fb3ea2cc3fd35ab2806d06048",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/en-1440-institutions.png",
+    "sha256": "fc2c7a8e17e1b93e76453bad6d460bfdf55433f280d4edd5bb529833fd468f59",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/en-1440-landing.png",
+    "sha256": "2afd6cf204990ad931923527792366dab394c003237541c33e362c271c04bfd8",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/en-1440-learning.png",
+    "sha256": "e650cda61a46657bb9c7db7c497eee508098cdc3032663edec1255b8aeb0d0a9",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/en-1440-onboarding.png",
+    "sha256": "c2fe9f550dbcd6bfe004914e97cee2eb871da066a5ace6198f25430f98bc16da",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/en-1440-pricing.png",
+    "sha256": "5871e48d866c9f659decc97d635fe5d748743d5d6323979731233b1fcf5c253f",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/en-1440-registration.png",
+    "sha256": "4283384a50445e332fa1cac344d5cd42b6edf6679e1ee277881d3264d0254415",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/en-1440-review.png",
+    "sha256": "061573a3adec4f0ebc6c908a8af353aff856e54dba59cc72f049f45d16921a75",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/en-1440-simulations.png",
+    "sha256": "8884c60d557cdcf23cf92dcde78e273ab1de50eb77305b456f3c03c792fae9e6",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/en-1440-test-centres.png",
+    "sha256": "337e92e9fc18e40ddc1751c711f4966aefba42a9cad0df43957250052d159b89",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/en-1440-updates.png",
+    "sha256": "7887fa98dbebd4c2a211e84db237e4f4d8716fe7fef75e220a73b03deb01a44b",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/en-1440-writing.png",
+    "sha256": "27da3d0f27b48b7df6f416c89e027f6f5599cff75cd4cc3767a4c99f66d91e97",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/en-390-assessment.png",
+    "sha256": "3f9a3a36e440158f4cb21db12cb778d255704c246eb3a4fe8e7324290f75b484",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/en-390-assistant.png",
+    "sha256": "e81af9800e794dced169873b54046d8bc63e4501e785a259c0271bc6688a6381",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/en-390-career.png",
+    "sha256": "6385c544dda7abf60affeaec13080fd7a97227c5626613af4b0ef0b22bd6b102",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/en-390-cases.png",
+    "sha256": "1afdb07fa0a744edaa2a7ff55a7aaf26f704d5067b73d64b1e13ed1131484544",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/en-390-citizenship.png",
+    "sha256": "1592bee5125f2441169b6ce3756e556e0c54b741ee0cdcf668e151d6f78ca3d8",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/en-390-dashboard.png",
+    "sha256": "247e972b000f4f585b8b20e06038f0b6b0fff5c7e00a5ea369b48c80ac9b6794",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/en-390-documents.png",
+    "sha256": "c012195a034b8dda6cc35b5f56b46e30f8c44ab2e515c0efe06674f361c6918e",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/en-390-evidence.png",
+    "sha256": "d058ae7423afafa2cd52572f29f6975e293a1d4c9bacbb98a990fd64c805b7dd",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/en-390-explore.png",
+    "sha256": "c163e1b24cb263eb8f87b738fb9e92e8c586b8872bc354a7ec773ed2ceb0b665",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/en-390-forms.png",
+    "sha256": "d77108f93800b5f9abbbb2c51b29a5f47a1e725d290ddd58c31bbfbcb75b8072",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/en-390-household.png",
+    "sha256": "1db7e24a4247555cf65b2ef1ed917d2e2a6cdb4e2066cf2f02fe05f393f0fcb7",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/en-390-institutions.png",
+    "sha256": "fc1db6ef6748b8452bc8c41670c392c847a3ca67981410b1358b14bd41a3506b",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/en-390-landing.png",
+    "sha256": "c843c4efd3b75ddfeab6e34b313ec1f745dbe12c7760247ed76824ac0afc0426",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/en-390-learning.png",
+    "sha256": "fe0aaf66897b8bfb42be0e99370c5887f6744c6329ab8c413f30c85f32ba77c0",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/en-390-onboarding.png",
+    "sha256": "3a60984d46e87127e56d611ed08c3289c320ccba984ccfd195076c81cf8205ce",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/en-390-pricing.png",
+    "sha256": "0b42d56b237eda19110840c175ba66da14af9d6bf4c3bff716c8c33d5ea99bd4",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/en-390-registration.png",
+    "sha256": "f609e9af9965b55f2a67261f8ccf988fc045edd13004602a7efef19524389ec9",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/en-390-review.png",
+    "sha256": "ab24ca564d8d6f40c43d320c5e7be7f009bb48371ba9fe36018c89e9e1f2f517",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/en-390-simulations.png",
+    "sha256": "d82b18e4b52f2d6c5e629d939bcc18bbb3950079ed58a69383c9b83ed7203482",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/en-390-test-centres.png",
+    "sha256": "ac8e0ca65789308fbb42476f7981b36fa47bc8f1d06b312e7e4c0c6d4087f06c",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/en-390-updates.png",
+    "sha256": "e961dca4593fdc7958157ab255034753857e7698e49dc50b93e33069c44dc795",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/en-390-writing.png",
+    "sha256": "322b433806e40fe3f88c937a6ae55a1c01b2d5eeb8f4805f4c6c86b4e6880e93",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/fr-1440-assessment.png",
+    "sha256": "e4af5a70ca3727fb82d65331a64a58c868d66c2d4a548ec90b276c2c87c3d52d",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/fr-1440-assistant.png",
+    "sha256": "3e458faf3c1ca968c0f594673a94252f4c4bc1e2e65f6681db72b1eb6597aeac",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/fr-1440-career.png",
+    "sha256": "3115a6dfcc38f23f1bf81f0a8cfeadac011cd6165dc3674a06ce81ab483e5bf2",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/fr-1440-cases.png",
+    "sha256": "f7f077c8b383fc36f6a89b85fe61b91252c573bef0dd9b53d2fd604a9aa23a6f",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/fr-1440-citizenship.png",
+    "sha256": "2e8c02bd46838b5eb9cbaf6262fc4ff9a9c4817dbd30ba274c2ca8ce3b5939ab",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/fr-1440-dashboard.png",
+    "sha256": "3ddffffb7997157d61392c4b0e5228e2c52de8991f1e1c61ad46e1b9c08a9d61",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/fr-1440-documents.png",
+    "sha256": "dc377d3059016c529421fcedb02670f3627a69055740430d86652554a2b95666",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/fr-1440-evidence.png",
+    "sha256": "72e7f12e2badc4cfe7b6081c3f9ed008251057d245134e1b22f40b39c4edf682",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/fr-1440-explore.png",
+    "sha256": "3b8d2cca7cf5198d7c8ce37152b31446e88cbfcf20eda14d68baf73d58255f85",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/fr-1440-forms.png",
+    "sha256": "4203fa23da37e38717e8d1a5d98c2bc4acd0c99f970c34f51697c503ed46ad35",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/fr-1440-household.png",
+    "sha256": "49709a208a1710da283edef132a482573cea145552202858366210c1e7644bf7",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/fr-1440-institutions.png",
+    "sha256": "4b0680fd163645ed73d9fae5b72211a7c2c53457d577f151e86d6ab3a6fe1cf6",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/fr-1440-landing.png",
+    "sha256": "bf4d4a9a49b824e731de1d4caea2d304f4d71c61214881ed4384fafb69b994b6",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/fr-1440-learning.png",
+    "sha256": "7fe899d53c07728fb6d25e9976d6f51cf0b8ba91fcf0cef10b255c1b25265a10",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/fr-1440-onboarding.png",
+    "sha256": "20b443f74556190181ebd82a6d8e951577a26cc0ad4fa9f386a19fdb494552b9",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/fr-1440-pricing.png",
+    "sha256": "e7b873da3cf3b02f6037f73cc8919bcdf022bd88c8f3210f139965d4b9d214e9",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/fr-1440-registration.png",
+    "sha256": "1f05c9164aeb4011300d6bc6021b36886a8954219c9d34bbaf4f652d4348f96d",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/fr-1440-review.png",
+    "sha256": "84e2009a293889dac91bddf6efb3583faca5394f421589fb040476372f8a570b",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/fr-1440-simulations.png",
+    "sha256": "b98f9acffec16b671df60c0fc76cf8514b54a14979ec44ecc9a6c2bef80ad625",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/fr-1440-test-centres.png",
+    "sha256": "7409f58500698dc591316036a37ff0956cf901aad8e284884a87bc21d3040d08",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/fr-1440-updates.png",
+    "sha256": "0276137e654f72f764ee3a32812966b43d1b453892364f6d432db1befc3f105c",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/fr-1440-writing.png",
+    "sha256": "c37801bcb3d4050f2ed1910d6735ad6a3a294531ff040d43b7763ee5e00fb0bf",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/fr-390-assessment.png",
+    "sha256": "bafaf43fa0ff73a25b9f1e66141b18cf65fefdd7f8f994c31c116b7c84aa4a1c",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/fr-390-assistant.png",
+    "sha256": "c8c9002e8a7576f3c691c0facb4be69220fe5eb161ed99855d44211ec22130f2",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/fr-390-career.png",
+    "sha256": "0437572f582ec857a5d53368b44ed3768434f759d7d703acb374a8a4ea49f2dc",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/fr-390-cases.png",
+    "sha256": "c7f692928ef43d8cf7112827010c970e4894b4f8cb8696cf2b1e804bc42d14f5",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/fr-390-citizenship.png",
+    "sha256": "788c41b7a625847f7a922b249e5c93527e35d059354c1d40309410a434ec41f5",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/fr-390-dashboard.png",
+    "sha256": "ef1af864cd2aff7e83f64cd100784907b4b366b058584d0fd8e4f583bbd0cde5",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/fr-390-documents.png",
+    "sha256": "cefdc77d36cea8696843f0099a3afa46eca5d1fdc77247d3c660ad7f2ea0c0af",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/fr-390-evidence.png",
+    "sha256": "29a3dbdbf27114a7207411c3e30ab8fd22ae1d91d67bab628282bf721576e248",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/fr-390-explore.png",
+    "sha256": "affc0c2ff85264fa9a4eeea64db849941de85b4f0cb0386a2131512a3464aece",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/fr-390-forms.png",
+    "sha256": "dcb04f04f31cf79670a7cb6f2d801e307ab82227ff5af85e9d6531f00bce89fa",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/fr-390-household.png",
+    "sha256": "ff8fcb49a578da196acf816072aee29a8e916be6135b3d43de64c13e63fa5927",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/fr-390-institutions.png",
+    "sha256": "55d7b1ce9d690cfd7abcf53af842505c0090cff90e27962cee8319d5b51bce2c",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/fr-390-landing.png",
+    "sha256": "20e37368ea1cd31262225bb906922527b3b80cd81890573cd2a95ef7911d46b5",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/fr-390-learning.png",
+    "sha256": "50fe76bbefc80c40c959fbcf41a26a8a66bbc217ffbfc3a946bd25344098356c",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/fr-390-onboarding.png",
+    "sha256": "dfe7f66db09199c56562330467f0619f3e5fe8da4b817523cb98bacdbbf668e4",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/fr-390-pricing.png",
+    "sha256": "c5b877150207fedbd3db0e8c8c2682720ae11818113c60b3d1878794e30595af",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/fr-390-registration.png",
+    "sha256": "1ebb902a6ac971cf4a06b3cd8b8b3d9dd3e9fb07e1d72d0f8ac375e735693ceb",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/fr-390-review.png",
+    "sha256": "9af130e376368094fda1153e4b6d889b8b73525f820d0b6f6e90c709ea6d8049",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/fr-390-simulations.png",
+    "sha256": "de5638708eccf9da8fadb23860e4960648ef74ddcdafcdc2f5bb43e7218e60dd",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/fr-390-test-centres.png",
+    "sha256": "9b2e51190a32a0d30bf5a30a9765a771a87e4a33134548d9d006fdf9a058ed85",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/fr-390-updates.png",
+    "sha256": "2653bb646c56ad54f838c22223556a59fc1ddbb7910972cb8cce196f6c35b932",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "before/fr-390-writing.png",
+    "sha256": "39068a51984851a80c8c8b21a86f9ea7d0cf84ce07121b2f2244ca7ae1a5cf7f",
+    "conditions": "Before: accepted Sprint 6 interface; synthetic Pro at 390/1440px. Public Auth capture is sign-in, not completed registration."
+  },
+  {
+    "path": "preparation-regressions/after/en-1440-empty-documents.png",
+    "sha256": "ad819c6a835edf2b6d95818ecbcbba0ccc73e477d9675e98599c00ccaab628b8",
+    "conditions": "After: actual local synthetic saved Forms/case/file/draft workflow; plan condition appears in filename."
+  },
+  {
+    "path": "preparation-regressions/after/en-1440-empty-drafts.png",
+    "sha256": "1247c8eef206b660549197cc842db4d48aef0d8ecfb3b6daec012a4e86531061",
+    "conditions": "After: actual local synthetic saved Forms/case/file/draft workflow; plan condition appears in filename."
+  },
+  {
+    "path": "preparation-regressions/after/en-1440-empty-overview.png",
+    "sha256": "fbadec3229afcef5edcb79a749c1d4c497e66e36c48d7b6e738223bd5269628c",
+    "conditions": "After: actual local synthetic saved Forms/case/file/draft workflow; plan condition appears in filename."
+  },
+  {
+    "path": "preparation-regressions/after/en-1440-empty-review.png",
+    "sha256": "d9be7414465ee4452cbb26813c7c1085de806bfd6d00af9e39b32445413e5ed3",
+    "conditions": "After: actual local synthetic saved Forms/case/file/draft workflow; plan condition appears in filename."
+  },
+  {
+    "path": "preparation-regressions/after/en-1440-filters.png",
+    "sha256": "3cb0c88c8fca8fbfa07035be19442f9ec3c86a9115c737eea61b188277330fba",
+    "conditions": "After: actual local synthetic saved Forms/case/file/draft workflow; plan condition appears in filename."
+  },
+  {
+    "path": "preparation-regressions/after/en-1440-forms.png",
+    "sha256": "3b69b400c22ec9540f7f5f601aa11494e643a2ff3936b83675665384ee43f03b",
+    "conditions": "After: actual local synthetic saved Forms/case/file/draft workflow; plan condition appears in filename."
+  },
+  {
+    "path": "preparation-regressions/after/en-1440-free-readable-draft.png",
+    "sha256": "3ebdf72ed9f808426f1b85ddfc855fd923627b85b88ec2415d7f60cfa714b2ac",
+    "conditions": "After: actual local synthetic saved Forms/case/file/draft workflow; plan condition appears in filename."
+  },
+  {
+    "path": "preparation-regressions/after/en-1440-household.png",
+    "sha256": "b8212e60cf7222dec534c7cb370f466dbaac516dcca818c3bcf41868b7caf96e",
+    "conditions": "After: actual local synthetic saved Forms/case/file/draft workflow; plan condition appears in filename."
+  },
+  {
+    "path": "preparation-regressions/after/en-1440-library.png",
+    "sha256": "eda8d50c26e35a1d3e46c227fffe0f57d1e958984adfbcbb7feb45bb34359304",
+    "conditions": "After: actual local synthetic saved Forms/case/file/draft workflow; plan condition appears in filename."
+  },
+  {
+    "path": "preparation-regressions/after/en-1440-participants.png",
+    "sha256": "9dc8a02b3d60476eb278076795bc8e281e8c5b6590af640e6022fa5b2cac31c2",
+    "conditions": "After: actual local synthetic saved Forms/case/file/draft workflow; plan condition appears in filename."
+  },
+  {
+    "path": "preparation-regressions/after/en-1440-premium-review.png",
+    "sha256": "64bc20e03e661aa28bd4fc963eb989fc935ff0cd604aa5d938cb55a286b38732",
+    "conditions": "After: synthetic retained Premium entitlement; actual saved draft/PDF workflow; no payment."
+  },
+  {
+    "path": "preparation-regressions/after/en-1440-pro-drafts.png",
+    "sha256": "6baf089cc0703bbbd42bcf18ade7aa26f9c6f0b15b0d4ed20a36eb9380883f1e",
+    "conditions": "After: actual local synthetic saved Forms/case/file/draft workflow; plan condition appears in filename."
+  },
+  {
+    "path": "preparation-regressions/after/en-1440-pro-review.png",
+    "sha256": "ab1e108efcea7b2b0d2a85b125e94241e81c4656fc4fd8e418d8a5e6ee0aaebb",
+    "conditions": "After: synthetic Pro and real owned saved-case preparation observations; no AI call or official completeness finding."
+  },
+  {
+    "path": "preparation-regressions/after/en-1440-roadmap.png",
+    "sha256": "f1f46e736ec45926014b471347b7b340957066943caf592171b2d8c8d9da7dcf",
+    "conditions": "After: actual local synthetic saved Forms/case/file/draft workflow; plan condition appears in filename."
+  },
+  {
+    "path": "preparation-regressions/after/en-1440-saved-family-overview.png",
+    "sha256": "5432eeb1cc90c7aae94f0fb95f489e06198bdd1f550cf9c51980e8f20dc06ccd",
+    "conditions": "After: actual local synthetic saved Forms/case/file/draft workflow; plan condition appears in filename."
+  },
+  {
+    "path": "preparation-regressions/after/en-390-empty-documents.png",
+    "sha256": "f01860268f972b1443bb9821f522bba6fed8fe9ab6734a04ed44c80bcfd35305",
+    "conditions": "After: actual local synthetic saved Forms/case/file/draft workflow; plan condition appears in filename."
+  },
+  {
+    "path": "preparation-regressions/after/en-390-empty-drafts.png",
+    "sha256": "b3905f5bf9aea9328d6f3e3d3945a9c1884ce35f46f0ce2542431394f0bb54c1",
+    "conditions": "After: actual local synthetic saved Forms/case/file/draft workflow; plan condition appears in filename."
+  },
+  {
+    "path": "preparation-regressions/after/en-390-empty-overview.png",
+    "sha256": "2de8ef5f7ea8569978dea372800bbf9ed016a9c149890e355ab45aad811313a4",
+    "conditions": "After: actual local synthetic saved Forms/case/file/draft workflow; plan condition appears in filename."
+  },
+  {
+    "path": "preparation-regressions/after/en-390-empty-review.png",
+    "sha256": "5c175975b0e53079b33c6f0b286f801b3e52d32eaf2a6da8418cf15629bfa0c0",
+    "conditions": "After: actual local synthetic saved Forms/case/file/draft workflow; plan condition appears in filename."
+  },
+  {
+    "path": "preparation-regressions/after/en-390-filters.png",
+    "sha256": "c5dd4ea35df2ad7723b9b695fe9ff8a26b42a02178e46f683b569b5fe8f0adeb",
+    "conditions": "After: actual local synthetic saved Forms/case/file/draft workflow; plan condition appears in filename."
+  },
+  {
+    "path": "preparation-regressions/after/en-390-forms.png",
+    "sha256": "f9eeb7d98291e8630d00dfb087d78b2312d65a7cf52a446f32602ba13748b866",
+    "conditions": "After: actual local synthetic saved Forms/case/file/draft workflow; plan condition appears in filename."
+  },
+  {
+    "path": "preparation-regressions/after/en-390-free-readable-draft.png",
+    "sha256": "8146a1c8b92295ccccf1e2061b71d4c7afebd3150fbf375036e79b88d4525781",
+    "conditions": "After: actual local synthetic saved Forms/case/file/draft workflow; plan condition appears in filename."
+  },
+  {
+    "path": "preparation-regressions/after/en-390-household.png",
+    "sha256": "5c868e365b6bf4612b93f1fd0bde112274f6249dd89e13e12693187942daa3e4",
+    "conditions": "After: actual local synthetic saved Forms/case/file/draft workflow; plan condition appears in filename."
+  },
+  {
+    "path": "preparation-regressions/after/en-390-library.png",
+    "sha256": "3977e1e32d13ae6ea7addbca0a8151c742145e5fa3d888018868b2c5833a3cbc",
+    "conditions": "After: actual local synthetic saved Forms/case/file/draft workflow; plan condition appears in filename."
+  },
+  {
+    "path": "preparation-regressions/after/en-390-participants.png",
+    "sha256": "b0d48c52fe907417756e44ba72b3024ca8c07af2e7fb346c61d8fd0c52249075",
+    "conditions": "After: actual local synthetic saved Forms/case/file/draft workflow; plan condition appears in filename."
+  },
+  {
+    "path": "preparation-regressions/after/en-390-premium-review.png",
+    "sha256": "447690b933a2e8ae4d8c9e7879d99f7d98f537b96b59b81f193b0502d1df97b4",
+    "conditions": "After: synthetic retained Premium entitlement; actual saved draft/PDF workflow; no payment."
+  },
+  {
+    "path": "preparation-regressions/after/en-390-pro-drafts.png",
+    "sha256": "bcfed663a38f0bc7db41f28a56e4c6e2faa524cdaacd4dcf87578c7ee8c058bf",
+    "conditions": "After: actual local synthetic saved Forms/case/file/draft workflow; plan condition appears in filename."
+  },
+  {
+    "path": "preparation-regressions/after/en-390-pro-review.png",
+    "sha256": "90bc8ee4cfd41d200624ffbd47b03a1a5eafd25580bec4cdb53be3aa6aebc627",
+    "conditions": "After: synthetic Pro and real owned saved-case preparation observations; no AI call or official completeness finding."
+  },
+  {
+    "path": "preparation-regressions/after/en-390-roadmap.png",
+    "sha256": "c9ddfeb6977bc4d535f8344b6f7f5c6f6c4df25693a5e9c23380c1068541fa6e",
+    "conditions": "After: actual local synthetic saved Forms/case/file/draft workflow; plan condition appears in filename."
+  },
+  {
+    "path": "preparation-regressions/after/en-390-saved-family-overview.png",
+    "sha256": "f666968fe8bacee98befe1ed2530476f5a8796f4d39a0e0c0a6ebcf566d9ffb8",
+    "conditions": "After: actual local synthetic saved Forms/case/file/draft workflow; plan condition appears in filename."
+  },
+  {
+    "path": "preparation-regressions/after/en-390-unavailable-documents.png",
+    "sha256": "9cf64e2cfbc2073e3510e10c48e320b030fc5c6399f6b4cae4347a68fbe71cfb",
+    "conditions": "After: actual local synthetic saved Forms/case/file/draft workflow; plan condition appears in filename."
+  },
+  {
+    "path": "preparation-regressions/after/fr-1440-empty-documents.png",
+    "sha256": "cfe5e79b62cf1080ea6200ff203b7c68132edf6ac3ce09ba66bc6083511177a9",
+    "conditions": "After: actual local synthetic saved Forms/case/file/draft workflow; plan condition appears in filename."
+  },
+  {
+    "path": "preparation-regressions/after/fr-1440-empty-drafts.png",
+    "sha256": "5fff5616e3bc43deb2301637d455cd7bfff231d6ad227e130a6ed2c07d9010b1",
+    "conditions": "After: actual local synthetic saved Forms/case/file/draft workflow; plan condition appears in filename."
+  },
+  {
+    "path": "preparation-regressions/after/fr-1440-empty-overview.png",
+    "sha256": "d4bb65add842cf506d859162691d539b28ef2a85274d3c3e5cb9a036e71d5c70",
+    "conditions": "After: actual local synthetic saved Forms/case/file/draft workflow; plan condition appears in filename."
+  },
+  {
+    "path": "preparation-regressions/after/fr-1440-empty-review.png",
+    "sha256": "949c027c3a9f9f10d1cf4d8eb8e3f17294fc53caf23e2f2dd01567f3deeaed51",
+    "conditions": "After: actual local synthetic saved Forms/case/file/draft workflow; plan condition appears in filename."
+  },
+  {
+    "path": "preparation-regressions/after/fr-1440-filters.png",
+    "sha256": "89cabd05a4de5425d59f43da85b0c0642ec632de77285b595b8ec359ce91ebc5",
+    "conditions": "After: actual local synthetic saved Forms/case/file/draft workflow; plan condition appears in filename."
+  },
+  {
+    "path": "preparation-regressions/after/fr-1440-forms.png",
+    "sha256": "4a2a6c643be975b9e4c8b2074aa3b6f0049797d142c9a1ad375e76d3a970da43",
+    "conditions": "After: actual local synthetic saved Forms/case/file/draft workflow; plan condition appears in filename."
+  },
+  {
+    "path": "preparation-regressions/after/fr-1440-free-readable-draft.png",
+    "sha256": "be0368a183b846cdf8cc714e50a5cbbe6e4710041455d2a2781c23114016bb1c",
+    "conditions": "After: actual local synthetic saved Forms/case/file/draft workflow; plan condition appears in filename."
+  },
+  {
+    "path": "preparation-regressions/after/fr-1440-household.png",
+    "sha256": "d88421f27b047cf2fa245a537ecec8c6056f048f36de301cd8f92e316c442b26",
+    "conditions": "After: actual local synthetic saved Forms/case/file/draft workflow; plan condition appears in filename."
+  },
+  {
+    "path": "preparation-regressions/after/fr-1440-library.png",
+    "sha256": "fa82910dc91e8c9fc8a26737239ebba8cf0eb52ebdb15c7c75b5ba7497f24e59",
+    "conditions": "After: actual local synthetic saved Forms/case/file/draft workflow; plan condition appears in filename."
+  },
+  {
+    "path": "preparation-regressions/after/fr-1440-participants.png",
+    "sha256": "19c761cf5c94c74b7c902930a7927dba0bef239630487615bb225baf8a0c8546",
+    "conditions": "After: actual local synthetic saved Forms/case/file/draft workflow; plan condition appears in filename."
+  },
+  {
+    "path": "preparation-regressions/after/fr-1440-premium-review.png",
+    "sha256": "e0f7471c347ba771dc198daebd756f5546d0e2392b4431553c580ef0e0f1501e",
+    "conditions": "After: synthetic retained Premium entitlement; actual saved draft/PDF workflow; no payment."
+  },
+  {
+    "path": "preparation-regressions/after/fr-1440-pro-drafts.png",
+    "sha256": "ede6dff9c12087f7db1ee25ab0833836b996624e7840c7604dd8168bdb5e4f15",
+    "conditions": "After: actual local synthetic saved Forms/case/file/draft workflow; plan condition appears in filename."
+  },
+  {
+    "path": "preparation-regressions/after/fr-1440-pro-review.png",
+    "sha256": "49e1df9545ed65cd9ee4071af78e277b658e9af1da5d9e72ff6277b467bc939e",
+    "conditions": "After: synthetic Pro and real owned saved-case preparation observations; no AI call or official completeness finding."
+  },
+  {
+    "path": "preparation-regressions/after/fr-1440-roadmap.png",
+    "sha256": "fb40ebd53662bbd16a23753972275d88069c11fdf98ff8e5c6351ccf9918940c",
+    "conditions": "After: actual local synthetic saved Forms/case/file/draft workflow; plan condition appears in filename."
+  },
+  {
+    "path": "preparation-regressions/after/fr-1440-saved-family-overview.png",
+    "sha256": "c04e451fde2a8b8870dafde93fd6908990db3fa989e04b1e93aeed7e24bcfac9",
+    "conditions": "After: actual local synthetic saved Forms/case/file/draft workflow; plan condition appears in filename."
+  },
+  {
+    "path": "preparation-regressions/after/fr-390-empty-documents.png",
+    "sha256": "798102b2de39537f769b187cec32d052e4159dd27a45dfe11b797aead5087907",
+    "conditions": "After: actual local synthetic saved Forms/case/file/draft workflow; plan condition appears in filename."
+  },
+  {
+    "path": "preparation-regressions/after/fr-390-empty-drafts.png",
+    "sha256": "9059039d7e053b3a26d17aa0d196e81eb2c5d1762ad39f56dee374b4a56757b0",
+    "conditions": "After: actual local synthetic saved Forms/case/file/draft workflow; plan condition appears in filename."
+  },
+  {
+    "path": "preparation-regressions/after/fr-390-empty-overview.png",
+    "sha256": "da02c925fd4523b41123f7cfae9dd44748c09e976716bc09108e2560255ef84f",
+    "conditions": "After: actual local synthetic saved Forms/case/file/draft workflow; plan condition appears in filename."
+  },
+  {
+    "path": "preparation-regressions/after/fr-390-empty-review.png",
+    "sha256": "10a8063d0d005e0a79bf0ef7af2177df0223db8cbb78d25e2ec23ac09ac43d94",
+    "conditions": "After: actual local synthetic saved Forms/case/file/draft workflow; plan condition appears in filename."
+  },
+  {
+    "path": "preparation-regressions/after/fr-390-filters.png",
+    "sha256": "f29ec958c57535335817d0d640dbe6a08a5ed8f3d21ee17ce98add9e99b69dc5",
+    "conditions": "After: actual local synthetic saved Forms/case/file/draft workflow; plan condition appears in filename."
+  },
+  {
+    "path": "preparation-regressions/after/fr-390-forms.png",
+    "sha256": "fde8f1daa6a293572d0cfe4ceb6646d88c36800aff14dd75d3130981a10e55fe",
+    "conditions": "After: actual local synthetic saved Forms/case/file/draft workflow; plan condition appears in filename."
+  },
+  {
+    "path": "preparation-regressions/after/fr-390-free-readable-draft.png",
+    "sha256": "8d46af6db5008aaff5bb837d84dbeee7dc6e7ac941b4e679d606f844890780b5",
+    "conditions": "After: actual local synthetic saved Forms/case/file/draft workflow; plan condition appears in filename."
+  },
+  {
+    "path": "preparation-regressions/after/fr-390-household.png",
+    "sha256": "6644a4357ca555cbd63e61d72a789efdbedd9ffa230fab2b6eb7b5f2ebe5b98f",
+    "conditions": "After: actual local synthetic saved Forms/case/file/draft workflow; plan condition appears in filename."
+  },
+  {
+    "path": "preparation-regressions/after/fr-390-library.png",
+    "sha256": "aad6c18da075aaa6e6427156f6f8df4183018fd78966d37f68c037d4090bfcb4",
+    "conditions": "After: actual local synthetic saved Forms/case/file/draft workflow; plan condition appears in filename."
+  },
+  {
+    "path": "preparation-regressions/after/fr-390-participants.png",
+    "sha256": "852d646e2a23e75657c3a8f8126f6d3573bb12cae714efdd9f264d2468ac1ad3",
+    "conditions": "After: actual local synthetic saved Forms/case/file/draft workflow; plan condition appears in filename."
+  },
+  {
+    "path": "preparation-regressions/after/fr-390-premium-review.png",
+    "sha256": "650b5fdedb3e8baa1041c03966d412cad705cdfcfcc34493a89a28934412a8f2",
+    "conditions": "After: synthetic retained Premium entitlement; actual saved draft/PDF workflow; no payment."
+  },
+  {
+    "path": "preparation-regressions/after/fr-390-pro-drafts.png",
+    "sha256": "ea0dcee065292f7932705f667955315150abef122203b876f9367b765530e9a3",
+    "conditions": "After: actual local synthetic saved Forms/case/file/draft workflow; plan condition appears in filename."
+  },
+  {
+    "path": "preparation-regressions/after/fr-390-pro-review.png",
+    "sha256": "33d6c7cd9bd48eff031e2cdfa7c36653d6d5e8a5de6c7d8364de62969c90adb0",
+    "conditions": "After: synthetic Pro and real owned saved-case preparation observations; no AI call or official completeness finding."
+  },
+  {
+    "path": "preparation-regressions/after/fr-390-roadmap.png",
+    "sha256": "8393e342475ade12f7ef6422584ec73e01c44c3228359845407e8bab19b6e875",
+    "conditions": "After: actual local synthetic saved Forms/case/file/draft workflow; plan condition appears in filename."
+  },
+  {
+    "path": "preparation-regressions/after/fr-390-saved-family-overview.png",
+    "sha256": "8c6d44e31bfdc4a5cf9f38631d6f8aa2996fc9b2eeeb993444aaf7b0275f3a2f",
+    "conditions": "After: actual local synthetic saved Forms/case/file/draft workflow; plan condition appears in filename."
+  },
+  {
+    "path": "preparation-regressions/after/fr-390-unavailable-documents.png",
+    "sha256": "3f94b858986ec7f92bec26b2d354e6a4fe2d632087339fdd62e8920f121a817f",
+    "conditions": "After: actual local synthetic saved Forms/case/file/draft workflow; plan condition appears in filename."
+  },
+  {
+    "path": "screenshots/en-1440-career-availability.png",
+    "sha256": "92381138da5339ea71e9b5fa032a9ec2f9ce0f22465c55c5d3812d0f73a23459",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "screenshots/en-1440-career-methodology.png",
+    "sha256": "c5cb5724406f1547b7ffeee8fcc7d3133875d4a55c224801a2bc7538bb80c210",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "screenshots/en-1440-citizenship.png",
+    "sha256": "37d856112d7167bc28c8f2cab9459c82b5c9540641b97de1f893c378c5a0eba3",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "screenshots/en-1440-context-assessment.png",
+    "sha256": "1ddc5efa90d6bb9391fd7dd5417b73a788cce78d1189f11e23e6b5e66b859bf1",
+    "conditions": "After: local synthetic account. Provider success is mocked, never genuine-provider acceptance."
+  },
+  {
+    "path": "screenshots/en-1440-context-career.png",
+    "sha256": "300b27c2eade4af0b74a9621a2daf055a0434a952ad97268c1a943f54087272e",
+    "conditions": "After: local synthetic account. Provider success is mocked, never genuine-provider acceptance."
+  },
+  {
+    "path": "screenshots/en-1440-context-preparation.png",
+    "sha256": "f2d9d269283a96b9feeaadd1bbc52c309ac65f17b4a54ffe00158519bc292ddf",
+    "conditions": "After: local synthetic account. Provider success is mocked, never genuine-provider acceptance."
+  },
+  {
+    "path": "screenshots/en-1440-express-entry.png",
+    "sha256": "5bc4e35bcb4489b77ea4cedef5f89ef2865f6ea0958302be133c5a05313c4ca7",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "screenshots/en-1440-full-assistant-mocked.png",
+    "sha256": "017fd42983fdb122effe3129112fee5a2d067591936a337e7c8838926525fb45",
+    "conditions": "After: local synthetic account. Provider success is mocked, never genuine-provider acceptance."
+  },
+  {
+    "path": "screenshots/en-1440-learning-assistance.png",
+    "sha256": "7a62cb3956f6d5b8f61528f603f6b58228662958977d8650d974615b2f7d5ab2",
+    "conditions": "After: local synthetic account. Provider success is mocked, never genuine-provider acceptance."
+  },
+  {
+    "path": "screenshots/en-1440-mapping-review.png",
+    "sha256": "6bb061b255321bfebf050e6b2b73f0fe4d10a86f370f13018955ede4bdf30f09",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "screenshots/en-1440-premium-unavailable.png",
+    "sha256": "f549975c3cba961d8e8af738988a51b8dacdfb7e6aae1def030664adabe7ccaf",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "screenshots/en-1440-processing-stale.png",
+    "sha256": "dd35ea0d76472b542792250271fdc52734c7868b7e9cbdc83407f167e44311ba",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "screenshots/en-1440-provider-unavailable.png",
+    "sha256": "017fd42983fdb122effe3129112fee5a2d067591936a337e7c8838926525fb45",
+    "conditions": "After: actual local no-key fallback, explicitly unavailable."
+  },
+  {
+    "path": "screenshots/en-1440-roadmap.png",
+    "sha256": "951461b21a44e7b1adedea3ca55d9a3cc5eb412551fc17d7100265b6f6e1b71a",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "screenshots/en-1440-source-unavailable.png",
+    "sha256": "9067e3804f0fe1e5a19e7bdb68a077cd5944cc12c6da4c2bb0bc017fb3d6a324",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "screenshots/en-1440-updates.png",
+    "sha256": "180accb6ad6c77fc3f0c41ed4a66d9502bd6e07edd810d3e751d32ddc61aa30c",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "screenshots/en-320-practice-unsaved.png",
+    "sha256": "f3bf7f37dc40ccafbac637adfcdc306ab1261d22f8629d30f87d3a4a77b8cbd2",
+    "conditions": "After: retained synthetic Premium; unsaved editor content preserved through shared assistance/context switching."
+  },
+  {
+    "path": "screenshots/en-320-writing-unsaved.png",
+    "sha256": "623fcb1552add547ce8920f66701ca2e0216872eb5283ee744fb1f3773d38279",
+    "conditions": "After: retained synthetic Premium; unsaved editor content preserved through shared assistance/context switching."
+  },
+  {
+    "path": "screenshots/en-390-career-availability.png",
+    "sha256": "c843c4efd3b75ddfeab6e34b313ec1f745dbe12c7760247ed76824ac0afc0426",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "screenshots/en-390-career-methodology.png",
+    "sha256": "22c495f878e0df1b94b10e6383fe1adaa9445ad9573486e96d6d7fc03a91e119",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "screenshots/en-390-citizenship.png",
+    "sha256": "b397f2ac68b7577e1a3d24137c63b940923c95096dfd969def76f8e73d3e3471",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "screenshots/en-390-context-assessment.png",
+    "sha256": "5b7ec8ff849af25efa8d9c7085975e95f19aa17c0ad79bca7f3c905c780885e1",
+    "conditions": "After: local synthetic account. Provider success is mocked, never genuine-provider acceptance."
+  },
+  {
+    "path": "screenshots/en-390-context-career.png",
+    "sha256": "5a40acdde61a393729fff0b584204ad936f1829aa32621f948b853bb665baa41",
+    "conditions": "After: local synthetic account. Provider success is mocked, never genuine-provider acceptance."
+  },
+  {
+    "path": "screenshots/en-390-context-preparation.png",
+    "sha256": "1aace61bf486e86a6b918802e1d5a582bb1e69c8df86203d313c737740a5ddcd",
+    "conditions": "After: local synthetic account. Provider success is mocked, never genuine-provider acceptance."
+  },
+  {
+    "path": "screenshots/en-390-express-entry.png",
+    "sha256": "01abe5a4bce9cef401d126e2508993fdeb6c060917a62dc60864d807b5fb895b",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "screenshots/en-390-full-assistant-mocked.png",
+    "sha256": "6d0c24e785efcb4eba550c9c4bbecab66701f6c1471cb276f233315bdf731f88",
+    "conditions": "After: local synthetic account. Provider success is mocked, never genuine-provider acceptance."
+  },
+  {
+    "path": "screenshots/en-390-learning-assistance.png",
+    "sha256": "df68e95f5cf7029a535e23fc476c944e43d5236942a2ebffab1aea16f3f28ce0",
+    "conditions": "After: local synthetic account. Provider success is mocked, never genuine-provider acceptance."
+  },
+  {
+    "path": "screenshots/en-390-mapping-review.png",
+    "sha256": "73f4b160b50982dd46ec8a1cae595782ed4bc0142f4c161f0e016014b5f039b8",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "screenshots/en-390-navigation.png",
+    "sha256": "fce5d2f72a6ea6ab86c2fe5704bf869d8b6aa1d3ae7b14629669c37d1f7d7c5c",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "screenshots/en-390-onboarding-essential.png",
+    "sha256": "467c0e3ea193082abeb54df21412904aa1b47e2f2d72874524d99f8ba53cf730",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "screenshots/en-390-premium-unavailable.png",
+    "sha256": "8bad8e6a8cdfdb43bd9246adf9e5e4b72528623bedf28cbb10db31096b6dda31",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "screenshots/en-390-processing-stale.png",
+    "sha256": "484eb979c13f428286b7ad79aaeeed3e6b94bfd9ce16943a1e39f18643362b65",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "screenshots/en-390-provider-unavailable.png",
+    "sha256": "6d0c24e785efcb4eba550c9c4bbecab66701f6c1471cb276f233315bdf731f88",
+    "conditions": "After: actual local no-key fallback, explicitly unavailable."
+  },
+  {
+    "path": "screenshots/en-390-registration-form.png",
+    "sha256": "dbec8364a118dd328a0e4beec26a590d6ff3506109fd3c0e12602cbf265221f8",
+    "conditions": "After: rendered new-account form before entering synthetic credentials."
+  },
+  {
+    "path": "screenshots/en-390-roadmap.png",
+    "sha256": "b350c6a36e383430618b18069d4bdfced641e57884a8c044886fa766f41c5070",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "screenshots/en-390-source-unavailable.png",
+    "sha256": "4b76f14cf24a108a861a6a41df11c85ca775e81544fbc7c3663459486ab1b22b",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "screenshots/en-390-standalone-generated-local-fallback.png",
+    "sha256": "a11b82e7079e337866c05467e270bdbc0d6d91120b2f1ac814289c752f3210f2",
+    "conditions": "After: actual local no-key template fallback, saved without a case association; not provider success."
+  },
+  {
+    "path": "screenshots/en-390-updates.png",
+    "sha256": "6a72cd72e397dc08146820c2450788345fa7466abb7c4aa812202a880bd2c313",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "screenshots/en-768-practice-unsaved.png",
+    "sha256": "b5eacc3d33eb5965f7009778739b32207912610297e0e56ee79f11d98bbc497c",
+    "conditions": "After: retained synthetic Premium; unsaved editor content preserved through shared assistance/context switching."
+  },
+  {
+    "path": "screenshots/en-768-writing-unsaved.png",
+    "sha256": "1acad8fece964531a00f09c81d99a16a8f9a7a88575a1e04ba3e4b6928fc3341",
+    "conditions": "After: retained synthetic Premium; unsaved editor content preserved through shared assistance/context switching."
+  },
+  {
+    "path": "screenshots/fr-1440-career-availability.png",
+    "sha256": "22e5f3d16cca4c0525051683d60cf070d4790ba8519f85c9b91def2fa1ee9aea",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "screenshots/fr-1440-career-methodology.png",
+    "sha256": "b7d32fe44eec224614337b6fa6b65f67685be35c2fd932d48ad48d8e59ad5769",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "screenshots/fr-1440-citizenship.png",
+    "sha256": "bf02b6bf3832314b0b9b968a65de0eaaad945165425239ea4cfa9e74cce0f3a8",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "screenshots/fr-1440-context-assessment.png",
+    "sha256": "3aad6e8ec8fadc203b10d5ed0e55d51dbc4395f45af0cb83f3b42e08a65dc2b5",
+    "conditions": "After: local synthetic account. Provider success is mocked, never genuine-provider acceptance."
+  },
+  {
+    "path": "screenshots/fr-1440-context-career.png",
+    "sha256": "67fd00fa590d2fc3bfa7342eb2480e4c57722bb5351b6654f7e301e6ac98c3ce",
+    "conditions": "After: local synthetic account. Provider success is mocked, never genuine-provider acceptance."
+  },
+  {
+    "path": "screenshots/fr-1440-context-preparation.png",
+    "sha256": "19c5e824e3bea1a5835834cd949aa00a98e225ea7c5e481c73dfd42e157fa223",
+    "conditions": "After: local synthetic account. Provider success is mocked, never genuine-provider acceptance."
+  },
+  {
+    "path": "screenshots/fr-1440-express-entry.png",
+    "sha256": "8d2aab08309d46d9e959e747324a02fb1bc1f12d4f9bf5f1c84573be9ae1e92e",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "screenshots/fr-1440-full-assistant-mocked.png",
+    "sha256": "2d3139908b7220fe7bf8fa8e9ec97d02463a06af903a66b9b10602950cfb8758",
+    "conditions": "After: local synthetic account. Provider success is mocked, never genuine-provider acceptance."
+  },
+  {
+    "path": "screenshots/fr-1440-learning-assistance.png",
+    "sha256": "e10190547be52231d97e99113d7b446a940b5d65db0ac112419231dae2babc2f",
+    "conditions": "After: local synthetic account. Provider success is mocked, never genuine-provider acceptance."
+  },
+  {
+    "path": "screenshots/fr-1440-mapping-review.png",
+    "sha256": "d49ccd021b5b473b64487fe7124304118921ce02bb93061370fe9384f93ceb36",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "screenshots/fr-1440-premium-unavailable.png",
+    "sha256": "a28165b9651efcdb713f170b0f359df5b9515a870b891133ef62f15a0257a85a",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "screenshots/fr-1440-processing-stale.png",
+    "sha256": "462cc1c28d651eeca39a4992515c82ff94076d749569ff580ab5d289a466bca4",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "screenshots/fr-1440-provider-unavailable.png",
+    "sha256": "2d3139908b7220fe7bf8fa8e9ec97d02463a06af903a66b9b10602950cfb8758",
+    "conditions": "After: actual local no-key fallback, explicitly unavailable."
+  },
+  {
+    "path": "screenshots/fr-1440-roadmap.png",
+    "sha256": "747d2fd46d4d4f5627bafd967b66d210f8b362e4cead0854543025a489a0cdbe",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "screenshots/fr-1440-source-unavailable.png",
+    "sha256": "1c893842d4b6e3ee45da27537beccd49d025607d90c611cf481c5c15b114304c",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "screenshots/fr-1440-updates.png",
+    "sha256": "53b8e1f38024e0664aabfe8b1931a3d522a2b35e0d359091e18f07b4c0287532",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "screenshots/fr-320-practice-unsaved.png",
+    "sha256": "e05e65013cb1bd128a75fe1d3c29cde08366fb65fe7745871c4f5254fe26fe58",
+    "conditions": "After: retained synthetic Premium; unsaved editor content preserved through shared assistance/context switching."
+  },
+  {
+    "path": "screenshots/fr-320-writing-unsaved.png",
+    "sha256": "d5b0b99b1efff34d17998b18eb10c3c81c9d1d5e98ff6c3feea8a0a2eddab67a",
+    "conditions": "After: retained synthetic Premium; unsaved editor content preserved through shared assistance/context switching."
+  },
+  {
+    "path": "screenshots/fr-390-career-availability.png",
+    "sha256": "412e32fd85c2d737bd8079918fb0085ef53803be6c8e1bb61fccda24a82ac3a1",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "screenshots/fr-390-career-methodology.png",
+    "sha256": "d03bab185d91ff03197840fc6c54a27d8a820ea42a243799ca54ff0175a0057b",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "screenshots/fr-390-citizenship.png",
+    "sha256": "10432860c493a5b91fb6585e25635a19c0b31f3c383d9576eca3749fee2eb29a",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "screenshots/fr-390-context-assessment.png",
+    "sha256": "af22d4dd9db425d7d4c054c086f84745ae546562fed717e84b65b792b5e76278",
+    "conditions": "After: local synthetic account. Provider success is mocked, never genuine-provider acceptance."
+  },
+  {
+    "path": "screenshots/fr-390-context-career.png",
+    "sha256": "837aac0b98eea8786357d049f0f33f177461b05b0d566d0236bd7863422dd1e2",
+    "conditions": "After: local synthetic account. Provider success is mocked, never genuine-provider acceptance."
+  },
+  {
+    "path": "screenshots/fr-390-context-preparation.png",
+    "sha256": "42947fe11ba0d36c5e2677a31621e9bed56d9d8bb24c4f9ddccdb6860dbdc5b2",
+    "conditions": "After: local synthetic account. Provider success is mocked, never genuine-provider acceptance."
+  },
+  {
+    "path": "screenshots/fr-390-express-entry.png",
+    "sha256": "a78d9e48d7c21dc15d1bb12a7a51e74371629ddde388d43574c6b4fc426be1e3",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "screenshots/fr-390-full-assistant-mocked.png",
+    "sha256": "f7e7867e0b8aefe4e9f0e1c8a20d6a179f42f09e24b4fd672c109f87d3fc06eb",
+    "conditions": "After: local synthetic account. Provider success is mocked, never genuine-provider acceptance."
+  },
+  {
+    "path": "screenshots/fr-390-learning-assistance.png",
+    "sha256": "38743a5bbccb39e94d9a0de50824680e9d5d1c6f735e208383b2d1ca0c12b6ad",
+    "conditions": "After: local synthetic account. Provider success is mocked, never genuine-provider acceptance."
+  },
+  {
+    "path": "screenshots/fr-390-mapping-review.png",
+    "sha256": "d05fe2d2784e62a4d912f11993c1abc9a96637c9cd39e940ffd70d42a6c4f6a0",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "screenshots/fr-390-navigation.png",
+    "sha256": "dbffd05b4ee4fe63c41d8c31593a474c9ba559e9b2cf31b41dd0d8ad035b6d24",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "screenshots/fr-390-onboarding-essential.png",
+    "sha256": "abbb47f8aa638f3d8180eb4b74beb598bc5ae29e2f8b24e0a5adbee78950ad28",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "screenshots/fr-390-premium-unavailable.png",
+    "sha256": "7b5b3b32c13bd8d23e3692c89693e71ea2d3413427ab3269fe18fcfa2e083aed",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "screenshots/fr-390-processing-stale.png",
+    "sha256": "74eef2ae6d1eeb10bc69c0cc6dab7d2ecaf9a1f9386a7a4ec8d440cb10bce52d",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "screenshots/fr-390-provider-unavailable.png",
+    "sha256": "f7e7867e0b8aefe4e9f0e1c8a20d6a179f42f09e24b4fd672c109f87d3fc06eb",
+    "conditions": "After: actual local no-key fallback, explicitly unavailable."
+  },
+  {
+    "path": "screenshots/fr-390-registration-form.png",
+    "sha256": "0ea1c2e7582d680c244c4bc90c7ab312de1a29b682f74f76587cc04fa1f64c97",
+    "conditions": "After: rendered new-account form before entering synthetic credentials."
+  },
+  {
+    "path": "screenshots/fr-390-roadmap.png",
+    "sha256": "2ecb8c3b30435dca090b2af158290dac8f8b40e34fcaf2af688f323fb2902366",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "screenshots/fr-390-source-unavailable.png",
+    "sha256": "50f7d35da18e4ae9f4a35b3da2fe75100c21678b864e9e5aefa8791c80218c14",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "screenshots/fr-390-standalone-generated-local-fallback.png",
+    "sha256": "acef8526083600f0d54cca50a540ba88065aafa8a6a3be10ac9df7002763d371",
+    "conditions": "After: actual local no-key template fallback, saved without a case association; not provider success."
+  },
+  {
+    "path": "screenshots/fr-390-updates.png",
+    "sha256": "7fabb12e0ecc2e6e1e2cb921bd97fe8f680f2310f12220a80dd16848be0394c2",
+    "conditions": "After: local synthetic fixture; unavailable, stale and populated source fixtures are not live official data."
+  },
+  {
+    "path": "screenshots/fr-768-practice-unsaved.png",
+    "sha256": "6bb3aa67f3e9ec2d105ee91a0095702b5e84666e5c6a5738faa3b2d02ae53334",
+    "conditions": "After: retained synthetic Premium; unsaved editor content preserved through shared assistance/context switching."
+  },
+  {
+    "path": "screenshots/fr-768-writing-unsaved.png",
+    "sha256": "d9aaa1a9bf542842e99c53e1fc7b03837b5b910a39ad1f8f8772e679042f98f8",
+    "conditions": "After: retained synthetic Premium; unsaved editor content preserved through shared assistance/context switching."
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "name": "dashboard",
+    "calls": [
+      "/app/bootstrap",
+      "/profiles/me",
+      "/application-cases/context",
+      "/self/application/saved",
+      "/preparation/cases/39/drafts",
+      "/self-documents/",
+      "/language-assessments",
+      "/application-cases/context"
+    ]
+  },
+  {
+    "name": "assessment",
+    "calls": [
+      "/app/bootstrap",
+      "/profiles/me",
+      "/application-cases/context",
+      "/language-assessments",
+      "/preparation/cases/39/crs-inputs",
+      "/application-cases/context"
+    ]
+  },
+  {
+    "name": "preparation",
+    "calls": [
+      "/app/bootstrap",
+      "/profiles/me",
+      "/application-cases/context",
+      "/self/application/saved",
+      "/preparation/cases/39/drafts",
+      "/self-documents/",
+      "/language-assessments",
+      "/application-cases/context"
+    ]
+  },
+  {
+    "name": "explore",
+    "calls": [
+      "/app/bootstrap",
+      "/profiles/me"
+    ]
+  },
+  {
+    "name": "learning",
+    "calls": [
+      "/app/bootstrap",
+      "/language-assessments",
+      "/profiles/me"
+    ]
+  }
+]

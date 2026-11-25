@@ -1,3 +1,5 @@
+import FeatureAvailability from '../components/FeatureAvailability';
+import CommercialHeader from '../components/CommercialHeader';
 import PreparationScope from '../components/PreparationScope';
 import PreparationNavigation from '../components/PreparationNavigation';
 import PreparationNotice from "../components/PreparationNotice";
@@ -44,27 +46,7 @@ function buildProPricingPath(source = "forms", intent = "execute") {
 function buildPremiumPricingPath(source = "forms", intent = "export") {
   return `/pricing?plan=premium&source=${source}&intent=${intent}`;
 }
-function PageHeader({ brand, title, subtitle }) {
-  return (
-    <div className="mb-6 overflow-hidden rounded-lg border border-slate-900/10 bg-[#172033] px-5 py-6 text-white shadow-[0_24px_80px_rgba(15,23,42,0.18)] sm:px-6">
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-        <div className="max-w-3xl">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-amber-200">
-            {brand}
-          </p>
-          <h1 className="mt-3 text-3xl font-semibold tracking-tight text-white md:text-4xl">
-            {title}
-          </h1>
-          <p className="mt-3 text-sm leading-7 text-white/72 md:text-base">
-            {subtitle}
-          </p>
-        </div>
-
-        <div className="hidden h-px min-w-[180px] bg-white/20 lg:block" />
-      </div>
-    </div>
-  );
-}
+function PageHeader({brand,title,subtitle}){return <CommercialHeader eyebrow={brand} title={title}>{subtitle}</CommercialHeader>;}
 function SectionIntro({ eyebrow, title, body }) {
   return (
     <div>
@@ -281,88 +263,7 @@ function StudioMetric({ label, value, detail }) {
     </div>
   );
 }
-function FormsStudioHero({
-  pageText,
-  activeCase,
-  selectedApplicationLabel,
-  applicationTypesCount,
-  preview,
-  canDownloadForms,
-  previewLoading,
-  selectedApplicationType,
-  onPreview,
-  onPricing,
-}) {
-  const activeCaseLabel =
-    activeCase?.case_title ||
-    activeCase?.pathway ||
-    activeCase?.application_type ||
-    pageText.noActiveCase;
-  const previewScore = preview?.summary?.completeness_score ?? 0;
-  const previewLabel = preview
-    ? `${previewScore}%`
-    : pageText.previewNotGenerated;
-  const downloadLabel = (
-    <LockBadge
-      locked={!canDownloadForms}
-      label={canDownloadForms ? pageText.downloadUnlocked : pageText.downloadLocked}
-    />
-  );
-
-  return (
-    <section className="mb-6 rounded-lg border border-stone-200 bg-stone-50 p-6 shadow-[0_18px_50px_rgba(15,23,42,0.08)]">
-      <div className="grid gap-6 xl:grid-cols-[1.1fr_0.9fr]">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-amber-700">
-            {pageText.heroEyebrow}
-          </p>
-          <h2 className="mt-3 max-w-2xl text-3xl font-semibold tracking-tight text-slate-950 md:text-4xl">
-            {pageText.heroTitle}
-          </h2>
-          <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-600 md:text-base">
-            {pageText.heroBody}
-          </p>
-
-          <div className="mt-5 flex flex-wrap gap-3">
-            <Button
-              onClick={onPreview}
-              disabled={previewLoading || !selectedApplicationType}
-              loading={previewLoading}
-            >
-              {previewLoading ? pageText.previewing : pageText.preview}
-            </Button>
-            <Button variant="secondary" onClick={onPricing}>
-              {pageText.viewPricing}
-            </Button>
-          </div>
-        </div>
-
-        <div className="grid gap-3 sm:grid-cols-2">
-          <StudioMetric
-            label={pageText.formsAvailable}
-            value={applicationTypesCount}
-            detail={pageText.everyTypeReady}
-          />
-          <StudioMetric
-            label={pageText.activeApplication}
-            value={selectedApplicationLabel}
-            detail={activeCaseLabel}
-          />
-          <StudioMetric
-            label={pageText.previewStatus}
-            value={previewLabel}
-            detail={pageText.completeness}
-          />
-          <StudioMetric
-            label={pageText.downloadAccess}
-            value={downloadLabel}
-            detail={pageText.accessLabel}
-          />
-        </div>
-      </div>
-    </section>
-  );
-}
+function FormsStudioHero({pageText,activeCase,selectedApplicationLabel,onPreview,previewLoading,selectedApplicationType}){return <section className="nb-card p-5 mb-5"><h2>{selectedApplicationLabel||pageText.applicationType}</h2><p>{activeCase?.case_title}</p><p>{pageText.heroBody}</p><Button onClick={onPreview} disabled={previewLoading||!selectedApplicationType}>{previewLoading?pageText.previewing:pageText.preview}</Button></section>;}
 function getFallbackApplicationTypes(language) {
   if (language === "fr") {
     return [
@@ -947,7 +848,7 @@ function FormsPageContent() {
           "Accès aux outils avancés de préparation",
           "Idéal pour finaliser rapidement",
         ],
-        premiumTitle: "Premium — 99 $ / 90 jours",
+        premiumTitle: "Premium — achat indisponible",
         premiumSubtitle:
           "Pour une préparation plus complète sur une plus longue période",
         premiumItems: [
@@ -1071,7 +972,7 @@ function FormsPageContent() {
         "Access to more advanced preparation tools",
         "Best for finishing quickly",
       ],
-      premiumTitle: "Premium — $99 / 90 days",
+      premiumTitle: "Premium — unavailable for purchase",
       premiumSubtitle: "For fuller preparation over a longer period",
       premiumItems: [
         "Everything in Pro",
@@ -1171,7 +1072,7 @@ function FormsPageContent() {
           {activeStudioTab === "setup" && (
           <Card variant="premium" padding="lg" className="rounded-lg">
             <StepHeader
-              step="STEP 1"
+              step="1"
               title={pageText.setupTitle}
               body={pageText.setupBody}
             />
@@ -1262,7 +1163,7 @@ function FormsPageContent() {
           {activeStudioTab === "setup" && (
           <Card padding="lg" className="rounded-lg">
             <StepHeader
-              step="STEP 2"
+              step="2"
               title={pageText.inlineTitle}
               body={pageText.inlineBody}
             />
@@ -1326,42 +1227,7 @@ function FormsPageContent() {
           )}
 
           {activeStudioTab === "plans" && (
-          <Card padding="lg" className="rounded-lg">
-            <SectionIntro
-              eyebrow={pageText.launchEyebrow}
-              title={pageText.launchTitle}
-              body={pageText.launchBody}
-            />
-
-            <div className="mt-5 flex flex-wrap items-center gap-2">
-              <PlanPill active={!access?.is_pro && !access?.is_premium}>
-                {pageText.freeTitle}
-              </PlanPill>
-              <PlanPill active={access?.is_pro && !access?.is_premium}>
-                Pro
-              </PlanPill>
-              <PlanPill active={access?.is_premium}>Premium</PlanPill>
-            </div>
-
-            <div className="mt-5 space-y-4">
-              <MonetizationCard
-                title={pageText.freeTitle}
-                subtitle={pageText.freeSubtitle}
-                items={pageText.freeItems}
-              />
-              <MonetizationCard
-                title={pageText.proTitle}
-                subtitle={pageText.proSubtitle}
-                items={pageText.proItems}
-                accent="featured"
-              />
-              <MonetizationCard
-                title={pageText.premiumTitle}
-                subtitle={pageText.premiumSubtitle}
-                items={pageText.premiumItems}
-              />
-            </div>
-          </Card>
+          <FeatureAvailability />
           )}
 
           <div className="text-xs leading-6 text-slate-500">

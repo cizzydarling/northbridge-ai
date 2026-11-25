@@ -211,7 +211,7 @@ function BootstrapGate({ children }) {
         {getCurrentLanguage() === "fr" ? "Déconnexion" : "Sign out"}
       </button></main>;
   }
-  if (!bootstrap.profile_complete && location.pathname !== "/onboarding" && !isDisclosurePage) {
+  if (!(bootstrap.workspace_ready ?? bootstrap.profile_complete) && location.pathname !== "/onboarding" && !isDisclosurePage) {
     return <Navigate to="/onboarding" replace />;
   }
 

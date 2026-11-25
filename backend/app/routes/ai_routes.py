@@ -138,10 +138,10 @@ def generate_document(
     if not profile:
         raise HTTPException(status_code=404, detail="Profile not found.")
 
-    context = resolve_application_context(db, current_user, payload.case_id)
-    application = context.application
+    context = None if payload.draft_scope == "standalone" else resolve_application_context(db, current_user, payload.case_id)
+    application = context.application if context else None
 
-    strategy = build_strategy(profile, language=language, household_members=context.members, application_case=context.case)
+    strategy = build_strategy(profile, language=language, household_members=context.members if context else None, application_case=context.case if context else None)
 
     decision = build_user_decision_context(
         strategy=strategy,
@@ -161,7 +161,7 @@ def generate_document(
             tone="analysis",
             additional_instructions=payload.additional_instructions,
             profile=profile,
-            application={"family_context": context_snapshot(context)},
+            application={"family_context": context_snapshot(context) if context else {}},
             decision=decision,
             strategy=strategy,
         )
@@ -184,7 +184,7 @@ def generate_document(
             tone="professional",
             additional_instructions=payload.additional_instructions,
             profile=profile,
-            application={"family_context": context_snapshot(context)},
+            application={"family_context": context_snapshot(context) if context else {}},
             decision=decision,
             strategy=strategy,
         )
@@ -205,7 +205,7 @@ def generate_document(
             tone=payload.tone,
             additional_instructions=payload.additional_instructions,
             profile=profile,
-            application={"family_context": context_snapshot(context)},
+            application={"family_context": context_snapshot(context) if context else {}},
             decision=decision,
             strategy=strategy,
         )
@@ -241,7 +241,7 @@ def generate_document(
         additional_instructions=payload.additional_instructions,
         profile=profile,
         application={
-            "family_context": context_snapshot(context),
+            "family_context": context_snapshot(context) if context else {},
             "matter_type": application.matter_type if application else None,
             "intake_payload": application.intake_payload if application else {},
         },
@@ -260,7 +260,7 @@ def generate_document(
         tone=payload.tone,
         # Persisting a full case draft follows the existing paid case-draft policy.
         # Free generation keeps its historical preview/unassigned-draft behavior.
-        application_case_id=context.case.id if payload.case_id is not None and is_premium else None,
+        application_case_id=context.case.id if context and payload.case_id is not None and is_premium else None,
     )
     db.add(saved_doc)
     db.commit()
@@ -298,8 +298,8 @@ def generate_document_docx(
     if not profile:
         raise HTTPException(status_code=404, detail="Profile not found.")
 
-    context = resolve_application_context(db, current_user, payload.case_id)
-    application = context.application
+    context = None if payload.draft_scope == "standalone" else resolve_application_context(db, current_user, payload.case_id)
+    application = context.application if context else None
 
     if payload.reviewed_content is not None:
         docx_bytes = build_generated_document_docx(
@@ -311,7 +311,7 @@ def generate_document_docx(
         return StreamingResponse(BytesIO(docx_bytes), media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
             headers={"Content-Disposition": f'attachment; filename="{document_filename(payload.document_type, language)}"'})
 
-    strategy = build_strategy(profile, language=language, household_members=context.members, application_case=context.case)
+    strategy = build_strategy(profile, language=language, household_members=context.members if context else None, application_case=context.case if context else None)
 
     decision = build_user_decision_context(
         strategy=strategy,
@@ -328,7 +328,7 @@ def generate_document_docx(
         additional_instructions=payload.additional_instructions,
         profile=profile,
         application={
-            "family_context": context_snapshot(context),
+            "family_context": context_snapshot(context) if context else {},
             "matter_type": application.matter_type if application else None,
             "intake_payload": application.intake_payload if application else {},
         },

@@ -1,3 +1,4 @@
+import CommercialHeader from '../components/CommercialHeader';
 import PreparationScope from '../components/PreparationScope';
 import PreparationNavigation from '../components/PreparationNavigation';
 import PreparationNotice from "../components/PreparationNotice";
@@ -28,6 +29,7 @@ import {
   improveAIDocumentIntro,
   updateDocument,
 } from "../api";
+function standaloneDraftPayload(payload){return {...payload,draft_scope:"standalone",case_id:null};}
 const DOCUMENT_TYPES = [
   {
     value: "letter_of_explanation",
@@ -65,23 +67,7 @@ function buildProPricingPath(source = "documents", intent = "execute") {
 function buildPremiumPricingPath(source = "documents", intent = "export") {
   return `/pricing?plan=premium&source=${source}&intent=${intent}`;
 }
-function PageHeader({ brand, title, subtitle }) {
-  return (
-    <div className="mb-6 overflow-hidden rounded-lg border border-slate-900/10 bg-[#172033] px-5 py-6 text-white shadow-[0_24px_80px_rgba(15,23,42,0.18)] sm:px-6">
-      <div className="max-w-3xl">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-amber-200">
-          {brand}
-        </p>
-        <h1 className="mt-3 text-3xl font-semibold tracking-tight text-white md:text-4xl">
-          {title}
-        </h1>
-        <p className="mt-3 text-sm leading-7 text-white/72 md:text-base">
-          {subtitle}
-        </p>
-      </div>
-    </div>
-  );
-}
+function PageHeader({brand,title,subtitle}){return <CommercialHeader eyebrow={brand} title={title}>{subtitle}</CommercialHeader>;}
 function SectionIntro({ eyebrow, title, body }) {
   return (
     <div>
@@ -833,7 +819,7 @@ function DocumentGeneratorPageContent() {
     i18n
   } = useTranslation();
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const pathway = searchParams.get("pathway") || "";
   const language = i18n.language === "fr" ? "fr" : "en";
   const { access } = useBillingAccess();
@@ -864,6 +850,8 @@ function DocumentGeneratorPageContent() {
     checklistId: "",
     matterType: "general",
   });
+  const draftScope=searchParams.get('draft_scope') || (searchParams.get('case_id')?'case':'standalone');
+  function chooseDraftScope(value){setSearchParams(previous=>{const next=new URLSearchParams(previous);next.set('draft_scope',value);return next;});}
   const [loading, setLoading] = useState(false);
   const [downloading, setDownloading] = useState(false);
   const [downloadingPdf, setDownloadingPdf] = useState(false);
@@ -976,8 +964,8 @@ function DocumentGeneratorPageContent() {
   const upgradeReason =
     result?.upgrade_reason ||
     (language === "fr"
-      ? "Passez à Pro pour débloquer la génération complète, puis à Premium pour les exports PDF."
-      : "Upgrade to Pro to unlock full generation, then Premium for PDF exports.");
+      ? "La génération complète nécessite Pro. L’export PDF nécessite des droits Premium existants ; les nouveaux achats sont indisponibles."
+      : "Full generation requires Pro access. PDF export requires an existing Premium entitlement; new purchases are unavailable.");
   const canPreviewGenerator = Boolean(access?.can_preview_document_generator);
   const canGenerateDocumentsFull = Boolean(access?.can_generate_documents_full);
   const canDownloadDocx = Boolean(access?.can_download_document_docx);
@@ -1049,13 +1037,13 @@ function DocumentGeneratorPageContent() {
         language,
       });
 
-      const res = await generateAIDocument({
+      const res = await generateAIDocument(standaloneDraftPayload({
         document_type: documentType,
         language,
         tone,
         additional_instructions: contextualInstructions,
         pathway,
-      });
+      }));
 
       setResult(res.data);
       await loadDrafts();
@@ -1123,14 +1111,14 @@ function DocumentGeneratorPageContent() {
         sourceContext,
         language,
       });
-      const res = await downloadAIDocumentDocx({
+      const res = await downloadAIDocumentDocx(standaloneDraftPayload({
         document_type: documentType,
         language,
         tone,
         reviewed_content: buildCombinedContentFromSections(sections) || result.content,
         reviewed_title: result.title,
         additional_instructions: contextualInstructions
-      });
+      }));
       const blob = res.data;
       const url = window.URL.createObjectURL(blob);
       const link = document.createElement("a");
@@ -1373,12 +1361,12 @@ function DocumentGeneratorPageContent() {
       setExplaining(true);
       setMessage("");
 
-      const res = await explainAIDocument({
+      const res = await explainAIDocument(standaloneDraftPayload({
         document_type: documentType,
         language,
         tone,
         additional_instructions: content,
-      });
+      }));
 
       setWhyThisWorks(String(res?.data?.content || "").trim());
       setMessage(
@@ -1439,12 +1427,12 @@ function DocumentGeneratorPageContent() {
       setMessage("");
       setConfidenceReport("");
 
-      const res = await fixAIDocumentIssues({
+      const res = await fixAIDocumentIssues(standaloneDraftPayload({
         document_type: documentType,
         language,
         tone,
         additional_instructions: content,
-      });
+      }));
 
       const nextContent = String(res?.data?.content || "").trim();
       const nextSections =
@@ -1489,7 +1477,7 @@ function DocumentGeneratorPageContent() {
       setImprovingSection(sectionKey);
       setMessage("");
 
-      const res = await apiMap[sectionKey]({
+      const res = await apiMap[sectionKey]({draft_scope: "standalone", case_id: null,
         document_type: documentType,
         language,
         tone,
@@ -1578,7 +1566,7 @@ function DocumentGeneratorPageContent() {
         noDrafts: "Aucun brouillon hors dossier enregistré. Les brouillons du dossier sont gérés ci-dessus.",
         documentWillAppear: "Le document apparaîtra ici après génération.",
         upgradeToPro: "Passer à Pro",
-        upgradeToPremium: "Passer à Premium",
+        upgradeToPremium: "Disponibilité Premium",
         helperBody:
           "Utilisez le copilote pour savoir quoi inclure, quoi clarifier et quel ton adopter avant de générer votre brouillon.",
         draftTipsTitle: "Avant de générer",
@@ -1614,7 +1602,7 @@ function DocumentGeneratorPageContent() {
           "Pro débloque la génération complète et Word. Premium ajoute l’export PDF.",
         pdfPromptTitle: "Débloquez l’export PDF",
         pdfPromptBody:
-          "Passez à Premium pour télécharger vos brouillons en PDF propre et partageable.",
+          "L’export PDF nécessite des droits Premium existants. Premium est indisponible à l’achat.",
         wordPromptTitle: "Débloquez le téléchargement Word",
         wordPromptBody:
           "Passez à Pro pour télécharger vos brouillons en format Word et poursuivre le flux complet de préparation.",
@@ -1623,7 +1611,7 @@ function DocumentGeneratorPageContent() {
           "Passez à Pro pour obtenir la révision IA complète de vos brouillons.",
         finalPremiumTitle: "Votre brouillon est disponible pour révision",
         finalPremiumBody:
-          "Passez à Premium pour exporter un PDF de brouillon à vérifier.",
+          "L’export PDF nécessite des droits Premium existants. Premium est indisponible à l’achat.",
         continueToReview: "Continuer vers la révision IA",
         unlockReview: "Débloquer la révision IA",
         improveBeforeExport: "Améliorer avant export",
@@ -1678,7 +1666,7 @@ function DocumentGeneratorPageContent() {
       noDrafts: "No standalone drafts saved. Your case drafts are managed above.",
       documentWillAppear: "Your document will appear here after generation.",
       upgradeToPro: "Upgrade to Pro",
-      upgradeToPremium: "Upgrade to Premium",
+      upgradeToPremium: "View Premium availability",
       helperBody:
         "Use the copilot to understand what to include, what to clarify, and what tone to use before generating your draft.",
       draftTipsTitle: "Before you generate",
@@ -1714,7 +1702,7 @@ function DocumentGeneratorPageContent() {
         "Pro unlocks full generation and Word. Premium adds PDF export.",
       pdfPromptTitle: "Unlock PDF export",
       pdfPromptBody:
-        "Upgrade to Premium to download your drafts as a clean, shareable PDF.",
+        "PDF export requires existing Premium access. Premium is unavailable for purchase.",
       wordPromptTitle: "Unlock Word download",
       wordPromptBody:
         "Upgrade to Pro to download your drafts in Word format and continue the full preparation flow.",
@@ -1723,7 +1711,7 @@ function DocumentGeneratorPageContent() {
         "Upgrade to Pro to get full AI review for your drafts.",
       finalPremiumTitle: "Your draft is available for review",
       finalPremiumBody:
-        "Upgrade to Premium to export a clean, draft PDF for review.",
+        "PDF export requires existing Premium access. Premium is unavailable for purchase.",
       continueToReview: "Continue to AI Review",
       unlockReview: "Unlock AI Review",
       improveBeforeExport: "Improve before export",
@@ -1755,20 +1743,18 @@ function DocumentGeneratorPageContent() {
       language,
     });
   }, [result, additionalInstructions, sourceContext, language, locked]);
-  return <Layout><PreparationNavigation />
+  return <Layout><PreparationNavigation /><div className="writing-studio">
+      <CommercialHeader eyebrow="NorthBridgeAI" title={language==='fr'?'Atelier de rédaction':'Writing Studio'}>{language==='fr'?'Rédigez, enregistrez, révisez et exportez selon vos droits. Les brouillons de dossier et autonomes restent distincts.':'Write, save, review and export under your existing access. Case-associated and standalone drafts remain separate.'}</CommercialHeader>
+      <nav className="commercial-steps" aria-label={language==='fr'?'Contexte du brouillon':'Draft context'}><button type="button" aria-pressed={draftScope==='case'} onClick={()=>chooseDraftScope('case')}>{language==='fr'?'Brouillons du dossier':'Case drafts'}</button><button type="button" aria-pressed={draftScope!=='case'} onClick={()=>chooseDraftScope('standalone')}>{language==='fr'?'Brouillons autonomes':'Standalone drafts'}</button></nav>
+      <div hidden={draftScope!=='case'}><CaseDraftWorkspace /></div><section className="standalone-editor" hidden={draftScope==='case'}>
       <PreparationNotice />
-      <CaseDraftWorkspace />
       {message && (
         <div className="mb-6 rounded-[24px] border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-800">
           {message}
         </div>
       )}
 
-      <PageHeader
-        brand={pageText.brand}
-        title={pageText.title}
-        subtitle={pageText.subtitle}
-      />
+      <header><h2>{language==='fr'?'Rédaction autonome':'Standalone drafting'}</h2><p>{pageText.subtitle}</p></header>
 
       {pathway && (
         <Card
@@ -1791,14 +1777,7 @@ function DocumentGeneratorPageContent() {
         </Card>
       )}
 
-      <PremiumCommandBar
-        language={language}
-        documentTypeLabel={documentTypeLabel}
-        pathway={pathway}
-        sourceContext={sourceContext}
-        tone={tone}
-        scoring={scoring}
-      />
+      <details className="nb-card p-5 mb-5"><summary>{language==='fr'?'Contexte de rédaction enregistré':'Recorded writing context'}</summary><p>{documentTypeLabel}</p>{sourceContext?.label&&<p>{sourceContext.label}</p>}{sourceContext?.noc&&<p>{language==='fr'?'CNP déclarée':'Recorded NOC'}: {sourceContext.noc}</p>}</details>
 
       {!canGenerateDocumentsFull && (
         <>
@@ -1915,7 +1894,7 @@ function DocumentGeneratorPageContent() {
         </Card>
       )}
 
-      <AICopilotCard
+      <AICopilotCard contextual
         title={
           language === "fr"
             ? "Copilote IA de rédaction"
@@ -1941,8 +1920,8 @@ function DocumentGeneratorPageContent() {
         }
         premiumBody={
           language === "fr"
-            ? "Passez à Pro ou Premium pour des recommandations plus profondes."
-            : "Upgrade to Pro or Premium for deeper recommendations."
+            ? "Consultez la disponibilité des forfaits. Ces observations ne déterminent pas l’admissibilité à l’immigration."
+            : "Review plan availability. These observations do not establish immigration eligibility."
         }
         className="mb-6"
       />
@@ -2347,6 +2326,7 @@ function DocumentGeneratorPageContent() {
           )}
         </div>
       </div>
+    </section></div>
     </Layout>;
 }
 export default function DocumentGeneratorPage() {

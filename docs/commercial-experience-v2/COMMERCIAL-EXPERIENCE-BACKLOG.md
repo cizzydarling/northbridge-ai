@@ -193,3 +193,30 @@ Preserve the previously scheduled Sprint 7/8 work. Source and availability corre
 - Language evidence: human-readable test names/dates and reviewed-rule versus user-evidence terminology.
 - Commercial messaging: extend the shared availability component across remaining legacy purchase prompts.
 - Manual screen-reader and keyboard review remains required; automated focus checks are bounded evidence.
+
+
+## Sprint 7 final disposition — November 25, 2026
+
+This is the final major commercial design implementation, based on Sprint 6 `831dc12`. No deployment, commercial approval or restricted-source activation is implied. See `sprint-7/DESIGN-AND-IMPLEMENTATION.md` and the single `sprint-7/SPRINT-8-ACCEPTANCE.md` checklist.
+
+| Backlog item | Disposition |
+|---|---|
+| P1-01 Navigation | Implemented: seven top-level destinations, expandable six-workspace support hierarchy, historical 23/39 contracts, active parents and consistent breadcrumbs. |
+| P1-02 Next-action evidence priority | Existing shared evidence selector preserved; compact dashboard, no parallel priorities or invented progress. |
+| P1-03 Profile/context reads | Existing session-scoped dedup/invalidation preserved; five request budgets retained and remeasured. |
+| P1-04 Premium expectations | Shared availability on legacy upgrade notices; new purchases unavailable, retained rights intact; separate founder proposal only. |
+| P1-05 Preparation fragmentation | Shared section navigation plus focused case/standalone writing context; saved Forms/draft/export contracts retained. |
+| P1-06 Language/education | Existing hub preserved; evidence names, localized expiry and technical details refined; independent-rule review remains a Sprint 8 gate. |
+| P1-07 State/error semantics | Disabled draws distinguished from failures and empty results; official fallback links; failed profile read blocks saving. |
+| P1-08 Translation | Touched EN/FR controls reviewed together, named participants separated from participation, technical identifiers moved to details. Existing co-located bilingual feature copy retained rather than a broad locale architecture rewrite. Native French editorial acceptance remains Sprint 8. |
+| P2-09 Component styling | Implemented shared navy/light tokens, header, controls, cards, confirmation and upload treatment; agent scope excluded. |
+| P2-10 Large modules | Focused shared header/confirmation/onboarding components extracted; broad Forms/Documents decomposition intentionally deferred as maintenance, not a release-blocking redesign. |
+| P2-11 Roadmap | Existing recorded-task roadmap preserved and compacted; no readiness percentages, inferred eligibility or legal deadlines. |
+| P2-12 Read performance | Local bounded counts and sanitized evidence preserved; no unsupported production speed claim. Library adds one owned-household metadata read to show authorized names, outside the five landing budgets. |
+| P2-13 Guide/upgrade competition | Existing reopenable guide retained; redundant sales heroes removed, plan account entry and contextual locks remain available. |
+
+All ten Sprint 5 carry-forward rows are disposed: Household/cases, Forms density, Generator consistency, case/standalone separation, authorized participant names, upload/removal, shared roadmap, mobile density and French terminology are implemented locally. Manual accessibility stays in Sprint 8 acceptance, without claiming it passed.
+
+All Sprint 6 carry-forward rows are disposed: career provenance remains suppressed appropriately; original destination research prompts cover all 13 jurisdictions; Explore retains assessment compatibility without another primary implementation; shared language/practice presentation and official resource provenance remain; mobile/dock/composer behavior is tested; language metadata is readable; availability messaging is shared. No new major design sprint is proposed.
+
+Remaining external acceptance is bounded: owner visual review, manual assistive-technology/zoom review, independent rules review, genuine provider measurements, security/performance release acceptance, deployment authorization, commercial/pilot gates and official-source reuse permissions. These are not represented as completed by local screenshots or mocks.
