@@ -60,7 +60,7 @@ export default function AuthPage() {
   const navigate = useNavigate();
   const { t, i18n } = useTranslation();
 
-  const [isLogin, setIsLogin] = useState(true);
+  const [isLogin, setIsLogin] = useState(() => new URLSearchParams(window.location.search).get("mode") !== "register");
   const [forgotMode, setForgotMode] = useState(false);
   const [resetToken, setResetToken] = useState("");
   const [form, setForm] = useState({
@@ -563,8 +563,8 @@ export default function AuthPage() {
 
                 <p className="mt-4 text-center text-xs text-slate-500">
                   {i18n.language === "fr"
-                    ? "Aucune donnée n’est partagée. Plateforme sécurisée."
-                    : "Your data is secure. No information is shared."}
+                    ? "Vos renseignements servent à fournir le service. Les demandes IA peuvent être traitées par des fournisseurs. Consultez la politique de confidentialité."
+                    : "We use your information to provide the service. AI requests may be processed by service providers. See the Privacy Policy."}
                 </p>
 
                 <p className="mt-4 text-center text-sm text-slate-500">

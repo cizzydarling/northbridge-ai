@@ -1,0 +1,25 @@
+# Controlled release execution — not authorized in Sprint 8
+
+This package is local only. Bind execution to the complete final SHA reported with this commit, never a moving branch name. The offline command below refuses another HEAD, dirty files or an altered manifest. Publication and deployment require new explicit authorization for that final SHA.
+
+```powershell
+$ReleaseSha = Read-Host 'Paste the explicitly authorized complete release SHA'
+python backend/scripts/release_candidate_preflight.py --sha $ReleaseSha
+if ($LASTEXITCODE -ne 0) { throw 'Release identity gate failed' }
+git merge-base --is-ancestor d7fb60d5e7326f4b763b5ffddc00d86ee6dae12d $ReleaseSha
+if ($LASTEXITCODE -ne 0) { throw 'Production ancestry gate failed' }
+```
+
+1. Resolve outstanding rule/manual acceptance and Vercel access gates. Re-read actual production targets immediately before execution. Render must remain auto-deploy `no`; Vercel must remain `exit 0`. Capture deployment IDs and config without secrets. Current Render baseline verified: `dep-dc34ds67bikc73c1ui9g`, SHA `d7fb60d5e7326f4b763b5ffddc00d86ee6dae12d`. Vercel API returned 403; previously reported ID `dpl_8XReNGT3ZWMgvLcna4tNJoZMAvCM` is a historical reference, **not a newly verified rollback target**.
+2. After publication authorization, push only `codex/commercial-experience-v2`; no merge to main. Compare `git ls-remote --heads origin refs/heads/codex/commercial-experience-v2` with `$ReleaseSha`. Stop on any mismatch or unexpected automatic build.
+3. Capture a **fresh** encrypted production `pg_dump --format=custom --no-owner --no-acl` through the existing secure operator mechanism. No plaintext archive on disk. Verify encryption round trip/digest, custom archive listing and isolated restore, record timestamp, database identity and revision. The previous restore evidence is not a fresh predeployment backup. Do not restore over production.
+4. Confirm production revision `e6b4c1d8a203`. This release changes no migrations or models: **no Alembic upgrade is required**. Stop if actual revision/schema or the migration diff differs. Keep `PAID_CHECKOUT_ENABLED=false`, webhook processing and management/cancellation routes intact. Do not alter secrets, prices or entitlements.
+5. Deploy Render first using the existing exact-commit mechanism: POST `/v1/services/srv-d70qjkhaae7s73f8r3g0/deploys` with JSON `{"commitId":"<approved full SHA>","clearCache":"do_not_clear"}` and existing secure authorization. Journal request intent before sending; if the response is lost, inspect deployments before retrying. Require Live, exact SHA, startup and HTTP 200 `/health/live` and `/health/ready`, database and storage healthy. Stop before frontend deployment if any backend gate fails.
+6. Once Vercel access is restored, prepare an immutable Git-source deployment to project `prj_Gs3pAy0Ypt2sAUbSMjOrmAnPx3hL`, team `team_eHJcgyFf8IqRlPvptQf4ejih`, root `frontend`, framework Vite. Use the previously verified create-deployment API mechanism with `gitSource.ref` and `gitSource.sha` both the approved SHA, production target and a deployment-scoped ignore guard permitting only that exact SHA in production. Preserve all other project settings. **Do not permanently enable automatic builds.** Revalidate current API behavior and authorize any project-level override separately; if the override cannot remain deployment-scoped, stop. Do not use metadata alone as source-provenance proof.
+7. Require Ready, source SHA, canonical HTTPS domain `https://www.northbridgeia.com`, redirect behavior, actual API origin/CORS, EN/FR assets and unchanged project `exit 0`. Record both deployment IDs/timestamps and immutable source identity.
+8. Use new synthetic accounts only for bounded signed-in smoke: login/refresh/logout/account switch; EN/FR profile, household/cases, evidence withholding/numeric CRS, Forms, file bytes, generate/edit/save/reopen/review/export under authorized fixtures, official unavailable states and AI explicit send. The operator must authorize production fixtures before changing entitlements. Never touch existing customer records. Verify Checkout remains unavailable; no live charge.
+9. Monitor health/readiness, 5xx, auth failures, AI availability/latency, storage errors and signed webhook failures at 5/15/60 minutes and the next day. Named operator/on-call coverage must be assigned before deployment. Do not log prompts, documents, tokens or personal data.
+
+## Rollback
+
+Stop new Checkout while preserving webhooks, existing paid access, portal and cancellation. Prefer restoring the verified previous **frontend** deployment or a compatible forward fix. A backend rollback to d7fb60d is not automatically safe after new preparation/CRS-format data has been written: the multi-sprint candidate has additive API/data behavior. Validate old readers against a restored copy of the fresh backup before backend rollback. Never blindly restore the production database or discard customer writes. Require separate owner authorization for any restore, migration or destructive cleanup. Record incident, user-visible effect and final health/provenance.

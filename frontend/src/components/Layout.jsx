@@ -150,10 +150,8 @@ function ResolvedLayout({ children, feedbackEnabled }) {
   const mobileMenuPanelRef = useRef(null);
 
   const language = i18n.language === "fr" ? "fr" : "en";
-  const isDevEnvironment =
-    window.location.hostname === "localhost" ||
-    window.location.hostname === "127.0.0.1" ||
-    import.meta.env.DEV;
+  const isDevEnvironment = import.meta.env.DEV &&
+    ["localhost", "127.0.0.1"].includes(window.location.hostname);
 
   useEffect(() => {
     const handleUserUpdate = () => {
@@ -435,7 +433,7 @@ function ResolvedLayout({ children, feedbackEnabled }) {
         </aside>
 
         <div className="min-h-screen flex-1 lg:pl-72">
-          <header className={`${feedbackEnabled ? "top-12" : "top-0"} sticky z-30 border-b border-slate-200/80 bg-[#f5f7fb]/88 backdrop-blur-xl`}>
+          <header className={`${feedbackEnabled ? "top-12" : "top-0"} sticky z-30 border-b border-slate-200/80 bg-[#f5f7fb]/88 ${currentUser?.role === "agent" || currentUser?.plan === "agent_pro" ? "backdrop-blur-xl" : "commercial-shell-header"}`}>
             <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-3 sm:h-16 sm:px-4 md:px-6">
               <button
                 type="button"
@@ -570,6 +568,7 @@ function ResolvedLayout({ children, feedbackEnabled }) {
                 </div>
               </div>
             </div>
+          {currentUser?.role !== "agent" && currentUser?.plan !== "agent_pro" && <div className="commercial-assistance-toolbar"><ContextualAssistant /></div>}
           </header>
 
           {!['/legal/disclosure', '/onboarding'].includes(location.pathname) && (
@@ -708,7 +707,7 @@ function ResolvedLayout({ children, feedbackEnabled }) {
           </div>
         </div>
       )}
-    <ContextualAssistant />
+    {(currentUser?.role === "agent" || currentUser?.plan === "agent_pro") && <ContextualAssistant />}
     </div>
   );
 }

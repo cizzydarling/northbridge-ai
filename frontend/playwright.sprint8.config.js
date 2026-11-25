@@ -1,0 +1,10 @@
+import baseline from './playwright.config.js';
+import process from 'node:process';
+const out='../docs/commercial-experience-v2/sprint-8/browser';
+process.env.NBAI_RELEASE_ACCEPTANCE='true';
+process.env.NBAI_E2E_EVIDENCE_DIR=out;
+process.env.NBAI_PREPARATION_EVIDENCE_DIR=out;
+process.env.NBAI_AI_EVIDENCE_DIR=out;
+process.env.NBAI_DISCOVERY_EVIDENCE_DIR=out;
+process.env.NBAI_COMMERCIAL_EVIDENCE_DIR=out;
+export default {...baseline,timeout:180000,webServer:baseline.webServer.map(s=>({...s,timeout:240000})),testMatch:['release-acceptance.spec.js','release-persistence.spec.js','commercial-standalone.spec.js','commercial-review.spec.js','commercial-journeys.spec.js','preparation-workspace.spec.js','preparation-boundaries.spec.js','connected-ai.spec.js','connected-ai-boundaries.spec.js','assessment-workspace.spec.js','discovery-learning.spec.js'],grepInvert:/35 dashboard samples/,reporter:[['list'],['json',{outputFile:process.env.NBAI_BROWSER_REPORT||'../../sprint8-browser-results.json'}]],use:{...baseline.use,video:'off'}};

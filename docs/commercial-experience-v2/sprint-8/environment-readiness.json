@@ -1,0 +1,22 @@
+{
+  "production_writes": false,
+  "required_presence": {
+    "SECRET_KEY": true,
+    "DATABASE_URL": true,
+    "FRONTEND_URL": true,
+    "OPENAI_API_KEY": true,
+    "STRIPE_SECRET_KEY": true,
+    "STRIPE_WEBHOOK_SECRET": true,
+    "DOCUMENT_STORAGE_BUCKET": true,
+    "DOCUMENT_STORAGE_REGION": true,
+    "CORS_ORIGINS": true
+  },
+  "storage_backend_s3": true,
+  "canonical_frontend_https": true,
+  "canonical_cors_included": true,
+  "email_provider_configured": true,
+  "checkout_disabled": true,
+  "production_environment": true,
+  "test_draw_activation_flag_absent": true,
+  "live_stripe_credential_prefix": true
+}

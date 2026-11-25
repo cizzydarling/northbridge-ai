@@ -1,5 +1,4 @@
 import CommercialHeader from '../components/CommercialHeader';
-import PremiumAvailability from '../components/shell/PremiumAvailability';
 import useBillingAccess from "../hooks/useBillingAccess";
 import { createContext, useContext, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -21,7 +20,7 @@ import {
   syncCheckoutSession,
 } from "../api";
 
-const CheckoutContext = createContext({ available: false, label: "Beta access by invitation" });
+const CheckoutContext = createContext({ available: false, label: "Promotional access by invitation" });
 
 function CheckoutButton({ paid = true, plan = "pro", children, ...props }) {
   const { t } = useTranslation();
@@ -514,7 +513,7 @@ export default function PricingPage() {
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(true);
   const [checkoutAvailable, setCheckoutAvailable] = useState(false);
-  const betaLabel = language === "fr" ? "Accès bêta sur invitation" : "Beta access by invitation";
+  const betaLabel = language === "fr" ? "Paiement indisponible" : "Paid checkout unavailable";
   const [checkoutLoadingPlan, setCheckoutLoadingPlan] = useState("");
   const [portalLoading, setPortalLoading] = useState(false);
   const [cancelLoading, setCancelLoading] = useState(false);
@@ -530,10 +529,8 @@ export default function PricingPage() {
   const source = searchParams.get("source") || "";
   const intent = searchParams.get("intent") || "";
 
-  const isLocalDev =
-    window.location.hostname === "localhost" ||
-    window.location.hostname === "127.0.0.1" ||
-    import.meta.env.DEV;
+  const isLocalDev = import.meta.env.DEV &&
+    ["localhost", "127.0.0.1"].includes(window.location.hostname);
   const useDevBillingShortcut =
     isLocalDev && import.meta.env.VITE_BILLING_MODE === "dev";
 
@@ -909,7 +906,7 @@ export default function PricingPage() {
         promoTitle: "Vous avez un code d'accès ?",
         promoBody:
           "Entrez un code fondateur ou bêta pour débloquer temporairement Pro ou Premium sans paiement.",
-        promoPlaceholder: "NB-FOUNDER-2026",
+        promoPlaceholder: "Code",
         promoApply: "Appliquer le code",
         cancelSubscription: "Annuler l'abonnement",
         cancelingSubscription: "Annulation...",
@@ -929,10 +926,10 @@ export default function PricingPage() {
         upgradeToPro: "Choisir Pro",
         upgradeToPremium: "Disponibilité Premium",
         current: "Plan actuel",
-        devTools: "Outils de développement",
-        switchToFree: "Passer à Gratuit",
-        switchToPro: "Passer à Pro",
-        switchToPremium: "Disponibilité Premium",
+        devTools: import.meta.env.DEV ? "Outils de développement" : "",
+        switchToFree: import.meta.env.DEV ? "Passer à Gratuit" : "",
+        switchToPro: import.meta.env.DEV ? "Passer à Pro" : "",
+        switchToPremium: import.meta.env.DEV ? "Disponibilité Premium" : "",
         explore: "Explorer",
         build: "Agir maintenant",
         accelerate: "Finaliser",
@@ -1012,7 +1009,7 @@ export default function PricingPage() {
         premiumBadge: "Offre proposée",
         paymentConfirmed: "Accès débloqué",
         paymentConfirmedBody:
-          "Votre abonnement est actif. Vous pouvez revenir au tableau de bord ou ouvrir votre stratégie.",
+          "Votre accès actuel est actif. Cet état ne confirme pas un paiement ni un abonnement facturé. Vous pouvez revenir au tableau de bord ou ouvrir votre stratégie.",
         openDashboard: "Ouvrir le tableau de bord",
         openStrategy: "Ouvrir ma stratégie",
         bestFitLabel: "Idéal si",
@@ -1055,7 +1052,7 @@ export default function PricingPage() {
       promoTitle: "Have an access code?",
       promoBody:
         "Enter a founder or beta code to temporarily unlock Pro or Premium without payment.",
-      promoPlaceholder: "NB-FOUNDER-2026",
+      promoPlaceholder: "Code",
       promoApply: "Apply code",
       cancelSubscription: "Cancel subscription",
       cancelingSubscription: "Canceling...",
@@ -1075,10 +1072,10 @@ export default function PricingPage() {
       upgradeToPro: "Choose Pro",
       upgradeToPremium: "Choose Premium",
       current: "Current plan",
-      devTools: "Development tools",
-      switchToFree: "Switch to Free",
-      switchToPro: "Switch to Pro",
-      switchToPremium: "Switch to Premium",
+      devTools: import.meta.env.DEV ? "Development tools" : "",
+      switchToFree: import.meta.env.DEV ? "Switch to Free" : "",
+      switchToPro: import.meta.env.DEV ? "Switch to Pro" : "",
+      switchToPremium: import.meta.env.DEV ? "Switch to Premium" : "",
       explore: "Explore",
       build: "Take action now",
       accelerate: "Finish",
@@ -1157,7 +1154,7 @@ export default function PricingPage() {
       premiumBadge: "Proposed offer",
       paymentConfirmed: "Access unlocked",
       paymentConfirmedBody:
-        "Your subscription is active. You can return to the dashboard or open your strategy.",
+        "Your current access is active. This status does not confirm a payment or a billed subscription. You can return to the dashboard or open your strategy.",
       openDashboard: "Open dashboard",
       openStrategy: "Open my strategy",
       bestFitLabel: "Best when",
@@ -1271,10 +1268,10 @@ export default function PricingPage() {
         onDashboard={() => navigate("/dashboard")}
         onStrategy={() => navigate("/strategy")}
       />
-      {!checkoutAvailable && <p role="status" className="mb-5 rounded-lg bg-blue-50 p-4 text-blue-900">{language === "fr" ? "Accès bêta sur invitation. Le paiement est indisponible pendant la bêta; les tarifs affichés restent les tarifs prévus." : "Beta access by invitation. Paid checkout is unavailable during beta; displayed prices remain the planned prices."}</p>}
+      {!checkoutAvailable && <p role="status" className="mb-5 rounded-lg bg-blue-50 p-4 text-blue-900">{language === "fr" ? "Les comptes gratuits sont accessibles. Le paiement est indisponible; les tarifs affichés restent les tarifs prévus." : "Free accounts are available. Paid checkout is unavailable; displayed prices remain the planned prices."}</p>}
       <section className="nb-card mb-5 space-y-3 p-4" aria-label={language === "fr" ? "Conditions de paiement" : "Payment terms"}>
         <p>{language === "fr" ? "Pro : 39 CAD tous les 30 jours, avec renouvellement automatique jusqu’à l’annulation. Premium n’est pas proposé à la vente." : "Pro: CAD 39 every 30 days, renewing automatically until cancelled. Premium is not offered for sale."}</p>
-        <PremiumAvailability /><details className="commercial-agreement" open={checkoutAvailable}><summary>{language==='fr'?'Lire l’accord complet et les conditions de remboursement':'Read the full agreement and refund terms'}</summary><p>{commercialTerms?.[language] || (language === "fr" ? "Les conditions commerciales restent indisponibles ou en cours d’examen. Aucun paiement ne peut commencer." : "Commercial terms are unavailable or under review. No purchase can start.")}</p></details>
+        <details className="commercial-agreement" open={checkoutAvailable}><summary>{language==='fr'?'Lire l’accord complet et les conditions de remboursement':'Read the full agreement and refund terms'}</summary><p>{commercialTerms?.[language] || (language === "fr" ? "Les conditions commerciales restent indisponibles ou en cours d’examen. Aucun paiement ne peut commencer." : "Commercial terms are unavailable or under review. No purchase can start.")}</p></details>
         {commercialTerms && <p role="status">{commercialTerms.approved
           ? (language === "fr" ? `Version des conditions : ${commercialTerms.version}` : `Terms version: ${commercialTerms.version}`)
           : (language === "fr" ? "Projet : approbation juridique et fiscale requise." : "Draft: legal and tax approval required.")}</p>}
@@ -1553,7 +1550,7 @@ export default function PricingPage() {
         </SurfaceCard>
       ) : null}
 
-      <div className="mt-8 flex flex-wrap justify-center gap-4 text-sm text-slate-500">
+      <div className="mt-8 flex flex-wrap justify-center gap-4 text-sm text-slate-600">
         <Link className="hover:text-slate-900" to="/legal">
           {language==="fr"?"Mentions légales":"Legal disclosures"}
         </Link>

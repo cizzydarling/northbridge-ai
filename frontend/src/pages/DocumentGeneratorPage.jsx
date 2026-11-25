@@ -1046,6 +1046,9 @@ function DocumentGeneratorPageContent() {
       }));
 
       setResult(res.data);
+      if (Number.isSafeInteger(res.data.document_id) && res.data.document_id > 0) {
+        setSelectedDraftId(res.data.document_id);
+      }
       await loadDrafts();
 
       if (!canGenerateDocumentsFull) {
@@ -2174,6 +2177,7 @@ function DocumentGeneratorPageContent() {
 
                   <textarea
                     rows={18}
+                    aria-label={language === "fr" ? "Brouillon modifiable" : "Editable draft"}
                     value={getCurrentDraftContent()}
                     onChange={(e) =>
                       updateResultContentFromSections(

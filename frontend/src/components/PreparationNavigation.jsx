@@ -10,7 +10,7 @@ export default function PreparationNavigation({
       i18n
     } = useTranslation(),
     fr = i18n.language.startsWith('fr');
-  const labels = fr ? ['Vue d’ensemble', 'Ménage', 'Formulaires', 'Documents', 'Brouillons', 'Révision', 'Feuille de route'] : ['Overview', 'Household', 'Forms', 'Documents', 'Drafts', 'Review', 'Roadmap'];
+  const labels = fr ? ['Vue d’ensemble', 'Ménage', 'Formulaires', 'Documents', 'Atelier de rédaction', 'Révision', 'Feuille de route'] : ['Overview', 'Household', 'Forms', 'Documents', 'Writing Studio', 'Review', 'Roadmap'];
   const roadmap = new URLSearchParams(location.search).get('preparation') === 'roadmap';
   return <nav className="preparation-navigation" aria-label={fr ? 'Sections de ma préparation' : 'My Preparation sections'}>{preparationSections.map(([id, path], i) => <Link key={id} to={preparationDestination(location, path, caseId)} aria-current={id === 'roadmap' ? roadmap ? 'page' : undefined : location.pathname === path && !roadmap ? 'page' : undefined}>{labels[i]}</Link>)}</nav>;
 }

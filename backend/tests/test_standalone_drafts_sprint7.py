@@ -22,7 +22,11 @@ def test_standalone_all_types_are_unassigned_without_case_or_family_facts(prepar
     with sessions() as db:
         saved=db.query(GeneratedDocument).filter_by(user_id=owner).one()
         assert saved.application_case_id is None
+        assert response.json()['document_id']==saved.id
+        document_id=saved.id
     assert response.json()['locked']==(owner==2)
+    changed=c.put(f'/documents/{document_id}',headers=headers,json={'content':'Synthetic edited source text.'})
+    assert changed.status_code==(200 if owner==1 else 403)
 
 @pytest.mark.parametrize('path',['/ai/generate-document','/ai/generate-document/docx'])
 @pytest.mark.parametrize('case_kind',['owned','foreign'])

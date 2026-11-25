@@ -1,0 +1,40 @@
+{
+  "checked_utc": "2026-11-25T21:36:01.422209+00:00",
+  "production_writes": false,
+  "render": {
+    "id": "srv-d70qjkhaae7s73f8r3g0",
+    "name": "northbridge-ai-2",
+    "autoDeploy": "no",
+    "branch": "main",
+    "health_check_path": "/health/ready"
+  },
+  "vercel_error": {
+    "type": "HTTPError",
+    "http_status": 403
+  },
+  "health/live": {
+    "status": "ok"
+  },
+  "health/ready": {
+    "status": "ready",
+    "components": {
+      "noc": "ok",
+      "database": "ok",
+      "rate_limiter": "ok",
+      "document_storage": "ok"
+    },
+    "features": {
+      "document_storage": {
+        "status": "healthy",
+        "required_for_readiness": false
+      }
+    }
+  },
+  "database_runtime": {
+    "checkout_disabled": true,
+    "sha": "d7fb60d5e7326f4b763b5ffddc00d86ee6dae12d",
+    "transaction_read_only": "on",
+    "revision": "e6b4c1d8a203"
+  },
+  "migration_diff": []
+}

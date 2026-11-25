@@ -1,0 +1,54 @@
+{
+  "checked_utc": "2026-11-25T21:27:44.633069+00:00",
+  "production_writes": false,
+  "render_authentication": "PASS",
+  "provider": {
+    "credential_available": true,
+    "configured_model": "gpt-4o-mini-2024-07-18",
+    "credential_source": "Existing authorized Render environment; memory only"
+  },
+  "environment_presence": {
+    "DATABASE_URL": true,
+    "JWT_SECRET_KEY": false,
+    "SECRET_KEY": true,
+    "OPENAI_API_KEY": true,
+    "STRIPE_SECRET_KEY": true,
+    "STRIPE_WEBHOOK_SECRET": true,
+    "S3_BUCKET_NAME": false,
+    "AWS_ACCESS_KEY_ID": true,
+    "AWS_SECRET_ACCESS_KEY": true,
+    "SMTP_HOST": true,
+    "RESEND_API_KEY": true
+  },
+  "safe_flags": {
+    "APP_ENV": "production",
+    "PAID_CHECKOUT_ENABLED": "false"
+  },
+  "backend_deployments": [
+    {
+      "id": "dep-dc34ds67bikc73c1ui9g",
+      "status": "live",
+      "sha": "d7fb60d5e7326f4b763b5ffddc00d86ee6dae12d"
+    },
+    {
+      "id": "dep-dc3491om7kps73d482k0",
+      "status": "deactivated",
+      "sha": "d7fb60d5e7326f4b763b5ffddc00d86ee6dae12d"
+    },
+    {
+      "id": "dep-dc24sp1ksfps73afvvl0",
+      "status": "deactivated",
+      "sha": "945ef3bdca8e1f0abd7fc388afbfda049d3224c2"
+    },
+    {
+      "id": "dep-dc1mk3l6e07s73dpi0qg",
+      "status": "deactivated",
+      "sha": "b3c5e99f6f6e0f9d088f905b09d625a0af1cbf98"
+    },
+    {
+      "id": "dep-dbieb2g473hc73c32ggg",
+      "status": "deactivated",
+      "sha": "ed74f77d799c7f524d34f8de16287ffe96327da8"
+    }
+  ]
+}

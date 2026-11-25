@@ -1,0 +1,38 @@
+[
+  {
+    "url": "/strategy#assess-my-options",
+    "version": "4.14.1",
+    "violations": [],
+    "passes": 20
+  },
+  {
+    "url": "/self/documents",
+    "version": "4.14.1",
+    "violations": [],
+    "passes": 27
+  },
+  {
+    "url": "/career-match",
+    "version": "4.14.1",
+    "violations": [],
+    "passes": 26
+  },
+  {
+    "url": "/documents/review",
+    "version": "4.14.1",
+    "violations": [],
+    "passes": 26
+  },
+  {
+    "url": "/pricing",
+    "version": "4.14.1",
+    "violations": [],
+    "passes": 24
+  },
+  {
+    "url": "/onboarding",
+    "version": "4.14.1",
+    "violations": [],
+    "passes": 18
+  }
+]

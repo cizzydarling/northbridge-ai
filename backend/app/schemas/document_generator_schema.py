@@ -46,6 +46,7 @@ class DocumentGeneratorRequest(BaseModel):
 
 
 class DocumentGeneratorResponse(BaseModel):
+    document_id: Optional[int] = Field(default=None, gt=0)
     title: str
     document_type: DocumentType
     language: Literal["en", "fr"]

@@ -45,3 +45,19 @@
 
 .nb-commercial #workspace-content :is(input,textarea)::placeholder,.nb-auth input::placeholder{color:#526477;opacity:1}
 .nb-commercial .assistant-composer textarea{border:1px solid #71859a}.nb-commercial #contextual-assistant-panel :is(button,textarea,summary,a):focus-visible{outline:3px solid var(--nb-blue);outline-offset:3px}
+
+/* Explicit surface variants outrank shared heading/button defaults. */
+.nb-commercial #workspace-content :is(.commercial-dark,.assessment-context) :is(h1,h2,h3,h4){color:#fff}
+.nb-commercial #workspace-content .discovery-tags button[aria-pressed=true]{background:#123b4c;color:#fff;border-color:#123b4c}
+.nb-public .objective-grid button{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:6px;line-height:1.5}
+.onboarding-shell .commercial-steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.onboarding-shell .commercial-steps li{padding:10px;border:1px solid var(--nb-border);border-radius:8px;font-size:.85rem}
+.onboarding-shell .commercial-steps li[aria-current=step]{background:var(--nb-brand);color:#fff}
+.nb-commercial .commercial-assistance-toolbar{display:flex;justify-content:flex-end;padding:4px 16px 8px;min-height:52px}
+.nb-commercial .commercial-assistance-toolbar .contextual-assistant{position:static;inset:auto}
+/* A backdrop-filter would make fixed dialogs relative to this sticky header. */
+.nb-commercial .commercial-shell-header{background:#f5f7fb}
+.nb-commercial.ai-docked .commercial-shell-header{z-index:90}
+.nb-commercial .commercial-assistance-toolbar #contextual-assistant-panel{position:fixed;right:12px;top:150px;bottom:12px;height:auto;max-height:none;z-index:45}
+@media(min-width:1200px){.nb-commercial.ai-docked .commercial-assistance-toolbar #contextual-assistant-panel{top:0;right:0;bottom:0;height:100dvh}}
+@media(max-width:767px){.onboarding-shell .commercial-steps{grid-template-columns:1fr;gap:6px}.nb-commercial .commercial-assistance-toolbar #contextual-assistant-panel{inset:0;height:100dvh}.nb-commercial:has(#contextual-assistant-panel) .commercial-assistance-toolbar{position:relative;z-index:90}.nb-commercial #workspace-content:has(>.assistant-page){height:calc(100dvh - 164px)}}

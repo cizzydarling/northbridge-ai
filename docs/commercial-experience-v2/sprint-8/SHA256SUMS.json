@@ -1,0 +1,500 @@
+{
+  "base": "9c2c7b095f05a3e2aae0301dd4e3f4677827bf35",
+  "hash_basis": "Staged Git blob bytes, not platform checkout line endings",
+  "self_referential_exclusions": [
+    "docs/commercial-experience-v2/sprint-8/SHA256SUMS.json",
+    "docs/commercial-experience-v2/sprint-8/changed-files.json"
+  ],
+  "files": [
+    {
+      "path": "backend/app/routes/ai_routes.py",
+      "bytes": 13153,
+      "sha256": "e6d8bc22677710ee06eb5ae15593c2955c978229826094085d1f85aee2cad0b7"
+    },
+    {
+      "path": "backend/app/schemas/document_generator_schema.py",
+      "bytes": 1996,
+      "sha256": "1820786d3e2abfd20ca5244fb69de7f9be6bf5f61875d7ad8375bc60b29012f0"
+    },
+    {
+      "path": "backend/app/services/content_scope.py",
+      "bytes": 7429,
+      "sha256": "f29c589a04bc7fff57c9967ce1058ea9444354839ebdb32b6621a404ca9ac285"
+    },
+    {
+      "path": "backend/app/services/document_generator_service.py",
+      "bytes": 16703,
+      "sha256": "5656303183d5703e9fe3f7f6ba2ef37864515068478e34f7313c0ea7a7c39951"
+    },
+    {
+      "path": "backend/app/services/document_review_service.py",
+      "bytes": 13667,
+      "sha256": "bcad8ab9468bf5fc215b64479f8ef9582a22c13e544b199857ebde392cff51dd"
+    },
+    {
+      "path": "backend/e2e_server.py",
+      "bytes": 8877,
+      "sha256": "e9e17f49091dcb13a9f380d63db90b10d5c67f331b3366fbedc0ce240c1f2e89"
+    },
+    {
+      "path": "backend/scripts/release_candidate_preflight.py",
+      "bytes": 1591,
+      "sha256": "4a35ee373dc055cbe8e9a708816da31dbbcff591e2f603232b04107a7d659144"
+    },
+    {
+      "path": "backend/tests/test_release_acceptance_sprint8.py",
+      "bytes": 3434,
+      "sha256": "ee34164bb6c411d837f3d27439e503fc8fd0214e7ad1d204f6f19b78ebe34857"
+    },
+    {
+      "path": "backend/tests/test_standalone_drafts_sprint7.py",
+      "bytes": 3377,
+      "sha256": "cef8bf437482ba48270b7252c9b79807137e463b3c90a5a622f01a9edea1409d"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/DEPLOYMENT-RUNBOOK.md",
+      "bytes": 5122,
+      "sha256": "a8677ed093a664382b02de59c1fce2719a4ced3dbddb46c8c74db125e90b5139"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/ENTITLEMENTS.md",
+      "bytes": 2065,
+      "sha256": "693327d1bb16aa9da19200328cad6751edad7137ec5358393a26b1ef46114f3c"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/IMMIGRATION-RULE-REVIEW.md",
+      "bytes": 3217,
+      "sha256": "c49a962d52dd172199a3848ed1e40c9fa857e514526e59e7c084acf82c81e452"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/MANUAL-ACCESSIBILITY.md",
+      "bytes": 1439,
+      "sha256": "2ffe19f06a37fb15fa51cd532ea43960768f922a53f3d2bcc3b114724ca85920"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/POST-LAUNCH.md",
+      "bytes": 1466,
+      "sha256": "43010baf67775005e0bbf82dbb6db72836ade6b6d6d17b7567b3870c4c28b9d6"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/README.md",
+      "bytes": 3885,
+      "sha256": "e1901c9b4b1da91c075f01ea3d333cc248d6f950d6545d175310ec32637e5fb8"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/REPRODUCING.md",
+      "bytes": 3073,
+      "sha256": "dfed3ba9db2412acbd130a0192c2f25e75faef4559ee2c5f748621c6b047b3a9"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/acceptance-summary.json",
+      "bytes": 908,
+      "sha256": "4b8ae34c9c1add786864efad4f64d0fc9296986c326926c5f4f83db112203a54"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/accessibility.json",
+      "bytes": 621,
+      "sha256": "51fddc5cb860deb2ce5f4d649b56d67b46991a779b6f2247311bb05bfbe984b0"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/assets.json",
+      "bytes": 7495,
+      "sha256": "18ce085482650a6e9f058ff34c2491aa6035f8d57e0d1b2142dda2cc3aa763d8"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/backend-results.xml",
+      "bytes": 186989,
+      "sha256": "2d5383369fdb67d2339524d5b9a6fa8bed90c50852fe0cf67786ef67490ff9c6"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/browser-results.json",
+      "bytes": 17679,
+      "sha256": "9f2b2e71a8ef0ba4a1cb12e04b3bdcf811364bdf2c4a78638a3c13cb18a270db"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/browser/after-en-1440.json",
+      "bytes": 3201,
+      "sha256": "29c1ea83ea40f4d63eab82f4bbe72e6e74bf3720389af667329aa010eb4ec362"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/browser/after-en-390.json",
+      "bytes": 3201,
+      "sha256": "dee898eab1b458c793cf8e06e01d15cd99b20e8083a37e9157f6b01a32e6461b"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/browser/after-fr-1440.json",
+      "bytes": 3201,
+      "sha256": "ad51420cd3ab5f5a89f5dfffb47e0d6fc3dcf2a2d4c39c4371bce4ccf694de60"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/browser/after-fr-390.json",
+      "bytes": 3201,
+      "sha256": "98a8af630518c5e50f20a58c034d826755e076f6daab0f1eb0834bcd90812df3"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/browser/ai-requests-en-1440.json",
+      "bytes": 669,
+      "sha256": "6684a8985127a058e89f82f4d517d28e326269dfc96e4f77e913dce9d9db7086"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/browser/ai-requests-en-390.json",
+      "bytes": 669,
+      "sha256": "6684a8985127a058e89f82f4d517d28e326269dfc96e4f77e913dce9d9db7086"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/browser/ai-requests-fr-1440.json",
+      "bytes": 669,
+      "sha256": "44280ba65fd0669b114baf89bb1cea5dfe12f33304ed1ab6033480571336c517"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/browser/ai-requests-fr-390.json",
+      "bytes": 669,
+      "sha256": "44280ba65fd0669b114baf89bb1cea5dfe12f33304ed1ab6033480571336c517"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/browser/request-counts-en.json",
+      "bytes": 1078,
+      "sha256": "a2f89b197fe9bb8aad33a8b3b817f414e68ba1e0ee8f0028146b32ac4aa69e12"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/browser/request-counts-fr.json",
+      "bytes": 1078,
+      "sha256": "68dd5760f29e8d4246efbf3381c968a322b2b65d00d9c2f265f66224a5d5dcdd"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/cleanup.json",
+      "bytes": 284,
+      "sha256": "5d041a9b0d9edfd6d4f1024b9ef218c183b2cbe3c33fd05085fa226c4d3711a8"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/en-contrast.json",
+      "bytes": 437,
+      "sha256": "1023a2c16d794d4d9a1b37cda5206f9746cc077f10626ccfc6c3cf103b1aa6b0"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/en-latency.json",
+      "bytes": 24346,
+      "sha256": "c2148ea8ca12570805552064a5788ecb10950fb694e3f3235e5b50d41afe32d6"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/en-persistence.json",
+      "bytes": 700,
+      "sha256": "0d660fe1c163905dd995db7c7b5cc6cae53ae97f2c61d9c9042992e2c50cbe45"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/entrypoint-isolation.json",
+      "bytes": 231,
+      "sha256": "93fed4f42fc7be3770907afaec4ce291fde6b9aa03f2571f9d72959b1dce8d27"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/environment-readiness.json",
+      "bytes": 617,
+      "sha256": "7383b6b878a36d7e82fe93d9041c6d7bc76e6e54b93bded7fa13f5ef0042d7f7"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/fr-contrast.json",
+      "bytes": 437,
+      "sha256": "1023a2c16d794d4d9a1b37cda5206f9746cc077f10626ccfc6c3cf103b1aa6b0"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/fr-latency.json",
+      "bytes": 24338,
+      "sha256": "cd6801130dfcd274b334a3e570a3833f8e687cdd2af24bcbd1283d0afb38f89f"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/fr-persistence.json",
+      "bytes": 700,
+      "sha256": "698184054ab965462056e150d8804f4fbf077f6558d6cfd135c448461a2ce90a"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/gallery.html",
+      "bytes": 6456,
+      "sha256": "cbf1184b5604f1ccab082c37cebe78e9b0e2af795712074f8fa5f5542e13ba6c"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/genuine-ai.json",
+      "bytes": 43435,
+      "sha256": "8022c9cafb6b3558e0b42eee387e94857dde410dbd27e962877325596190dc09"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/performance.json",
+      "bytes": 52957,
+      "sha256": "15a46aac11aad593eec0d54f7979e78467e1d82d8dc8ee3f666e31279d63c1c4"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/postgres-results.xml",
+      "bytes": 2571,
+      "sha256": "f6d9752303011468f04a5adff079cc4c9d4273b9ff20e61af7534558e255b311"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/preservation.json",
+      "bytes": 1766,
+      "sha256": "b436ad073d65790d2edfda6f1a60fb7fca8a35e1f9b09e6ab680c4f2c325c3ab"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/production-compatibility.json",
+      "bytes": 888,
+      "sha256": "35bc452c58cc823bbbb054b074bd2c183760e8af5b7f50d3ee93b444e3976e60"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/production-readonly.json",
+      "bytes": 1468,
+      "sha256": "9110e97c232923ac5d81168e6a2654ae520398c63e43581c16fc161ff4826f51"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/promo-exposure.json",
+      "bytes": 80,
+      "sha256": "5a04ddbe92a6013e4e4682ce29b9328f416269054fa9c8d360ea23d4e5490064"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/screenshots/en-1440-forms.png",
+      "bytes": 211841,
+      "sha256": "a314791a074a0f3de7eb1d07f6242fdf2bf9bec3e8af44d5d886ae3ec5c4e243"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/screenshots/en-1440-full-assistant-mocked.png",
+      "bytes": 90638,
+      "sha256": "a0365860fca5906d4ef0f819a327041d8052a0d868ce85c3d321dae83f68af93"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/screenshots/en-1440-library.png",
+      "bytes": 173391,
+      "sha256": "901a38c15a318b5b36f04c1c4dbe90da8d3867011954cabeac8f1e9cd236bb59"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/screenshots/en-1440-premium-review.png",
+      "bytes": 237070,
+      "sha256": "fd4731dddce3b749395cee0144b73d01ddfe296d4b6d294ea720a12cdeeb682e"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/screenshots/en-1440-pro-drafts.png",
+      "bytes": 150730,
+      "sha256": "47cd9e844f7fe9af20410b29915cad60d431c340763ca5cf9b865df96a94641e"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/screenshots/en-1440-pro-review.png",
+      "bytes": 273769,
+      "sha256": "35401a99ef16093fa76d2aedd60d6fbb4bbc4edf75f8b2a8ac8a6ed013cecdd8"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/screenshots/en-1440-saved-family-overview.png",
+      "bytes": 185648,
+      "sha256": "2ee62f17d8d3629c202cb0dc5b401c67b8802893df9f6caad1279173f420bd62"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/screenshots/en-1440-updates.png",
+      "bytes": 116331,
+      "sha256": "2348599c84f61fa25c12fcf790f84e236bea393b5d2b229eb75e7779aa3ebab5"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/screenshots/en-320-onboarding.png",
+      "bytes": 62374,
+      "sha256": "618e52d4100d973b3c212858d2505b5892f2de75186a810602d0336f4de9d28f"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/screenshots/en-390-onboarding.png",
+      "bytes": 62717,
+      "sha256": "1c2a839ac6d6d7589e5df9fda7abe03f387ab80c657882818c51a762466f8fc8"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/screenshots/en-assessment.png",
+      "bytes": 163410,
+      "sha256": "24e0100df477bdffe3855b097b236eb04fd0907c56d638e2634aadaab7331cce"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/screenshots/en-career.png",
+      "bytes": 150294,
+      "sha256": "40c4f60e5d6e7b4a6fd19fc690c9d5968a86dc15ef54478db6c42f1e855913b2"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/screenshots/en-desktop-dock.png",
+      "bytes": 179484,
+      "sha256": "5af512611a0ef7abc1848e4201899466d21ad13572123114a99e98c276513f4d"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/screenshots/en-documents.png",
+      "bytes": 142529,
+      "sha256": "7a7c54622ce99f974138819ac8353c530a8cab3edd2bf27cd407f8311721f307"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/screenshots/en-edited-standalone-local-fallback.png",
+      "bytes": 334466,
+      "sha256": "8229a8f5f38d718b63e4e4cc3387b272627a6cf4a1801d00872b50f831fd5764"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/screenshots/en-mobile-assistance.png",
+      "bytes": 83908,
+      "sha256": "33001c29600d68fe22a2236af06cd1f41acf46be15f220db9ceb5eb1c99c89f5"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/screenshots/en-populated-household.png",
+      "bytes": 96756,
+      "sha256": "f0034c7372879aa95e02c660d4a16381135b9c7ce887c9f4426d1b72a9c7cb16"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/screenshots/en-populated-review-local-fallback.png",
+      "bytes": 279802,
+      "sha256": "e92ac5da153a7616bb7cfb55266db62af13cde67d1c3c2a728e12b0354ddd9ff"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/screenshots/en-production-billing.png",
+      "bytes": 240260,
+      "sha256": "29a35e1c83b76ef715d7fcd2896a9034d616b3678e3d9476b1c5615d99c9f817"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/screenshots/fr-320-onboarding.png",
+      "bytes": 60306,
+      "sha256": "6d63291a4334b53c6e2a03d5ae054cf6614e9b2df57c87881f2ddc6e6c45b4f7"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/screenshots/fr-390-onboarding.png",
+      "bytes": 59902,
+      "sha256": "cb7baf6ee2742ff61ec47b353c17b9b6e5ac1acb62bd5d6eae7267f4b3abec01"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/screenshots/fr-assessment.png",
+      "bytes": 169806,
+      "sha256": "9aaa29e9765562484f69aecc1a6a6c66fa3a2c119f01d8922d295b69659f8570"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/screenshots/fr-career.png",
+      "bytes": 158903,
+      "sha256": "5978ac83757d69ce050f82cffd363c07ccbf3edd91fef97a0e1d05cfa32ade40"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/screenshots/fr-desktop-dock.png",
+      "bytes": 190157,
+      "sha256": "1ae016f6f24d972931ad2b2e6d5d35797c02f1fa0e5d282b96eff915da05673b"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/screenshots/fr-documents.png",
+      "bytes": 151118,
+      "sha256": "a43f47b0156aca75ed3b7bb293f220d03a11bfeee52a781ef5f4140617c45621"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/screenshots/fr-mobile-assistance.png",
+      "bytes": 92099,
+      "sha256": "2ca7fd34526bc65d46e28ae8cd7c6ff934ef19dea5a262395095a1362646d23e"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/screenshots/fr-populated-review-local-fallback.png",
+      "bytes": 269660,
+      "sha256": "a5a33274e3225d53223b32afac0f55502d358a19671266e7c27e7f70e440775b"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-8/screenshots/fr-production-billing.png",
+      "bytes": 256871,
+      "sha256": "fbf67afffbf5fcbba1201203b30e1ee3f6d95353d98e69fe3846d26529962c14"
+    },
+    {
+      "path": "frontend/e2e/commercial-journeys.spec.js",
+      "bytes": 13369,
+      "sha256": "c17f2ecc5851c0967015ca1f35228667552768177620663f56b92dec3a8f3320"
+    },
+    {
+      "path": "frontend/e2e/commercial-review.spec.js",
+      "bytes": 1272,
+      "sha256": "c179df8750f62e905e048137547187bc57f5dd2dbb3acc8e55920f59dd3a0699"
+    },
+    {
+      "path": "frontend/e2e/discovery-learning.spec.js",
+      "bytes": 12889,
+      "sha256": "dc1165280ff42eabdaa8ca57cab9ab1bb5f991ef2a953c2ffe5b7ca6f4bb0e84"
+    },
+    {
+      "path": "frontend/e2e/fixtures.js",
+      "bytes": 2270,
+      "sha256": "04c480bde332f72ec4d6598310442f4aa2a02754a01cd6a5e786b0ad3dd66f6b"
+    },
+    {
+      "path": "frontend/e2e/preparation-workspace.spec.js",
+      "bytes": 14739,
+      "sha256": "19b23a2f5bdad7a89c3486c0aaa5166016faee4496825561b388da25cef5764b"
+    },
+    {
+      "path": "frontend/e2e/release-acceptance.spec.js",
+      "bytes": 9310,
+      "sha256": "9de2912017f9c4b152f281060b4b99a79300627e4d35411a348acc4f9ef6d65f"
+    },
+    {
+      "path": "frontend/e2e/release-persistence.spec.js",
+      "bytes": 6889,
+      "sha256": "b1615f9022b2d0858b3675d00a7d4be70eedb6cdcfb62244c8e8d532241a9bcb"
+    },
+    {
+      "path": "frontend/playwright.sprint8.config.js",
+      "bytes": 1034,
+      "sha256": "e4eec4c4676696174dc7cb050a45462bf1f726a4f748e767c9d16f5afcc4a7bc"
+    },
+    {
+      "path": "frontend/src/components/DiscoveryNavigation.jsx",
+      "bytes": 2395,
+      "sha256": "2895c074390ec4018df5a38aeee210d031be995b39ea51b2dc43e550704f47c6"
+    },
+    {
+      "path": "frontend/src/components/Layout.jsx",
+      "bytes": 29038,
+      "sha256": "7a7c803ed5ae049f1e004a866fb329f9b9d13ecf34f0d2d7132b97759990157f"
+    },
+    {
+      "path": "frontend/src/components/LearningWorkspace.jsx",
+      "bytes": 13040,
+      "sha256": "ac76f86f489b04e452ed51b8c1c8d698d7d65a4e5d0ed2b59e3c891158c115c9"
+    },
+    {
+      "path": "frontend/src/components/PreparationNavigation.jsx",
+      "bytes": 1131,
+      "sha256": "77bc989b6e8845c0f3c539a4f8c185183fc2c89047331fc910fa85e00f8a6abd"
+    },
+    {
+      "path": "frontend/src/locales/en.json",
+      "bytes": 50923,
+      "sha256": "efddc0b8c6d9a7976f212db474c3c3f17355108a98b1d1a7a370e7aeec4d2a9a"
+    },
+    {
+      "path": "frontend/src/locales/fr.json",
+      "bytes": 57692,
+      "sha256": "ba22ccc17e192b2e82ffd7d1d8d031329e67fdbd712f74e1312a060f235de7f3"
+    },
+    {
+      "path": "frontend/src/pages/AdminPromoCodesPage.jsx",
+      "bytes": 17787,
+      "sha256": "91f5cee22db2a182d9bc1873614abf8e603e0244c115562807866dbbd696b7a5"
+    },
+    {
+      "path": "frontend/src/pages/AuthPage.jsx",
+      "bytes": 22369,
+      "sha256": "0522939be4a569e78c64b4c8eb79de96217884c061f1b5d3567b708520e1a367"
+    },
+    {
+      "path": "frontend/src/pages/DocumentGeneratorPage.jsx",
+      "bytes": 83061,
+      "sha256": "670627d1e0569afc2c1dd08d45f12af855ef5f04dfb7e8418d5db2080807d87c"
+    },
+    {
+      "path": "frontend/src/pages/DocumentReviewPage.jsx",
+      "bytes": 38595,
+      "sha256": "7f8aa72a300263f800d13b9d4fa70a07eb0b9c0014f952446066415b3837f8fe"
+    },
+    {
+      "path": "frontend/src/pages/LandingPage.jsx",
+      "bytes": 6585,
+      "sha256": "9a8cc968cf924537090d00a063d70c14b4e5113d257e46a23cdea39fb72e1163"
+    },
+    {
+      "path": "frontend/src/pages/PricingPage.jsx",
+      "bytes": 64698,
+      "sha256": "a520e6878ef9f5142d81afd7db8955105b678e9911ac429bbd0eaa420745b62e"
+    },
+    {
+      "path": "frontend/src/pages/SelfDocumentsPage.jsx",
+      "bytes": 78509,
+      "sha256": "564a48b7fdd281b3ac6b914299bee16f8f91329e2d72260321a2abcf7488a0ca"
+    },
+    {
+      "path": "frontend/src/styles/commercial-system.css",
+      "bytes": 18535,
+      "sha256": "9be552b4a4869deb271005d6b0f6c2139bcabdf15f56d2ca1d7ac52b86e7d2ec"
+    }
+  ]
+}

@@ -264,15 +264,17 @@ def generate_document(
     )
     db.add(saved_doc)
     db.commit()
+    db.refresh(saved_doc)
 
     if is_premium:
         return {
             **result,
+            "document_id": saved_doc.id,
             "is_premium": True,
             "locked": False,
         }
 
-    return _build_document_preview(result, language)
+    return {**_build_document_preview(result, language), "document_id": saved_doc.id}
 
 
 @router.post("/generate-document/docx")

@@ -1,0 +1,40 @@
+{
+  "backend": {
+    "tests": 1162,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "postgres": {
+    "tests": 16,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "frontend_contracts": {
+    "passed": 49,
+    "failed": 0
+  },
+  "browser": {
+    "passed": 63,
+    "failed": 0
+  },
+  "genuine_ai": {
+    "requests": 22,
+    "estimated_usd": 0.013149,
+    "hard_budget_usd": 2,
+    "prompt_tokens": 32010,
+    "completion_tokens": 3752
+  },
+  "automated_accessibility": {
+    "engine": "axe-core 4.14.1",
+    "pages": 6,
+    "violations": 0
+  },
+  "manual_accessibility": "NOT VERIFIED; see MANUAL-ACCESSIBILITY.md",
+  "lint": "PASS",
+  "production_build": "PASS; built by the final targeted browser run",
+  "rules": "Independent human review outstanding",
+  "deployment": "BLOCKED pending gates and final-SHA owner approval",
+  "payments": "BLOCKED; no payment authorization inferred"
+}

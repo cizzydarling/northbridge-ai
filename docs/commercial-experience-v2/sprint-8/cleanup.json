@@ -1,0 +1,11 @@
+[
+  {
+    "stage": "final",
+    "syntheticAccountsRemovedWithLocalDatabase": 1,
+    "currentDatabaseReferencedSyntheticFilesRemoved": 0,
+    "otherStorageFilesUntouched": true,
+    "testServicesStopped": true,
+    "isolatedPostgresStopped": true,
+    "productionTouched": false
+  }
+]

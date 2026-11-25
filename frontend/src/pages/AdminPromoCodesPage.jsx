@@ -16,7 +16,7 @@ const ACCESS_OPTIONS = [
 
 const STARTER_CODES = [
   {
-    code: "NB-FOUNDER-2026",
+    code: "",
     access_type: "individual_premium",
     duration_days: 60,
     max_uses: 100,
@@ -366,7 +366,7 @@ export default function AdminPromoCodesPage() {
                 onChange={(event) =>
                   setForm((prev) => ({ ...prev, code: event.target.value.toUpperCase() }))
                 }
-                placeholder="NB-FOUNDER-2026"
+                placeholder="ACCESS-CODE"
                 required
               />
             </Field>

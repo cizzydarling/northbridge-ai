@@ -1,0 +1,19 @@
+{
+  "forms_case_types": [
+    "permanent_residence",
+    "study_permit",
+    "work_permit",
+    "visitor_visa",
+    "spousal_sponsorship"
+  ],
+  "actual_json_contents_verified": true,
+  "standalone_saved_reopened": true,
+  "standalone_case_id": null,
+  "docx_contents_verified": true,
+  "pdf_contents_verified": true,
+  "docx_sha256": "48cc80f8c2dd7fe81618f118b4b407abe0d96b07054623a9510496096d85e09b",
+  "pdf_sha256": "c779a14fb5ec7fbd4f50fce2668693fa67cc0f17068433692e6f4cb493e45fe1",
+  "review_received_saved_text": true,
+  "case_switch_ms": 1207,
+  "condition": "Local Chromium synthetic fixtures, explicit case-button click to title update; actual DOCX XML and uncompressed PDF text inspected"
+}

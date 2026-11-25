@@ -1,8 +1,9 @@
+import process from 'node:process';
 import {test,expect} from './fixtures';
 import {commandAccount,commandLogin} from './command-fixtures';
 import fs from 'node:fs';
 import {Buffer} from 'node:buffer';
-const api='http://127.0.0.1:8010',out='../docs/commercial-experience-v2/sprint-7/screenshots';
+const api='http://127.0.0.1:8010',out=process.env.NBAI_COMMERCIAL_EVIDENCE_DIR||'../docs/commercial-experience-v2/sprint-7/screenshots';
 const json=async r=>{expect(r.ok(),await r.text()).toBeTruthy();return r.json();};
 for(const lang of ['en','fr'])test(`Sprint 7 legacy advanced assistance gate ${lang}`,async({page,request})=>{
  const fr=lang==='fr',a=await commandAccount(request,'sprint7-advanced-'+lang);await commandLogin(page,a.session,lang);

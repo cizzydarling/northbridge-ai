@@ -1,0 +1,357 @@
+{
+  "assets": [
+    {
+      "file": "AdminPromoCodesPage-dhxIxzjs.js",
+      "bytes": 11038,
+      "gzip_bytes": 3496
+    },
+    {
+      "file": "AICopilotCard-D7H33ZTZ.js",
+      "bytes": 1487,
+      "gzip_bytes": 777
+    },
+    {
+      "file": "ApplicationCasesPage-BAoXJrne.js",
+      "bytes": 9059,
+      "gzip_bytes": 3333
+    },
+    {
+      "file": "ApplicationContextBanner-CxPv33-1.js",
+      "bytes": 1972,
+      "gzip_bytes": 1116
+    },
+    {
+      "file": "AuthPage-CWcH6Ey8.js",
+      "bytes": 13006,
+      "gzip_bytes": 4277
+    },
+    {
+      "file": "BillingSuccessPage-BPywJgRI.js",
+      "bytes": 5393,
+      "gzip_bytes": 1941
+    },
+    {
+      "file": "BlogPage-bORvWudk.js",
+      "bytes": 9366,
+      "gzip_bytes": 2859
+    },
+    {
+      "file": "BlogPostPage-BMSzFf-5.js",
+      "bytes": 8589,
+      "gzip_bytes": 2609
+    },
+    {
+      "file": "Button-BhYp7B3C.js",
+      "bytes": 2322,
+      "gzip_bytes": 862
+    },
+    {
+      "file": "canadaDestinations-BdNKSZwY.js",
+      "bytes": 5109,
+      "gzip_bytes": 1839
+    },
+    {
+      "file": "CareerMatchPage-DtFWMxUm.js",
+      "bytes": 15060,
+      "gzip_bytes": 5500
+    },
+    {
+      "file": "CaseDraftWorkspace-Cw0kfbVt.js",
+      "bytes": 9890,
+      "gzip_bytes": 3892
+    },
+    {
+      "file": "ChatPage-DcTRVNAY.js",
+      "bytes": 779,
+      "gzip_bytes": 492
+    },
+    {
+      "file": "CitizenshipPracticePage-DajdYSNn.js",
+      "bytes": 162,
+      "gzip_bytes": 158
+    },
+    {
+      "file": "CitizenshipProgressPage-BnD2Sl6f.js",
+      "bytes": 172,
+      "gzip_bytes": 165
+    },
+    {
+      "file": "CitizenshipQuizPage-C08F754U.js",
+      "bytes": 6555,
+      "gzip_bytes": 2632
+    },
+    {
+      "file": "CitizenshipWorkspace-BJyTGVNh.js",
+      "bytes": 7509,
+      "gzip_bytes": 2801
+    },
+    {
+      "file": "commercial-system-3fzpZif0.css",
+      "bytes": 17908,
+      "gzip_bytes": 3973
+    },
+    {
+      "file": "CommercialHeader-D6ppJniA.js",
+      "bytes": 369,
+      "gzip_bytes": 225
+    },
+    {
+      "file": "DisclosureAcceptancePage-BWfbLZHc.js",
+      "bytes": 9062,
+      "gzip_bytes": 2764
+    },
+    {
+      "file": "DiscoveryNavigation-8LO2CqFS.js",
+      "bytes": 2624,
+      "gzip_bytes": 1215
+    },
+    {
+      "file": "DiscoveryNavigation-DhIVDfyT.css",
+      "bytes": 5174,
+      "gzip_bytes": 1610
+    },
+    {
+      "file": "DocumentGeneratorPage-BDXMf_JJ.js",
+      "bytes": 49461,
+      "gzip_bytes": 13854
+    },
+    {
+      "file": "documentPdf-O5RRTzK_.js",
+      "bytes": 407144,
+      "gzip_bytes": 130095
+    },
+    {
+      "file": "DocumentReviewPage-DhHiV6nK.js",
+      "bytes": 24830,
+      "gzip_bytes": 7687
+    },
+    {
+      "file": "FeatureAvailability-vEKLvWQK.js",
+      "bytes": 1141,
+      "gzip_bytes": 702
+    },
+    {
+      "file": "Feedback-DE8dCj8P.js",
+      "bytes": 1004,
+      "gzip_bytes": 473
+    },
+    {
+      "file": "FormsPage-D2Sprp7-.js",
+      "bytes": 39865,
+      "gzip_bytes": 11435
+    },
+    {
+      "file": "frenchText-BknDq6_W.js",
+      "bytes": 1255,
+      "gzip_bytes": 568
+    },
+    {
+      "file": "HouseholdPage-De_4EAiK.js",
+      "bytes": 6243,
+      "gzip_bytes": 2747
+    },
+    {
+      "file": "html2canvas-Bw0OShmD.js",
+      "bytes": 199409,
+      "gzip_bytes": 45742
+    },
+    {
+      "file": "index-Bx9tyOCZ.css",
+      "bytes": 88327,
+      "gzip_bytes": 13634
+    },
+    {
+      "file": "index-Cul72I2f.js",
+      "bytes": 400966,
+      "gzip_bytes": 127831
+    },
+    {
+      "file": "index.es-Cz6rJuEd.js",
+      "bytes": 151281,
+      "gzip_bytes": 48198
+    },
+    {
+      "file": "Input-B57jJE7t.js",
+      "bytes": 2514,
+      "gzip_bytes": 1085
+    },
+    {
+      "file": "jsx-runtime-C4Ua8Fps.js",
+      "bytes": 50802,
+      "gzip_bytes": 18253
+    },
+    {
+      "file": "LandingPage-B2zEbgUH.js",
+      "bytes": 7122,
+      "gzip_bytes": 2861
+    },
+    {
+      "file": "LanguagePracticePage-CAZ952VU.js",
+      "bytes": 9129,
+      "gzip_bytes": 3534
+    },
+    {
+      "file": "Layout-DAbcRbzY.js",
+      "bytes": 176715,
+      "gzip_bytes": 39199
+    },
+    {
+      "file": "Layout-DRdGfa0j.css",
+      "bytes": 12760,
+      "gzip_bytes": 3230
+    },
+    {
+      "file": "legalDisclosures-BpSnUpHx.js",
+      "bytes": 4054,
+      "gzip_bytes": 1567
+    },
+    {
+      "file": "LegalPage-DCLJrfXW.js",
+      "bytes": 3657,
+      "gzip_bytes": 1582
+    },
+    {
+      "file": "LockBadge-DCSfMs6H.js",
+      "bytes": 1031,
+      "gzip_bytes": 522
+    },
+    {
+      "file": "OfficialFindersPage-CwlID49w.js",
+      "bytes": 15602,
+      "gzip_bytes": 5715
+    },
+    {
+      "file": "OfficialResourceCard-BWvokAK3.js",
+      "bytes": 3269,
+      "gzip_bytes": 1640
+    },
+    {
+      "file": "OnboardingPage-B9qnT5Y0.js",
+      "bytes": 8380,
+      "gzip_bytes": 3443
+    },
+    {
+      "file": "PlanningStrategyPage-OWWNjcF_.js",
+      "bytes": 112844,
+      "gzip_bytes": 30697
+    },
+    {
+      "file": "PlanningStrategyPage-x435fcEM.css",
+      "bytes": 6449,
+      "gzip_bytes": 1750
+    },
+    {
+      "file": "premiumWorkspaceCopy-CMi1VTd5.js",
+      "bytes": 14287,
+      "gzip_bytes": 5089
+    },
+    {
+      "file": "PremiumWorkspacePrimitives-fQ9QbXP-.js",
+      "bytes": 4405,
+      "gzip_bytes": 1676
+    },
+    {
+      "file": "PreparationJourney-BSsVl0yC.js",
+      "bytes": 774,
+      "gzip_bytes": 465
+    },
+    {
+      "file": "PreparationNavigation-bpqxQ5EC.js",
+      "bytes": 1954,
+      "gzip_bytes": 1009
+    },
+    {
+      "file": "PreparationNavigation-C_Vn0cj9.css",
+      "bytes": 4047,
+      "gzip_bytes": 1259
+    },
+    {
+      "file": "PreparationScope-DK5-dpE4.js",
+      "bytes": 786,
+      "gzip_bytes": 483
+    },
+    {
+      "file": "PricingPage-CACm9HaV.js",
+      "bytes": 40605,
+      "gzip_bytes": 11888
+    },
+    {
+      "file": "ProfilePage-BoW6ug9W.js",
+      "bytes": 41589,
+      "gzip_bytes": 11961
+    },
+    {
+      "file": "ProvinceJobMatchPage-BJdTWnQg.js",
+      "bytes": 3181,
+      "gzip_bytes": 1456
+    },
+    {
+      "file": "purify.es-Dqk5qvad.js",
+      "bytes": 29023,
+      "gzip_bytes": 11320
+    },
+    {
+      "file": "rolldown-runtime-XKyaHtl9.js",
+      "bytes": 726,
+      "gzip_bytes": 431
+    },
+    {
+      "file": "RulesReviewPage-Dy7KUuc3.js",
+      "bytes": 5020,
+      "gzip_bytes": 2123
+    },
+    {
+      "file": "SavedJobsPage-lVq86Zp1.js",
+      "bytes": 6002,
+      "gzip_bytes": 2486
+    },
+    {
+      "file": "SelfApplicationPage-C5VCwFh6.js",
+      "bytes": 15520,
+      "gzip_bytes": 5471
+    },
+    {
+      "file": "SelfDashboardPage-BnlGeNIP.css",
+      "bytes": 9636,
+      "gzip_bytes": 2217
+    },
+    {
+      "file": "SelfDashboardPage-hAXUPDs_.js",
+      "bytes": 9234,
+      "gzip_bytes": 2554
+    },
+    {
+      "file": "SelfDocumentsPage-BtnCBU_D.js",
+      "bytes": 60832,
+      "gzip_bytes": 17898
+    },
+    {
+      "file": "seo-BE-ip6nc.js",
+      "bytes": 114550,
+      "gzip_bytes": 31155
+    },
+    {
+      "file": "UpgradePrompt-DR7TeThG.js",
+      "bytes": 1047,
+      "gzip_bytes": 650
+    },
+    {
+      "file": "useCommandOverview-BBkSkCDR.js",
+      "bytes": 1983,
+      "gzip_bytes": 946
+    },
+    {
+      "file": "useConfirmation-Xx8WjHmn.js",
+      "bytes": 1141,
+      "gzip_bytes": 544
+    },
+    {
+      "file": "useDiscoveryProfile-BiE5zkwM.js",
+      "bytes": 855,
+      "gzip_bytes": 507
+    }
+  ],
+  "total_bytes": 2295056,
+  "gzip_bytes": 680168,
+  "condition": "Local Vite production build; compressed totals are transport estimates, not measured network latency"
+}

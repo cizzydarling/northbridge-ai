@@ -184,105 +184,9 @@ function buildFinalAdditionalContext({
 
   return sections.filter(Boolean).join("\n\n");
 }
-function scoreReviewedDocument({ content, language }) {
-  const text = String(content || "").trim();
-  const wordCount = text ? text.split(/\s+/).filter(Boolean).length : 0;
-  const paragraphCount = text
-    ? text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean).length
-    : 0;
-
-  let score = 0;
-  const improvements = [];
-
-  if (wordCount >= 300) score += 25;
-  else if (wordCount >= 180) score += 15;
-  else
-    improvements.push(
-      language === "fr"
-        ? "Le document semble encore trop court pour une défense solide."
-        : "The document still appears too short for a strong case."
-    );
-
-  if (paragraphCount >= 3) score += 20;
-  else
-    improvements.push(
-      language === "fr"
-        ? "Ajoutez une structure plus claire avec plusieurs paragraphes."
-        : "Add clearer structure with multiple paragraphs."
-    );
-
-  if (/\b(20\d{2}|19\d{2}|\d{1,2}\/\d{1,2}\/\d{2,4})\b/.test(text)) score += 10;
-  else
-    improvements.push(
-      language === "fr"
-        ? "Ajoutez des repères temporels ou dates lorsque pertinent."
-        : "Add dates or time references where relevant."
-    );
-
-  if (
-    /(because|therefore|however|specifically|in addition|as a result|car|donc|cependant|ainsi|de plus|par conséquent)/i.test(
-      text
-    )
-  )
-    score += 10;
-  else
-    improvements.push(
-      language === "fr"
-        ? "Renforcez la logique entre les idées."
-        : "Strengthen the logic between ideas."
-    );
-
-  if (/\b(i|my|me|je|j’|j'|mon|ma|mes|moi)\b/i.test(text)) score += 10;
-  else
-    improvements.push(
-      language === "fr"
-        ? "Le document gagnerait à refléter davantage votre voix."
-        : "The document would benefit from reflecting your voice more clearly."
-    );
-
-  const longSentences = text
-    .split(/[.!?]/)
-    .map((s) => s.trim())
-    .filter(Boolean)
-    .filter((s) => s.split(/\s+/).length > 40).length;
-
-  if (longSentences === 0) score += 10;
-  else
-    improvements.push(
-      language === "fr"
-        ? "Certaines phrases semblent trop longues; simplifiez-les."
-        : "Some sentences seem too long; simplify them."
-    );
-
-  if (text.length > 0) score += 15;
-
-  score = Math.min(100, Math.max(0, score));
-
-  let rating = "";
-  let ratingClassName = "";
-
-  if (score >= 85) {
-    rating = language === "fr" ? "Très fort" : "Very strong";
-    ratingClassName = "border-emerald-200 bg-emerald-50 text-emerald-700";
-  } else if (score >= 70) {
-    rating = language === "fr" ? "Solide" : "Strong";
-    ratingClassName = "border-blue-200 bg-blue-50 text-blue-700";
-  } else if (score >= 55) {
-    rating = language === "fr" ? "À améliorer" : "Needs improvement";
-    ratingClassName = "border-amber-200 bg-amber-50 text-amber-700";
-  } else {
-    rating = language === "fr" ? "Faible" : "Weak";
-    ratingClassName = "border-red-200 bg-red-50 text-red-700";
-  }
-
-  return {
-    score,
-    rating,
-    ratingClassName,
-    wordCount,
-    paragraphCount,
-    improvements: improvements.slice(0, 4),
-  };
+function scoreReviewedDocument({ content }) {
+  const text=String(content||'').trim();
+  return {wordCount:text?text.split(/\s+/).length:0,paragraphCount:text?text.split(/\n\s*\n/).filter(Boolean).length:0};
 }
 function ReviewListCard({ title, items, emptyText, tone = "default" }) {
   const safeItems = Array.isArray(items) ? items : [];
@@ -322,83 +226,11 @@ function ReviewListCard({ title, items, emptyText, tone = "default" }) {
   );
 }
 function ScorePanel({ scoring, language }) {
-  const text =
-    language === "fr"
-      ? {
-          eyebrow: "Score de qualité",
-          title: "Évaluation du document révisé",
-          score: "Score",
-          words: "Mots",
-          paragraphs: "Paragraphes",
-        }
-      : {
-          eyebrow: "Quality score",
-          title: "Reviewed document assessment",
-          score: "Score",
-          words: "Words",
-          paragraphs: "Paragraphs",
-        };
-
-  return (
-    <Card variant="soft" padding="lg">
-      <SectionIntro eyebrow={text.eyebrow} title={text.title} />
-
-      <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-4">
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 md:col-span-2">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500">
-            {text.score}
-          </p>
-          <div className="mt-3 flex items-center gap-3">
-            <p className="text-5xl font-semibold tracking-tight text-slate-900">
-              {scoring.score}
-            </p>
-            <span
-              className={`inline-flex rounded-full border px-3 py-1 text-xs font-semibold ${scoring.ratingClassName}`}
-            >
-              {scoring.rating}
-            </span>
-          </div>
-        </div>
-
-        <div className="rounded-2xl border border-slate-200 bg-white p-4">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500">
-            {text.words}
-          </p>
-          <p className="mt-3 text-3xl font-semibold tracking-tight text-slate-900">
-            {scoring.wordCount}
-          </p>
-        </div>
-
-        <div className="rounded-2xl border border-slate-200 bg-white p-4">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500">
-            {text.paragraphs}
-          </p>
-          <p className="mt-3 text-3xl font-semibold tracking-tight text-slate-900">
-            {scoring.paragraphCount}
-          </p>
-        </div>
-      </div>
-
-      <div className="mt-5 space-y-2">
-        {scoring.improvements.length > 0 ? (
-          scoring.improvements.map((item, index) => (
-            <div
-              key={`${item}-${index}`}
-              className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"
-            >
-              {item}
-            </div>
-          ))
-        ) : (
-          <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
-            {language === "fr"
-              ? "Le document révisé semble déjà très solide."
-              : "The reviewed document already appears very strong."}
-          </div>
-        )}
-      </div>
-    </Card>
-  );
+  const fr=language==='fr';
+  return <Card variant="soft" padding="lg"><SectionIntro eyebrow={fr?'Repères de rédaction':'Writing details'} title={fr?'Texte fourni pour la révision':'Text supplied for review'} />
+    <dl className="mt-5 grid grid-cols-2 gap-4"><div><dt>{fr?'Mots':'Words'}</dt><dd>{scoring.wordCount}</dd></div><div><dt>{fr?'Paragraphes':'Paragraphs'}</dt><dd>{scoring.paragraphCount}</dd></div></dl>
+    <p className="mt-4 text-sm">{fr?'Ces décomptes décrivent le texte. Ils ne mesurent ni sa qualité, ni la conformité, ni les chances d’acceptation. Vérification humaine et sources officielles toujours requises.':'These counts describe the text. They do not measure quality, compliance or likelihood of acceptance. Human review and official-source checks remain necessary.'}</p>
+  </Card>;
 }
 function DocumentReviewPageContent() {
   const {
@@ -971,10 +803,11 @@ function DocumentReviewPageContent() {
 
             <div className="mt-6 space-y-4">
               <div>
-                <label className="mb-2 block text-sm font-medium text-slate-700">
+                <label htmlFor="review-document-type" className="mb-2 block text-sm font-medium text-slate-700">
                   {pageText.documentType}
                 </label>
                 <select
+                  id="review-document-type"
                   value={documentType}
                   onChange={(e) => setDocumentType(e.target.value)}
                   className="w-full rounded-2xl border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-blue-300 focus:ring-4 focus:ring-blue-100"
@@ -988,10 +821,11 @@ function DocumentReviewPageContent() {
               </div>
 
               <div>
-                <label className="mb-2 block text-sm font-medium text-slate-700">
+                <label htmlFor="review-depth" className="mb-2 block text-sm font-medium text-slate-700">
                   {pageText.reviewDepth}
                 </label>
                 <select
+                  id="review-depth"
                   value={reviewDepth}
                   onChange={(e) => setReviewDepth(e.target.value)}
                   className="w-full rounded-2xl border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-blue-300 focus:ring-4 focus:ring-blue-100"

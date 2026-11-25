@@ -1,0 +1,8 @@
+{
+  "entrypoint": "app.main:app",
+  "test_fixture_paths": [],
+  "test_fixture_registration": "backend/e2e_server.py only; isolated loopback test entrypoint",
+  "result": "PASS",
+  "production_writes": false,
+  "provider_calls": 0
+}

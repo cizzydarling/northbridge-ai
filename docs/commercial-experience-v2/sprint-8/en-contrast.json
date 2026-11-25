@@ -1,0 +1,20 @@
+[
+  {
+    "surface": "assessment",
+    "text": "rgb(255, 255, 255)",
+    "background": "rgb(23, 46, 72)",
+    "contrast": 13.8084707912286
+  },
+  {
+    "surface": "documents",
+    "text": "rgb(255, 255, 255)",
+    "background": "rgb(23, 32, 51)",
+    "contrast": 16.268480224545662
+  },
+  {
+    "surface": "selected-province",
+    "text": "rgb(255, 255, 255)",
+    "background": "rgb(18, 59, 76)",
+    "contrast": 11.96127248304117
+  }
+]

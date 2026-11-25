@@ -1,9 +1,10 @@
+import process from 'node:process';
 import { test, expect } from './fixtures';
 import { commandAccount, commandLogin } from './command-fixtures';
 import fs from 'node:fs';
 import path from 'node:path';
 const api = 'http://127.0.0.1:8010',
-  out = path.resolve('../docs/commercial-experience-v2/sprint-5');
+  out = path.resolve(process.env.NBAI_DISCOVERY_EVIDENCE_DIR||'../docs/commercial-experience-v2/sprint-5');
 async function json(response) {
   expect(response.ok(), await response.text()).toBeTruthy();
   return response.json();
@@ -156,7 +157,7 @@ for (const language of ['en', 'fr']) for (const width of [390, 1440]) test(`Spri
     exact: false
   })).toBeVisible();
   await page.getByRole('navigation', {
-    name: fr ? 'Sections Langue et formation' : 'Language and education sections'
+    name: fr ? 'Sections Langues et études' : 'Language and education sections'
   }).getByRole('link', {
     name: fr ? 'Résultats linguistiques' : 'Language evidence',
     exact: true

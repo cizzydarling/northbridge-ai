@@ -1,7 +1,26 @@
 import { test as base, expect } from "@playwright/test";
 import { guardAPI, isAllowedTestURL } from "./networkGuard";
+import process from 'node:process';
+import fs from 'node:fs';
+import path from 'node:path';
 
 export const test = base.extend({
+  page: async ({ page }, provide, testInfo) => {
+    // Release acceptance reuses functional journeys without repeating historical galleries.
+    if (process.env.NBAI_RELEASE_ACCEPTANCE === 'true' && !testInfo.title.startsWith('Sprint 8')) {
+      const screenshot = page.screenshot.bind(page);
+      page.screenshot = async options => {
+        const name=path.basename(options.path||'');
+        if (/^en-1440-(saved-family-overview|forms|library|pro-drafts|pro-review|premium-review|full-assistant-mocked|updates)/.test(name)) {
+          const directory='../docs/commercial-experience-v2/sprint-8/screenshots';
+          fs.mkdirSync(directory,{recursive:true});
+          return screenshot({...options,path:path.join(directory,name)});
+        }
+        return new Uint8Array();
+      };
+    }
+    await provide(page);
+  },
   request: async ({ request }, provide) => {
     await provide(guardAPI(request));
   },

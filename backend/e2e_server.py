@@ -43,6 +43,7 @@ class SyntheticAccess(BaseModel):
     model_config = ConfigDict(extra="forbid")
     plan: Literal["free", "individual_pro"] = "individual_pro"
     admin: bool = False
+    confirmed_email: bool = False
 
 
 @app.post("/_test/sprint2-access")
@@ -52,6 +53,8 @@ def synthetic_access(body: SyntheticAccess, db=Depends(get_db), user=Depends(get
         raise HTTPException(403, "Synthetic Sprint 2 identity required")
     user.plan = body.plan
     user.role = "admin" if body.admin else "individual"
+    if body.confirmed_email:
+        user.email_confirmed_at = datetime.now(timezone.utc)
     user.subscription_status = "active" if body.plan != "free" else None
     user.subscription_current_period_end = datetime.now(timezone.utc) + timedelta(days=30) if body.plan != "free" else None
     db.commit()

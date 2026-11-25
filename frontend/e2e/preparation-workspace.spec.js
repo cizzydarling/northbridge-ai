@@ -4,6 +4,7 @@ import { commandAccount, commandLogin } from './command-fixtures';
 import { Buffer } from 'node:buffer';
 import fs from 'node:fs';
 import path from 'node:path';
+import {unzipSync,strFromU8} from 'fflate';
 const api = 'http://127.0.0.1:8010',
   out = path.resolve(process.env.NBAI_PREPARATION_EVIDENCE_DIR||'../docs/commercial-experience-v2/sprint-4');
 async function json(response) {
@@ -225,7 +226,9 @@ for (const lang of ['en', 'fr']) for (const width of [390, 1440]) test(`Sprint 4
     name: fr ? 'Télécharger' : 'Download',
     exact: true
   }).click();
-  expect((await download).suggestedFilename()).toBe('synthetic.pdf');
+  const downloaded=await download;
+  expect(downloaded.suggestedFilename()).toBe('synthetic.pdf');
+  expect(fs.readFileSync(await downloaded.path())).toEqual(Buffer.from('%PDF-1.4\nSynthetic isolated evidence only\n%%EOF'));
   await library.getByLabel(fr ? 'Rechercher des documents' : 'Search documents').fill('');
   await library.getByLabel(fr ? 'État de la fiche' : 'Record status').selectOption('checklist');
   await library.getByLabel(fr ? 'Participant' : 'Participant', {
@@ -270,7 +273,10 @@ for (const lang of ['en', 'fr']) for (const width of [390, 1440]) test(`Sprint 4
     name: fr ? 'Exporter le DOCX enregistré' : 'Export saved DOCX',
     exact: true
   }).click();
-  expect((await docx).suggestedFilename()).toMatch(/\.docx$/);
+  const generatedDocx=await docx;
+  expect(generatedDocx.suggestedFilename()).toMatch(/\.docx$/);
+  const docxParts=unzipSync(fs.readFileSync(await generatedDocx.path()));
+  expect(strFromU8(docxParts['word/document.xml'])).toContain('Saved synthetic occupation');
   await capture(page, prefix + '-pro-drafts');
   await page.goto('/documents/review?case_id=' + id);await page.locator('details summary').filter({hasText:fr?'Choisir un brouillon de dossier enregistré':'Choose a saved case draft'}).click();
   const saved = page.getByRole('region', {
@@ -313,7 +319,9 @@ for (const lang of ['en', 'fr']) for (const width of [390, 1440]) test(`Sprint 4
     name: fr ? 'Exporter le PDF enregistré (Premium)' : 'Export saved PDF (Premium)',
     exact: true
   }).click();
-  expect((await premiumPdf).suggestedFilename()).toMatch(/\.pdf$/);
+  const generatedPdf=await premiumPdf;
+  expect(generatedPdf.suggestedFilename()).toMatch(/\.pdf$/);
+  expect(fs.readFileSync(await generatedPdf.path()).subarray(0,5).toString()).toBe('%PDF-');
   await capture(page, prefix + '-premium-review');
   await paid(request, a, 'free');
   await page.reload();await page.locator('details summary').filter({hasText:fr?'Choisir un brouillon de dossier enregistré':'Choose a saved case draft'}).click();

@@ -16,5 +16,5 @@ export default function DiscoveryNavigation({
       params = new URLSearchParams(location.search);
     return target.pathname === location.pathname && target.hash === location.hash && [...target.searchParams].every(([k, v]) => params.get(k) === v) && !(target.pathname === '/strategy' && !target.search && params.has('discovery')) && !(target.pathname === '/profile' && target.searchParams.get('section') === 'learning' && !target.searchParams.has('learning') && params.has('learning'));
   }
-  return <nav className="discovery-navigation" aria-label={learning ? fr ? 'Sections Langue et formation' : 'Language and education sections' : fr ? 'Sections Explorer le Canada' : 'Explore Canada sections'}>{items.map(([path, en, french]) => <Link key={path} to={discoveryDestination(location, path)} aria-current={current(path) ? 'page' : undefined}>{fr ? french : en}</Link>)}</nav>;
+  return <nav className="discovery-navigation" aria-label={learning ? fr ? 'Sections Langues et études' : 'Language and education sections' : fr ? 'Sections Explorer le Canada' : 'Explore Canada sections'}>{items.map(([path, en, french]) => <Link key={path} to={discoveryDestination(location, path)} aria-current={current(path) ? 'page' : undefined}>{fr ? french : en}</Link>)}</nav>;
 }

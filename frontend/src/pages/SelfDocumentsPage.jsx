@@ -227,7 +227,7 @@ function getCategoryLabel(category, language) {
 }
 function PageHeader({ brand, title, subtitle }) {
   return (
-    <div className="mb-6 overflow-hidden rounded-lg border border-slate-900/10 bg-[#172033] px-5 py-6 text-white shadow-[0_24px_80px_rgba(15,23,42,0.18)] sm:px-6">
+    <div className="mb-6 overflow-hidden rounded-lg border border-slate-900/10 commercial-dark bg-[#172033] px-5 py-6 text-white shadow-[0_24px_80px_rgba(15,23,42,0.18)] sm:px-6">
       <div className="max-w-3xl">
         <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-amber-200">
           {brand}
@@ -599,7 +599,7 @@ function PathwayBanner({ pathway, strategy, activeCaseId, language }) {
   return (
     <Card
       padding="lg"
-      className="mb-6 overflow-hidden border-slate-800 bg-[#172033] text-white shadow-[0_24px_80px_rgba(15,23,42,0.24)]"
+      className="mb-6 overflow-hidden border-slate-800 commercial-dark bg-[#172033] text-white shadow-[0_24px_80px_rgba(15,23,42,0.24)]"
     >
       <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-2xl">
@@ -1988,7 +1988,7 @@ function SelfDocumentsPageContent() {
 
       <div className="mt-6 grid gap-6 xl:grid-cols-[310px_minmax(0,1fr)]">
         <div className="space-y-6">
-          <aside className="rounded-lg border border-slate-800 bg-[#172033] p-4 text-white shadow-[0_18px_60px_rgba(15,23,42,0.18)] xl:sticky xl:top-24 xl:h-fit">
+          <aside className="rounded-lg border border-slate-800 commercial-dark bg-[#172033] p-4 text-white shadow-[0_18px_60px_rgba(15,23,42,0.18)] xl:sticky xl:top-24 xl:h-fit">
             <div className="flex items-start justify-between gap-3">
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-amber-300">
@@ -2049,7 +2049,7 @@ function SelfDocumentsPageContent() {
         </div>
 
         <div className="space-y-6">
-          <div className="rounded-2xl border border-slate-800 bg-[#172033] p-5 text-white shadow-[0_18px_60px_rgba(15,23,42,0.16)] sm:p-6">
+          <div className="rounded-2xl border border-slate-800 commercial-dark bg-[#172033] p-5 text-white shadow-[0_18px_60px_rgba(15,23,42,0.16)] sm:p-6">
             <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-amber-300">

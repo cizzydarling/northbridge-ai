@@ -101,6 +101,10 @@ _ANALYTICAL_TEXT = re.compile(
     r"probabil\w*|chance\w*|forecast\w*|prédict\w*|prediction\w*|"
     r"invitation.{0,35}\d|\d.{0,35}invitation|\+\s*\d+\s*(?:points|CRS)|"
     r"submission.ready|officer.ready|ready to (?:submit|file)|"
+    r"(?:likely|unlikely|certain) to (?:satisfy|be accepted|be approved)|"
+    r"(?:authorities|officers?) (?:will|would) (?:accept|approve|refuse)|"
+    r"(?:susceptible|peu probable).{0,35}(?:accept\w*|approuv\w*)|"
+    r"(?:autorités|agents?) (?:accepteront|approuveront|refuseront)|"
     r"application is strong|strongest pathway|best pathway|"
     r"prêt.{0,20}(?:soumi|dépos)|meilleur parcours)\b|\d+(?:[.,]\d+)?\s*%",
     re.IGNORECASE,
