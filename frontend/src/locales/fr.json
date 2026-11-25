@@ -822,5 +822,57 @@
     "strategy": "Préparer votre démarche",
     "status": "Résultats linguistiques",
     "noResults": "Inconnu / Pas encore testé"
+  },
+  "shell": {
+    "groups": {
+      "overview": "Vue d’ensemble",
+      "discover": "Explorer et évaluer",
+      "workspace": "Mon espace",
+      "intelligence": "Informations et ressources",
+      "account": "Compte",
+      "admin": "Administration"
+    },
+    "items": {
+      "overview": "Vue d’ensemble",
+      "explore": "Explorer le Canada et stratégie",
+      "assess": "Évaluer mes options / SCG",
+      "language": "Preuves linguistiques et études",
+      "tests": "Centres de tests",
+      "schools": "Établissements et EED",
+      "practice": "Pratique linguistique",
+      "citizenship": "Citoyenneté",
+      "profile": "Profil et paramètres",
+      "household": "Ménage",
+      "cases": "Demandes",
+      "preparation": "Ma préparation",
+      "documents": "Documents",
+      "forms": "Studio formulaires",
+      "saved": "Préparation enregistrée",
+      "generator": "Générateur de documents",
+      "review": "Révision documentaire",
+      "career": "Possibilités de carrière",
+      "assistant": "Assistant IA",
+      "updates": "Actualités d’immigration",
+      "processing": "Délais de traitement",
+      "resources": "Ressources officielles",
+      "billing": "Forfait et facturation",
+      "help": "Aide et commentaires",
+      "promo": "Codes promo"
+    },
+    "premiumUnavailable": "Premium n’est pas proposé à la vente. Les accès valides existants sont conservés.",
+    "navigation": "Navigation principale",
+    "breadcrumb": "Emplacement dans l’espace",
+    "helpDescription": "Ouvrez le guide; utilisez les commentaires bêta pour signaler un problème.",
+    "titles": {
+      "simulator": "Préparation de scénarios",
+      "provinceJobs": "Emplois par province",
+      "savedJobs": "Emplois enregistrés",
+      "quiz": "Quiz de citoyenneté",
+      "progress": "Progrès en citoyenneté",
+      "rules": "Révision des règles",
+      "billingSuccess": "Confirmation de facturation",
+      "onboarding": "Configuration du profil",
+      "disclosures": "Déclarations requises"
+    }
   }
 }

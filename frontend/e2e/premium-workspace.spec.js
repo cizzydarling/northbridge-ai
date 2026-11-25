@@ -138,7 +138,7 @@ for (const lang of ['en', 'fr']) for (const width of [320, 390, 768, 1440]) {
       name: lang === 'fr' ? 'Ouvrir le menu' : 'Open menu',
       exact: true
     }).click();
-    await page.getByRole('button', {
+    await page.getByRole('link', {
       name: lang === 'fr' ? 'Vue d’ensemble' : 'Overview',
       exact: true
     }).click();

@@ -19,7 +19,8 @@ export function normalizePreparationFacts({
   if (documents !== null && (!Array.isArray(documents) || documents.some(d => d.user_id !== userId))) throw new Error('Unverified documents');
   const ownedDocuments = documents === null ? null : documents.filter(d => d.matter_type === 'case_' + caseId);
   const selected = object(language?.selected) && Array.isArray(language?.assessments) ? Object.values(language.selected).filter(id => id != null).map(id => language.assessments.find(a => a.id === id)).filter(Boolean) : [];
-  const languageState = !selected.length ? 'unknown' : selected.some(a => a.usable === false || a.status === 'expired') ? 'needs_review' : 'recorded';
+  const languageKnown = object(language?.selected) && Array.isArray(language?.assessments) && Object.values(language.selected).every(id => id == null || language.assessments.some(a => a.id === id));
+  const languageState = !languageKnown ? 'unknown' : !selected.length ? 'missing' : selected.some(a => a.usable === false || a.status === 'expired') ? 'needs_review' : 'recorded';
   return {
     userId,
     caseId,
@@ -39,6 +40,15 @@ export function normalizePreparationFacts({
 export function preparationTasks(facts) {
   const scoped = path => path + '?case_id=' + facts.caseId;
   const tasks = [];
+  if (facts.profile && ['first_name','last_name','nationality','current_country','current_city','marital_status','preferred_language','age','education','experience_years','occupation','noc_code','preferred_province'].some(key => facts.profile[key] == null || facts.profile[key] === '')) tasks.push({
+    id: 'profile', rank: 50, path: '/profile', label: 'completeProfile', reason: 'profileReason'
+  });
+  if (facts.languageState === 'missing') tasks.push({
+    id: 'language-missing', rank: 300, path: '/profile?section=language#language-evidence', label: 'recordLanguage', reason: 'missingLanguageReason'
+  });
+  if (facts.languageState === 'unknown') tasks.push({
+    id: 'language-unavailable', rank: 500, path: '/profile?section=language#language-evidence', label: 'checkLanguage', reason: 'unavailableLanguageReason'
+  });
   if (facts.drafts?.length) tasks.push({
     id: 'drafts',
     rank: 100,

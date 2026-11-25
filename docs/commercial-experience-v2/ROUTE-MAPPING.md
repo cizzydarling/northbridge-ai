@@ -91,3 +91,7 @@ No URL renames are required in the first sprint. Navigation sections are present
 Processing times, official resources, saved preparation and language evidence remain reachable as named tabs/anchors. Citizenship and language practice remain explicit within Language & Education, not removed. Generator/review remain explicit Preparation tabs. Admin routes remain role-specific outside ordinary group counts.
 
 Use a single route/navigation registry shared by desktop, mobile, breadcrumbs and command links. Use semantic links with aria-current and matching hash/query selection. Keep focus-on-anchor behavior and focus restoration. Test route matching so `/strategy` does not make every child/anchor appear simultaneously selected. Do not redirect all old links to an unselected workspace landing page.
+
+## Implemented Sprint 1 mapping
+
+The tables above remain the architecture baseline. See [the implemented mapping](sprint-1/NAVIGATION-MAPPING.md) for the actual shared registry, translated groups and deliberate reuse of existing destinations. App.jsx and all 39 route declarations remain unchanged. No URL migration was introduced.

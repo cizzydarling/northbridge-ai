@@ -1,0 +1,19 @@
+{
+  "checks": {
+    "architecture_branch": true,
+    "App_routes_unchanged": true,
+    "backend_and_contracts_unchanged": true,
+    "no_migrations": true,
+    "official_patch_hashes_preserved": true,
+    "commercial_worktree_preserved": true,
+    "operator_worktree_preserved": true
+  },
+  "contrast_ratios": {
+    "#0B1F3A on #FFFFFF": 16.52,
+    "#315D8B on #FFFFFF": 6.84,
+    "#E2E8F0 on #0B1F3A": 13.4,
+    "#16836B on #FFFFFF": 4.67,
+    "#B42318 on #FFFFFF": 6.57
+  },
+  "contrast_scope": "Defined token pairs only; not a full computed-style WCAG audit."
+}

@@ -1,0 +1,938 @@
+[
+  {
+    "language": "en",
+    "device": "desktop",
+    "screen": "dashboard",
+    "before": 10,
+    "after": 10,
+    "delta": 0,
+    "before_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /self/application/saved": 1,
+      "GET /language-assessments": 1,
+      "GET /self-documents/": 1,
+      "GET /preparation/cases/1/drafts": 1
+    },
+    "after_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /language-assessments": 1,
+      "GET /self-documents/": 1,
+      "GET /preparation/cases/1/drafts": 1,
+      "GET /self/application/saved": 1
+    }
+  },
+  {
+    "language": "en",
+    "device": "desktop",
+    "screen": "navigation",
+    "before": 10,
+    "after": 10,
+    "delta": 0,
+    "before_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /self-documents/": 1,
+      "GET /language-assessments": 1,
+      "GET /preparation/cases/1/drafts": 1,
+      "GET /self/application/saved": 1
+    },
+    "after_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /language-assessments": 1,
+      "GET /self-documents/": 1,
+      "GET /preparation/cases/1/drafts": 1,
+      "GET /self/application/saved": 1
+    }
+  },
+  {
+    "language": "en",
+    "device": "desktop",
+    "screen": "profile",
+    "before": 4,
+    "after": 4,
+    "delta": 0,
+    "before_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3
+    },
+    "after_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3
+    }
+  },
+  {
+    "language": "en",
+    "device": "desktop",
+    "screen": "crs",
+    "before": 13,
+    "after": 13,
+    "delta": 0,
+    "before_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 2,
+      "GET /immigration-intelligence/draws": 1,
+      "GET /immigration-intelligence/processing-times": 1,
+      "GET /language-assessments": 1,
+      "GET /application-cases/context": 3,
+      "GET /preparation/cases/1/crs-inputs": 1,
+      "GET /program-registry": 1,
+      "POST /product/activity": 2
+    },
+    "after_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 2,
+      "GET /language-assessments": 1,
+      "GET /immigration-intelligence/processing-times": 1,
+      "GET /application-cases/context": 3,
+      "GET /immigration-intelligence/draws": 1,
+      "GET /program-registry": 1,
+      "GET /preparation/cases/1/crs-inputs": 1,
+      "POST /product/activity": 2
+    }
+  },
+  {
+    "language": "en",
+    "device": "desktop",
+    "screen": "forms",
+    "before": 13,
+    "after": 13,
+    "delta": 0,
+    "before_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /forms/application-types": 1,
+      "GET /billing/access": 1,
+      "GET /profiles/me": 5,
+      "GET /application-cases/context": 4,
+      "GET /self/application/saved": 1
+    },
+    "after_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /forms/application-types": 1,
+      "GET /profiles/me": 5,
+      "GET /billing/access": 1,
+      "GET /application-cases/context": 4,
+      "GET /self/application/saved": 1
+    }
+  },
+  {
+    "language": "en",
+    "device": "desktop",
+    "screen": "documents",
+    "before": 13,
+    "after": 13,
+    "delta": 0,
+    "before_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 4,
+      "GET /billing/access": 1,
+      "GET /self/strategy": 1,
+      "GET /application-cases/context": 3,
+      "GET /self-documents/": 2,
+      "GET /self-documents/family-context": 1
+    },
+    "after_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /billing/access": 1,
+      "GET /self/strategy": 1,
+      "GET /application-cases/context": 3,
+      "GET /profiles/me": 4,
+      "GET /self-documents/": 2,
+      "GET /self-documents/family-context": 1
+    }
+  },
+  {
+    "language": "en",
+    "device": "desktop",
+    "screen": "generator",
+    "before": 12,
+    "after": 12,
+    "delta": 0,
+    "before_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 4,
+      "GET /billing/access": 1,
+      "GET /application-cases/context": 2,
+      "GET /documents": 1,
+      "GET /documents/": 1,
+      "GET /preparation/cases/1/drafts": 2
+    },
+    "after_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /billing/access": 1,
+      "GET /profiles/me": 4,
+      "GET /application-cases/context": 2,
+      "GET /documents": 1,
+      "GET /documents/": 1,
+      "GET /preparation/cases/1/drafts": 2
+    }
+  },
+  {
+    "language": "en",
+    "device": "desktop",
+    "screen": "language",
+    "before": 6,
+    "after": 6,
+    "delta": 0,
+    "before_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /billing/access": 1,
+      "GET /profiles/me": 4
+    },
+    "after_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 4,
+      "GET /billing/access": 1
+    }
+  },
+  {
+    "language": "en",
+    "device": "desktop",
+    "screen": "billing",
+    "before": 6,
+    "after": 6,
+    "delta": 0,
+    "before_by_endpoint": {
+      "GET /billing/plans": 1,
+      "GET /billing/access": 1,
+      "GET /billing/me": 1,
+      "GET /billing/transactions": 1,
+      "GET /profiles/me": 2
+    },
+    "after_by_endpoint": {
+      "GET /billing/access": 1,
+      "GET /billing/plans": 1,
+      "GET /billing/me": 1,
+      "GET /billing/transactions": 1,
+      "GET /profiles/me": 2
+    }
+  },
+  {
+    "language": "en",
+    "device": "desktop",
+    "screen": "pricing",
+    "before": 4,
+    "after": 4,
+    "delta": 0,
+    "before_by_endpoint": {
+      "GET /billing/me": 1,
+      "GET /billing/access": 1,
+      "GET /billing/transactions": 1,
+      "GET /billing/plans": 1
+    },
+    "after_by_endpoint": {
+      "GET /billing/me": 1,
+      "GET /billing/access": 1,
+      "GET /billing/transactions": 1,
+      "GET /billing/plans": 1
+    }
+  },
+  {
+    "language": "en",
+    "device": "mobile",
+    "screen": "dashboard",
+    "before": 10,
+    "after": 10,
+    "delta": 0,
+    "before_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /self-documents/": 1,
+      "GET /preparation/cases/2/drafts": 1,
+      "GET /self/application/saved": 1,
+      "GET /language-assessments": 1
+    },
+    "after_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /self-documents/": 1,
+      "GET /language-assessments": 1,
+      "GET /preparation/cases/2/drafts": 1,
+      "GET /self/application/saved": 1
+    }
+  },
+  {
+    "language": "en",
+    "device": "mobile",
+    "screen": "navigation",
+    "before": 10,
+    "after": 10,
+    "delta": 0,
+    "before_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /preparation/cases/2/drafts": 1,
+      "GET /language-assessments": 1,
+      "GET /self-documents/": 1,
+      "GET /self/application/saved": 1
+    },
+    "after_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /language-assessments": 1,
+      "GET /self-documents/": 1,
+      "GET /preparation/cases/2/drafts": 1,
+      "GET /self/application/saved": 1
+    }
+  },
+  {
+    "language": "en",
+    "device": "mobile",
+    "screen": "profile",
+    "before": 4,
+    "after": 4,
+    "delta": 0,
+    "before_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3
+    },
+    "after_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3
+    }
+  },
+  {
+    "language": "en",
+    "device": "mobile",
+    "screen": "crs",
+    "before": 13,
+    "after": 13,
+    "delta": 0,
+    "before_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 2,
+      "GET /immigration-intelligence/draws": 1,
+      "GET /immigration-intelligence/processing-times": 1,
+      "GET /program-registry": 1,
+      "GET /application-cases/context": 3,
+      "GET /language-assessments": 1,
+      "GET /preparation/cases/2/crs-inputs": 1,
+      "POST /product/activity": 2
+    },
+    "after_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /language-assessments": 1,
+      "GET /profiles/me": 2,
+      "GET /immigration-intelligence/processing-times": 1,
+      "GET /immigration-intelligence/draws": 1,
+      "GET /program-registry": 1,
+      "GET /application-cases/context": 3,
+      "GET /preparation/cases/2/crs-inputs": 1,
+      "POST /product/activity": 2
+    }
+  },
+  {
+    "language": "en",
+    "device": "mobile",
+    "screen": "forms",
+    "before": 13,
+    "after": 13,
+    "delta": 0,
+    "before_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 5,
+      "GET /forms/application-types": 1,
+      "GET /billing/access": 1,
+      "GET /application-cases/context": 4,
+      "GET /self/application/saved": 1
+    },
+    "after_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /forms/application-types": 1,
+      "GET /profiles/me": 5,
+      "GET /billing/access": 1,
+      "GET /application-cases/context": 4,
+      "GET /self/application/saved": 1
+    }
+  },
+  {
+    "language": "en",
+    "device": "mobile",
+    "screen": "documents",
+    "before": 13,
+    "after": 13,
+    "delta": 0,
+    "before_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 4,
+      "GET /billing/access": 1,
+      "GET /application-cases/context": 3,
+      "GET /self/strategy": 1,
+      "GET /self-documents/": 2,
+      "GET /self-documents/family-context": 1
+    },
+    "after_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 4,
+      "GET /billing/access": 1,
+      "GET /self/strategy": 1,
+      "GET /application-cases/context": 3,
+      "GET /self-documents/": 2,
+      "GET /self-documents/family-context": 1
+    }
+  },
+  {
+    "language": "en",
+    "device": "mobile",
+    "screen": "generator",
+    "before": 12,
+    "after": 12,
+    "delta": 0,
+    "before_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 4,
+      "GET /documents": 1,
+      "GET /billing/access": 1,
+      "GET /application-cases/context": 2,
+      "GET /documents/": 1,
+      "GET /preparation/cases/2/drafts": 2
+    },
+    "after_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /documents": 1,
+      "GET /billing/access": 1,
+      "GET /profiles/me": 4,
+      "GET /documents/": 1,
+      "GET /application-cases/context": 2,
+      "GET /preparation/cases/2/drafts": 2
+    }
+  },
+  {
+    "language": "en",
+    "device": "mobile",
+    "screen": "language",
+    "before": 6,
+    "after": 6,
+    "delta": 0,
+    "before_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /billing/access": 1,
+      "GET /profiles/me": 4
+    },
+    "after_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /billing/access": 1,
+      "GET /profiles/me": 4
+    }
+  },
+  {
+    "language": "en",
+    "device": "mobile",
+    "screen": "billing",
+    "before": 6,
+    "after": 6,
+    "delta": 0,
+    "before_by_endpoint": {
+      "GET /billing/plans": 1,
+      "GET /billing/access": 1,
+      "GET /billing/me": 1,
+      "GET /billing/transactions": 1,
+      "GET /profiles/me": 2
+    },
+    "after_by_endpoint": {
+      "GET /billing/plans": 1,
+      "GET /billing/access": 1,
+      "GET /billing/me": 1,
+      "GET /billing/transactions": 1,
+      "GET /profiles/me": 2
+    }
+  },
+  {
+    "language": "en",
+    "device": "mobile",
+    "screen": "pricing",
+    "before": 4,
+    "after": 4,
+    "delta": 0,
+    "before_by_endpoint": {
+      "GET /billing/me": 1,
+      "GET /billing/access": 1,
+      "GET /billing/plans": 1,
+      "GET /billing/transactions": 1
+    },
+    "after_by_endpoint": {
+      "GET /billing/me": 1,
+      "GET /billing/access": 1,
+      "GET /billing/plans": 1,
+      "GET /billing/transactions": 1
+    }
+  },
+  {
+    "language": "fr",
+    "device": "desktop",
+    "screen": "dashboard",
+    "before": 10,
+    "after": 10,
+    "delta": 0,
+    "before_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /language-assessments": 1,
+      "GET /self-documents/": 1,
+      "GET /preparation/cases/3/drafts": 1,
+      "GET /self/application/saved": 1
+    },
+    "after_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /language-assessments": 1,
+      "GET /preparation/cases/3/drafts": 1,
+      "GET /self-documents/": 1,
+      "GET /self/application/saved": 1
+    }
+  },
+  {
+    "language": "fr",
+    "device": "desktop",
+    "screen": "navigation",
+    "before": 10,
+    "after": 10,
+    "delta": 0,
+    "before_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /preparation/cases/3/drafts": 1,
+      "GET /self/application/saved": 1,
+      "GET /language-assessments": 1,
+      "GET /self-documents/": 1
+    },
+    "after_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /self-documents/": 1,
+      "GET /preparation/cases/3/drafts": 1,
+      "GET /self/application/saved": 1,
+      "GET /language-assessments": 1
+    }
+  },
+  {
+    "language": "fr",
+    "device": "desktop",
+    "screen": "profile",
+    "before": 4,
+    "after": 4,
+    "delta": 0,
+    "before_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3
+    },
+    "after_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3
+    }
+  },
+  {
+    "language": "fr",
+    "device": "desktop",
+    "screen": "crs",
+    "before": 13,
+    "after": 13,
+    "delta": 0,
+    "before_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 2,
+      "GET /language-assessments": 1,
+      "GET /immigration-intelligence/processing-times": 1,
+      "GET /immigration-intelligence/draws": 1,
+      "GET /program-registry": 1,
+      "GET /application-cases/context": 3,
+      "GET /preparation/cases/3/crs-inputs": 1,
+      "POST /product/activity": 2
+    },
+    "after_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 2,
+      "GET /immigration-intelligence/processing-times": 1,
+      "GET /language-assessments": 1,
+      "GET /immigration-intelligence/draws": 1,
+      "GET /application-cases/context": 3,
+      "GET /program-registry": 1,
+      "GET /preparation/cases/3/crs-inputs": 1,
+      "POST /product/activity": 2
+    }
+  },
+  {
+    "language": "fr",
+    "device": "desktop",
+    "screen": "forms",
+    "before": 13,
+    "after": 13,
+    "delta": 0,
+    "before_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /forms/application-types": 1,
+      "GET /billing/access": 1,
+      "GET /profiles/me": 5,
+      "GET /application-cases/context": 4,
+      "GET /self/application/saved": 1
+    },
+    "after_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 5,
+      "GET /forms/application-types": 1,
+      "GET /billing/access": 1,
+      "GET /application-cases/context": 4,
+      "GET /self/application/saved": 1
+    }
+  },
+  {
+    "language": "fr",
+    "device": "desktop",
+    "screen": "documents",
+    "before": 13,
+    "after": 13,
+    "delta": 0,
+    "before_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 4,
+      "GET /billing/access": 1,
+      "GET /application-cases/context": 3,
+      "GET /self/strategy": 1,
+      "GET /self-documents/": 2,
+      "GET /self-documents/family-context": 1
+    },
+    "after_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 4,
+      "GET /billing/access": 1,
+      "GET /self/strategy": 1,
+      "GET /application-cases/context": 3,
+      "GET /self-documents/": 2,
+      "GET /self-documents/family-context": 1
+    }
+  },
+  {
+    "language": "fr",
+    "device": "desktop",
+    "screen": "generator",
+    "before": 12,
+    "after": 12,
+    "delta": 0,
+    "before_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /documents": 1,
+      "GET /profiles/me": 4,
+      "GET /billing/access": 1,
+      "GET /documents/": 1,
+      "GET /application-cases/context": 2,
+      "GET /preparation/cases/3/drafts": 2
+    },
+    "after_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 4,
+      "GET /documents": 1,
+      "GET /billing/access": 1,
+      "GET /documents/": 1,
+      "GET /application-cases/context": 2,
+      "GET /preparation/cases/3/drafts": 2
+    }
+  },
+  {
+    "language": "fr",
+    "device": "desktop",
+    "screen": "language",
+    "before": 6,
+    "after": 6,
+    "delta": 0,
+    "before_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 4,
+      "GET /billing/access": 1
+    },
+    "after_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 4,
+      "GET /billing/access": 1
+    }
+  },
+  {
+    "language": "fr",
+    "device": "desktop",
+    "screen": "billing",
+    "before": 6,
+    "after": 6,
+    "delta": 0,
+    "before_by_endpoint": {
+      "GET /billing/plans": 1,
+      "GET /billing/me": 1,
+      "GET /billing/access": 1,
+      "GET /billing/transactions": 1,
+      "GET /profiles/me": 2
+    },
+    "after_by_endpoint": {
+      "GET /billing/plans": 1,
+      "GET /billing/access": 1,
+      "GET /billing/me": 1,
+      "GET /billing/transactions": 1,
+      "GET /profiles/me": 2
+    }
+  },
+  {
+    "language": "fr",
+    "device": "desktop",
+    "screen": "pricing",
+    "before": 4,
+    "after": 4,
+    "delta": 0,
+    "before_by_endpoint": {
+      "GET /billing/me": 1,
+      "GET /billing/access": 1,
+      "GET /billing/plans": 1,
+      "GET /billing/transactions": 1
+    },
+    "after_by_endpoint": {
+      "GET /billing/me": 1,
+      "GET /billing/access": 1,
+      "GET /billing/plans": 1,
+      "GET /billing/transactions": 1
+    }
+  },
+  {
+    "language": "fr",
+    "device": "mobile",
+    "screen": "dashboard",
+    "before": 10,
+    "after": 10,
+    "delta": 0,
+    "before_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /preparation/cases/4/drafts": 1,
+      "GET /self-documents/": 1,
+      "GET /language-assessments": 1,
+      "GET /self/application/saved": 1
+    },
+    "after_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /self/application/saved": 1,
+      "GET /self-documents/": 1,
+      "GET /language-assessments": 1,
+      "GET /preparation/cases/4/drafts": 1
+    }
+  },
+  {
+    "language": "fr",
+    "device": "mobile",
+    "screen": "navigation",
+    "before": 10,
+    "after": 10,
+    "delta": 0,
+    "before_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /self-documents/": 1,
+      "GET /preparation/cases/4/drafts": 1,
+      "GET /language-assessments": 1,
+      "GET /self/application/saved": 1
+    },
+    "after_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /language-assessments": 1,
+      "GET /self-documents/": 1,
+      "GET /preparation/cases/4/drafts": 1,
+      "GET /self/application/saved": 1
+    }
+  },
+  {
+    "language": "fr",
+    "device": "mobile",
+    "screen": "profile",
+    "before": 4,
+    "after": 4,
+    "delta": 0,
+    "before_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3
+    },
+    "after_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3
+    }
+  },
+  {
+    "language": "fr",
+    "device": "mobile",
+    "screen": "crs",
+    "before": 13,
+    "after": 13,
+    "delta": 0,
+    "before_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /immigration-intelligence/processing-times": 1,
+      "GET /profiles/me": 2,
+      "GET /application-cases/context": 3,
+      "GET /language-assessments": 1,
+      "GET /preparation/cases/4/crs-inputs": 1,
+      "POST /product/activity": 2,
+      "GET /program-registry": 1,
+      "GET /immigration-intelligence/draws": 1
+    },
+    "after_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 2,
+      "GET /immigration-intelligence/draws": 1,
+      "GET /application-cases/context": 3,
+      "GET /immigration-intelligence/processing-times": 1,
+      "GET /language-assessments": 1,
+      "GET /program-registry": 1,
+      "GET /preparation/cases/4/crs-inputs": 1,
+      "POST /product/activity": 2
+    }
+  },
+  {
+    "language": "fr",
+    "device": "mobile",
+    "screen": "forms",
+    "before": 13,
+    "after": 13,
+    "delta": 0,
+    "before_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 5,
+      "GET /forms/application-types": 1,
+      "GET /billing/access": 1,
+      "GET /application-cases/context": 4,
+      "GET /self/application/saved": 1
+    },
+    "after_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 5,
+      "GET /forms/application-types": 1,
+      "GET /billing/access": 1,
+      "GET /application-cases/context": 4,
+      "GET /self/application/saved": 1
+    }
+  },
+  {
+    "language": "fr",
+    "device": "mobile",
+    "screen": "documents",
+    "before": 13,
+    "after": 13,
+    "delta": 0,
+    "before_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 4,
+      "GET /billing/access": 1,
+      "GET /application-cases/context": 3,
+      "GET /self/strategy": 1,
+      "GET /self-documents/": 2,
+      "GET /self-documents/family-context": 1
+    },
+    "after_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /billing/access": 1,
+      "GET /profiles/me": 4,
+      "GET /application-cases/context": 3,
+      "GET /self/strategy": 1,
+      "GET /self-documents/": 2,
+      "GET /self-documents/family-context": 1
+    }
+  },
+  {
+    "language": "fr",
+    "device": "mobile",
+    "screen": "generator",
+    "before": 12,
+    "after": 12,
+    "delta": 0,
+    "before_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /documents": 1,
+      "GET /billing/access": 1,
+      "GET /profiles/me": 4,
+      "GET /documents/": 1,
+      "GET /application-cases/context": 2,
+      "GET /preparation/cases/4/drafts": 2
+    },
+    "after_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 4,
+      "GET /documents": 1,
+      "GET /billing/access": 1,
+      "GET /documents/": 1,
+      "GET /application-cases/context": 2,
+      "GET /preparation/cases/4/drafts": 2
+    }
+  },
+  {
+    "language": "fr",
+    "device": "mobile",
+    "screen": "language",
+    "before": 6,
+    "after": 6,
+    "delta": 0,
+    "before_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /billing/access": 1,
+      "GET /profiles/me": 4
+    },
+    "after_by_endpoint": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 4,
+      "GET /billing/access": 1
+    }
+  },
+  {
+    "language": "fr",
+    "device": "mobile",
+    "screen": "billing",
+    "before": 6,
+    "after": 6,
+    "delta": 0,
+    "before_by_endpoint": {
+      "GET /billing/access": 1,
+      "GET /billing/plans": 1,
+      "GET /billing/me": 1,
+      "GET /billing/transactions": 1,
+      "GET /profiles/me": 2
+    },
+    "after_by_endpoint": {
+      "GET /billing/plans": 1,
+      "GET /billing/access": 1,
+      "GET /billing/me": 1,
+      "GET /billing/transactions": 1,
+      "GET /profiles/me": 2
+    }
+  },
+  {
+    "language": "fr",
+    "device": "mobile",
+    "screen": "pricing",
+    "before": 4,
+    "after": 4,
+    "delta": 0,
+    "before_by_endpoint": {
+      "GET /billing/me": 1,
+      "GET /billing/access": 1,
+      "GET /billing/plans": 1,
+      "GET /billing/transactions": 1
+    },
+    "after_by_endpoint": {
+      "GET /billing/me": 1,
+      "GET /billing/access": 1,
+      "GET /billing/plans": 1,
+      "GET /billing/transactions": 1
+    }
+  }
+]

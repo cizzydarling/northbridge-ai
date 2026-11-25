@@ -822,5 +822,57 @@
     "strategy": "Planning Strategy",
     "status": "Language results",
     "noResults": "Unknown / Not tested"
+  },
+  "shell": {
+    "groups": {
+      "overview": "Overview",
+      "discover": "Discover & Assess",
+      "workspace": "My Workspace",
+      "intelligence": "Intelligence & Resources",
+      "account": "Account",
+      "admin": "Administration"
+    },
+    "items": {
+      "overview": "Overview",
+      "explore": "Explore Canada & Strategy",
+      "assess": "Assess My Options / CRS",
+      "language": "Language evidence & education",
+      "tests": "Test centres",
+      "schools": "Schools & DLI",
+      "practice": "Language practice",
+      "citizenship": "Citizenship",
+      "profile": "Profile & settings",
+      "household": "Household",
+      "cases": "Application cases",
+      "preparation": "My Preparation",
+      "documents": "Documents",
+      "forms": "Forms Studio",
+      "saved": "Saved preparation",
+      "generator": "Document Generator",
+      "review": "Document Review",
+      "career": "Career Opportunities",
+      "assistant": "AI Assistant",
+      "updates": "Immigration Updates",
+      "processing": "Processing times",
+      "resources": "Official resources",
+      "billing": "Plan & Billing",
+      "help": "Help & Feedback",
+      "promo": "Promo Codes"
+    },
+    "premiumUnavailable": "Premium is not offered for sale. Existing valid access is unchanged.",
+    "navigation": "Primary navigation",
+    "breadcrumb": "Workspace location",
+    "helpDescription": "Open the guide; use Beta Feedback to share a problem.",
+    "titles": {
+      "simulator": "Scenario preparation",
+      "provinceJobs": "Province-job matching",
+      "savedJobs": "Saved jobs",
+      "quiz": "Citizenship quiz",
+      "progress": "Citizenship progress",
+      "rules": "Rules review",
+      "billingSuccess": "Billing confirmation",
+      "onboarding": "Profile setup",
+      "disclosures": "Required disclosures"
+    }
   }
 }

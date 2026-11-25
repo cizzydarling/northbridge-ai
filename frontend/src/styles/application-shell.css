@@ -1,0 +1,30 @@
+/* Scoped shell tokens: feature workspaces and billing contracts retain their styles. */
+.nb-premium-shell {
+  --shell-primary: #0b1f3a; --shell-secondary: #315d8b;
+  --shell-canvas: #f4f7fb; --shell-surface: #fff;
+  --shell-success: #16836b; --shell-critical: #b42318;
+  --shell-border: #cbd5e1; --shell-radius: 12px;
+  --shell-space-1: 4px; --shell-space-2: 8px; --shell-space-3: 12px;
+  --shell-space-4: 16px; --shell-space-6: 24px;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+.nb-shell-navigation { min-height: 0; flex: 1; overflow-y: auto; scrollbar-width: thin; margin-top: var(--shell-space-6); }
+.nb-shell-group { margin-top: var(--shell-space-3); }
+.nb-shell-group summary { cursor: pointer; padding: 12px 8px; min-height: 44px; font-size: .78rem; font-weight: 650; letter-spacing: .02em; }
+.nb-shell-group-items { display: grid; gap: var(--shell-space-1); padding-bottom: var(--shell-space-2); }
+.nb-shell-link { display: block; width: 100%; min-height: 44px; padding: 12px; border-radius: var(--shell-radius); font-size: .875rem; text-align: left; overflow-wrap: anywhere; text-decoration: none; }
+.nb-shell-link small { display: block; font-size: .7rem; line-height: 1.5; margin-top: 4px; }
+.is-desktop { color: #e2e8f0; }
+.is-desktop .nb-shell-link:hover { background: #17365d; }
+.is-desktop .nb-shell-link[aria-current] { color: var(--shell-primary); background: var(--shell-surface); font-weight: 650; }
+.is-mobile .nb-shell-link { color: var(--shell-primary); background: var(--shell-canvas); }
+.is-mobile .nb-shell-link[aria-current] { color: white; background: var(--shell-primary); }
+.nb-shell-location { min-width: 0; font-size: .7rem; color: var(--shell-secondary); }
+.nb-shell-location p { margin: 0; }
+.nb-shell-location .nb-shell-title { font-size: .875rem; font-weight: 600; color: var(--shell-primary); overflow-wrap: anywhere; }
+.nb-shell-availability { padding: 12px 16px; margin: 16px 0; border: 1px solid var(--shell-border, #cbd5e1); border-radius: 12px; background: var(--shell-canvas, #f4f7fb); color: var(--shell-primary, #0b1f3a); font-size: .875rem; line-height: 1.5; }
+.nb-shell-navigation :is(a,button,summary):focus-visible { outline: 3px solid white; outline-offset: 2px; box-shadow: 0 0 0 5px #315d8b; }
+.nb-shell-navigation.is-mobile :is(a,button,summary):focus-visible { outline-color: #0b1f3a; box-shadow: 0 0 0 5px white; }
+.nb-premium-shell [id] { scroll-margin-top: 128px; }
+@media (max-width: 1023px) { .nb-shell-location { max-width: 45%; } .nb-shell-location > p:first-child { display:none; } }
+@media (forced-colors: active) { .nb-shell-link[aria-current] { border: 2px solid Highlight; } }

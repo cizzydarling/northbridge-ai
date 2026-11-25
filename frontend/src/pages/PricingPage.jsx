@@ -1,3 +1,4 @@
+import PremiumAvailability from '../components/shell/PremiumAvailability';
 import useBillingAccess from "../hooks/useBillingAccess";
 import { createContext, useContext, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -22,10 +23,10 @@ import {
 const CheckoutContext = createContext({ available: false, label: "Beta access by invitation" });
 
 function CheckoutButton({ paid = true, plan = "pro", children, ...props }) {
-  const { i18n } = useTranslation();
+  const { t } = useTranslation();
   const { available, label } = useContext(CheckoutContext);
   if (paid && plan === "premium") {
-    return <p data-testid="premium-offer-unavailable" className="rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700">{i18n.language === "fr" ? "Premium n’est pas proposé à la vente." : "Premium is not offered for sale."}</p>;
+    return <p data-testid="premium-offer-unavailable" className="rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700">{t('shell.premiumUnavailable')}</p>;
   }
   if (paid && !available) {
     return <p data-testid="beta-checkout-disabled" className="rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-900">{label}</p>;
@@ -1386,7 +1387,7 @@ export default function PricingPage() {
       {!checkoutAvailable && <p role="status" className="mb-5 rounded-lg bg-blue-50 p-4 text-blue-900">{language === "fr" ? "Accès bêta sur invitation. Le paiement est indisponible pendant la bêta; les tarifs affichés restent les tarifs prévus." : "Beta access by invitation. Paid checkout is unavailable during beta; displayed prices remain the planned prices."}</p>}
       <section className="nb-card mb-5 space-y-3 p-4" aria-label={language === "fr" ? "Conditions de paiement" : "Payment terms"}>
         <p>{language === "fr" ? "Pro : 39 CAD tous les 30 jours, avec renouvellement automatique jusqu’à l’annulation. Premium n’est pas proposé à la vente." : "Pro: CAD 39 every 30 days, renewing automatically until cancelled. Premium is not offered for sale."}</p>
-        <p>{commercialTerms?.[language] || (language === "fr" ? "Les conditions commerciales restent indisponibles ou en cours d’examen. Aucun paiement ne peut commencer." : "Commercial terms are unavailable or under review. No purchase can start.")}</p>
+        <PremiumAvailability /><p>{commercialTerms?.[language] || (language === "fr" ? "Les conditions commerciales restent indisponibles ou en cours d’examen. Aucun paiement ne peut commencer." : "Commercial terms are unavailable or under review. No purchase can start.")}</p>
         {commercialTerms && <p role="status">{commercialTerms.approved
           ? (language === "fr" ? `Version des conditions : ${commercialTerms.version}` : `Terms version: ${commercialTerms.version}`)
           : (language === "fr" ? "Projet : approbation juridique et fiscale requise." : "Draft: legal and tax approval required.")}</p>}

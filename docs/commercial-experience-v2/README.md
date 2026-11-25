@@ -21,3 +21,7 @@ Supporting contracts: [source inventory](inventory.json), [actual local OpenAPI]
 Recommendation: implement the bounded first sprint in COMMERCIAL-EXPERIENCE-BACKLOG: shared navigation registry, evidence-aware next action and honest commercial lock messaging; profile/context read dedup only after race and request-count characterization. No scoring, billing activation, migration or official-resource work is bundled. No confirmed P0 was established; proposed P1 work is product improvement, not a production failure claim.
 
 This phase changes documentation only. No deployment, live billing change, source import or customer write was performed.
+
+## Sprint 1 implementation
+
+The foundation above describes the discovery baseline. The subsequent local application-shell implementation is documented in [Sprint 1](sprint-1/README.md), including the implemented navigation mapping, before/after gallery, tests and API request comparison. Production remains unchanged.

@@ -1,5 +1,8 @@
+import '../styles/application-shell.css';
+import WorkspaceNavigation from './shell/WorkspaceNavigation';
+import WorkspaceLocation from './shell/WorkspaceLocation';
+import { navigationForRole } from '../navigation/workspaceNavigation';
 import '../styles/premium-workspace.css';
-import { workspaceText } from '../content/premiumWorkspaceCopy';
 import useBillingAccess from "../hooks/useBillingAccess";
 import EntitlementStatus from "./EntitlementStatus";
 import BetaFeedback from "./BetaFeedback";
@@ -93,184 +96,6 @@ function SectionLabel({ children, dark = false }) {
     >
       {children}
     </p>
-  );
-}
-
-function NavIcon({ name }) {
-  const commonProps = {
-    width: 18,
-    height: 18,
-    viewBox: "0 0 24 24",
-    fill: "none",
-    stroke: "currentColor",
-    strokeWidth: 1.9,
-    strokeLinecap: "round",
-    strokeLinejoin: "round",
-    "aria-hidden": "true",
-  };
-
-  const icons = {
-    dashboard: (
-      <svg {...commonProps}>
-        <rect x="3.5" y="3.5" width="7" height="7" rx="1.5" />
-        <rect x="13.5" y="3.5" width="7" height="7" rx="1.5" />
-        <rect x="3.5" y="13.5" width="7" height="7" rx="1.5" />
-        <rect x="13.5" y="13.5" width="7" height="7" rx="1.5" />
-      </svg>
-    ),
-    clients: (
-      <svg {...commonProps}>
-        <path d="M16 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20" />
-        <circle cx="9.5" cy="7.5" r="3.5" />
-        <path d="M21 20v-1.2a3.4 3.4 0 0 0-2.8-3.4" />
-        <path d="M16.5 4.4a3.2 3.2 0 0 1 0 6.2" />
-      </svg>
-    ),
-    matters: (
-      <svg {...commonProps}>
-        <path d="M4 7.5h16" />
-        <path d="M6 4.5h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-12a2 2 0 0 1 2-2Z" />
-        <path d="M8 12h8" />
-        <path d="M8 16h5" />
-      </svg>
-    ),
-    strategy: (
-      <svg {...commonProps}>
-        <circle cx="12" cy="12" r="8.5" />
-        <circle cx="12" cy="12" r="3.5" />
-        <path d="M12 3.5V6" />
-        <path d="M12 18v2.5" />
-        <path d="M3.5 12H6" />
-        <path d="M18 12h2.5" />
-      </svg>
-    ),
-    documents: (
-      <svg {...commonProps}>
-        <path d="M7 3.5h7l3.5 3.5v13.5H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2Z" />
-        <path d="M14 3.5V8h4" />
-        <path d="M8.5 12h7" />
-        <path d="M8.5 16h5" />
-      </svg>
-    ),
-    application: (
-      <svg {...commonProps}>
-        <path d="M6.5 4.5h8.2L18 7.8v11.7H6.5a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2Z" />
-        <path d="M14.5 4.5V8H18" />
-        <path d="m8.5 13 2 2 4.5-5" />
-      </svg>
-    ),
-    profile: (
-      <svg {...commonProps}>
-        <circle cx="12" cy="8" r="4" />
-        <path d="M4.5 20a7.5 7.5 0 0 1 15 0" />
-      </svg>
-    ),
-    pricing: (
-      <svg {...commonProps}>
-        <path d="M4.5 7.5h15v12h-15z" />
-        <path d="M4.5 10.5h15" />
-        <path d="M8 15.5h3" />
-      </svg>
-    ),
-    generator: (
-      <svg {...commonProps}>
-        <path d="M12 3.5 13.4 8l4.1 1.5-4.1 1.5L12 15.5 10.6 11l-4.1-1.5L10.6 8 12 3.5Z" />
-        <path d="M18 14.5 18.8 17l2.2.8-2.2.8L18 21l-.8-2.4-2.2-.8 2.2-.8.8-2.5Z" />
-        <path d="M5.5 15.5 6 17l1.5.5L6 18l-.5 1.5L5 18l-1.5-.5L5 17l.5-1.5Z" />
-      </svg>
-    ),
-    review: (
-      <svg {...commonProps}>
-        <path d="M5.5 4.5h13v15h-13z" />
-        <path d="m8.5 12 2 2 4.5-5" />
-        <path d="M8.5 17h7" />
-      </svg>
-    ),
-    forms: (
-      <svg {...commonProps}>
-        <path d="M6.5 3.5h11v17h-11z" />
-        <path d="M9 8h6" />
-        <path d="M9 12h6" />
-        <path d="M9 16h3.5" />
-      </svg>
-    ),
-    household: (
-      <svg {...commonProps}>
-        <path d="m3.5 11 8.5-7 8.5 7" />
-        <path d="M6 10v10h12V10" />
-        <path d="M9 20v-5a3 3 0 0 1 6 0v5" />
-      </svg>
-    ),
-    citizenship: (
-      <svg {...commonProps}>
-        <path d="M5 5.5h14" />
-        <path d="M7 3.5h10v17H7z" />
-        <path d="M9.5 9h5" />
-        <path d="M9.5 12.5h5" />
-        <path d="M9.5 16h3" />
-      </svg>
-    ),
-    career: (
-      <svg {...commonProps}>
-        <path d="M4.5 8.5h15v10h-15z" />
-        <path d="M9 8.5v-2a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" />
-        <path d="M4.5 12.5h15" />
-        <path d="M12 12.5v2" />
-      </svg>
-    ),
-    finder: (
-      <svg {...commonProps}>
-        <circle cx="10.5" cy="10.5" r="6.5" />
-        <path d="m15.5 15.5 5 5" />
-        <path d="M10.5 7.5v6" />
-        <path d="M7.5 10.5h6" />
-      </svg>
-    ),
-  };
-
-  return icons[name] || icons.dashboard;
-}
-
-function SidebarLink({ item, active, onClick }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-current={active ? "page" : undefined}
-      className={`group flex w-full items-center gap-3 rounded-2xl px-3 py-3 text-left text-sm font-medium transition ${
-        active
-          ? "bg-white text-slate-950 shadow-[0_18px_40px_rgba(2,6,23,0.16)]"
-          : "text-white/70 hover:bg-white/8 hover:text-white"
-      }`}
-    >
-      <span
-        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border ${
-          active
-            ? "border-amber-200 bg-amber-50 text-amber-800"
-            : "border-white/10 bg-white/6 text-white/70 group-hover:border-white/20 group-hover:text-white"
-        }`}
-      >
-        <NavIcon name={item.icon} />
-      </span>
-      <span className="min-w-0 flex-1 truncate">{item.label}</span>
-    </button>
-  );
-}
-
-function MobileNavButton({ active, onClick, children }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-current={active ? "page" : undefined}
-      className={`block w-full rounded-2xl px-4 py-3 text-left text-sm font-medium transition ${
-        active
-          ? "bg-slate-950 text-white"
-          : "bg-slate-50 text-slate-700 hover:bg-slate-100"
-      }`}
-    >
-      {children}
-    </button>
   );
 }
 
@@ -447,7 +272,7 @@ function ResolvedLayout({ children, feedbackEnabled }) {
   useEffect(() => {
     setAccountOpen(false);
     setMobileMenuOpen(false);
-  }, [location.pathname]);
+  }, [location.pathname, location.search, location.hash]);
 
   useEffect(() => {
     document.body.style.overflow = mobileMenuOpen ? "hidden" : "";
@@ -471,7 +296,6 @@ function ResolvedLayout({ children, feedbackEnabled }) {
     };
   }, [mobileMenuOpen]);
 
-  const isAdmin = currentUser?.role === "admin";
   const emailConfirmed = Boolean(currentUser?.email_confirmed_at);
   const showEmailConfirmationBanner = Boolean(currentUser && !emailConfirmed);
 
@@ -511,41 +335,7 @@ function ResolvedLayout({ children, feedbackEnabled }) {
 
   const roleLabel = translateRoleLabel(currentUser?.role, language);
 
-  const fr = language === "fr";
-  const premium = workspaceText(language);
-  const navGroups = [
-    { label: null, items: [{ label: premium.overview, path: "/dashboard", icon: "dashboard" }] },
-    { label: premium.explore, items: [
-      { label: t("nav.strategy"), path: "/strategy", icon: "strategy", exact: true },
-      { label: premium.assess, path: "/strategy#assess-my-options", icon: "strategy" },
-      { label: premium.updates, path: "/strategy#immigration-updates", icon: "finder" },
-      { label: fr ? "Délais de traitement" : "Processing times", path: "/strategy#processing-times", icon: "finder" },
-      { label: fr ? "Ressources officielles" : "Official resources", path: "/strategy#official-resources", icon: "finder" },
-      { label: fr ? "Carrière" : "Career Match", path: "/career-match", icon: "career" },
-    ] },
-    { label: fr ? "Langues et études" : "Language & Education", items: [
-      { label: fr ? "Résultats linguistiques" : "Language evidence", path: "/profile?section=language#language-evidence", icon: "profile" },
-      { label: fr ? "Centres de tests" : "Test centres", path: "/official-finders?tab=tests", icon: "finder" },
-      { label: fr ? "Établissements et EED" : "Schools & DLI", path: "/official-finders?tab=schools", icon: "finder" },
-      { label: fr ? "Pratique linguistique (Premium)" : "Language practice (Premium)", path: "/language-practice", icon: "career" },
-      { label: fr ? "Citoyenneté" : "Citizenship", path: "/citizenship", icon: "citizenship" },
-    ] },
-    { label: premium.preparation, items: [
-      { label: t("nav.profile"), path: "/profile", icon: "profile", exact: true },
-      { label: fr ? "Ménage" : "Household", path: "/household", icon: "household" },
-      { label: fr ? "Demandes" : "Applications", path: "/applications", icon: "application" },
-      { label: premium.preparation, path: "/self/application", icon: "application" },
-      { label: "Documents", path: "/documents", icon: "documents", exact: true },
-      { label: fr ? "Studio formulaires" : "Forms Studio", path: "/forms", icon: "forms" },
-      { label: fr ? "Préparation enregistrée" : "Saved preparation", path: "/strategy#saved-preparation", icon: "documents" },
-      { label: fr ? "Générateur" : "Generator", path: "/documents/generator", icon: "generator" },
-      { label: fr ? "Révision IA" : "AI Review", path: "/documents/review", icon: "review" },
-      ...(isAdmin ? [{ label: fr ? "Codes promo" : "Promo Codes", path: "/admin/promo-codes", icon: "pricing" }] : []),
-    ] },
-    { label: fr ? "Assistant IA" : "AI Assistant", items: [
-      { label: fr ? "Ouvrir l’assistant" : "Open assistant", path: "/chat", icon: "generator" },
-    ] },
-  ];
+  const navGroups = navigationForRole(currentUser?.role);
 
   function handleLogout() {
     logoutUser();
@@ -582,15 +372,6 @@ function ResolvedLayout({ children, feedbackEnabled }) {
     }
   }
 
-  function isActive(path, exact = false) {
-    const target = new URL(path, "https://northbridge.invalid");
-    if (target.pathname === "/dashboard") return location.pathname === "/dashboard" || location.pathname === "/";
-    if (target.hash) return location.pathname === target.pathname && location.hash === target.hash;
-    if (target.search) return location.pathname === target.pathname && [...target.searchParams].every(([key, value]) => new URLSearchParams(location.search).get(key) === value);
-    if (exact) return location.pathname === target.pathname && !location.hash;
-    return location.pathname === target.pathname || location.pathname.startsWith(target.pathname + "/");
-  }
-
   function goTo(path) {
     setAccountOpen(false);
     setMobileMenuOpen(false);
@@ -616,7 +397,7 @@ function ResolvedLayout({ children, feedbackEnabled }) {
   return (
     <div className="nb-workspace nb-premium-shell min-h-screen bg-[var(--nb-page)] text-slate-950">
       <a href="#workspace-content" className="nb-skip-link">{language === "fr" ? "Aller au contenu" : "Skip to content"}</a>
-      <div className="min-h-screen lg:flex">
+      <div className="min-h-screen lg:flex" inert={mobileMenuOpen || undefined}>
         <aside className="fixed inset-y-0 left-0 z-40 hidden w-72 flex-col border-r border-white/10 bg-[var(--nb-navy)] text-white lg:flex">
           <div className="flex h-full flex-col p-5">
             <Link
@@ -658,12 +439,7 @@ function ResolvedLayout({ children, feedbackEnabled }) {
               </div>
             </div>
 
-            <nav aria-label={language === "fr" ? "Navigation principale" : "Primary navigation"} className="mt-7 flex-1 overflow-y-auto pr-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-              {navGroups.map((group, index) => <div key={group.label || "dashboard"} className={index ? "mt-7 space-y-2" : "space-y-2"}>
-                {group.label && <SectionLabel dark>{group.label}</SectionLabel>}
-                <div className="mt-2 space-y-1.5">{group.items.map(item => <SidebarLink key={item.path} item={item} active={isActive(item.path, item.exact)} onClick={() => goTo(item.path)} />)}</div>
-              </div>)}
-            </nav>
+            <WorkspaceNavigation groups={navGroups} onNavigate={() => { setAccountOpen(false); setMobileMenuOpen(false); }} onHelp={() => setGuideOpen(true)} />
 
             <div className="mt-6 space-y-3">
               <Button
@@ -698,18 +474,7 @@ function ResolvedLayout({ children, feedbackEnabled }) {
                 <MenuGlyph />
               </button>
 
-              <div className="hidden min-w-0 lg:block">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400">
-                  {language === "fr" ? "Espace dossier" : "Case workspace"}
-                </p>
-                <p className="mt-0.5 truncate text-sm font-medium text-slate-600">
-                  {location.pathname === "/dashboard"
-                    ? language === "fr"
-                      ? premium.overview
-                      : premium.overview
-                    : ({"/strategy":premium.explore,"/self/application":premium.preparation,"/chat":premium.assistant,"/official-finders":premium.language}[location.pathname] || location.pathname)}
-                </p>
-              </div>
+              <WorkspaceLocation groups={navGroups} />
 
               <Link to="/dashboard" className="min-w-0 lg:hidden">
                 <div className="flex items-center gap-2">
@@ -946,10 +711,7 @@ function ResolvedLayout({ children, feedbackEnabled }) {
                 </Button>
               </div>
 
-              {navGroups.map(group => <div key={group.label || "dashboard"} className="mb-6 space-y-2">
-                {group.label && <SectionLabel>{group.label}</SectionLabel>}
-                <div className="mt-2 space-y-2">{group.items.map(item => <MobileNavButton key={item.path} active={isActive(item.path, item.exact)} onClick={() => goTo(item.path)}>{item.label}</MobileNavButton>)}</div>
-              </div>)}
+              <WorkspaceNavigation groups={navGroups} mobile onNavigate={() => { setAccountOpen(false); setMobileMenuOpen(false); }} onHelp={() => setGuideOpen(true)} />
 
               <div className="mb-6">
                 <SectionLabel>{language === "fr" ? "Langue" : "Language"}</SectionLabel>

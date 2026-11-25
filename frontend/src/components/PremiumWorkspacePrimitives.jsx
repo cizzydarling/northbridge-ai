@@ -93,7 +93,7 @@ export function RecordedFacts({
     i18n
   } = useTranslation();
   const c = workspaceText(i18n.language);
-  return <div className="premium-facts"><div><span>{c.saved}</span><strong>{facts.saved ? c.recorded : facts.savedState === 'absent' ? c.none : c.unknown}</strong><small>{c.notComplete}</small></div><div><span>{c.evidence}</span><strong>{facts.languageState === 'unknown' ? c.unknown : facts.languageState === 'needs_review' ? c.reviewLanguage : c.recorded}</strong></div><div><span>{c.documents}</span><strong>{facts.documents === null ? c.unknown : facts.documents.length}</strong><small>{c.known}</small></div><div><span>{c.activity}</span><strong>{facts.updatedAt ? new Date(facts.updatedAt).toLocaleDateString(i18n.language) : c.unknown}</strong></div></div>;
+  return <div className="premium-facts"><div><span>{c.saved}</span><strong>{facts.saved ? c.recorded : facts.savedState === 'absent' ? c.none : c.unknown}</strong><small>{c.notComplete}</small></div><div><span>{c.evidence}</span><strong>{facts.languageState === 'unknown' ? c.unknown : facts.languageState === 'missing' ? c.missingLanguage : facts.languageState === 'needs_review' ? c.reviewLanguage : c.recorded}</strong></div><div><span>{c.documents}</span><strong>{facts.documents === null ? c.unknown : facts.documents.length}</strong><small>{c.known}</small></div><div><span>{c.activity}</span><strong>{facts.updatedAt ? new Date(facts.updatedAt).toLocaleDateString(i18n.language) : c.unknown}</strong></div></div>;
 }
 export function WorkspaceRetry({
   onRetry

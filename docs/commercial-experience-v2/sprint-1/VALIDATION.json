@@ -1,0 +1,35 @@
+{
+  "foundation": "cc8027492486f4b3c4f9edf5a4f98893b0870d28",
+  "initial_browser_stats": {
+    "startTime": "2026-11-25T04:03:05.433Z",
+    "duration": 472159.283,
+    "expected": 42,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  },
+  "final_browser_stats": {
+    "startTime": "2026-11-25T04:13:33.013Z",
+    "duration": 217367.441,
+    "expected": 9,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "unit_contracts_passed": 19,
+  "existing_browser_checks_passed": 38,
+  "new_shell_checks_passed": 5,
+  "capture_sessions_passed": 4,
+  "current_capture_pages": 65,
+  "before_after_pairs": 28,
+  "all_39_route_declarations_preserved": true,
+  "all_23_historical_targets_preserved": true,
+  "backend_changed": false,
+  "api_contract_changed": false,
+  "navigation_toggle_api_requests": 0,
+  "api_comparison_max_delta": 0,
+  "lint": "PASS, zero errors or warnings",
+  "production_build": "PASS, Vite 401 modules, 11.74 seconds",
+  "public_checkout_enabled": false,
+  "deployment_performed": false
+}

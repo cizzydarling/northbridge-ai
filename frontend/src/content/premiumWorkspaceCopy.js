@@ -1,6 +1,13 @@
 // Preparation copy only; these labels do not assess eligibility or grant access.
 export const premiumCopy = {
   en: {
+    completeProfile: 'Review incomplete profile fields',
+    profileReason: 'Required profile fields were returned empty. Review your recorded information; this is not an immigration assessment.',
+    recordLanguage: 'Review language evidence selection',
+    missingLanguageReason: 'No test record is selected in the returned evidence data. You can record results or leave your status unknown.',
+    checkLanguage: 'Check language evidence availability',
+    unavailableLanguageReason: 'Evidence selection could not be confirmed. No missing result or immigration requirement is inferred.',
+    missingLanguage: 'No selected test record',
     overview: 'Overview',
     profile: 'Profile',
     welcome: 'Welcome back',
@@ -73,6 +80,13 @@ export const premiumCopy = {
     cta: 'Open the existing tool'
   },
   fr: {
+    completeProfile: 'Vérifier les champs de profil incomplets',
+    profileReason: 'Des champs de profil requis ont été retournés vides. Vérifiez les renseignements enregistrés; ce n’est pas une évaluation d’immigration.',
+    recordLanguage: 'Vérifier la sélection des preuves linguistiques',
+    missingLanguageReason: 'Aucun résultat de test n’est sélectionné dans les données retournées. Vous pouvez enregistrer des résultats ou garder un statut inconnu.',
+    checkLanguage: 'Vérifier la disponibilité des preuves linguistiques',
+    unavailableLanguageReason: 'La sélection des preuves n’a pas pu être confirmée. Aucun résultat manquant ni aucune exigence d’immigration n’est présumé.',
+    missingLanguage: 'Aucun résultat sélectionné',
     overview: 'Vue d’ensemble',
     profile: 'Profil',
     welcome: 'Bon retour',

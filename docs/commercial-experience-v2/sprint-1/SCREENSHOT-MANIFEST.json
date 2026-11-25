@@ -1,0 +1,226 @@
+[
+  {
+    "path": "screenshots/after-local-en-desktop-billing.png",
+    "sha256": "34e967ad5838c6184a177a761984c84c2799ffce67c4f4d5168bd24ef8333c1c"
+  },
+  {
+    "path": "screenshots/after-local-en-desktop-crs.png",
+    "sha256": "1101ec358c104d970e2c5cec35a32a26cf064eaee1aa80ede2d4bacab4c3d22c"
+  },
+  {
+    "path": "screenshots/after-local-en-desktop-dashboard.png",
+    "sha256": "074c7730946398dd197e69775f121c408d58e696c745251bdb85fd04ba42bc26"
+  },
+  {
+    "path": "screenshots/after-local-en-desktop-forms.png",
+    "sha256": "b326dd3372411b7c280838ba19d8f4c46265fe2e73093b7f16799bb176fcbe13"
+  },
+  {
+    "path": "screenshots/after-local-en-desktop-navigation.png",
+    "sha256": "074c7730946398dd197e69775f121c408d58e696c745251bdb85fd04ba42bc26"
+  },
+  {
+    "path": "screenshots/after-local-en-desktop-pricing.png",
+    "sha256": "cad49c864a33787fe264a7cca0afe21293171fbf909aef9859ccd6217c9b856d"
+  },
+  {
+    "path": "screenshots/after-local-en-desktop-profile.png",
+    "sha256": "08f1334932b25ae49c537cecd9a65141878fb01bd1e912f2a4ddc7dbfffcfc00"
+  },
+  {
+    "path": "screenshots/after-local-en-mobile-billing.png",
+    "sha256": "d5e337499948d0917cf5ef31f250c4596d4ab32ec230c4074b7f5079d5420429"
+  },
+  {
+    "path": "screenshots/after-local-en-mobile-crs.png",
+    "sha256": "d8b2ce01c2159b53a127717cf555486ae8de6cb2b31677435405bd20ea3f2b51"
+  },
+  {
+    "path": "screenshots/after-local-en-mobile-dashboard.png",
+    "sha256": "998ce72ac094d0574b33b8cb249541db0cbf95b87f86f5e2e89ea053ee5d80ee"
+  },
+  {
+    "path": "screenshots/after-local-en-mobile-forms.png",
+    "sha256": "49c9f9f672eacd6f4b746b15b6cfaf7799d87cf2c46f328a9502e483af37d454"
+  },
+  {
+    "path": "screenshots/after-local-en-mobile-navigation.png",
+    "sha256": "bfec60258e5b27e88e9b0b67af9b73897fcc583b402848e849923e80bdc73c3a"
+  },
+  {
+    "path": "screenshots/after-local-en-mobile-pricing.png",
+    "sha256": "a1e87bb9e2c3222d515ba455a480388483480e7ed7f217a2b8e595ae0ffb25e0"
+  },
+  {
+    "path": "screenshots/after-local-en-mobile-profile.png",
+    "sha256": "455a0869548388615459c95e77326bda8c3b25d148278f177c11804fc5657b05"
+  },
+  {
+    "path": "screenshots/after-local-fr-desktop-billing.png",
+    "sha256": "26077a17b10630f4d7cef8edbad0013533cd3aefaab8c5eeb06f96232985dc88"
+  },
+  {
+    "path": "screenshots/after-local-fr-desktop-crs.png",
+    "sha256": "9d01ba31da5d9053bbf71fbb8f975eaa64af2e31960f2ca9db3229e431d466bd"
+  },
+  {
+    "path": "screenshots/after-local-fr-desktop-dashboard.png",
+    "sha256": "c13d90c0645b382813ca780e7f92b3717a5a5e35484166de46a55371ff996c61"
+  },
+  {
+    "path": "screenshots/after-local-fr-desktop-forms.png",
+    "sha256": "4f911ad4e1620eac96218a33dcb213d2a1edf73c891a26939b2b9f2bfbf2511c"
+  },
+  {
+    "path": "screenshots/after-local-fr-desktop-navigation.png",
+    "sha256": "c13d90c0645b382813ca780e7f92b3717a5a5e35484166de46a55371ff996c61"
+  },
+  {
+    "path": "screenshots/after-local-fr-desktop-pricing.png",
+    "sha256": "137bf2826c34ee2c909da3705ee627913bed6cc72828c2387e5f3b39e2f39a7f"
+  },
+  {
+    "path": "screenshots/after-local-fr-desktop-profile.png",
+    "sha256": "58370e378fe8d72eb5ccaf66a2ade48bfb0d9fd43b7d12f309d582cbe9f5a3da"
+  },
+  {
+    "path": "screenshots/after-local-fr-mobile-billing.png",
+    "sha256": "716f2c957dde2f8cf24bce4748a56730b259dec17daad1d842454d419e705257"
+  },
+  {
+    "path": "screenshots/after-local-fr-mobile-crs.png",
+    "sha256": "42bab7d243e03ced5c919a1a99079eeca93f4a5136f0f4e218414536db879e78"
+  },
+  {
+    "path": "screenshots/after-local-fr-mobile-dashboard.png",
+    "sha256": "f2c0f1ddb587b3cc003490828505e949ea2c6c12d198ca1d14bc61aba1923916"
+  },
+  {
+    "path": "screenshots/after-local-fr-mobile-forms.png",
+    "sha256": "16e6cbe9fd4aba024d81e52609cb50768d1af1561e49202f7216cc9dd18162c8"
+  },
+  {
+    "path": "screenshots/after-local-fr-mobile-navigation.png",
+    "sha256": "db158aaa902214b117bf2c93b02c359d4ca3d128507a62dc993151700e1c14cc"
+  },
+  {
+    "path": "screenshots/after-local-fr-mobile-pricing.png",
+    "sha256": "115d6fccb13158941241d3a87fe8ad889a0974c9d72818148d3714cef7731596"
+  },
+  {
+    "path": "screenshots/after-local-fr-mobile-profile.png",
+    "sha256": "498f5dc41705b51fb7bb1c28b7d7a5abf9c38828a20f137272a73e955d13536d"
+  },
+  {
+    "path": "screenshots/before-local-en-desktop-billing.png",
+    "sha256": "5789e3c485efc0520d12bb42d1c4f775aeed976071f74c7af4cfe0e6704b85fe"
+  },
+  {
+    "path": "screenshots/before-local-en-desktop-crs.png",
+    "sha256": "45434096c509da6cd5c6d354d732ac27210ffc6dcca9778cf60819ffb6b3f3d0"
+  },
+  {
+    "path": "screenshots/before-local-en-desktop-dashboard.png",
+    "sha256": "5e48e80bb363eacf74915d038b557ce604a58c2162292fb11ba813db92f0654f"
+  },
+  {
+    "path": "screenshots/before-local-en-desktop-forms.png",
+    "sha256": "3baecbda1bce3293f2b2b56ea5b24e9770bdf48108aa10709e96987b6034f51c"
+  },
+  {
+    "path": "screenshots/before-local-en-desktop-navigation.png",
+    "sha256": "5e48e80bb363eacf74915d038b557ce604a58c2162292fb11ba813db92f0654f"
+  },
+  {
+    "path": "screenshots/before-local-en-desktop-pricing.png",
+    "sha256": "2edc4c4ad1e48586f085805f18fd2d49a8354e54f2bccab10e85c0e012cd2a24"
+  },
+  {
+    "path": "screenshots/before-local-en-desktop-profile.png",
+    "sha256": "26def4629ee86512c1d4869d21c02a888c1fbf42fc6a7ede59f86b45e804642f"
+  },
+  {
+    "path": "screenshots/before-local-en-mobile-billing.png",
+    "sha256": "5f85af2b2320a9289041e429fbf8a5bd18f3cc9050fd9eabf04028c82dab683d"
+  },
+  {
+    "path": "screenshots/before-local-en-mobile-crs.png",
+    "sha256": "28e79cd4ffa819c6f2170c18ee991f022ef15a76cfddf3f5dd6cebb0b1209dec"
+  },
+  {
+    "path": "screenshots/before-local-en-mobile-dashboard.png",
+    "sha256": "763d3d2b7e5d42bb300113890bebe16273c46419e216a1f64a2370f15e2e2daf"
+  },
+  {
+    "path": "screenshots/before-local-en-mobile-forms.png",
+    "sha256": "537f54a41e211d85642693b6af0ddb3e6a2956fb04d8b272e57f1c753fce7a93"
+  },
+  {
+    "path": "screenshots/before-local-en-mobile-navigation.png",
+    "sha256": "80d9ffda0564bf12a62437ba64e63e35cefcb1f00add8d3de223ef87e3db1b2f"
+  },
+  {
+    "path": "screenshots/before-local-en-mobile-pricing.png",
+    "sha256": "457689125af7ca0df8b075c090b21311afeb6649ddd59d4ffec8e6753fc696b5"
+  },
+  {
+    "path": "screenshots/before-local-en-mobile-profile.png",
+    "sha256": "ac6d169f736f6b6ed667353ba48d19271bc6ef2e61c55f2e3db5f16a89e06377"
+  },
+  {
+    "path": "screenshots/before-local-fr-desktop-billing.png",
+    "sha256": "d5d7c5cd50fb1078267651a5e5f007f8c41cb1296ddce7ca02c1544da8912c77"
+  },
+  {
+    "path": "screenshots/before-local-fr-desktop-crs.png",
+    "sha256": "7d3031538f4412dfd22571b4ecba10a78ffec8aa1355be37475c9dc4ca1ddc56"
+  },
+  {
+    "path": "screenshots/before-local-fr-desktop-dashboard.png",
+    "sha256": "68461793fd13ba227d63dc4d69b2e7672028712ca7f62db77393fca6f14d5f02"
+  },
+  {
+    "path": "screenshots/before-local-fr-desktop-forms.png",
+    "sha256": "598ff7de87f47965c13bba312998d287581e7ee742c55b4efc77655d901e181f"
+  },
+  {
+    "path": "screenshots/before-local-fr-desktop-navigation.png",
+    "sha256": "68461793fd13ba227d63dc4d69b2e7672028712ca7f62db77393fca6f14d5f02"
+  },
+  {
+    "path": "screenshots/before-local-fr-desktop-pricing.png",
+    "sha256": "56cd155734e490f18160b0fa91997d3639e28b584d6fabb27ad290b1769d2cc1"
+  },
+  {
+    "path": "screenshots/before-local-fr-desktop-profile.png",
+    "sha256": "35a46396922f94463d35adbae33c63da253442f9dad8c8f229f16c11a3101ee7"
+  },
+  {
+    "path": "screenshots/before-local-fr-mobile-billing.png",
+    "sha256": "82b90d3ac8d43500fcc95ad5b4a127870622e613373c4cc715abace1d48f3981"
+  },
+  {
+    "path": "screenshots/before-local-fr-mobile-crs.png",
+    "sha256": "c97d6efb0443d0ff2250e1ccbfed78a0da22a3f1dca7e0e623542abf7690d391"
+  },
+  {
+    "path": "screenshots/before-local-fr-mobile-dashboard.png",
+    "sha256": "e51398499ba5b7cd42f7e739e30e5d79d74ec7061e1050a2b91e9e825a125644"
+  },
+  {
+    "path": "screenshots/before-local-fr-mobile-forms.png",
+    "sha256": "3d4599e308e446afa31274543d92e077e5316cb90e454a118741f1df9ef0161d"
+  },
+  {
+    "path": "screenshots/before-local-fr-mobile-navigation.png",
+    "sha256": "7ca90c899813810522711c909f424b0164a4409912852ee03c29b60dd970a678"
+  },
+  {
+    "path": "screenshots/before-local-fr-mobile-pricing.png",
+    "sha256": "37529a62531feb006af9e42e6581190b745d8d95ecdb672e95800ae36640eaf0"
+  },
+  {
+    "path": "screenshots/before-local-fr-mobile-profile.png",
+    "sha256": "451a5a1a27b4b8c1e5c425e144289d0f21bdf268a71fb51139ef056fddf47e41"
+  }
+]
