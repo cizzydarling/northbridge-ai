@@ -27,7 +27,7 @@ for(const lang of ['en','fr']) for(const width of [390,1440]) {
     await page.setViewportSize({width,height:width===390?844:1000});
     const errors=[];page.on('pageerror',e=>errors.push(e.message));
     await page.goto('/dashboard');await expect(page.getByTestId('premium-overview')).toHaveAttribute('data-state','ready');
-    await expect(page.locator('.premium-next-action h2')).toHaveText(lang==='fr'?'Vérifier la sélection des preuves linguistiques':'Review language evidence selection');
+    await expect(page.locator('.premium-next-action h2')).toHaveText(lang==='fr'?'Ajouter des résultats linguistiques disponibles':'Add language results when available');
     const menu=page.getByRole('button',{name:lang==='fr'?'Ouvrir le menu':'Open menu',exact:true});
     if(width<1024)await menu.click();
     const nav=page.locator('.nb-shell-navigation:visible');
@@ -40,8 +40,6 @@ for(const lang of ['en','fr']) for(const width of [390,1440]) {
     await firstGroup.locator('summary').focus();await page.keyboard.press('Enter');await expect(firstGroup).toHaveAttribute('open','');
     await page.keyboard.press('Space');await expect(firstGroup).not.toHaveAttribute('open','');
     expect(calls).toBe(0);page.off('request',count);
-    const discover=nav.locator('details').filter({has:page.locator('a[href="/strategy#assess-my-options"]')});
-    await discover.locator('summary').click();
     await nav.locator('a[href="/strategy#assess-my-options"]').click();
     await expect(page).toHaveURL(/\/strategy#assess-my-options$/);
     if(width<1024)await expect(page.getByRole('dialog',{name:lang==='fr'?'Menu principal':'Main menu'})).toHaveCount(0);
@@ -82,5 +80,5 @@ test('shell preserves valid Free Pro Premium access and case switching',async({p
   const other=await(await request.post(api+'/application-cases',{headers:a.headers,data:{application_type:'study_permit',case_title:'Synthetic second case'}})).json();
   expect((await request.post(api+`/application-cases/${other.id}/activate`,{headers:a.headers})).ok()).toBeTruthy();
   await page.reload();await expect(page.locator('.premium-case-hero')).toContainText('Synthetic second case');
-  await expect(page.locator('.premium-next-action a').first()).toHaveAttribute('href','/profile?section=language#language-evidence');
+  await expect(page.locator('.premium-next-action a').first()).toHaveAttribute('href','/official-finders?tab=schools');
 });

@@ -1,0 +1,52 @@
+{
+  "sprint1_parent": "85d165f979ad34d49f89fb0469f8979d86a65ca7",
+  "frontend_contracts_passed": 30,
+  "browser_stats": {
+    "startTime": "2026-11-25T05:06:18.199Z",
+    "duration": 747470.767,
+    "expected": 64,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "final_ui_stats": {
+    "startTime": "2026-11-25T05:19:26.559Z",
+    "duration": 355873.854,
+    "expected": 18,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "browser_functional_tests": 59,
+  "final_ui_functional_rechecks": 13,
+  "after_capture_sessions": 5,
+  "before_capture_sessions": 5,
+  "screenshot_pairs": 65,
+  "preservation": {
+    "branch": true,
+    "App_routes_unchanged": true,
+    "backend_unchanged": true,
+    "pricing_page_unchanged": true,
+    "entitlement_store_unchanged": true,
+    "all_captures_no_horizontal_overflow": true,
+    "official_patch_preserved": true,
+    "commercial-billing-worktree_preserved": true,
+    "billing-operation-gates-worktree_preserved": true
+  },
+  "performance": {
+    "dashboard_samples": 35,
+    "before_requests": [
+      10
+    ],
+    "after_requests": [
+      8
+    ],
+    "before_ready_median_ms": 1088,
+    "after_ready_median_ms": 1055,
+    "comparisons": 65,
+    "any_request_increase": false
+  },
+  "production_changes": false,
+  "stripe_changes": false,
+  "manual_screen_reader_review": "outstanding"
+}

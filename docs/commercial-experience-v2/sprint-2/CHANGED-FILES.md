@@ -1,0 +1,47 @@
+# Changed files
+
+Relative to Sprint 1 `85d165f979ad34d49f89fb0469f8979d86a65ca7`. Every PNG is individually enumerated in SCREENSHOT-MANIFEST.json; the final commit diff is authoritative.
+
+- `docs/commercial-experience-v2/README.md`
+- `docs/commercial-experience-v2/ROUTE-MAPPING.md`
+- `docs/commercial-experience-v2/sprint-2/CAPTURE-CONDITIONS.json`
+- `docs/commercial-experience-v2/sprint-2/CHANGED-FILES.md`
+- `docs/commercial-experience-v2/sprint-2/CONTEXT-ARCHITECTURE.md`
+- `docs/commercial-experience-v2/sprint-2/DASHBOARD-SOURCE-MAPPING.md`
+- `docs/commercial-experience-v2/sprint-2/DESIGN-DECISIONS.md`
+- `docs/commercial-experience-v2/sprint-2/EXECUTION-CHECKS.json`
+- `docs/commercial-experience-v2/sprint-2/NAVIGATION-MAPPING.md`
+- `docs/commercial-experience-v2/sprint-2/PRICING-LAYOUT-SPEC.md`
+- `docs/commercial-experience-v2/sprint-2/README.md`
+- `docs/commercial-experience-v2/sprint-2/REQUESTS-AND-PERFORMANCE.json`
+- `docs/commercial-experience-v2/sprint-2/REQUESTS-AND-PERFORMANCE.md`
+- `docs/commercial-experience-v2/sprint-2/SCREENSHOT-MANIFEST.json`
+- `docs/commercial-experience-v2/sprint-2/SOURCE-HASHES.json`
+- `docs/commercial-experience-v2/sprint-2/VALIDATION.json`
+- `docs/commercial-experience-v2/sprint-2/gallery.html`
+- `frontend/command-centre.test.mjs`
+- `frontend/e2e/command-centre.spec.js`
+- `frontend/e2e/command-fixtures.js`
+- `frontend/e2e/commercial-shell.spec.js`
+- `frontend/e2e/language-phase1.spec.js`
+- `frontend/e2e/premium-workspace.spec.js`
+- `frontend/e2e/soft-launch-isolation.spec.js`
+- `frontend/package.json`
+- `frontend/src/api.js`
+- `frontend/src/components/ApplicationContextBanner.jsx`
+- `frontend/src/components/CommandCentre.jsx`
+- `frontend/src/components/Layout.jsx`
+- `frontend/src/components/PremiumWorkspacePrimitives.jsx`
+- `frontend/src/components/shell/WorkspaceGlyph.jsx`
+- `frontend/src/components/shell/WorkspaceNavigation.jsx`
+- `frontend/src/hooks/useCommandOverview.js`
+- `frontend/src/locales/en.json`
+- `frontend/src/locales/fr.json`
+- `frontend/src/navigation/workspaceNavigation.js`
+- `frontend/src/pages/SelfDashboardPage.jsx`
+- `frontend/src/styles/application-shell.css`
+- `frontend/src/styles/command-centre.css`
+- `frontend/src/utils/commandCentre.js`
+- `frontend/src/utils/preparationNextAction.js`
+- `frontend/src/utils/workspaceReads.js`
+- `frontend/workspace-reads.test.mjs`

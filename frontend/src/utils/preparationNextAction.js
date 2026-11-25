@@ -44,10 +44,10 @@ export function preparationTasks(facts) {
     id: 'profile', rank: 50, path: '/profile', label: 'completeProfile', reason: 'profileReason'
   });
   if (facts.languageState === 'missing') tasks.push({
-    id: 'language-missing', rank: 300, path: '/profile?section=language#language-evidence', label: 'recordLanguage', reason: 'missingLanguageReason'
+    id: 'language-missing', rank: facts.caseType === 'permanent_residence' ? 300 : 700, path: '/profile?section=language#language-evidence', label: 'recordLanguage', reason: 'missingLanguageReason'
   });
   if (facts.languageState === 'unknown') tasks.push({
-    id: 'language-unavailable', rank: 500, path: '/profile?section=language#language-evidence', label: 'checkLanguage', reason: 'unavailableLanguageReason'
+    id: 'language-unavailable', rank: facts.caseType === 'permanent_residence' ? 500 : 700, path: '/profile?section=language#language-evidence', label: 'checkLanguage', reason: 'unavailableLanguageReason'
   });
   if (facts.drafts?.length) tasks.push({
     id: 'drafts',
@@ -65,7 +65,7 @@ export function preparationTasks(facts) {
   });
   if (facts.languageState === 'needs_review') tasks.push({
     id: 'language',
-    rank: 300,
+    rank: facts.caseType === 'permanent_residence' ? 300 : 700,
     path: '/profile?section=language#language-evidence',
     label: 'reviewLanguage',
     reason: 'languageReason'
@@ -80,7 +80,7 @@ export function preparationTasks(facts) {
   tasks.push({
     id: 'resources',
     rank: 600,
-    path: facts.caseType === 'study_permit' ? '/official-finders?tab=schools' : '/strategy',
+    path: ({study_permit:'/official-finders?tab=schools',work_permit:'/career-match',visitor_visa:'/strategy#official-resources',spousal_sponsorship:'/strategy#program-references'})[facts.caseType] || '/strategy',
     label: 'checkSources',
     reason: 'sourceReason'
   });

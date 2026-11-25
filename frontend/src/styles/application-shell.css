@@ -28,3 +28,24 @@
 .nb-premium-shell [id] { scroll-margin-top: 128px; }
 @media (max-width: 1023px) { .nb-shell-location { max-width: 45%; } .nb-shell-location > p:first-child { display:none; } }
 @media (forced-colors: active) { .nb-shell-link[aria-current] { border: 2px solid Highlight; } }
+
+/* Sprint 2: capabilities stay visible; only secondary tools are expandable. */
+.nb-command-shell { --nb-page:#f4f7fb; }
+.nb-command-shell .nb-shell-brand { border:0; background:none; padding:8px 2px; border-radius:0; }
+.nb-command-shell .nb-shell-identity { margin-top:16px; border-radius:14px; padding:12px; }
+.nb-command-shell .nb-shell-identity>div:first-child>div:first-child { width:32px;height:32px;border-radius:10px; }
+.nb-command-shell .nb-shell-identity>div:last-child { margin-top:8px; }
+.nb-command-shell .nb-shell-navigation { margin-top:20px; }
+.nb-shell-primary { display:grid; gap:3px; }
+.nb-command-shell .nb-shell-link { display:flex; align-items:center; gap:12px; padding:10px 12px; line-height:1.4; border-radius:10px; }
+.nb-command-shell .nb-shell-link>svg { flex-shrink:0; opacity:.85; }
+.nb-command-shell .nb-shell-link>span { min-width:0; }
+.nb-command-shell .nb-shell-primary .nb-shell-link { font-size:.875rem; font-weight:550; }
+.nb-command-shell .nb-shell-link small { opacity:.8; font-size:.68rem; font-weight:400; }
+.nb-command-shell .nb-shell-group { margin-top:3px; }
+.nb-command-shell .nb-shell-group summary { font-size:.8rem; font-weight:500; padding:12px; }
+.nb-command-shell .nb-shell-group-items { padding-left:10px; border-left:1px solid #8197b04d; margin-left:12px; }
+.nb-command-shell .nb-shell-group-items .nb-shell-link { font-size:.8rem; }
+.nb-shell-secondary-label { margin:22px 12px 5px; font-size:.65rem; text-transform:uppercase; letter-spacing:.12em; opacity:.7; }
+.nb-command-shell .nb-shell-location .nb-shell-title { font-weight:600; }
+.nb-command-shell .nb-shell-identity .text-white\/50 { color:#bacbdd; }

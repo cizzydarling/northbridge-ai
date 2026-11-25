@@ -57,6 +57,7 @@ export const workspaceNavigation = [
     "id": "workspace",
     "labelKey": "shell.groups.workspace",
     "items": [
+      {"id":"roadmap","labelKey":"command.roadmapNav","path":"/dashboard#workspace-roadmap"},
       {
         "id": "profile",
         "labelKey": "shell.items.profile",
@@ -181,6 +182,7 @@ export function activeNavigation(location, groups = workspaceNavigation) {
   }).filter(Boolean).sort((a,b) => b.score - a.score);
   return matches[0] || null;
 }
+export const primaryNavigationIds = ['overview','explore','assess','language','preparation','updates','assistant'];
 // Nested routes share their workspace navigation entry, but retain accurate header titles.
 export const nestedTitles = {
   '/strategy/simulator': 'shell.titles.simulator',

@@ -834,9 +834,9 @@
     },
     "items": {
       "overview": "Vue d’ensemble",
-      "explore": "Explorer le Canada et stratégie",
+      "explore": "Explorer le Canada",
       "assess": "Évaluer mes options / SCG",
-      "language": "Preuves linguistiques et études",
+      "language": "Langues et études",
       "tests": "Centres de tests",
       "schools": "Établissements et EED",
       "practice": "Pratique linguistique",
@@ -873,6 +873,190 @@
       "billingSuccess": "Confirmation de facturation",
       "onboarding": "Configuration du profil",
       "disclosures": "Déclarations requises"
+    }
+  },
+  "command": {
+    "eyebrow": "VOTRE ESPACE IMMIGRATION",
+    "title": "Préparez votre prochain chapitre.",
+    "welcome": "Bon retour, {{name}}.",
+    "intro": "Rassemblez vos projets, vos preuves et votre préparation. Commencez par votre prochaine priorité.",
+    "changeWorkspace": "Changer d’espace de planification",
+    "contextTitle": "Votre contexte de planification",
+    "activeWorkspace": "Espace de planification",
+    "profile": "Votre profil",
+    "household": "Ménage",
+    "planningLocation": "Province d’intérêt",
+    "informationNeeded": "À ajouter lorsque vous le saurez",
+    "userReported": "Votre préférence déclarée",
+    "reviewDetails": "Vérifier les détails",
+    "reviewHousehold": "Voir le ménage",
+    "people_one": "{{count}} participant",
+    "people_other": "{{count}} participants",
+    "contextNote": "Cet espace organise vos projets. Le nombre de participants n’est pas un calcul légal de la taille de la famille; le type d’espace ne détermine pas l’admissibilité.",
+    "profileStates": {
+      "added": "Détails ajoutés",
+      "incomplete": "Quelques détails à ajouter",
+      "unavailable": "Profil indisponible"
+    },
+    "state": {
+      "added": "Détails ajoutés",
+      "review": "À vérifier",
+      "available": "À explorer",
+      "saved": "Enregistré pour révision",
+      "notStarted": "Pas encore commencé",
+      "unavailable": "Temporairement indisponible"
+    },
+    "assessmentEyebrow": "COMPRENDRE VOS OPTIONS",
+    "discoveryEyebrow": "EXPLORER LES POSSIBILITÉS",
+    "preparationEyebrow": "RASSEMBLER VOS TRAVAUX",
+    "preparationTitle": "Votre préparation en un coup d’œil",
+    "savedWork": "Préparation enregistrée",
+    "documents": "Documents de cet espace",
+    "languageEvidence": "Preuves linguistiques",
+    "forms": "Ouvrir les formulaires",
+    "openDocuments": "Ouvrir les documents",
+    "drafts": "Vérifier les brouillons",
+    "preparationStates": {
+      "saved": "Des travaux enregistrés à reprendre",
+      "empty": "Aucune préparation enregistrée pour le moment",
+      "unavailable": "Préparation enregistrée indisponible"
+    },
+    "documentCount_one": "{{count}} document ajouté",
+    "documentCount_other": "{{count}} documents ajoutés",
+    "lastSaved": "Préparation enregistrée le {{date}}",
+    "savedLimit": "Les travaux enregistrés sont une préparation, pas une demande vérifiée ou prête à soumettre.",
+    "languageStates": {
+      "missing": "Aucun résultat linguistique sélectionné",
+      "unavailable": "Renseignements linguistiques indisponibles",
+      "review": "Les résultats sélectionnés sont à vérifier",
+      "recorded": "Résultats ajoutés · déclarés par vous"
+    },
+    "residenceAssessment": "Une estimation SCG peut aider à explorer Entrée express. D’autres voies de résidence permanente n’utilisent pas ce classement. Ouvrez l’évaluation lorsqu’elle correspond à vos projets.",
+    "assessmentLimit": "Aucun total n’est déduit ici. L’espace d’évaluation utilise des règles déterministes versionnées et retient les scores lorsque les preuves sont incomplètes ou ambiguës. L’IA ne calcule pas votre SCG.",
+    "exploreReferences": "Explorer les outils de référence",
+    "sourceNote": "Vérifiez les sources officielles, leur disponibilité et leurs dates dans chaque outil. Une référence ne confirme pas votre admissibilité.",
+    "assistantEyebrow": "VOTRE COMPAGNON DE PRÉPARATION",
+    "assistantTitle": "Une question en tête ?",
+    "assistantBody": "Demandez une explication, organisez vos idées ou travaillez un brouillon en français ou en anglais.",
+    "assistantAction": "Ouvrir l’assistant IA",
+    "assistantNote": "Utilise le contexte existant de votre espace. Les réponses dépendent du fournisseur et ne constituent pas un avis juridique.",
+    "roadmapEyebrow": "AVANCER AVEC PLUS DE CLARTÉ",
+    "roadmapTitle": "Votre parcours de préparation",
+    "roadmapLimit": "Une séquence de planification fondée sur les renseignements disponibles, pas une liste officielle, un score de complétude ou une échéance légale.",
+    "steps": {
+      "profile": "Vérifier vos détails",
+      "explore": "Explorer les références utiles",
+      "preparation": "Enregistrer votre préparation",
+      "documents": "Organiser les documents"
+    },
+    "connectedEyebrow": "UN ESPACE CONNECTÉ",
+    "connectedTitle": "Où souhaitez-vous aller ensuite ?",
+    "career": "Possibilités de carrière",
+    "citizenship": "Pratique de citoyenneté",
+    "languagePractice": "Pratique linguistique",
+    "documentReview": "Révision documentaire",
+    "loading": "Nous rassemblons votre espace…",
+    "failed": "Impossible de charger votre espace de planification. Veuillez réessayer.",
+    "partial": "Certains renseignements sont temporairement indisponibles. Vos travaux existants n’ont pas été déclarés manquants ou terminés.",
+    "retry": "Réessayer",
+    "viewPlans": "Voir les forfaits",
+    "strategyHint": "Stratégie et références de programmes",
+    "secondary": "Autres outils",
+    "roadmapNav": "Mon parcours",
+    "workspaces": {
+      "explore": {
+        "title": "Explorer le Canada",
+        "body": "Rechercher des programmes et des références officielles."
+      },
+      "assess": {
+        "title": "Évaluer mes options / SCG",
+        "body": "Vérifier les preuves et les estimations conditionnelles."
+      },
+      "education": {
+        "title": "Langues et études",
+        "body": "Relier les résultats, l’apprentissage et la recherche d’établissements."
+      },
+      "preparation": {
+        "title": "Ma préparation",
+        "body": "Relier les formulaires, les documents et les brouillons."
+      },
+      "updates": {
+        "title": "Actualités d’immigration",
+        "body": "Vérifier les dates des sources et les mises à jour disponibles."
+      },
+      "assistant": {
+        "title": "Assistant IA",
+        "body": "Questionner, comprendre et préparer en français ou en anglais."
+      }
+    },
+    "priority": {
+      "next": "VOTRE PROCHAINE PRIORITÉ",
+      "why": "Pourquoi cette étape",
+      "continue": "Passer à la prochaine étape",
+      "choose": "Ou choisir votre priorité",
+      "suggested": "Utiliser la priorité suggérée",
+      "secondary": "Également dans votre espace",
+      "retained": "Votre choix reste lié à cet espace pendant cette session.",
+      "recordLanguage": "Ajouter des résultats linguistiques disponibles",
+      "missingLanguageReason": "Aucun résultat de test n’est sélectionné. Ajoutez ceux que vous avez ou conservez un statut inconnu; il ne s’agit pas d’une obligation de passer un test.",
+      "checkLanguage": "Vérifier vos renseignements linguistiques",
+      "unavailableLanguageReason": "Nous n’avons pas pu confirmer les résultats sélectionnés. Aucun élément n’a été déclaré manquant.",
+      "completeProfile": "Ajouter les détails encore vides",
+      "profileReason": "Certains champs du profil sont vides. Ajouter ce que vous savez aide à organiser votre préparation, sans déterminer l’admissibilité.",
+      "reviewLanguage": "Vérifier vos résultats linguistiques sélectionnés",
+      "languageReason": "Un résultat sélectionné est inutilisable ou périmé. Vérifiez-le avant de l’utiliser dans une évaluation.",
+      "checkSources": "Explorer les références pour vos projets",
+      "sourceReason": "Utilisez les outils de référence existants pour vérifier l’information actuelle et la disponibilité des sources."
+    },
+    "objectives": {
+      "residence": {
+        "name": "Résidence permanente",
+        "assessmentTitle": "Mieux comprendre votre évaluation",
+        "assessmentAction": "Ouvrir l’évaluation déterministe",
+        "assessmentBody": "",
+        "discoveryTitle": "Rechercher les voies de résidence permanente",
+        "discoveryBody": "Commencez par les références de programmes et comparez les exigences officielles. Cet espace ne sélectionne pas la meilleure voie et ne promet aucune admissibilité."
+      },
+      "study": {
+        "name": "Étudier au Canada",
+        "assessmentTitle": "Construire votre préparation aux études",
+        "assessmentAction": "Ouvrir la préparation aux études",
+        "assessmentBody": "Reliez votre recherche d’établissements aux outils de préparation aux études. Une estimation SCG n’est pas le point de départ de cet espace.",
+        "discoveryTitle": "Explorer les établissements et les références d’études",
+        "discoveryBody": "Recherchez les établissements désignés et les renseignements officiels sur les études. Une liste d’établissements ne détermine ni l’admission, ni le permis, ni l’admissibilité au travail après les études."
+      },
+      "work": {
+        "name": "Travailler au Canada",
+        "assessmentTitle": "Relier votre expérience à vos projets",
+        "assessmentAction": "Vérifier les références de programmes",
+        "assessmentBody": "Utilisez votre expérience et votre profession déclarées pour explorer les outils existants de carrière et de référence. Aucune admissibilité à un permis de travail n’est déduite.",
+        "discoveryTitle": "Explorer les possibilités de carrière",
+        "discoveryBody": "Consultez les correspondances de professions et de carrière, puis vérifiez les possibilités et les exigences aux sources officielles. Une correspondance n’est ni une offre d’emploi ni une évaluation d’immigration."
+      },
+      "visit": {
+        "name": "Visiter le Canada",
+        "assessmentTitle": "Organiser votre préparation au séjour",
+        "assessmentAction": "Ouvrir ma préparation",
+        "assessmentBody": "Rassemblez l’objet du séjour, les réponses et les documents. Cet espace ne détermine ni votre droit d’entrée ni le document dont vous avez besoin.",
+        "discoveryTitle": "Trouver les références officielles pour les visiteurs",
+        "discoveryBody": "Utilisez les outils de référence pour rechercher les renseignements utiles à votre séjour et confirmer les instructions actuelles à la source officielle."
+      },
+      "family": {
+        "name": "Parrainage familial",
+        "assessmentTitle": "Commencer par le contexte du ménage",
+        "assessmentAction": "Vérifier les détails du ménage",
+        "assessmentBody": "Vérifiez les personnes incluses dans cet espace et les renseignements connus sur leur participation. Aucune décision de dépendance, de parrainage ou de taille légale de la famille n’est déduite.",
+        "discoveryTitle": "Rechercher les références de parrainage familial",
+        "discoveryBody": "Utilisez les références de programmes pour rechercher les renseignements officiels de parrainage familial. Une relation enregistrée n’est pas une conclusion d’admissibilité au parrainage."
+      },
+      "explore": {
+        "name": "Explorer vos projets",
+        "assessmentTitle": "Commencer par ce que vous souhaitez explorer",
+        "assessmentAction": "Explorer les ressources officielles",
+        "assessmentBody": "Vous n’avez pas à commencer par Entrée express. Explorez les références et choisissez un espace de planification pris en charge lorsque vous serez prêt.",
+        "discoveryTitle": "Découvrir les références d’immigration du Canada",
+        "discoveryBody": "Parcourez les outils existants sans présumer qu’une voie correspond à votre situation. L’exploration générale et la pratique de citoyenneté ne sont pas de nouveaux types de demandes."
+      }
     }
   }
 }

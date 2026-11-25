@@ -45,12 +45,12 @@ export function WorkflowLinks({
   return <nav className="premium-workflow" aria-label={c.workflow}><Link to={'/forms' + (ownedCaseId ? '?case_id=' + ownedCaseId : '')}>{c.forms}</Link><span aria-hidden="true">→</span><Link to="/documents">{c.documents}</Link><span aria-hidden="true">→</span><Link to="/documents/review">{c.review}</Link><span aria-hidden="true">→</span><Link to={'/documents/generator' + (ownedCaseId ? '?case_id=' + ownedCaseId : '')}>{c.export}</Link></nav>;
 }
 export function NextActionPanel({
-  facts
+  facts, copy = null
 }) {
   const {
     i18n
   } = useTranslation();
-  const c = workspaceText(i18n.language);
+  const c = {...workspaceText(i18n.language), ...copy};
   const token = getToken();
   const identity = getCurrentUserLocal()?.id;
   const key = identity + ':' + facts.caseId;

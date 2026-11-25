@@ -25,3 +25,7 @@ This phase changes documentation only. No deployment, live billing change, sourc
 ## Sprint 1 implementation
 
 The foundation above describes the discovery baseline. The subsequent local application-shell implementation is documented in [Sprint 1](sprint-1/README.md), including the implemented navigation mapping, before/after gallery, tests and API request comparison. Production remains unchanged.
+
+## Sprint 2 command centre
+
+The next local implementation is documented in [Sprint 2](sprint-2/README.md): the command-centre dashboard, visible primary capabilities, shared read coordination, objective/source mapping, full-resolution visual comparisons, and focused pricing-layout specification. No production publication or billing activation is implied.

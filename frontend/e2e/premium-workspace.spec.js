@@ -113,11 +113,11 @@ for (const lang of ['en', 'fr']) for (const width of [320, 390, 768, 1440]) {
     await expect(page.getByTestId('premium-overview')).toHaveAttribute('data-state', 'ready');
     await expect(page.getByRole('heading', {
       level: 1,
-      name: lang === 'fr' ? 'Votre préparation, en un coup d’œil.' : 'Your preparation, in view.'
+      name: lang === 'fr' ? 'Bon retour, Synthetic.' : 'Welcome back, Synthetic.'
     })).toBeVisible();
     await expect(page.locator('.premium-next-action .premium-primary-link')).toHaveCount(1);
     expect(await page.locator('.premium-secondary>a').count()).toBeLessThanOrEqual(3);
-    await expect(page.getByText(lang === 'fr' ? 'Non confirmé' : 'Not confirmed', {
+    await expect(page.getByText(lang === 'fr' ? 'Aucun résultat linguistique sélectionné' : 'No language results selected', {
       exact: true
     }).first()).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -125,7 +125,7 @@ for (const lang of ['en', 'fr']) for (const width of [320, 390, 768, 1440]) {
     const facts = await page.locator('.premium-facts').innerText();
     expect(facts).not.toMatch(/[0-9]+%/);
     await page.locator('#preparation-priority').selectOption('resources');
-    await expect(page.locator('.premium-next-action h2')).toHaveText(lang === 'fr' ? 'Vérifier la disponibilité des ressources officielles' : 'Check official resource availability');
+    await expect(page.locator('.premium-next-action h2')).toHaveText(lang === 'fr' ? 'Explorer les références pour vos projets' : 'Explore references for your plans');
     await page.locator('.premium-next-action .premium-primary-link').click();
     await expect(page.locator('#processing-times')).toBeVisible();
     await expect(page.locator('#program-references')).toBeAttached();
@@ -212,7 +212,7 @@ test('Overview retry after context failure; no stale case shown', async ({
     }
   }) : r.continue());
   await page.goto('/dashboard');
-  await expect(page.getByRole('alert')).toContainText('Case information could not be verified');
+  await expect(page.getByRole('alert')).toContainText('We couldn’t load your planning workspace');
   await expect(page.locator('.premium-case-hero')).toHaveCount(0);
   failed = false;
   await page.getByRole('button', {
@@ -254,7 +254,7 @@ test('changed active case rejects pending old case and resets choice scope', asy
     headers: a.headers
   })).ok()).toBeTruthy();
   release();
-  await expect(page.getByRole('alert')).toContainText('Case information could not be verified');
+  await expect(page.getByRole('alert')).toContainText('We couldn’t load your planning workspace');
   await expect(page.locator('.premium-case-hero')).toHaveCount(0);
   await page.unrouteAll({
     behavior: 'wait'

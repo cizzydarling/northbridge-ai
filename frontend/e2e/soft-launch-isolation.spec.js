@@ -57,7 +57,7 @@ test("individual routes ignore stale cases and deferred routes never load", asyn
       verifiedContext = await (await dashboardContext).json();
       overviewRequests = requests.slice();
       expect(overviewRequests.some(url => url.includes("/self/strategy"))).toBe(false);
-      await expect(page.locator('.premium-case-hero')).toContainText('Selected case #' + verifiedContext.case_id);
+      await expect(page.locator('.premium-case-hero')).toContainText('Planning workspace #' + verifiedContext.case_id);
       await expect(page.locator('.premium-case-hero h2')).toHaveText(verifiedContext.case.case_title || 'Permanent residence');
       await expect(page.getByText('Best pathway', {exact:true})).toHaveCount(0);
       await expect(page.getByText('pathways detected', {exact:false})).toHaveCount(0);
@@ -75,7 +75,7 @@ test("individual routes ignore stale cases and deferred routes never load", asyn
     "/clients/1/simulations", "/clients/1/documents", "/clients/1/matters"]) {
     await page.goto(path);
     await expect(page).toHaveURL(/\/dashboard$/);
-    await expect(page.getByRole("heading", { name: "Welcome back, Individual", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Welcome back, Individual.", exact: true })).toBeVisible();
   }
   expect(requests.some((url) => /\/clients|\/client-/.test(url))).toBe(false);
   // Owned server-resolved case IDs are valid; the stale browser ID must never be used.

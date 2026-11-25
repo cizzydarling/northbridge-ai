@@ -95,3 +95,7 @@ Use a single route/navigation registry shared by desktop, mobile, breadcrumbs an
 ## Implemented Sprint 1 mapping
 
 The tables above remain the architecture baseline. See [the implemented mapping](sprint-1/NAVIGATION-MAPPING.md) for the actual shared registry, translated groups and deliberate reuse of existing destinations. App.jsx and all 39 route declarations remain unchanged. No URL migration was introduced.
+
+## Sprint 2 refinement
+
+See [Sprint 2 navigation](sprint-2/NAVIGATION-MAPPING.md) for the always-visible primary capabilities and secondary groups. Roadmap is an anchor in the existing dashboard; all historical URLs remain compatible. The architecture and Sprint 1 tables above are retained as baseline evidence.

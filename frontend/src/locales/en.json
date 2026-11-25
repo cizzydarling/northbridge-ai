@@ -834,9 +834,9 @@
     },
     "items": {
       "overview": "Overview",
-      "explore": "Explore Canada & Strategy",
+      "explore": "Explore Canada",
       "assess": "Assess My Options / CRS",
-      "language": "Language evidence & education",
+      "language": "Language & Education",
       "tests": "Test centres",
       "schools": "Schools & DLI",
       "practice": "Language practice",
@@ -873,6 +873,190 @@
       "billingSuccess": "Billing confirmation",
       "onboarding": "Profile setup",
       "disclosures": "Required disclosures"
+    }
+  },
+  "command": {
+    "eyebrow": "YOUR IMMIGRATION WORKSPACE",
+    "title": "Make room for your next chapter.",
+    "welcome": "Welcome back, {{name}}.",
+    "intro": "Bring your plans, evidence and preparation together. Start with what matters next.",
+    "changeWorkspace": "Change planning workspace",
+    "contextTitle": "Your planning context",
+    "activeWorkspace": "Planning workspace",
+    "profile": "Your profile",
+    "household": "Household",
+    "planningLocation": "Province of interest",
+    "informationNeeded": "Add this when you know",
+    "userReported": "Your reported preference",
+    "reviewDetails": "Review details",
+    "reviewHousehold": "View household",
+    "people_one": "{{count}} participant",
+    "people_other": "{{count}} participants",
+    "contextNote": "This workspace organizes your plans. Household participants are not a legal family-size calculation, and a workspace type does not establish eligibility.",
+    "profileStates": {
+      "added": "Details added",
+      "incomplete": "A few details to add",
+      "unavailable": "Profile unavailable"
+    },
+    "state": {
+      "added": "Details added",
+      "review": "Review needed",
+      "available": "Ready to explore",
+      "saved": "Saved for review",
+      "notStarted": "Not started yet",
+      "unavailable": "Temporarily unavailable"
+    },
+    "assessmentEyebrow": "UNDERSTAND YOUR OPTIONS",
+    "discoveryEyebrow": "EXPLORE POSSIBLE DIRECTIONS",
+    "preparationEyebrow": "KEEP YOUR WORK TOGETHER",
+    "preparationTitle": "Your preparation, at a glance",
+    "savedWork": "Saved preparation",
+    "documents": "Workspace documents",
+    "languageEvidence": "Language evidence",
+    "forms": "Open Forms",
+    "openDocuments": "Open Documents",
+    "drafts": "Review drafts",
+    "preparationStates": {
+      "saved": "Saved work to return to",
+      "empty": "No preparation saved yet",
+      "unavailable": "Saved preparation unavailable"
+    },
+    "documentCount_one": "{{count}} document added",
+    "documentCount_other": "{{count}} documents added",
+    "lastSaved": "Preparation saved {{date}}",
+    "savedLimit": "Saved work is preparation, not a verified or submission-ready application.",
+    "languageStates": {
+      "missing": "No language results selected",
+      "unavailable": "Language information unavailable",
+      "review": "Selected results need review",
+      "recorded": "Language results added · user-reported"
+    },
+    "residenceAssessment": "A CRS estimate may help you explore Express Entry. Other permanent-residence routes do not use the same ranking. Open the assessment when it is relevant to your plans.",
+    "assessmentLimit": "No total is inferred here. The assessment workspace uses versioned deterministic rules and withholds scores when evidence is incomplete or ambiguous. AI does not calculate your CRS.",
+    "exploreReferences": "Explore reference tools",
+    "sourceNote": "Check official sources, availability and update dates inside each tool. References are not a finding that you qualify.",
+    "assistantEyebrow": "YOUR PREPARATION COMPANION",
+    "assistantTitle": "A question on your mind?",
+    "assistantBody": "Ask for an explanation, organize your thoughts or work on a draft in English or French.",
+    "assistantAction": "Open AI Assistant",
+    "assistantNote": "Uses the existing owned-workspace context. Responses depend on provider availability and are not legal advice.",
+    "roadmapEyebrow": "A CLEARER WAY FORWARD",
+    "roadmapTitle": "Your preparation roadmap",
+    "roadmapLimit": "A planning sequence based on available information—not an official checklist, completion score or legal deadline.",
+    "steps": {
+      "profile": "Review your details",
+      "explore": "Explore relevant references",
+      "preparation": "Save your preparation",
+      "documents": "Organize documents"
+    },
+    "connectedEyebrow": "ONE CONNECTED WORKSPACE",
+    "connectedTitle": "Where would you like to go next?",
+    "career": "Career opportunities",
+    "citizenship": "Citizenship practice",
+    "languagePractice": "Language practice",
+    "documentReview": "Document Review",
+    "loading": "Bringing your workspace together…",
+    "failed": "We couldn’t load your planning workspace. Please try again.",
+    "partial": "Some information is temporarily unavailable. Your existing work has not been marked missing or complete.",
+    "retry": "Try again",
+    "viewPlans": "View plans",
+    "strategyHint": "Strategy and program references",
+    "secondary": "More tools",
+    "roadmapNav": "My Roadmap",
+    "workspaces": {
+      "explore": {
+        "title": "Explore Canada",
+        "body": "Research programs and official references."
+      },
+      "assess": {
+        "title": "Assess My Options / CRS",
+        "body": "Review evidence and conditional estimates."
+      },
+      "education": {
+        "title": "Language & Education",
+        "body": "Connect test results, learning and school research."
+      },
+      "preparation": {
+        "title": "My Preparation",
+        "body": "Keep Forms, documents and drafts connected."
+      },
+      "updates": {
+        "title": "Immigration Updates",
+        "body": "Check source dates and available updates."
+      },
+      "assistant": {
+        "title": "AI Assistant",
+        "body": "Ask, understand and prepare in EN or FR."
+      }
+    },
+    "priority": {
+      "next": "YOUR NEXT PRIORITY",
+      "why": "Why this step",
+      "continue": "Take the next step",
+      "choose": "Or choose your own focus",
+      "suggested": "Use the suggested priority",
+      "secondary": "Also in your workspace",
+      "retained": "Your choice stays with this workspace during this session.",
+      "recordLanguage": "Add language results when available",
+      "missingLanguageReason": "No test result is selected. You can add results you have or keep your status unknown; this is not a requirement to take a test.",
+      "checkLanguage": "Check your language information",
+      "unavailableLanguageReason": "We couldn’t confirm your selected results. Nothing has been marked missing.",
+      "completeProfile": "Add the details that are still blank",
+      "profileReason": "Some profile fields are empty. Adding what you know helps organize your preparation; it does not determine eligibility.",
+      "reviewLanguage": "Review your selected language results",
+      "languageReason": "A selected result is marked unusable or out of date. Check the record before using it in an assessment.",
+      "checkSources": "Explore references for your plans",
+      "sourceReason": "Use the existing reference tools to check current information and source availability."
+    },
+    "objectives": {
+      "residence": {
+        "name": "Permanent residence",
+        "assessmentTitle": "A clearer view of your assessment",
+        "assessmentAction": "Open deterministic assessment",
+        "assessmentBody": "",
+        "discoveryTitle": "Research permanent-residence pathways",
+        "discoveryBody": "Start with program references and compare official requirements. Your workspace does not select a best pathway or promise eligibility."
+      },
+      "study": {
+        "name": "Study in Canada",
+        "assessmentTitle": "Build your study preparation",
+        "assessmentAction": "Open study preparation",
+        "assessmentBody": "Connect your school research with the study-preparation tools. A CRS estimate is not the starting point for this workspace.",
+        "discoveryTitle": "Explore schools and study references",
+        "discoveryBody": "Research designated institutions and official study information. School listings do not establish admission, permit or post-graduation work eligibility."
+      },
+      "work": {
+        "name": "Work in Canada",
+        "assessmentTitle": "Connect your experience and plans",
+        "assessmentAction": "Review program references",
+        "assessmentBody": "Use your reported experience and occupation to explore the existing career and program-reference tools. No work-permit eligibility is inferred.",
+        "discoveryTitle": "Explore career possibilities",
+        "discoveryBody": "Review occupation and career matches, then verify opportunities and requirements with official sources. A match is not a job offer or immigration assessment."
+      },
+      "visit": {
+        "name": "Visit Canada",
+        "assessmentTitle": "Organize your visit preparation",
+        "assessmentAction": "Open My Preparation",
+        "assessmentBody": "Keep your purpose, answers and supporting documents together. This workspace does not determine whether you can enter Canada or need a particular document.",
+        "discoveryTitle": "Find official visitor references",
+        "discoveryBody": "Use the official-reference tools to research the information relevant to your visit, and confirm current instructions with the official source."
+      },
+      "family": {
+        "name": "Family sponsorship",
+        "assessmentTitle": "Start with your household context",
+        "assessmentAction": "Review household details",
+        "assessmentBody": "Review who is included in this planning workspace and what is known about participation. Dependency, sponsorship and legal family-size decisions are not inferred.",
+        "discoveryTitle": "Research family-sponsorship references",
+        "discoveryBody": "Use program-reference tools to investigate official family-sponsorship information. Recorded relationships are not a sponsorship eligibility finding."
+      },
+      "explore": {
+        "name": "Explore your plans",
+        "assessmentTitle": "Start with what you want to explore",
+        "assessmentAction": "Explore official resources",
+        "assessmentBody": "You do not need to start with Express Entry. Explore references and choose a supported planning workspace when you are ready.",
+        "discoveryTitle": "Discover Canada’s immigration references",
+        "discoveryBody": "Browse the existing reference tools without assuming a pathway fits. General exploration and citizenship practice are not new application-case types."
+      }
     }
   }
 }

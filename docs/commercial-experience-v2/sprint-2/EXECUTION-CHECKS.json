@@ -1,0 +1,31 @@
+{
+  "lint": {
+    "command": "npm run lint",
+    "result": "PASS: exit 0, no errors or warnings"
+  },
+  "contracts": {
+    "command": "npm test",
+    "result": "PASS: 30 tests, zero failures"
+  },
+  "production_build": {
+    "command": "npm run build (Playwright webServer before final UI validation)",
+    "result": "PASS: production-mode Vite build; preview and all 18 final checks completed",
+    "scope": "Local build with isolated loopback API base; no deployment"
+  },
+  "broad_browser": {
+    "config": "C:\\Users\\sidib\\.codex\\visualizations\\2026\\11\\08\\01a1b8f6-ebe3-70a0-a188-a568d7cd4882\\commercial-command-sprint2-evidence\\acceptance.config.mjs",
+    "passed": 64,
+    "failed": 0,
+    "skipped": 0
+  },
+  "final_ui": {
+    "config": "C:\\Users\\sidib\\.codex\\visualizations\\2026\\11\\08\\01a1b8f6-ebe3-70a0-a188-a568d7cd4882\\commercial-command-sprint2-evidence\\final-ui.config.mjs",
+    "passed": 18,
+    "failed": 0,
+    "skipped": 0,
+    "note": "Targeted rechecks after the mobile developer-panel move; not 18 additional unique behaviors"
+  },
+  "source_freeze_matches": true,
+  "no_backend_changes": true,
+  "manual_screen_reader_check": "Not performed; remains an explicit review item"
+}

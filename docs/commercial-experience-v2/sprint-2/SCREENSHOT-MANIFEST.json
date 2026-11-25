@@ -1,0 +1,1042 @@
+[
+  {
+    "file": "screenshots/before-en-1440-new-user.png",
+    "sha256": "ff81cef70ed708ff516a811d4e588e0eebaf562e368026234e1edfbd6b9c59f9",
+    "width": 1440,
+    "height": 1495,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Registered synthetic user; no required profile details. Normal onboarding gate retained."
+  },
+  {
+    "file": "screenshots/after-en-1440-new-user.png",
+    "sha256": "ff81cef70ed708ff516a811d4e588e0eebaf562e368026234e1edfbd6b9c59f9",
+    "width": 1440,
+    "height": 1495,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Registered synthetic user; no required profile details. Normal onboarding gate retained."
+  },
+  {
+    "file": "screenshots/before-en-1440-incomplete-profile.png",
+    "sha256": "36200ac94b691394f8ebf3a49dc14ce474462fd73c5c15eed68b382372e746a3",
+    "width": 1440,
+    "height": 1495,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Only first name present; normal onboarding gate retained."
+  },
+  {
+    "file": "screenshots/after-en-1440-incomplete-profile.png",
+    "sha256": "36200ac94b691394f8ebf3a49dc14ce474462fd73c5c15eed68b382372e746a3",
+    "width": 1440,
+    "height": 1495,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Only first name present; normal onboarding gate retained."
+  },
+  {
+    "file": "screenshots/before-en-1440-complete-profile.png",
+    "sha256": "b9ecebe9e488b8124f16cdea561151a7299da60dcc5e21186e881cb15f44ec25",
+    "width": 1440,
+    "height": 1865,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Required profile fields present; no selected language evidence or saved preparation. Free."
+  },
+  {
+    "file": "screenshots/after-en-1440-complete-profile.png",
+    "sha256": "43b0734f82b3ba04bd04863e10b27fd90089825f778d40575f143161ce551611",
+    "width": 1440,
+    "height": 2479,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Required profile fields present; no selected language evidence or saved preparation. Free."
+  },
+  {
+    "file": "screenshots/before-en-1440-navigation.png",
+    "sha256": "b9ecebe9e488b8124f16cdea561151a7299da60dcc5e21186e881cb15f44ec25",
+    "width": 1440,
+    "height": 1865,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Free user navigation; all required profile fields present."
+  },
+  {
+    "file": "screenshots/after-en-1440-navigation.png",
+    "sha256": "43b0734f82b3ba04bd04863e10b27fd90089825f778d40575f143161ce551611",
+    "width": 1440,
+    "height": 2479,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Free user navigation; all required profile fields present."
+  },
+  {
+    "file": "screenshots/before-en-1440-permanent-residence.png",
+    "sha256": "3735ea1bda11101d9302260e64e2007a511542e8769498b18b7b399c4389e884",
+    "width": 1440,
+    "height": 1865,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Explicitly titled permanent-residence planning case; no language evidence or qualifying-work declarations. No CRS calculated."
+  },
+  {
+    "file": "screenshots/after-en-1440-permanent-residence.png",
+    "sha256": "6b71a989c775934d7d4d57ac4909ab42f30dfcfe0224cbdfaa697857e01e20e4",
+    "width": 1440,
+    "height": 2479,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Explicitly titled permanent-residence planning case; no language evidence or qualifying-work declarations. No CRS calculated."
+  },
+  {
+    "file": "screenshots/before-en-1440-study.png",
+    "sha256": "37a0f187247da3df1ac51ac040a3513c3856739ca36b27a9f9c68350fd31ac80",
+    "width": 1440,
+    "height": 1865,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "study_permit owned planning case; no application eligibility inferred."
+  },
+  {
+    "file": "screenshots/after-en-1440-study.png",
+    "sha256": "c504a698e359d2b0c1ab14e44857e71c175e081f092a7be20073b184989e92f8",
+    "width": 1440,
+    "height": 2367,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "study_permit owned planning case; no application eligibility inferred."
+  },
+  {
+    "file": "screenshots/before-en-1440-work.png",
+    "sha256": "26425a90f12b1d9ce72491bb0cdd062c55fd3b1949862d1950892bb9debed883",
+    "width": 1440,
+    "height": 1865,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "work_permit owned planning case; no application eligibility inferred."
+  },
+  {
+    "file": "screenshots/after-en-1440-work.png",
+    "sha256": "09450da5ceb54dcec4b9b79592ca67b501532cb77b8d775982b2ebdc8c973930",
+    "width": 1440,
+    "height": 2367,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "work_permit owned planning case; no application eligibility inferred."
+  },
+  {
+    "file": "screenshots/before-en-1440-visitor.png",
+    "sha256": "aed0303d463e040f44b5f26340c3338d47765f2fe9d46a10dcda6f3bdfbc7fe3",
+    "width": 1440,
+    "height": 1865,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "visitor_visa owned planning case; no application eligibility inferred."
+  },
+  {
+    "file": "screenshots/after-en-1440-visitor.png",
+    "sha256": "efde602b6fa4eace22001db4d0fc536d264a57f2dc318eb2d808ade3926dba9b",
+    "width": 1440,
+    "height": 2367,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "visitor_visa owned planning case; no application eligibility inferred."
+  },
+  {
+    "file": "screenshots/before-en-1440-family.png",
+    "sha256": "78b62a871bf49d3b08f93479ba88bdec8774737490faa573c8a03f18e40b2878",
+    "width": 1440,
+    "height": 1865,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Spousal-sponsorship workspace with synthetic spouse participation unknown; organizational household count only."
+  },
+  {
+    "file": "screenshots/after-en-1440-family.png",
+    "sha256": "69ccc0a31a79aeff9dc97b3a00d07fff3d151ae0f7b65bf8347c55c95b29b8c7",
+    "width": 1440,
+    "height": 2367,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Spousal-sponsorship workspace with synthetic spouse participation unknown; organizational household count only."
+  },
+  {
+    "file": "screenshots/before-en-1440-entitled.png",
+    "sha256": "10c1d909a10e6bd7c37b7b1862db823799fa35ccb5bef7b1f3e62ee7fec25756",
+    "width": 1440,
+    "height": 1865,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Same family workspace; valid synthetic Pro period, no Stripe resources or payment."
+  },
+  {
+    "file": "screenshots/after-en-1440-entitled.png",
+    "sha256": "a2574e805cddc48eece87dd143fb37416ab7629d688810e06f7a62aad9f3e231",
+    "width": 1440,
+    "height": 2367,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Same family workspace; valid synthetic Pro period, no Stripe resources or payment."
+  },
+  {
+    "file": "screenshots/before-en-1440-citizenship.png",
+    "sha256": "c3195324d932a39453ae7f37e93c3b6648a494b53658c7f5db6f0288b058d393",
+    "width": 1440,
+    "height": 1141,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Existing citizenship practice page. Citizenship is not a supported application-case type."
+  },
+  {
+    "file": "screenshots/after-en-1440-citizenship.png",
+    "sha256": "e08b77fd61f499546da4bdd38e274faf49d126a957c56ad52911da21c8522609",
+    "width": 1440,
+    "height": 1141,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Existing citizenship practice page. Citizenship is not a supported application-case type."
+  },
+  {
+    "file": "screenshots/before-en-1440-unavailable.png",
+    "sha256": "490a9fbf31689fe4c32dda1e32884ce584affdfdf56931111ddbd7974461fa54",
+    "width": 1440,
+    "height": 1943,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Owned family workspace; language source intentionally returns 503, not an empty list."
+  },
+  {
+    "file": "screenshots/after-en-1440-unavailable.png",
+    "sha256": "d71d434d56bf9ba5e04cab2d29bb67ac554c083f9a9317d1ff5e4ccc78c7b635",
+    "width": 1440,
+    "height": 2453,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Owned family workspace; language source intentionally returns 503, not an empty list."
+  },
+  {
+    "file": "screenshots/before-en-1440-error.png",
+    "sha256": "f8183d198a99aa836990b3c825a2ec362e4cd6269be3066633c60f1cef38a1ed",
+    "width": 1440,
+    "height": 1048,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Active context source intentionally returns 503; previous case must not be rendered."
+  },
+  {
+    "file": "screenshots/after-en-1440-error.png",
+    "sha256": "4a41794cd52ffb3c560980390c13515ad24de81f2215ead65197ac01b30716c5",
+    "width": 1440,
+    "height": 1048,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Active context source intentionally returns 503; previous case must not be rendered."
+  },
+  {
+    "file": "screenshots/before-fr-1440-new-user.png",
+    "sha256": "7f514efa4a3014f2f7fbc1553430cbe4d2d5b5f95d8d8a6a09bec246b1407e06",
+    "width": 1440,
+    "height": 1523,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Registered synthetic user; no required profile details. Normal onboarding gate retained."
+  },
+  {
+    "file": "screenshots/after-fr-1440-new-user.png",
+    "sha256": "7f514efa4a3014f2f7fbc1553430cbe4d2d5b5f95d8d8a6a09bec246b1407e06",
+    "width": 1440,
+    "height": 1523,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Registered synthetic user; no required profile details. Normal onboarding gate retained."
+  },
+  {
+    "file": "screenshots/before-fr-1440-incomplete-profile.png",
+    "sha256": "93e2534b1f6878f0e8cd0514e8520abf96c580a4cbb3a840536cede41e888e85",
+    "width": 1440,
+    "height": 1523,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Only first name present; normal onboarding gate retained."
+  },
+  {
+    "file": "screenshots/after-fr-1440-incomplete-profile.png",
+    "sha256": "93e2534b1f6878f0e8cd0514e8520abf96c580a4cbb3a840536cede41e888e85",
+    "width": 1440,
+    "height": 1523,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Only first name present; normal onboarding gate retained."
+  },
+  {
+    "file": "screenshots/before-fr-1440-complete-profile.png",
+    "sha256": "6bca0d63c7b08f336f1517ac74af0c8db3d40eb7aed29bc39b500d7d8c322230",
+    "width": 1440,
+    "height": 1916,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Required profile fields present; no selected language evidence or saved preparation. Free."
+  },
+  {
+    "file": "screenshots/after-fr-1440-complete-profile.png",
+    "sha256": "b28576ce4852c79df6a4ab2cd77fff377a7b290eb5a4a44eb3d7589fcb40e34e",
+    "width": 1440,
+    "height": 2479,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Required profile fields present; no selected language evidence or saved preparation. Free."
+  },
+  {
+    "file": "screenshots/before-fr-1440-navigation.png",
+    "sha256": "6bca0d63c7b08f336f1517ac74af0c8db3d40eb7aed29bc39b500d7d8c322230",
+    "width": 1440,
+    "height": 1916,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Free user navigation; all required profile fields present."
+  },
+  {
+    "file": "screenshots/after-fr-1440-navigation.png",
+    "sha256": "b28576ce4852c79df6a4ab2cd77fff377a7b290eb5a4a44eb3d7589fcb40e34e",
+    "width": 1440,
+    "height": 2479,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Free user navigation; all required profile fields present."
+  },
+  {
+    "file": "screenshots/before-fr-1440-permanent-residence.png",
+    "sha256": "f859c453ed17223b634cdbe71fe018910d21d5bd6abd0abe470aea9ffac9d610",
+    "width": 1440,
+    "height": 1916,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Explicitly titled permanent-residence planning case; no language evidence or qualifying-work declarations. No CRS calculated."
+  },
+  {
+    "file": "screenshots/after-fr-1440-permanent-residence.png",
+    "sha256": "7565852facccf9718fabf4dbbec046696d5705196aadfb661a34577bca543b1c",
+    "width": 1440,
+    "height": 2479,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Explicitly titled permanent-residence planning case; no language evidence or qualifying-work declarations. No CRS calculated."
+  },
+  {
+    "file": "screenshots/before-fr-1440-study.png",
+    "sha256": "234441b6c648f9f803fdf8d6dbf4f24e0ebfc7a56235df9cd71ad8e64116fdc0",
+    "width": 1440,
+    "height": 1916,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "study_permit owned planning case; no application eligibility inferred."
+  },
+  {
+    "file": "screenshots/after-fr-1440-study.png",
+    "sha256": "807cc897c854a2849a984148cfed9ce5b6a7d7f1682dace893a7fddde34b387f",
+    "width": 1440,
+    "height": 2431,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "study_permit owned planning case; no application eligibility inferred."
+  },
+  {
+    "file": "screenshots/before-fr-1440-work.png",
+    "sha256": "64badef08285de3a921cc1f308700aa19ca9396b7bb3e3a87e644fcdaa9a4945",
+    "width": 1440,
+    "height": 1916,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "work_permit owned planning case; no application eligibility inferred."
+  },
+  {
+    "file": "screenshots/after-fr-1440-work.png",
+    "sha256": "994f9c96e0868414114533a7c289ad427ac429691d93c7ac5a70ba11118a8e07",
+    "width": 1440,
+    "height": 2431,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "work_permit owned planning case; no application eligibility inferred."
+  },
+  {
+    "file": "screenshots/before-fr-1440-visitor.png",
+    "sha256": "275923d01d69ee3bfc0856551b1a00c5c2b26706d01911a0bd248404e33fbbd3",
+    "width": 1440,
+    "height": 1916,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "visitor_visa owned planning case; no application eligibility inferred."
+  },
+  {
+    "file": "screenshots/after-fr-1440-visitor.png",
+    "sha256": "13aacc91ef2631296733e90b6d0999a9badb72af6863a31a5956acc1b84ede2e",
+    "width": 1440,
+    "height": 2408,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "visitor_visa owned planning case; no application eligibility inferred."
+  },
+  {
+    "file": "screenshots/before-fr-1440-family.png",
+    "sha256": "a1c8137abedc8271968e5dc81fe550ccdd431abac00d0e20398b781eec35f790",
+    "width": 1440,
+    "height": 1916,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Spousal-sponsorship workspace with synthetic spouse participation unknown; organizational household count only."
+  },
+  {
+    "file": "screenshots/after-fr-1440-family.png",
+    "sha256": "97375d2c6568918439d3d5671a1972fc2fe3ceca65dbbff51633ea1ee0ff61b3",
+    "width": 1440,
+    "height": 2431,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Spousal-sponsorship workspace with synthetic spouse participation unknown; organizational household count only."
+  },
+  {
+    "file": "screenshots/before-fr-1440-entitled.png",
+    "sha256": "14ebb8b2bdf715402b1b8ab763eef311f4cf136fb40ca6c4435d285c5ca0c3e0",
+    "width": 1440,
+    "height": 1916,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Same family workspace; valid synthetic Pro period, no Stripe resources or payment."
+  },
+  {
+    "file": "screenshots/after-fr-1440-entitled.png",
+    "sha256": "8e1c21fcd8ab729f81af7ff1bb8a1dc5a056454ab7a514e8b030c440f468b30f",
+    "width": 1440,
+    "height": 2431,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Same family workspace; valid synthetic Pro period, no Stripe resources or payment."
+  },
+  {
+    "file": "screenshots/before-fr-1440-citizenship.png",
+    "sha256": "4d127f13da76ea64a961549a066d150357cfaee173a0760ec3d45c58270ae490",
+    "width": 1440,
+    "height": 1141,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Existing citizenship practice page. Citizenship is not a supported application-case type."
+  },
+  {
+    "file": "screenshots/after-fr-1440-citizenship.png",
+    "sha256": "dba62b0b14a7f4602f089d4b62ef8697cbe80adba065fb23c5b60c7622bfab93",
+    "width": 1440,
+    "height": 1141,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Existing citizenship practice page. Citizenship is not a supported application-case type."
+  },
+  {
+    "file": "screenshots/before-fr-1440-unavailable.png",
+    "sha256": "b583b6b02bacbcebf84cf82f659c4505901b57eddfd7152c52741ee970ad70a2",
+    "width": 1440,
+    "height": 1994,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Owned family workspace; language source intentionally returns 503, not an empty list."
+  },
+  {
+    "file": "screenshots/after-fr-1440-unavailable.png",
+    "sha256": "8d25a7ec426feaa00c5cd8291951f10e8e544c7b17fad7f225c9c38b1d0c51e5",
+    "width": 1440,
+    "height": 2499,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Owned family workspace; language source intentionally returns 503, not an empty list."
+  },
+  {
+    "file": "screenshots/before-fr-1440-error.png",
+    "sha256": "f8906d225dab7056c85d34a20b3e4faa166c2ed698bf25be114c71b5b77aa43d",
+    "width": 1440,
+    "height": 1048,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Active context source intentionally returns 503; previous case must not be rendered."
+  },
+  {
+    "file": "screenshots/after-fr-1440-error.png",
+    "sha256": "b3ff43b7dc261dba2a2981ecbcdc3e2ba88f77bd3f134c9082a6cf1f7de71df7",
+    "width": 1440,
+    "height": 1048,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Active context source intentionally returns 503; previous case must not be rendered."
+  },
+  {
+    "file": "screenshots/before-en-390-new-user.png",
+    "sha256": "6036c2f6b18c8587250239c08de97dcf4585161cd3cd6937294d83fe31071468",
+    "width": 390,
+    "height": 2069,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Registered synthetic user; no required profile details. Normal onboarding gate retained."
+  },
+  {
+    "file": "screenshots/after-en-390-new-user.png",
+    "sha256": "6036c2f6b18c8587250239c08de97dcf4585161cd3cd6937294d83fe31071468",
+    "width": 390,
+    "height": 2069,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Registered synthetic user; no required profile details. Normal onboarding gate retained."
+  },
+  {
+    "file": "screenshots/before-en-390-incomplete-profile.png",
+    "sha256": "92a6e6c37097a21db8a47d610e4d35aabbbf87b968267505679f75d4784b3ffe",
+    "width": 390,
+    "height": 2069,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Only first name present; normal onboarding gate retained."
+  },
+  {
+    "file": "screenshots/after-en-390-incomplete-profile.png",
+    "sha256": "92a6e6c37097a21db8a47d610e4d35aabbbf87b968267505679f75d4784b3ffe",
+    "width": 390,
+    "height": 2069,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Only first name present; normal onboarding gate retained."
+  },
+  {
+    "file": "screenshots/before-en-390-complete-profile.png",
+    "sha256": "55f46454b7c8f706194fd936b5fb35835ca8e722ab7191f01a7929eecc03fc2c",
+    "width": 390,
+    "height": 3029,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Required profile fields present; no selected language evidence or saved preparation. Free."
+  },
+  {
+    "file": "screenshots/after-en-390-complete-profile.png",
+    "sha256": "0d0e19629dc45064e8ea28a1dca4a94d8fc07339cc541fbf7160a792f7d5297f",
+    "width": 390,
+    "height": 4096,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Required profile fields present; no selected language evidence or saved preparation. Free."
+  },
+  {
+    "file": "screenshots/before-en-390-navigation.png",
+    "sha256": "1e86657408d75e080eb0e11bec594b031832cb1ea5f7efda95f326b747b02d04",
+    "width": 390,
+    "height": 3029,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Free user navigation; all required profile fields present."
+  },
+  {
+    "file": "screenshots/after-en-390-navigation.png",
+    "sha256": "a865c0ff8c523cbc8ee8b66e5401cde6fd6e75d4e1596df71b0665709588de5d",
+    "width": 390,
+    "height": 4096,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Free user navigation; all required profile fields present."
+  },
+  {
+    "file": "screenshots/before-en-390-permanent-residence.png",
+    "sha256": "8811087ed1fd4ace569af50cce8f9c73cddf260473e9eabedf5a81bce0143d1f",
+    "width": 390,
+    "height": 3037,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Explicitly titled permanent-residence planning case; no language evidence or qualifying-work declarations. No CRS calculated."
+  },
+  {
+    "file": "screenshots/after-en-390-permanent-residence.png",
+    "sha256": "89b4b1b2c698cc9b89306728721e0f8749b0a091628c8c44d51e01ddcbe834e8",
+    "width": 390,
+    "height": 4121,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Explicitly titled permanent-residence planning case; no language evidence or qualifying-work declarations. No CRS calculated."
+  },
+  {
+    "file": "screenshots/before-en-390-study.png",
+    "sha256": "c702d3a5eb98e693aa71302774b8dedd46e84b9ccdf6355866031dee24187b67",
+    "width": 390,
+    "height": 3029,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "study_permit owned planning case; no application eligibility inferred."
+  },
+  {
+    "file": "screenshots/after-en-390-study.png",
+    "sha256": "498dbdd69663d1814d5224c7205abd6e6f8bd6e95623d1572c69542280f3deee",
+    "width": 390,
+    "height": 3960,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "study_permit owned planning case; no application eligibility inferred."
+  },
+  {
+    "file": "screenshots/before-en-390-work.png",
+    "sha256": "2016bab03f3a4ff10b946437b626c06194ae78fdda8f2a6455142fadde65f2ab",
+    "width": 390,
+    "height": 3029,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "work_permit owned planning case; no application eligibility inferred."
+  },
+  {
+    "file": "screenshots/after-en-390-work.png",
+    "sha256": "8617815f1c5996fa6d3177383cbcd811dca7964e449849e7f83d04a1a62324e9",
+    "width": 390,
+    "height": 3960,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "work_permit owned planning case; no application eligibility inferred."
+  },
+  {
+    "file": "screenshots/before-en-390-visitor.png",
+    "sha256": "ec1f805439cc1b80aea97e72e11c3b37589bdc1375cd10dd2a8bfe92f8b7abe2",
+    "width": 390,
+    "height": 3029,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "visitor_visa owned planning case; no application eligibility inferred."
+  },
+  {
+    "file": "screenshots/after-en-390-visitor.png",
+    "sha256": "6efe8c8b8cbbceecbe0e5bc6999c107de48cc6ee4faaff5600491e31df83c27e",
+    "width": 390,
+    "height": 3960,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "visitor_visa owned planning case; no application eligibility inferred."
+  },
+  {
+    "file": "screenshots/before-en-390-family.png",
+    "sha256": "3ed5bc6350a281c95088ffc8f6108b4c7029c475b41c05871e7791f23c5b4505",
+    "width": 390,
+    "height": 3029,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Spousal-sponsorship workspace with synthetic spouse participation unknown; organizational household count only."
+  },
+  {
+    "file": "screenshots/after-en-390-family.png",
+    "sha256": "1af18770d45ed972fe2c135b3c235615d974191a96ee92039c6e01f1511567d8",
+    "width": 390,
+    "height": 3984,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Spousal-sponsorship workspace with synthetic spouse participation unknown; organizational household count only."
+  },
+  {
+    "file": "screenshots/before-en-390-entitled.png",
+    "sha256": "3ed5bc6350a281c95088ffc8f6108b4c7029c475b41c05871e7791f23c5b4505",
+    "width": 390,
+    "height": 3029,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Same family workspace; valid synthetic Pro period, no Stripe resources or payment."
+  },
+  {
+    "file": "screenshots/after-en-390-entitled.png",
+    "sha256": "1af18770d45ed972fe2c135b3c235615d974191a96ee92039c6e01f1511567d8",
+    "width": 390,
+    "height": 3984,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Same family workspace; valid synthetic Pro period, no Stripe resources or payment."
+  },
+  {
+    "file": "screenshots/before-en-390-citizenship.png",
+    "sha256": "91e2b90cba93204c801ca93e37999b03d0c76797a41f330ef82d8c0ac1744e51",
+    "width": 390,
+    "height": 1917,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Existing citizenship practice page. Citizenship is not a supported application-case type."
+  },
+  {
+    "file": "screenshots/after-en-390-citizenship.png",
+    "sha256": "392df16fb9bbf4fc3aeaea5ee7a30ac841923cfaac05122f2d1bc2cabcb36573",
+    "width": 390,
+    "height": 1917,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Existing citizenship practice page. Citizenship is not a supported application-case type."
+  },
+  {
+    "file": "screenshots/before-en-390-unavailable.png",
+    "sha256": "1db62efe35abf7d4a45460c6b4dc81592627d3301914e3544c876e0c0307c02b",
+    "width": 390,
+    "height": 3182,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Owned family workspace; language source intentionally returns 503, not an empty list."
+  },
+  {
+    "file": "screenshots/after-en-390-unavailable.png",
+    "sha256": "8b97f1979bd5235f10e125c9c8ba22708196131d840a4170d047186387281ad3",
+    "width": 390,
+    "height": 4154,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Owned family workspace; language source intentionally returns 503, not an empty list."
+  },
+  {
+    "file": "screenshots/before-en-390-error.png",
+    "sha256": "8a712dcb2e5e9da6744b248d67f36f7f16311e5eeb1020e1abf22ee130c2dfc4",
+    "width": 390,
+    "height": 892,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Active context source intentionally returns 503; previous case must not be rendered."
+  },
+  {
+    "file": "screenshots/after-en-390-error.png",
+    "sha256": "2c409358610cefbd5883e5d6206256436c7d3f48b1c1d047cdf692ae04e98ec8",
+    "width": 390,
+    "height": 892,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Active context source intentionally returns 503; previous case must not be rendered."
+  },
+  {
+    "file": "screenshots/before-fr-390-new-user.png",
+    "sha256": "8bca23c1e2314a62228e9a0fdf1f42286312e22ab65bf1d20461518ad8dc6007",
+    "width": 390,
+    "height": 2157,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Registered synthetic user; no required profile details. Normal onboarding gate retained."
+  },
+  {
+    "file": "screenshots/after-fr-390-new-user.png",
+    "sha256": "8bca23c1e2314a62228e9a0fdf1f42286312e22ab65bf1d20461518ad8dc6007",
+    "width": 390,
+    "height": 2157,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Registered synthetic user; no required profile details. Normal onboarding gate retained."
+  },
+  {
+    "file": "screenshots/before-fr-390-incomplete-profile.png",
+    "sha256": "3062132bc3f2e12412b02a806ce78d12e1af1e5d343f25247a0b43690d3f00e9",
+    "width": 390,
+    "height": 2157,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Only first name present; normal onboarding gate retained."
+  },
+  {
+    "file": "screenshots/after-fr-390-incomplete-profile.png",
+    "sha256": "3062132bc3f2e12412b02a806ce78d12e1af1e5d343f25247a0b43690d3f00e9",
+    "width": 390,
+    "height": 2157,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Only first name present; normal onboarding gate retained."
+  },
+  {
+    "file": "screenshots/before-fr-390-complete-profile.png",
+    "sha256": "09a94d39075d95eb6ca744b248dd9f8182d447ac70064505cbde862dc51c9c18",
+    "width": 390,
+    "height": 3257,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Required profile fields present; no selected language evidence or saved preparation. Free."
+  },
+  {
+    "file": "screenshots/after-fr-390-complete-profile.png",
+    "sha256": "9521a1ffc9e8108fff4da66a3b17ab1721fdb9dd2987008e3fd1fc62ccf1df2b",
+    "width": 390,
+    "height": 4421,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Required profile fields present; no selected language evidence or saved preparation. Free."
+  },
+  {
+    "file": "screenshots/before-fr-390-navigation.png",
+    "sha256": "5dae57d1f4355620c6738ae4647d6d62b15589b91d1d26cc9a914aad70737570",
+    "width": 390,
+    "height": 3257,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Free user navigation; all required profile fields present."
+  },
+  {
+    "file": "screenshots/after-fr-390-navigation.png",
+    "sha256": "1835336edc8869958f31a91ed077e4fe9cf97b48a15b20ef0848d5622d5d6351",
+    "width": 390,
+    "height": 4421,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Free user navigation; all required profile fields present."
+  },
+  {
+    "file": "screenshots/before-fr-390-permanent-residence.png",
+    "sha256": "3d319ef22af1b54524061f5a0ec8ad8535a19633e2c42732bd36360aed595701",
+    "width": 390,
+    "height": 3265,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Explicitly titled permanent-residence planning case; no language evidence or qualifying-work declarations. No CRS calculated."
+  },
+  {
+    "file": "screenshots/after-fr-390-permanent-residence.png",
+    "sha256": "229aabe926f933a5d89a2b26a50504b7e7b38ef8d21c8185e5628a78ed6f4ee0",
+    "width": 390,
+    "height": 4446,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Explicitly titled permanent-residence planning case; no language evidence or qualifying-work declarations. No CRS calculated."
+  },
+  {
+    "file": "screenshots/before-fr-390-study.png",
+    "sha256": "668a01edc6488f3788a88bc8b0cf7aedb32a44cf6e31d9af532bc2956cf0951c",
+    "width": 390,
+    "height": 3257,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "study_permit owned planning case; no application eligibility inferred."
+  },
+  {
+    "file": "screenshots/after-fr-390-study.png",
+    "sha256": "d314732a0be4941f03267f4dc109c85fd4646c3ecfb880c0785d96b03bdf6bac",
+    "width": 390,
+    "height": 4302,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "study_permit owned planning case; no application eligibility inferred."
+  },
+  {
+    "file": "screenshots/before-fr-390-work.png",
+    "sha256": "fa9bc17c6daa4de64872ad1dc6c354f045a25f7228fe23f8779744211ffec66f",
+    "width": 390,
+    "height": 3257,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "work_permit owned planning case; no application eligibility inferred."
+  },
+  {
+    "file": "screenshots/after-fr-390-work.png",
+    "sha256": "4b441f6d01c95b24d4140c7366aedafed1a52ca5fe61987e9a5aecb0aba1d3b5",
+    "width": 390,
+    "height": 4276,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "work_permit owned planning case; no application eligibility inferred."
+  },
+  {
+    "file": "screenshots/before-fr-390-visitor.png",
+    "sha256": "cc7fe94f7ff5099c0c4ce2ac5953c8938833dc31d5bcbd5470c4c07583aaac33",
+    "width": 390,
+    "height": 3257,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "visitor_visa owned planning case; no application eligibility inferred."
+  },
+  {
+    "file": "screenshots/after-fr-390-visitor.png",
+    "sha256": "9a9d7196dfdad27f7727e25e3b47fff978864e9ee0ff45e4c4b26e547d290b55",
+    "width": 390,
+    "height": 4279,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "visitor_visa owned planning case; no application eligibility inferred."
+  },
+  {
+    "file": "screenshots/before-fr-390-family.png",
+    "sha256": "1cc2585852d7e8af8bbe964c09766bfdb7bf6b47963470f5a9cabe68e1103d5c",
+    "width": 390,
+    "height": 3257,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Spousal-sponsorship workspace with synthetic spouse participation unknown; organizational household count only."
+  },
+  {
+    "file": "screenshots/after-fr-390-family.png",
+    "sha256": "65582bcc789a9e4f89e7cb7818d6047fe31dde6d2f15c980a499ea9a92938b75",
+    "width": 390,
+    "height": 4325,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Spousal-sponsorship workspace with synthetic spouse participation unknown; organizational household count only."
+  },
+  {
+    "file": "screenshots/before-fr-390-entitled.png",
+    "sha256": "1cc2585852d7e8af8bbe964c09766bfdb7bf6b47963470f5a9cabe68e1103d5c",
+    "width": 390,
+    "height": 3257,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Same family workspace; valid synthetic Pro period, no Stripe resources or payment."
+  },
+  {
+    "file": "screenshots/after-fr-390-entitled.png",
+    "sha256": "65582bcc789a9e4f89e7cb7818d6047fe31dde6d2f15c980a499ea9a92938b75",
+    "width": 390,
+    "height": 4325,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Same family workspace; valid synthetic Pro period, no Stripe resources or payment."
+  },
+  {
+    "file": "screenshots/before-fr-390-citizenship.png",
+    "sha256": "704789185d1a51dace7d7aeef29964b0e6730fab268a21ec3f6e5b04f3a17e3b",
+    "width": 390,
+    "height": 2033,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Existing citizenship practice page. Citizenship is not a supported application-case type."
+  },
+  {
+    "file": "screenshots/after-fr-390-citizenship.png",
+    "sha256": "438cd64d9e5d4f802b00445162b634d4ab5ff00792432b59f802874b23e258d9",
+    "width": 390,
+    "height": 2033,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Existing citizenship practice page. Citizenship is not a supported application-case type."
+  },
+  {
+    "file": "screenshots/before-fr-390-unavailable.png",
+    "sha256": "2fc7de79af0ac015649770007d4b41e287e6275bff5a70fda67704e549c31eb1",
+    "width": 390,
+    "height": 3383,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Owned family workspace; language source intentionally returns 503, not an empty list."
+  },
+  {
+    "file": "screenshots/after-fr-390-unavailable.png",
+    "sha256": "f204f1fb7683a753c3b02089dd6423ced0d89eb3e753ba873869e3b1433738ed",
+    "width": 390,
+    "height": 4456,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Owned family workspace; language source intentionally returns 503, not an empty list."
+  },
+  {
+    "file": "screenshots/before-fr-390-error.png",
+    "sha256": "81e2d892f42c4f90a334ba69100ad5ca2a1437527e34684f2f9913099e35fa1a",
+    "width": 390,
+    "height": 892,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Active context source intentionally returns 503; previous case must not be rendered."
+  },
+  {
+    "file": "screenshots/after-fr-390-error.png",
+    "sha256": "c42ca9069736d10380306fe532a4219f617445e842f5e1667f7a9d930f0f251e",
+    "width": 390,
+    "height": 892,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Active context source intentionally returns 503; previous case must not be rendered."
+  },
+  {
+    "file": "screenshots/before-en-768-new-user.png",
+    "sha256": "ad7db481167ec7193a884ea8d8b9877955664cfb3ee6332c4bcc0b301ae430a6",
+    "width": 768,
+    "height": 1523,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Registered synthetic user; no required profile details. Normal onboarding gate retained."
+  },
+  {
+    "file": "screenshots/after-en-768-new-user.png",
+    "sha256": "ad7db481167ec7193a884ea8d8b9877955664cfb3ee6332c4bcc0b301ae430a6",
+    "width": 768,
+    "height": 1523,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Registered synthetic user; no required profile details. Normal onboarding gate retained."
+  },
+  {
+    "file": "screenshots/before-en-768-incomplete-profile.png",
+    "sha256": "cde6522b03982e190973e58239b186ec687a6622ab73a132227c39990c7ee33d",
+    "width": 768,
+    "height": 1523,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Only first name present; normal onboarding gate retained."
+  },
+  {
+    "file": "screenshots/after-en-768-incomplete-profile.png",
+    "sha256": "cde6522b03982e190973e58239b186ec687a6622ab73a132227c39990c7ee33d",
+    "width": 768,
+    "height": 1523,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Only first name present; normal onboarding gate retained."
+  },
+  {
+    "file": "screenshots/before-en-768-complete-profile.png",
+    "sha256": "f0eb1fb7957e3374236b9e8a27db3afdc3573a46e80264b95bb1f5d08b1bd08a",
+    "width": 768,
+    "height": 2770,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Required profile fields present; no selected language evidence or saved preparation. Free."
+  },
+  {
+    "file": "screenshots/after-en-768-complete-profile.png",
+    "sha256": "ddbc157dd54c666def3da195064e6b4a3cc51e1d4ded470b7a16d3fdcaf563e9",
+    "width": 768,
+    "height": 2779,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Required profile fields present; no selected language evidence or saved preparation. Free."
+  },
+  {
+    "file": "screenshots/before-en-768-navigation.png",
+    "sha256": "2c8ff2fd4818f8e750144e172655d9c0d73d5aa7bce40c39af83f712203d64c8",
+    "width": 768,
+    "height": 2770,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Free user navigation; all required profile fields present."
+  },
+  {
+    "file": "screenshots/after-en-768-navigation.png",
+    "sha256": "28ee7748e03f7c9d695b7a6ff90ca0d182005a75b94cd0745f6a6b83b8445572",
+    "width": 768,
+    "height": 2779,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Free user navigation; all required profile fields present."
+  },
+  {
+    "file": "screenshots/before-en-768-permanent-residence.png",
+    "sha256": "62b2db13f4b3b31b3e69ef83989a26f3387c6a6c17e2b92709645fde68203757",
+    "width": 768,
+    "height": 2770,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Explicitly titled permanent-residence planning case; no language evidence or qualifying-work declarations. No CRS calculated."
+  },
+  {
+    "file": "screenshots/after-en-768-permanent-residence.png",
+    "sha256": "9f8374ce6c056ae62d587585ee598d5e85fbae07b02aee796aec922d179d8559",
+    "width": 768,
+    "height": 2804,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Explicitly titled permanent-residence planning case; no language evidence or qualifying-work declarations. No CRS calculated."
+  },
+  {
+    "file": "screenshots/before-en-768-study.png",
+    "sha256": "0851af059a48a920f5a2b7cbe93a86d774aec4c89a3c443169fbe36ee5576c0b",
+    "width": 768,
+    "height": 2770,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "study_permit owned planning case; no application eligibility inferred."
+  },
+  {
+    "file": "screenshots/after-en-768-study.png",
+    "sha256": "e8361b9c358f96e92ec9b2e30cf7fe77be081ac8c58bce77881c11b3caf93a2c",
+    "width": 768,
+    "height": 2621,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "study_permit owned planning case; no application eligibility inferred."
+  },
+  {
+    "file": "screenshots/before-en-768-work.png",
+    "sha256": "0c9f5af82affdf45140b2f71faa69ad0224426daef1912bcf86fd1bf015c8de0",
+    "width": 768,
+    "height": 2770,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "work_permit owned planning case; no application eligibility inferred."
+  },
+  {
+    "file": "screenshots/after-en-768-work.png",
+    "sha256": "7888110faff033dbfde7e9ba57b5e264d39862a1b87b3ec5edfbdb8e31f7007c",
+    "width": 768,
+    "height": 2621,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "work_permit owned planning case; no application eligibility inferred."
+  },
+  {
+    "file": "screenshots/before-en-768-visitor.png",
+    "sha256": "aa9984603630e8558a5517f4abdcc909f613c056ea7fc9d024cd3e950f676292",
+    "width": 768,
+    "height": 2770,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "visitor_visa owned planning case; no application eligibility inferred."
+  },
+  {
+    "file": "screenshots/after-en-768-visitor.png",
+    "sha256": "050e2ba41647769174a9d2a50a3d93b9d80fd26b3dbdcd9e58f4510526dc3038",
+    "width": 768,
+    "height": 2621,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "visitor_visa owned planning case; no application eligibility inferred."
+  },
+  {
+    "file": "screenshots/before-en-768-family.png",
+    "sha256": "ac62bfddcdc193e7357c11d3f5c918812226f5d8809f79a3a0aa9158f42a13cd",
+    "width": 768,
+    "height": 2770,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Spousal-sponsorship workspace with synthetic spouse participation unknown; organizational household count only."
+  },
+  {
+    "file": "screenshots/after-en-768-family.png",
+    "sha256": "067dac4a1e6595316f7921a8bb899c0a87f8b41532bd7eb9e07a0f8021e6f459",
+    "width": 768,
+    "height": 2621,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Spousal-sponsorship workspace with synthetic spouse participation unknown; organizational household count only."
+  },
+  {
+    "file": "screenshots/before-en-768-entitled.png",
+    "sha256": "3a297d41b0f5f0b386ea8cc1fc3d2ec114cf7832a1fbfe2f34514cca75f6c346",
+    "width": 768,
+    "height": 2770,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Same family workspace; valid synthetic Pro period, no Stripe resources or payment."
+  },
+  {
+    "file": "screenshots/after-en-768-entitled.png",
+    "sha256": "067dac4a1e6595316f7921a8bb899c0a87f8b41532bd7eb9e07a0f8021e6f459",
+    "width": 768,
+    "height": 2621,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Same family workspace; valid synthetic Pro period, no Stripe resources or payment."
+  },
+  {
+    "file": "screenshots/before-en-768-citizenship.png",
+    "sha256": "7a57b4f4f7819407d8991862e670f8a3dcd9ffb476b7afc9a5ada2c5a7b8d580",
+    "width": 768,
+    "height": 1433,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Existing citizenship practice page. Citizenship is not a supported application-case type."
+  },
+  {
+    "file": "screenshots/after-en-768-citizenship.png",
+    "sha256": "25a5d818715accee60ec9889cc294361ab9a5dcbbf98241f005179efca508a7c",
+    "width": 768,
+    "height": 1433,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Existing citizenship practice page. Citizenship is not a supported application-case type."
+  },
+  {
+    "file": "screenshots/before-en-768-unavailable.png",
+    "sha256": "0ade401617fabd4306090e519325f2d691f075f43be17c7e6ab426eb8e1bd63f",
+    "width": 768,
+    "height": 2848,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Owned family workspace; language source intentionally returns 503, not an empty list."
+  },
+  {
+    "file": "screenshots/after-en-768-unavailable.png",
+    "sha256": "bbd15922262edd5d02722410266cbddbe88358360c76e6f7f9d7bb9e1578548f",
+    "width": 768,
+    "height": 2767,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Owned family workspace; language source intentionally returns 503, not an empty list."
+  },
+  {
+    "file": "screenshots/before-en-768-error.png",
+    "sha256": "bcccae2fd3ff891cf29160176fed56bb3f697baf899eb22cddfbb1111827e817",
+    "width": 768,
+    "height": 1048,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Active context source intentionally returns 503; previous case must not be rendered."
+  },
+  {
+    "file": "screenshots/after-en-768-error.png",
+    "sha256": "5102672733b6f7e5481ae746c806ce67b9693163ae0269d7dc8b512feee687c6",
+    "width": 768,
+    "height": 1048,
+    "environment": "LOCAL SYNTHETIC TEST",
+    "condition": "Active context source intentionally returns 503; previous case must not be rendered."
+  }
+]

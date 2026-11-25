@@ -1,3 +1,4 @@
+import { createWorkspaceReadPool } from './utils/workspaceReads';
 import { beginEntitlements, finishEntitlements, failEntitlements, resetEntitlements, getEntitlementState } from "./entitlementStore";
 import axios from "axios";
 import { rememberFeedbackAIStatus } from './feedbackContext';
@@ -25,6 +26,7 @@ localStorage.removeItem(ACCESS_CACHE_KEY); // discard legacy unbound persisted e
 export const saveToken = (token) => {
   if (getToken() !== token) {
     rememberFeedbackAIStatus(null);
+    workspaceReads.reset();
     resetEntitlements(token);
     localStorage.removeItem(ACCESS_CACHE_KEY);
   }
@@ -36,6 +38,7 @@ export const setToken = (token) => {
 };
 
 export const removeToken = () => {
+  workspaceReads.reset();
   rememberFeedbackAIStatus(null);
   resetEntitlements();
   localStorage.removeItem(ACCESS_CACHE_KEY);
@@ -48,6 +51,20 @@ export const getCurrentUserLocal = () => {
     localStorage.getItem("current_user") || localStorage.getItem("user");
   return raw ? JSON.parse(raw) : null;
 };
+
+// A two-second profile read snapshot coalesces the measured shell/page burst.
+// Active-case checks share only concurrent transport: sequential validation stays fresh.
+const workspaceReads = createWorkspaceReadPool(
+  () => getToken() ? JSON.stringify([getToken(), getCurrentUserLocal()?.id]) : null,
+  { copy: response => ({ ...response, data: structuredClone(response.data) }) }
+);
+export const invalidateWorkspaceReads = domain => domain ? workspaceReads.invalidate(domain) : workspaceReads.reset();
+window.addEventListener('nbai-active-case-updated', () => workspaceReads.invalidate('context'));
+// Registered before component listeners so return-to-tab readers join one fresh read.
+window.addEventListener('focus', () => workspaceReads.invalidate('profile'));
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') workspaceReads.invalidate('profile');
+});
 
 export const getCachedBillingAccess = () => getEntitlementState().access;
 
@@ -120,6 +137,7 @@ export const setCurrentUserLocal = (user) => {
 };
 
 export const removeCurrentUserLocal = () => {
+  workspaceReads.reset();
   resetEntitlements();
   localStorage.removeItem("current_user");
   localStorage.removeItem("user");
@@ -136,6 +154,7 @@ export const logoutUser = () => {
 // A different tab can switch accounts without calling this tab's API helpers.
 window.addEventListener("storage", (event) => {
   if (["token", "current_user", "user"].includes(event.key) || event.key === null) {
+    workspaceReads.reset();
     resetEntitlements(getToken());
     window.dispatchEvent(new Event("nbai-bootstrap-refresh"));
   }
@@ -154,6 +173,14 @@ export const getLanguage = () => {
 ========================= */
 
 api.interceptors.request.use((config) => {
+  const mutation = !['get','head','options'].includes((config.method || 'get').toLowerCase());
+  const path = config.url || '';
+  config.workspaceDomains = mutation ? [
+    ...(path.startsWith('/profiles/me') ? ['profile'] : []),
+    ...(/^\/(application-cases|households)(?:\/|$)/.test(path) ? ['context'] : [])
+  ] : [];
+  config.workspaceMutation = mutation && /^\/(profiles\/me|application-cases|households|language-assessments|preparation|self-documents|self\/workspace)(?:\/|$)/.test(path);
+  for (const domain of config.workspaceDomains) workspaceReads.invalidate(domain);
   const token = getToken();
 
   if (token) {
@@ -170,6 +197,11 @@ api.interceptors.request.use((config) => {
 
 api.interceptors.response.use(
   (response) => {
+    if (response.config.workspaceMutation && response.config.headers?.Authorization === `Bearer ${getToken()}`) {
+      for (const domain of response.config.workspaceDomains) workspaceReads.invalidate(domain);
+      if (response.config.workspaceDomains.includes('profile')) window.dispatchEvent(new Event('nbai-profile-updated'));
+      window.dispatchEvent(new Event('nbai-workspace-data-updated'));
+    }
     if (response.config.url === '/ai/chat' && response.config.headers?.Authorization === `Bearer ${getToken()}`) {
       rememberFeedbackAIStatus(response.data?.ai_status);
     }
@@ -624,7 +656,7 @@ export const normalizeProfilePayload = (payload = {}) => {
     Object.prototype.hasOwnProperty.call(payload, key) && payload[key] !== undefined));
 };
 
-export const getMyProfile = () => api.get("/profiles/me");
+export const getMyProfile = ({ fresh = false } = {}) => workspaceReads.read("profile", () => api.get("/profiles/me"), { maxAge: 2000, fresh });
 
 /* Auto-created at registration now */
 export const createProfile = (payload) =>
@@ -1172,7 +1204,7 @@ export const updateApplicationCase = (caseId, payload) =>
 export const archiveHouseholdMember = (id) => api.delete(`/households/members/${id}`);
 export const archiveApplicationCase = (id) => api.delete(`/application-cases/${id}`);
 export const activateApplicationCase = (id) => api.post(`/application-cases/${id}/activate`);
-export const getApplicationContext = (caseId) => api.get("/application-cases/context", { params: caseId ? { case_id: caseId } : {} });
+export const getApplicationContext = (caseId) => workspaceReads.read("context:" + (caseId || "current"), () => api.get("/application-cases/context", { params: caseId ? { case_id: caseId } : {} }));
 export const getFamilyDocuments = (caseId) => api.get("/self-documents/family-context", { params: caseId ? { case_id: caseId } : {} });
 
 // Sprint 2 uses the existing authenticated client; no separate token/cache owner.

@@ -13,6 +13,7 @@ import {
   getBillingAccess,
   getCurrentUserLocal,
   getMyProfile,
+  getToken,
   getUserDisplayName,
   logoutUser,
   requestEmailConfirmation,
@@ -133,6 +134,7 @@ function ResolvedLayout({ children, feedbackEnabled }) {
 
   const [currentUser, setCurrentUser] = useState(getCurrentUserLocal());
   const [profileIdentity, setProfileIdentity] = useState(null);
+  const sessionToken = getToken();
   const { access } = useBillingAccess();
   const effectivePlan = normalizePlan(access?.plan);
   const loadingPlan = false;
@@ -208,36 +210,26 @@ function ResolvedLayout({ children, feedbackEnabled }) {
 
   useEffect(() => {
     let mounted = true;
-
-    async function loadProfileIdentity() {
-      if (!currentUser) {
-        setProfileIdentity(null);
-        return;
-      }
-
+    const owner = currentUser?.id;
+    const token = sessionToken;
+    const valid = () => mounted && getToken() === token && getCurrentUserLocal()?.id === owner;
+    async function loadProfileIdentity(fresh = false) {
+      if (!owner) return;
       try {
-        const res = await getMyProfile();
-        if (mounted) {
-          setProfileIdentity(res?.data || null);
-        }
-      } catch {
-        if (mounted) {
-          setProfileIdentity(null);
-        }
-      }
+        const res = await getMyProfile({fresh});
+        if (valid()) setProfileIdentity({data: res.data, owner, token});
+      } catch { if (valid()) setProfileIdentity(null); }
     }
-
     loadProfileIdentity();
-
-    window.addEventListener("storage", loadProfileIdentity);
-    window.addEventListener("userUpdated", loadProfileIdentity);
-
+    const refresh = () => loadProfileIdentity(true);
+    window.addEventListener('nbai-profile-updated', refresh);
+    window.addEventListener('focus', refresh);
     return () => {
       mounted = false;
-      window.removeEventListener("storage", loadProfileIdentity);
-      window.removeEventListener("userUpdated", loadProfileIdentity);
+      window.removeEventListener('nbai-profile-updated', refresh);
+      window.removeEventListener('focus', refresh);
     };
-  }, [currentUser]);
+  }, [currentUser?.id, sessionToken]);
 
   useEffect(() => {
     function handlePointerDown(event) {
@@ -299,28 +291,29 @@ function ResolvedLayout({ children, feedbackEnabled }) {
   const emailConfirmed = Boolean(currentUser?.email_confirmed_at);
   const showEmailConfirmationBanner = Boolean(currentUser && !emailConfirmed);
 
+  const profileIdentityView = profileIdentity?.owner === currentUser?.id && profileIdentity?.token === sessionToken ? profileIdentity.data : null;
   const identityUser = useMemo(
     () => ({
       ...(currentUser || {}),
-      profile: profileIdentity || currentUser?.profile,
-      first_name: profileIdentity?.first_name || currentUser?.first_name,
-      last_name: profileIdentity?.last_name || currentUser?.last_name,
+      profile: profileIdentityView || currentUser?.profile,
+      first_name: profileIdentityView?.first_name || currentUser?.first_name,
+      last_name: profileIdentityView?.last_name || currentUser?.last_name,
       email:
-        profileIdentity?.email ||
+        profileIdentityView?.email ||
         currentUser?.email ||
         currentUser?.username ||
         currentUser?.preferred_username ||
         currentUser?.profile?.email ||
         currentUser?.profile?.username,
       display_name:
-        profileIdentity?.display_name ||
-        profileIdentity?.full_name ||
-        profileIdentity?.name ||
+        profileIdentityView?.display_name ||
+        profileIdentityView?.full_name ||
+        profileIdentityView?.name ||
         currentUser?.display_name ||
         currentUser?.full_name ||
         currentUser?.name,
     }),
-    [currentUser, profileIdentity]
+    [currentUser, profileIdentityView]
   );
 
   const displayName = useMemo(
@@ -378,31 +371,16 @@ function ResolvedLayout({ children, feedbackEnabled }) {
     navigate(path);
   }
 
-  function handleUpgradeClick() {
-    if (effectivePlan === "free") {
-      navigate("/pricing?plan=pro&source=shell&intent=execute");
-      return;
-    }
-
-    navigate("/chat");
-  }
-
-  const upgradeLabel =
-    effectivePlan !== "free"
-      ? t("nav.aiAssistant")
-      : language === "fr"
-      ? "Passer Pro"
-      : "Upgrade";
 
   return (
-    <div className="nb-workspace nb-premium-shell min-h-screen bg-[var(--nb-page)] text-slate-950">
+    <div className="nb-workspace nb-premium-shell nb-command-shell min-h-screen bg-[var(--nb-page)] text-slate-950">
       <a href="#workspace-content" className="nb-skip-link">{language === "fr" ? "Aller au contenu" : "Skip to content"}</a>
       <div className="min-h-screen lg:flex" inert={mobileMenuOpen || undefined}>
         <aside className="fixed inset-y-0 left-0 z-40 hidden w-72 flex-col border-r border-white/10 bg-[var(--nb-navy)] text-white lg:flex">
           <div className="flex h-full flex-col p-5">
             <Link
               to="/dashboard"
-              className="group rounded-3xl border border-white/10 bg-white/[0.06] p-4 transition hover:bg-white/[0.09]"
+              className="nb-shell-brand group rounded-3xl border border-white/10 bg-white/[0.06] p-4 transition hover:bg-white/[0.09]"
               aria-label="NorthBridgeAI dashboard"
             >
               <div className="flex items-center gap-3">
@@ -420,7 +398,7 @@ function ResolvedLayout({ children, feedbackEnabled }) {
               </div>
             </Link>
 
-            <div className="mt-6 rounded-3xl border border-white/10 bg-white/[0.05] p-4">
+            <div className="nb-shell-identity mt-6 rounded-3xl border border-white/10 bg-white/[0.05] p-4">
               <div className="flex items-center gap-3">
                 <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-amber-100 text-xs font-semibold text-slate-950">
                   {initials.toUpperCase()}
@@ -442,13 +420,7 @@ function ResolvedLayout({ children, feedbackEnabled }) {
             <WorkspaceNavigation groups={navGroups} onNavigate={() => { setAccountOpen(false); setMobileMenuOpen(false); }} onHelp={() => setGuideOpen(true)} />
 
             <div className="mt-6 space-y-3">
-              <Button
-                variant="white"
-                className="w-full rounded-2xl"
-                onClick={handleUpgradeClick}
-              >
-                {upgradeLabel}
-              </Button>
+
               <button
                 type="button"
                 onClick={handleLogout}
@@ -488,14 +460,7 @@ function ResolvedLayout({ children, feedbackEnabled }) {
               </Link>
 
               <div className="ml-auto flex items-center gap-3">
-                <Button
-                  variant={effectivePlan === "premium" ? "secondary" : "primary"}
-                  size="sm"
-                  className="hidden rounded-2xl md:inline-flex"
-                  onClick={handleUpgradeClick}
-                >
-                  {upgradeLabel}
-                </Button>
+
 
                 <Button
                   variant="secondary"
@@ -702,13 +667,7 @@ function ResolvedLayout({ children, feedbackEnabled }) {
                     {roleLabel || t("common.unknown")}
                   </span>
                 </div>
-                <Button
-                  variant="primary"
-                  className="w-full rounded-2xl"
-                  onClick={handleUpgradeClick}
-                >
-                  {upgradeLabel}
-                </Button>
+
               </div>
 
               <WorkspaceNavigation groups={navGroups} mobile onNavigate={() => { setAccountOpen(false); setMobileMenuOpen(false); }} onHelp={() => setGuideOpen(true)} />
@@ -732,10 +691,10 @@ function ResolvedLayout({ children, feedbackEnabled }) {
                   ))}
                 </div>
               </div>
+              {isDevEnvironment && <div className="mt-6"><DevPlanSwitcher /></div>}
             </div>
 
             <div className="border-t border-slate-200 p-5 space-y-4">
-              {isDevEnvironment && <DevPlanSwitcher />}
               <button
                 type="button"
                 onClick={handleLogout}

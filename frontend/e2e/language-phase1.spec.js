@@ -39,7 +39,7 @@ for (const language of ["en","fr"]) {
     expect(profile.language_score).toBeNull(); expect(profile.english_language_score).toBeNull(); expect(profile.french_language_score).toBeNull();
     expect((await (await request.get(`${api}/app/bootstrap`,{headers})).json()).profile_complete).toBe(true);
     await page.goto("/dashboard");
-    await expect(page.getByText(language === "fr" ? "Inconnu / Pas encore testé" : "Unknown / Not tested",{exact:false}).first()).toBeVisible();
+    await expect(page.getByText(language === "fr" ? "Aucun résultat linguistique sélectionné" : "No language results selected",{exact:false}).first()).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     await page.goto("/official-finders");
     await expect(page.getByRole("heading",{name:language === "fr" ? "Centres de tests et établissements désignés" : "Test centres and designated schools"})).toBeVisible();

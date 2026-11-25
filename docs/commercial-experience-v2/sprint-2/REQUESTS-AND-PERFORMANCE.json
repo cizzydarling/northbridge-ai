@@ -1,0 +1,1727 @@
+[
+  {
+    "language": "en",
+    "width": 1440,
+    "scenario": "new-user",
+    "condition": "Registered synthetic user; no required profile details. Normal onboarding gate retained.",
+    "before_requests": 3,
+    "after_requests": 3,
+    "delta": 0,
+    "before_ready_ms": 16200,
+    "after_ready_ms": 1562,
+    "before_endpoints": {
+      "GET /app/bootstrap": 2,
+      "GET /profiles/me": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 2,
+      "GET /profiles/me": 1
+    }
+  },
+  {
+    "language": "en",
+    "width": 1440,
+    "scenario": "incomplete-profile",
+    "condition": "Only first name present; normal onboarding gate retained.",
+    "before_requests": 3,
+    "after_requests": 3,
+    "delta": 0,
+    "before_ready_ms": 3075,
+    "after_ready_ms": 986,
+    "before_endpoints": {
+      "GET /app/bootstrap": 2,
+      "GET /profiles/me": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 2,
+      "GET /profiles/me": 1
+    }
+  },
+  {
+    "language": "en",
+    "width": 1440,
+    "scenario": "complete-profile",
+    "condition": "Required profile fields present; no selected language evidence or saved preparation. Free.",
+    "before_requests": 10,
+    "after_requests": 8,
+    "delta": -2,
+    "before_ready_ms": 11554,
+    "after_ready_ms": 1786,
+    "before_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /language-assessments": 1,
+      "GET /self-documents/": 1,
+      "GET /self/application/saved": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 1,
+      "GET /application-cases/context": 2,
+      "GET /self-documents/": 1,
+      "GET /self/application/saved": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /language-assessments": 1
+    }
+  },
+  {
+    "language": "en",
+    "width": 1440,
+    "scenario": "navigation",
+    "condition": "Free user navigation; all required profile fields present.",
+    "before_requests": 10,
+    "after_requests": 8,
+    "delta": -2,
+    "before_ready_ms": 1227,
+    "after_ready_ms": 1156,
+    "before_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /self-documents/": 1,
+      "GET /language-assessments": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self/application/saved": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 1,
+      "GET /application-cases/context": 2,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self-documents/": 1,
+      "GET /language-assessments": 1,
+      "GET /self/application/saved": 1
+    }
+  },
+  {
+    "language": "en",
+    "width": 1440,
+    "scenario": "permanent-residence",
+    "condition": "Explicitly titled permanent-residence planning case; no language evidence or qualifying-work declarations. No CRS calculated.",
+    "before_requests": 10,
+    "after_requests": 8,
+    "delta": -2,
+    "before_ready_ms": 1108,
+    "after_ready_ms": 1046,
+    "before_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /self-documents/": 1,
+      "GET /language-assessments": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self/application/saved": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 1,
+      "GET /application-cases/context": 2,
+      "GET /language-assessments": 1,
+      "GET /self-documents/": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self/application/saved": 1
+    }
+  },
+  {
+    "language": "en",
+    "width": 1440,
+    "scenario": "study",
+    "condition": "study_permit owned planning case; no application eligibility inferred.",
+    "before_requests": 10,
+    "after_requests": 8,
+    "delta": -2,
+    "before_ready_ms": 1065,
+    "after_ready_ms": 1062,
+    "before_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /language-assessments": 1,
+      "GET /self-documents/": 1,
+      "GET /self/application/saved": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 1,
+      "GET /application-cases/context": 2,
+      "GET /self-documents/": 1,
+      "GET /language-assessments": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self/application/saved": 1
+    }
+  },
+  {
+    "language": "en",
+    "width": 1440,
+    "scenario": "work",
+    "condition": "work_permit owned planning case; no application eligibility inferred.",
+    "before_requests": 10,
+    "after_requests": 8,
+    "delta": -2,
+    "before_ready_ms": 1072,
+    "after_ready_ms": 1041,
+    "before_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /language-assessments": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self-documents/": 1,
+      "GET /self/application/saved": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 1,
+      "GET /application-cases/context": 2,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self-documents/": 1,
+      "GET /language-assessments": 1,
+      "GET /self/application/saved": 1
+    }
+  },
+  {
+    "language": "en",
+    "width": 1440,
+    "scenario": "visitor",
+    "condition": "visitor_visa owned planning case; no application eligibility inferred.",
+    "before_requests": 10,
+    "after_requests": 8,
+    "delta": -2,
+    "before_ready_ms": 1202,
+    "after_ready_ms": 1029,
+    "before_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /language-assessments": 1,
+      "GET /self-documents/": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self/application/saved": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 1,
+      "GET /application-cases/context": 2,
+      "GET /self-documents/": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /language-assessments": 1,
+      "GET /self/application/saved": 1
+    }
+  },
+  {
+    "language": "en",
+    "width": 1440,
+    "scenario": "family",
+    "condition": "Spousal-sponsorship workspace with synthetic spouse participation unknown; organizational household count only.",
+    "before_requests": 10,
+    "after_requests": 8,
+    "delta": -2,
+    "before_ready_ms": 1078,
+    "after_ready_ms": 1058,
+    "before_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /language-assessments": 1,
+      "GET /self-documents/": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self/application/saved": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 1,
+      "GET /application-cases/context": 2,
+      "GET /self-documents/": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /language-assessments": 1,
+      "GET /self/application/saved": 1
+    }
+  },
+  {
+    "language": "en",
+    "width": 1440,
+    "scenario": "entitled",
+    "condition": "Same family workspace; valid synthetic Pro period, no Stripe resources or payment.",
+    "before_requests": 10,
+    "after_requests": 8,
+    "delta": -2,
+    "before_ready_ms": 1226,
+    "after_ready_ms": 1064,
+    "before_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /language-assessments": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self-documents/": 1,
+      "GET /self/application/saved": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 1,
+      "GET /application-cases/context": 2,
+      "GET /self/application/saved": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self-documents/": 1,
+      "GET /language-assessments": 1
+    }
+  },
+  {
+    "language": "en",
+    "width": 1440,
+    "scenario": "citizenship",
+    "condition": "Existing citizenship practice page. Citizenship is not a supported application-case type.",
+    "before_requests": 8,
+    "after_requests": 5,
+    "delta": -3,
+    "before_ready_ms": 2649,
+    "after_ready_ms": 1400,
+    "before_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /citizenship/study-guide": 1,
+      "GET /billing/access": 1,
+      "GET /profiles/me": 4,
+      "GET /citizenship/progress": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /citizenship/study-guide": 1,
+      "GET /billing/access": 1,
+      "GET /profiles/me": 1,
+      "GET /citizenship/progress": 1
+    }
+  },
+  {
+    "language": "en",
+    "width": 1440,
+    "scenario": "unavailable",
+    "condition": "Owned family workspace; language source intentionally returns 503, not an empty list.",
+    "before_requests": 10,
+    "after_requests": 8,
+    "delta": -2,
+    "before_ready_ms": 1042,
+    "after_ready_ms": 1009,
+    "before_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /language-assessments": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self-documents/": 1,
+      "GET /self/application/saved": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 1,
+      "GET /application-cases/context": 2,
+      "GET /language-assessments": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self-documents/": 1,
+      "GET /self/application/saved": 1
+    }
+  },
+  {
+    "language": "en",
+    "width": 1440,
+    "scenario": "error",
+    "condition": "Active context source intentionally returns 503; previous case must not be rendered.",
+    "before_requests": 4,
+    "after_requests": 3,
+    "delta": -1,
+    "before_ready_ms": 978,
+    "after_ready_ms": 965,
+    "before_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /application-cases/context": 1,
+      "GET /profiles/me": 2
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /application-cases/context": 1,
+      "GET /profiles/me": 1
+    }
+  },
+  {
+    "language": "fr",
+    "width": 1440,
+    "scenario": "new-user",
+    "condition": "Registered synthetic user; no required profile details. Normal onboarding gate retained.",
+    "before_requests": 3,
+    "after_requests": 3,
+    "delta": 0,
+    "before_ready_ms": 3289,
+    "after_ready_ms": 1071,
+    "before_endpoints": {
+      "GET /app/bootstrap": 2,
+      "GET /profiles/me": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 2,
+      "GET /profiles/me": 1
+    }
+  },
+  {
+    "language": "fr",
+    "width": 1440,
+    "scenario": "incomplete-profile",
+    "condition": "Only first name present; normal onboarding gate retained.",
+    "before_requests": 3,
+    "after_requests": 3,
+    "delta": 0,
+    "before_ready_ms": 968,
+    "after_ready_ms": 991,
+    "before_endpoints": {
+      "GET /app/bootstrap": 2,
+      "GET /profiles/me": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 2,
+      "GET /profiles/me": 1
+    }
+  },
+  {
+    "language": "fr",
+    "width": 1440,
+    "scenario": "complete-profile",
+    "condition": "Required profile fields present; no selected language evidence or saved preparation. Free.",
+    "before_requests": 10,
+    "after_requests": 8,
+    "delta": -2,
+    "before_ready_ms": 2694,
+    "after_ready_ms": 2453,
+    "before_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self-documents/": 1,
+      "GET /language-assessments": 1,
+      "GET /self/application/saved": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 1,
+      "GET /application-cases/context": 2,
+      "GET /self/application/saved": 1,
+      "GET /self-documents/": 1,
+      "GET /language-assessments": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1
+    }
+  },
+  {
+    "language": "fr",
+    "width": 1440,
+    "scenario": "navigation",
+    "condition": "Free user navigation; all required profile fields present.",
+    "before_requests": 10,
+    "after_requests": 8,
+    "delta": -2,
+    "before_ready_ms": 1561,
+    "after_ready_ms": 1004,
+    "before_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /language-assessments": 1,
+      "GET /self-documents/": 1,
+      "GET /self/application/saved": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 1,
+      "GET /application-cases/context": 2,
+      "GET /self/application/saved": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self-documents/": 1,
+      "GET /language-assessments": 1
+    }
+  },
+  {
+    "language": "fr",
+    "width": 1440,
+    "scenario": "permanent-residence",
+    "condition": "Explicitly titled permanent-residence planning case; no language evidence or qualifying-work declarations. No CRS calculated.",
+    "before_requests": 10,
+    "after_requests": 8,
+    "delta": -2,
+    "before_ready_ms": 1040,
+    "after_ready_ms": 1055,
+    "before_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self-documents/": 1,
+      "GET /language-assessments": 1,
+      "GET /self/application/saved": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 1,
+      "GET /application-cases/context": 2,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /language-assessments": 1,
+      "GET /self-documents/": 1,
+      "GET /self/application/saved": 1
+    }
+  },
+  {
+    "language": "fr",
+    "width": 1440,
+    "scenario": "study",
+    "condition": "study_permit owned planning case; no application eligibility inferred.",
+    "before_requests": 10,
+    "after_requests": 8,
+    "delta": -2,
+    "before_ready_ms": 1041,
+    "after_ready_ms": 1031,
+    "before_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /language-assessments": 1,
+      "GET /self-documents/": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self/application/saved": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 1,
+      "GET /application-cases/context": 2,
+      "GET /language-assessments": 1,
+      "GET /self/application/saved": 1,
+      "GET /self-documents/": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1
+    }
+  },
+  {
+    "language": "fr",
+    "width": 1440,
+    "scenario": "work",
+    "condition": "work_permit owned planning case; no application eligibility inferred.",
+    "before_requests": 10,
+    "after_requests": 8,
+    "delta": -2,
+    "before_ready_ms": 1053,
+    "after_ready_ms": 1060,
+    "before_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /language-assessments": 1,
+      "GET /self-documents/": 1,
+      "GET /self/application/saved": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 1,
+      "GET /application-cases/context": 2,
+      "GET /self-documents/": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /language-assessments": 1,
+      "GET /self/application/saved": 1
+    }
+  },
+  {
+    "language": "fr",
+    "width": 1440,
+    "scenario": "visitor",
+    "condition": "visitor_visa owned planning case; no application eligibility inferred.",
+    "before_requests": 10,
+    "after_requests": 8,
+    "delta": -2,
+    "before_ready_ms": 1131,
+    "after_ready_ms": 1047,
+    "before_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self/application/saved": 1,
+      "GET /self-documents/": 1,
+      "GET /language-assessments": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 1,
+      "GET /application-cases/context": 2,
+      "GET /self-documents/": 1,
+      "GET /language-assessments": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self/application/saved": 1
+    }
+  },
+  {
+    "language": "fr",
+    "width": 1440,
+    "scenario": "family",
+    "condition": "Spousal-sponsorship workspace with synthetic spouse participation unknown; organizational household count only.",
+    "before_requests": 10,
+    "after_requests": 8,
+    "delta": -2,
+    "before_ready_ms": 1042,
+    "after_ready_ms": 1018,
+    "before_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /self-documents/": 1,
+      "GET /language-assessments": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self/application/saved": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 1,
+      "GET /application-cases/context": 2,
+      "GET /self-documents/": 1,
+      "GET /language-assessments": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self/application/saved": 1
+    }
+  },
+  {
+    "language": "fr",
+    "width": 1440,
+    "scenario": "entitled",
+    "condition": "Same family workspace; valid synthetic Pro period, no Stripe resources or payment.",
+    "before_requests": 10,
+    "after_requests": 8,
+    "delta": -2,
+    "before_ready_ms": 1053,
+    "after_ready_ms": 1042,
+    "before_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /language-assessments": 1,
+      "GET /self-documents/": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self/application/saved": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 1,
+      "GET /application-cases/context": 2,
+      "GET /self/application/saved": 1,
+      "GET /language-assessments": 1,
+      "GET /self-documents/": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1
+    }
+  },
+  {
+    "language": "fr",
+    "width": 1440,
+    "scenario": "citizenship",
+    "condition": "Existing citizenship practice page. Citizenship is not a supported application-case type.",
+    "before_requests": 8,
+    "after_requests": 5,
+    "delta": -3,
+    "before_ready_ms": 1296,
+    "after_ready_ms": 1035,
+    "before_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 4,
+      "GET /citizenship/study-guide": 1,
+      "GET /billing/access": 1,
+      "GET /citizenship/progress": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /citizenship/study-guide": 1,
+      "GET /billing/access": 1,
+      "GET /profiles/me": 1,
+      "GET /citizenship/progress": 1
+    }
+  },
+  {
+    "language": "fr",
+    "width": 1440,
+    "scenario": "unavailable",
+    "condition": "Owned family workspace; language source intentionally returns 503, not an empty list.",
+    "before_requests": 10,
+    "after_requests": 8,
+    "delta": -2,
+    "before_ready_ms": 1044,
+    "after_ready_ms": 1026,
+    "before_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /language-assessments": 1,
+      "GET /self-documents/": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self/application/saved": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 1,
+      "GET /application-cases/context": 2,
+      "GET /language-assessments": 1,
+      "GET /self-documents/": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self/application/saved": 1
+    }
+  },
+  {
+    "language": "fr",
+    "width": 1440,
+    "scenario": "error",
+    "condition": "Active context source intentionally returns 503; previous case must not be rendered.",
+    "before_requests": 4,
+    "after_requests": 3,
+    "delta": -1,
+    "before_ready_ms": 950,
+    "after_ready_ms": 943,
+    "before_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /application-cases/context": 1,
+      "GET /profiles/me": 2
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /application-cases/context": 1,
+      "GET /profiles/me": 1
+    }
+  },
+  {
+    "language": "en",
+    "width": 390,
+    "scenario": "new-user",
+    "condition": "Registered synthetic user; no required profile details. Normal onboarding gate retained.",
+    "before_requests": 3,
+    "after_requests": 3,
+    "delta": 0,
+    "before_ready_ms": 1016,
+    "after_ready_ms": 1065,
+    "before_endpoints": {
+      "GET /app/bootstrap": 2,
+      "GET /profiles/me": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 2,
+      "GET /profiles/me": 1
+    }
+  },
+  {
+    "language": "en",
+    "width": 390,
+    "scenario": "incomplete-profile",
+    "condition": "Only first name present; normal onboarding gate retained.",
+    "before_requests": 3,
+    "after_requests": 3,
+    "delta": 0,
+    "before_ready_ms": 1069,
+    "after_ready_ms": 960,
+    "before_endpoints": {
+      "GET /app/bootstrap": 2,
+      "GET /profiles/me": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 2,
+      "GET /profiles/me": 1
+    }
+  },
+  {
+    "language": "en",
+    "width": 390,
+    "scenario": "complete-profile",
+    "condition": "Required profile fields present; no selected language evidence or saved preparation. Free.",
+    "before_requests": 10,
+    "after_requests": 8,
+    "delta": -2,
+    "before_ready_ms": 1690,
+    "after_ready_ms": 1350,
+    "before_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /self-documents/": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self/application/saved": 1,
+      "GET /language-assessments": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 1,
+      "GET /application-cases/context": 2,
+      "GET /language-assessments": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self/application/saved": 1,
+      "GET /self-documents/": 1
+    }
+  },
+  {
+    "language": "en",
+    "width": 390,
+    "scenario": "navigation",
+    "condition": "Free user navigation; all required profile fields present.",
+    "before_requests": 10,
+    "after_requests": 8,
+    "delta": -2,
+    "before_ready_ms": 1016,
+    "after_ready_ms": 991,
+    "before_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /language-assessments": 1,
+      "GET /self-documents/": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self/application/saved": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 1,
+      "GET /application-cases/context": 2,
+      "GET /self-documents/": 1,
+      "GET /self/application/saved": 1,
+      "GET /language-assessments": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1
+    }
+  },
+  {
+    "language": "en",
+    "width": 390,
+    "scenario": "permanent-residence",
+    "condition": "Explicitly titled permanent-residence planning case; no language evidence or qualifying-work declarations. No CRS calculated.",
+    "before_requests": 10,
+    "after_requests": 8,
+    "delta": -2,
+    "before_ready_ms": 1040,
+    "after_ready_ms": 1014,
+    "before_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /self-documents/": 1,
+      "GET /language-assessments": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self/application/saved": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 1,
+      "GET /application-cases/context": 2,
+      "GET /self/application/saved": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /language-assessments": 1,
+      "GET /self-documents/": 1
+    }
+  },
+  {
+    "language": "en",
+    "width": 390,
+    "scenario": "study",
+    "condition": "study_permit owned planning case; no application eligibility inferred.",
+    "before_requests": 10,
+    "after_requests": 8,
+    "delta": -2,
+    "before_ready_ms": 1099,
+    "after_ready_ms": 1029,
+    "before_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /self-documents/": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self/application/saved": 1,
+      "GET /language-assessments": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 1,
+      "GET /application-cases/context": 2,
+      "GET /self-documents/": 1,
+      "GET /language-assessments": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self/application/saved": 1
+    }
+  },
+  {
+    "language": "en",
+    "width": 390,
+    "scenario": "work",
+    "condition": "work_permit owned planning case; no application eligibility inferred.",
+    "before_requests": 10,
+    "after_requests": 8,
+    "delta": -2,
+    "before_ready_ms": 1072,
+    "after_ready_ms": 1140,
+    "before_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /language-assessments": 1,
+      "GET /self-documents/": 1,
+      "GET /self/application/saved": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 1,
+      "GET /application-cases/context": 2,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /language-assessments": 1,
+      "GET /self-documents/": 1,
+      "GET /self/application/saved": 1
+    }
+  },
+  {
+    "language": "en",
+    "width": 390,
+    "scenario": "visitor",
+    "condition": "visitor_visa owned planning case; no application eligibility inferred.",
+    "before_requests": 10,
+    "after_requests": 8,
+    "delta": -2,
+    "before_ready_ms": 1016,
+    "after_ready_ms": 1039,
+    "before_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /language-assessments": 1,
+      "GET /self-documents/": 1,
+      "GET /self/application/saved": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 1,
+      "GET /application-cases/context": 2,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self-documents/": 1,
+      "GET /language-assessments": 1,
+      "GET /self/application/saved": 1
+    }
+  },
+  {
+    "language": "en",
+    "width": 390,
+    "scenario": "family",
+    "condition": "Spousal-sponsorship workspace with synthetic spouse participation unknown; organizational household count only.",
+    "before_requests": 10,
+    "after_requests": 8,
+    "delta": -2,
+    "before_ready_ms": 1097,
+    "after_ready_ms": 1023,
+    "before_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /language-assessments": 1,
+      "GET /self-documents/": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self/application/saved": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 1,
+      "GET /application-cases/context": 2,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self-documents/": 1,
+      "GET /language-assessments": 1,
+      "GET /self/application/saved": 1
+    }
+  },
+  {
+    "language": "en",
+    "width": 390,
+    "scenario": "entitled",
+    "condition": "Same family workspace; valid synthetic Pro period, no Stripe resources or payment.",
+    "before_requests": 10,
+    "after_requests": 8,
+    "delta": -2,
+    "before_ready_ms": 1054,
+    "after_ready_ms": 1015,
+    "before_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /language-assessments": 1,
+      "GET /self-documents/": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self/application/saved": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 1,
+      "GET /application-cases/context": 2,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self/application/saved": 1,
+      "GET /self-documents/": 1,
+      "GET /language-assessments": 1
+    }
+  },
+  {
+    "language": "en",
+    "width": 390,
+    "scenario": "citizenship",
+    "condition": "Existing citizenship practice page. Citizenship is not a supported application-case type.",
+    "before_requests": 8,
+    "after_requests": 5,
+    "delta": -3,
+    "before_ready_ms": 1034,
+    "after_ready_ms": 986,
+    "before_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /citizenship/study-guide": 1,
+      "GET /billing/access": 1,
+      "GET /profiles/me": 4,
+      "GET /citizenship/progress": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /citizenship/study-guide": 1,
+      "GET /billing/access": 1,
+      "GET /profiles/me": 1,
+      "GET /citizenship/progress": 1
+    }
+  },
+  {
+    "language": "en",
+    "width": 390,
+    "scenario": "unavailable",
+    "condition": "Owned family workspace; language source intentionally returns 503, not an empty list.",
+    "before_requests": 10,
+    "after_requests": 8,
+    "delta": -2,
+    "before_ready_ms": 1019,
+    "after_ready_ms": 1002,
+    "before_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /language-assessments": 1,
+      "GET /self-documents/": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self/application/saved": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 1,
+      "GET /application-cases/context": 2,
+      "GET /language-assessments": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self-documents/": 1,
+      "GET /self/application/saved": 1
+    }
+  },
+  {
+    "language": "en",
+    "width": 390,
+    "scenario": "error",
+    "condition": "Active context source intentionally returns 503; previous case must not be rendered.",
+    "before_requests": 4,
+    "after_requests": 3,
+    "delta": -1,
+    "before_ready_ms": 958,
+    "after_ready_ms": 948,
+    "before_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /application-cases/context": 1,
+      "GET /profiles/me": 2
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /application-cases/context": 1,
+      "GET /profiles/me": 1
+    }
+  },
+  {
+    "language": "fr",
+    "width": 390,
+    "scenario": "new-user",
+    "condition": "Registered synthetic user; no required profile details. Normal onboarding gate retained.",
+    "before_requests": 3,
+    "after_requests": 3,
+    "delta": 0,
+    "before_ready_ms": 1123,
+    "after_ready_ms": 1031,
+    "before_endpoints": {
+      "GET /app/bootstrap": 2,
+      "GET /profiles/me": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 2,
+      "GET /profiles/me": 1
+    }
+  },
+  {
+    "language": "fr",
+    "width": 390,
+    "scenario": "incomplete-profile",
+    "condition": "Only first name present; normal onboarding gate retained.",
+    "before_requests": 3,
+    "after_requests": 3,
+    "delta": 0,
+    "before_ready_ms": 962,
+    "after_ready_ms": 970,
+    "before_endpoints": {
+      "GET /app/bootstrap": 2,
+      "GET /profiles/me": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 2,
+      "GET /profiles/me": 1
+    }
+  },
+  {
+    "language": "fr",
+    "width": 390,
+    "scenario": "complete-profile",
+    "condition": "Required profile fields present; no selected language evidence or saved preparation. Free.",
+    "before_requests": 10,
+    "after_requests": 8,
+    "delta": -2,
+    "before_ready_ms": 1478,
+    "after_ready_ms": 1264,
+    "before_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /language-assessments": 1,
+      "GET /self-documents/": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self/application/saved": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 1,
+      "GET /application-cases/context": 2,
+      "GET /self-documents/": 1,
+      "GET /language-assessments": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self/application/saved": 1
+    }
+  },
+  {
+    "language": "fr",
+    "width": 390,
+    "scenario": "navigation",
+    "condition": "Free user navigation; all required profile fields present.",
+    "before_requests": 10,
+    "after_requests": 8,
+    "delta": -2,
+    "before_ready_ms": 1047,
+    "after_ready_ms": 1040,
+    "before_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /self-documents/": 1,
+      "GET /language-assessments": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self/application/saved": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 1,
+      "GET /application-cases/context": 2,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self-documents/": 1,
+      "GET /language-assessments": 1,
+      "GET /self/application/saved": 1
+    }
+  },
+  {
+    "language": "fr",
+    "width": 390,
+    "scenario": "permanent-residence",
+    "condition": "Explicitly titled permanent-residence planning case; no language evidence or qualifying-work declarations. No CRS calculated.",
+    "before_requests": 10,
+    "after_requests": 8,
+    "delta": -2,
+    "before_ready_ms": 1600,
+    "after_ready_ms": 1030,
+    "before_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /language-assessments": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self-documents/": 1,
+      "GET /self/application/saved": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 1,
+      "GET /application-cases/context": 2,
+      "GET /self/application/saved": 1,
+      "GET /language-assessments": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self-documents/": 1
+    }
+  },
+  {
+    "language": "fr",
+    "width": 390,
+    "scenario": "study",
+    "condition": "study_permit owned planning case; no application eligibility inferred.",
+    "before_requests": 10,
+    "after_requests": 8,
+    "delta": -2,
+    "before_ready_ms": 5602,
+    "after_ready_ms": 1055,
+    "before_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self-documents/": 1,
+      "GET /self/application/saved": 1,
+      "GET /language-assessments": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 1,
+      "GET /application-cases/context": 2,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /language-assessments": 1,
+      "GET /self-documents/": 1,
+      "GET /self/application/saved": 1
+    }
+  },
+  {
+    "language": "fr",
+    "width": 390,
+    "scenario": "work",
+    "condition": "work_permit owned planning case; no application eligibility inferred.",
+    "before_requests": 10,
+    "after_requests": 8,
+    "delta": -2,
+    "before_ready_ms": 1059,
+    "after_ready_ms": 1082,
+    "before_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /language-assessments": 1,
+      "GET /self-documents/": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self/application/saved": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 1,
+      "GET /application-cases/context": 2,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self-documents/": 1,
+      "GET /language-assessments": 1,
+      "GET /self/application/saved": 1
+    }
+  },
+  {
+    "language": "fr",
+    "width": 390,
+    "scenario": "visitor",
+    "condition": "visitor_visa owned planning case; no application eligibility inferred.",
+    "before_requests": 10,
+    "after_requests": 8,
+    "delta": -2,
+    "before_ready_ms": 1093,
+    "after_ready_ms": 1027,
+    "before_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /language-assessments": 1,
+      "GET /self/application/saved": 1,
+      "GET /self-documents/": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 1,
+      "GET /application-cases/context": 2,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self-documents/": 1,
+      "GET /language-assessments": 1,
+      "GET /self/application/saved": 1
+    }
+  },
+  {
+    "language": "fr",
+    "width": 390,
+    "scenario": "family",
+    "condition": "Spousal-sponsorship workspace with synthetic spouse participation unknown; organizational household count only.",
+    "before_requests": 10,
+    "after_requests": 8,
+    "delta": -2,
+    "before_ready_ms": 1055,
+    "after_ready_ms": 1074,
+    "before_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /language-assessments": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self/application/saved": 1,
+      "GET /self-documents/": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 1,
+      "GET /application-cases/context": 2,
+      "GET /language-assessments": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self-documents/": 1,
+      "GET /self/application/saved": 1
+    }
+  },
+  {
+    "language": "fr",
+    "width": 390,
+    "scenario": "entitled",
+    "condition": "Same family workspace; valid synthetic Pro period, no Stripe resources or payment.",
+    "before_requests": 10,
+    "after_requests": 8,
+    "delta": -2,
+    "before_ready_ms": 1088,
+    "after_ready_ms": 1056,
+    "before_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /language-assessments": 1,
+      "GET /self-documents/": 1,
+      "GET /self/application/saved": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 1,
+      "GET /application-cases/context": 2,
+      "GET /language-assessments": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self-documents/": 1,
+      "GET /self/application/saved": 1
+    }
+  },
+  {
+    "language": "fr",
+    "width": 390,
+    "scenario": "citizenship",
+    "condition": "Existing citizenship practice page. Citizenship is not a supported application-case type.",
+    "before_requests": 8,
+    "after_requests": 5,
+    "delta": -3,
+    "before_ready_ms": 1044,
+    "after_ready_ms": 1012,
+    "before_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 4,
+      "GET /citizenship/study-guide": 1,
+      "GET /billing/access": 1,
+      "GET /citizenship/progress": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /citizenship/study-guide": 1,
+      "GET /billing/access": 1,
+      "GET /profiles/me": 1,
+      "GET /citizenship/progress": 1
+    }
+  },
+  {
+    "language": "fr",
+    "width": 390,
+    "scenario": "unavailable",
+    "condition": "Owned family workspace; language source intentionally returns 503, not an empty list.",
+    "before_requests": 10,
+    "after_requests": 8,
+    "delta": -2,
+    "before_ready_ms": 1029,
+    "after_ready_ms": 1015,
+    "before_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /language-assessments": 1,
+      "GET /self-documents/": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self/application/saved": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 1,
+      "GET /application-cases/context": 2,
+      "GET /language-assessments": 1,
+      "GET /self-documents/": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self/application/saved": 1
+    }
+  },
+  {
+    "language": "fr",
+    "width": 390,
+    "scenario": "error",
+    "condition": "Active context source intentionally returns 503; previous case must not be rendered.",
+    "before_requests": 4,
+    "after_requests": 3,
+    "delta": -1,
+    "before_ready_ms": 934,
+    "after_ready_ms": 984,
+    "before_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /application-cases/context": 1,
+      "GET /profiles/me": 2
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 1,
+      "GET /application-cases/context": 1
+    }
+  },
+  {
+    "language": "en",
+    "width": 768,
+    "scenario": "new-user",
+    "condition": "Registered synthetic user; no required profile details. Normal onboarding gate retained.",
+    "before_requests": 3,
+    "after_requests": 3,
+    "delta": 0,
+    "before_ready_ms": 1046,
+    "after_ready_ms": 1042,
+    "before_endpoints": {
+      "GET /app/bootstrap": 2,
+      "GET /profiles/me": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 2,
+      "GET /profiles/me": 1
+    }
+  },
+  {
+    "language": "en",
+    "width": 768,
+    "scenario": "incomplete-profile",
+    "condition": "Only first name present; normal onboarding gate retained.",
+    "before_requests": 3,
+    "after_requests": 3,
+    "delta": 0,
+    "before_ready_ms": 1035,
+    "after_ready_ms": 972,
+    "before_endpoints": {
+      "GET /app/bootstrap": 2,
+      "GET /profiles/me": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 2,
+      "GET /profiles/me": 1
+    }
+  },
+  {
+    "language": "en",
+    "width": 768,
+    "scenario": "complete-profile",
+    "condition": "Required profile fields present; no selected language evidence or saved preparation. Free.",
+    "before_requests": 10,
+    "after_requests": 8,
+    "delta": -2,
+    "before_ready_ms": 1510,
+    "after_ready_ms": 1394,
+    "before_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /language-assessments": 1,
+      "GET /self-documents/": 1,
+      "GET /self/application/saved": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 1,
+      "GET /application-cases/context": 2,
+      "GET /self/application/saved": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /language-assessments": 1,
+      "GET /self-documents/": 1
+    }
+  },
+  {
+    "language": "en",
+    "width": 768,
+    "scenario": "navigation",
+    "condition": "Free user navigation; all required profile fields present.",
+    "before_requests": 10,
+    "after_requests": 8,
+    "delta": -2,
+    "before_ready_ms": 1096,
+    "after_ready_ms": 1026,
+    "before_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /language-assessments": 1,
+      "GET /self-documents/": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self/application/saved": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 1,
+      "GET /application-cases/context": 2,
+      "GET /language-assessments": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self-documents/": 1,
+      "GET /self/application/saved": 1
+    }
+  },
+  {
+    "language": "en",
+    "width": 768,
+    "scenario": "permanent-residence",
+    "condition": "Explicitly titled permanent-residence planning case; no language evidence or qualifying-work declarations. No CRS calculated.",
+    "before_requests": 10,
+    "after_requests": 8,
+    "delta": -2,
+    "before_ready_ms": 1083,
+    "after_ready_ms": 1026,
+    "before_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self-documents/": 1,
+      "GET /language-assessments": 1,
+      "GET /self/application/saved": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 1,
+      "GET /application-cases/context": 2,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /language-assessments": 1,
+      "GET /self-documents/": 1,
+      "GET /self/application/saved": 1
+    }
+  },
+  {
+    "language": "en",
+    "width": 768,
+    "scenario": "study",
+    "condition": "study_permit owned planning case; no application eligibility inferred.",
+    "before_requests": 10,
+    "after_requests": 8,
+    "delta": -2,
+    "before_ready_ms": 1051,
+    "after_ready_ms": 1055,
+    "before_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /self-documents/": 1,
+      "GET /language-assessments": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self/application/saved": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 1,
+      "GET /application-cases/context": 2,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self-documents/": 1,
+      "GET /language-assessments": 1,
+      "GET /self/application/saved": 1
+    }
+  },
+  {
+    "language": "en",
+    "width": 768,
+    "scenario": "work",
+    "condition": "work_permit owned planning case; no application eligibility inferred.",
+    "before_requests": 10,
+    "after_requests": 8,
+    "delta": -2,
+    "before_ready_ms": 1090,
+    "after_ready_ms": 1038,
+    "before_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self-documents/": 1,
+      "GET /language-assessments": 1,
+      "GET /self/application/saved": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 1,
+      "GET /application-cases/context": 2,
+      "GET /language-assessments": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self-documents/": 1,
+      "GET /self/application/saved": 1
+    }
+  },
+  {
+    "language": "en",
+    "width": 768,
+    "scenario": "visitor",
+    "condition": "visitor_visa owned planning case; no application eligibility inferred.",
+    "before_requests": 10,
+    "after_requests": 8,
+    "delta": -2,
+    "before_ready_ms": 1044,
+    "after_ready_ms": 1049,
+    "before_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /language-assessments": 1,
+      "GET /self-documents/": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self/application/saved": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 1,
+      "GET /application-cases/context": 2,
+      "GET /self/application/saved": 1,
+      "GET /language-assessments": 1,
+      "GET /self-documents/": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1
+    }
+  },
+  {
+    "language": "en",
+    "width": 768,
+    "scenario": "family",
+    "condition": "Spousal-sponsorship workspace with synthetic spouse participation unknown; organizational household count only.",
+    "before_requests": 10,
+    "after_requests": 8,
+    "delta": -2,
+    "before_ready_ms": 1091,
+    "after_ready_ms": 1106,
+    "before_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /language-assessments": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self-documents/": 1,
+      "GET /self/application/saved": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 1,
+      "GET /application-cases/context": 2,
+      "GET /language-assessments": 1,
+      "GET /self-documents/": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self/application/saved": 1
+    }
+  },
+  {
+    "language": "en",
+    "width": 768,
+    "scenario": "entitled",
+    "condition": "Same family workspace; valid synthetic Pro period, no Stripe resources or payment.",
+    "before_requests": 10,
+    "after_requests": 8,
+    "delta": -2,
+    "before_ready_ms": 1250,
+    "after_ready_ms": 1065,
+    "before_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /language-assessments": 1,
+      "GET /self-documents/": 1,
+      "GET /self/application/saved": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 1,
+      "GET /application-cases/context": 2,
+      "GET /self/application/saved": 1,
+      "GET /language-assessments": 1,
+      "GET /self-documents/": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1
+    }
+  },
+  {
+    "language": "en",
+    "width": 768,
+    "scenario": "citizenship",
+    "condition": "Existing citizenship practice page. Citizenship is not a supported application-case type.",
+    "before_requests": 8,
+    "after_requests": 5,
+    "delta": -3,
+    "before_ready_ms": 1009,
+    "after_ready_ms": 1006,
+    "before_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /citizenship/study-guide": 1,
+      "GET /billing/access": 1,
+      "GET /profiles/me": 4,
+      "GET /citizenship/progress": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /billing/access": 1,
+      "GET /citizenship/study-guide": 1,
+      "GET /profiles/me": 1,
+      "GET /citizenship/progress": 1
+    }
+  },
+  {
+    "language": "en",
+    "width": 768,
+    "scenario": "unavailable",
+    "condition": "Owned family workspace; language source intentionally returns 503, not an empty list.",
+    "before_requests": 10,
+    "after_requests": 8,
+    "delta": -2,
+    "before_ready_ms": 1113,
+    "after_ready_ms": 1032,
+    "before_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 3,
+      "GET /application-cases/context": 2,
+      "GET /language-assessments": 1,
+      "GET /self-documents/": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1,
+      "GET /self/application/saved": 1
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /profiles/me": 1,
+      "GET /application-cases/context": 2,
+      "GET /language-assessments": 1,
+      "GET /self-documents/": 1,
+      "GET /self/application/saved": 1,
+      "GET /preparation/cases/{case_id}/drafts": 1
+    }
+  },
+  {
+    "language": "en",
+    "width": 768,
+    "scenario": "error",
+    "condition": "Active context source intentionally returns 503; previous case must not be rendered.",
+    "before_requests": 4,
+    "after_requests": 3,
+    "delta": -1,
+    "before_ready_ms": 1611,
+    "after_ready_ms": 948,
+    "before_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /application-cases/context": 1,
+      "GET /profiles/me": 2
+    },
+    "after_endpoints": {
+      "GET /app/bootstrap": 1,
+      "GET /application-cases/context": 1,
+      "GET /profiles/me": 1
+    }
+  }
+]
