@@ -1,0 +1,7 @@
+{
+  "postgresSyntheticCluster": "stopped",
+  "productionTouched": false,
+  "syntheticAccounts": 24,
+  "onlySynthetic": true,
+  "localSyntheticDatabaseRemoved": true
+}

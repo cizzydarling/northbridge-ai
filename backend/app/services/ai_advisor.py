@@ -962,8 +962,11 @@ def generate_ai_strategy(
 
 def generate_ai_chat_reply(*, message, language="en", profile=None, strategy=None,
                            chat_history=None, application_context=None,
-                           decision_context=None, feature_context=None, plan="free"):
+                           decision_context=None, feature_context=None, plan="free", minimal_context=None):
     from app.services.chat_contract import generate
+    if minimal_context is not None:
+        return generate(message=message, language=language, context=minimal_context,
+                        client_factory=_get_openai_client)
     # Only factual allowlisted context; no historical analytics or client history.
     snapshot = json.loads(_extract_application_context(application_context, language))
     family = snapshot.get("family_context") or {}

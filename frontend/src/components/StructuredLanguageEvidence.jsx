@@ -87,10 +87,10 @@ export default function StructuredLanguageEvidence({ summary = false }) {
         <Button variant="primary" type="button" disabled={busy || !tested || Object.values(raw).some(x => x === "")} onClick={() => change(() => createLanguageAssessment({ language: selectedExam[2], exam, edition: selectedExam[3], test_date: tested, raw_scores: raw }))}>{tr("Save test record", "Enregistrer les résultats")}</Button>
         <p className="text-sm">{tr("Saving preserves history; selection is separate. Results expire on the second anniversary. Existing Profile benchmarks are unchanged.", "L’enregistrement conserve l’historique ; la sélection est distincte. Les résultats expirent au deuxième anniversaire. Les niveaux du profil restent inchangés.")}</p>
         <ul className="space-y-3">{data.assessments.map(a => <li key={a.id} className="rounded-lg border p-3">
-          <h3 className="font-semibold">{a.exam} — {a.test_date}</h3><p>{a.edition} · {statusLabel(a.status)} · {tr("Expires", "Expiration")}: {a.expires_on}</p>
+          <h3 className="font-semibold">{exams.find(e => e[0] === a.exam)?.[1] || a.exam} — {new Date(a.test_date + "T12:00:00").toLocaleDateString(fr ? "fr-CA" : "en-CA")}</h3><p>{a.edition} · {statusLabel(a.status)} · {tr("Expires", "Expiration")}: {a.expires_on}</p>
           <dl className="grid gap-2 sm:grid-cols-2">{skills.map(([s, en, french]) => <div key={s}><dt>{tr(en, french)}</dt><dd>{a.raw_scores[s]} → {a.skills[s].benchmark === null ? tr("Below published range", "Sous la plage publiée") : `${a.skills[s].benchmark}${a.skills[s].at_least ? "+" : ""}`}</dd></div>)}</dl>
           <p className="text-xs">{a.mapping_version} · {tr("User-reported", "Déclaré par vous")}</p>
-          <RuleTrust source={a.source} version={a.mapping_version} status={a.mapping_review_status} />
+          <RuleTrust source={a.source} version={a.mapping_version} status={a.mapping_review_status} reviewedDate={a.mapping_reviewed_on} effectiveDate={a.mapping_effective_on} />
           <Button variant="secondary" type="button" className="nb-button-secondary" disabled={busy || !a.usable || data.selected[a.language] === a.id} onClick={() => change(() => selectLanguageAssessment(a.language, a.id))}>{data.selected[a.language] === a.id ? tr("Selected", "Sélectionné") : tr("Use as current", "Utiliser actuellement")}</Button>
           <a href={a.source} target="_blank" rel="noopener noreferrer" className="ml-3 underline">{tr("Official mapping", "Table officielle")}</a>
         </li>)}</ul>

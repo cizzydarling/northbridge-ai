@@ -1,0 +1,17 @@
+{
+  "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/language-test.html",
+  "version": "ircc-language-2026-10-18.v1",
+  "reviewedOn": "2026-11-25",
+  "effectiveOn": null,
+  "independentReview": "pending",
+  "userEvidenceIndependentlyVerified": false,
+  "mappingDigest": "c5f93c28526ccc306000e19ac75e177588b84b22b1fb442881ae933328e91484",
+  "numericTablesUnchanged": true,
+  "supportedEditions": {
+    "ielts_general": "general_training_original",
+    "celpip_general": "celpip_general",
+    "pte_core": "pte_core",
+    "tef_canada": "previous_score_equivalency",
+    "tcf_canada": "tcf_canada"
+  }
+}

@@ -687,9 +687,22 @@ def _build_contextual_fallback_insights(
 def ask_self_user_copilot(
     *, db: Session, current_user: User, message: str, language: str = "en",
     chat_history: Optional[List[Any]] = None, fail_silently: bool = False,
+    workspace: Optional[str] = None, case_id: Optional[int] = None,
 ) -> Dict[str, Any]:
     from app.services.chat_contract import boundary_intent, boundary_response, fallback
     language = _normalize_language(language)
+    if workspace is not None:
+        # Read-only projection; never initialize a household/case or eagerly run
+        # strategy, career feeds, citizenship seeding or document queries for chat.
+        from app.services.assistant_context import build_assistant_context
+        from app.services.product_analytics import usage_scope
+        projected = build_assistant_context(db, current_user, workspace, case_id)
+        profile_found = db.query(Profile.id).filter(Profile.user_id == current_user.id).first() is not None
+        with usage_scope(current_user.id, _resolve_ai_plan(current_user)):
+            result = ai_advisor.generate_ai_chat_reply(message=message.strip(), language=language,
+                minimal_context=projected)
+        return {**result, "language": language, "profile_found": profile_found,
+                "strategy_loaded": False}
     # These responses need neither personal data nor provider availability.
     intent = boundary_intent(message)
     if intent:

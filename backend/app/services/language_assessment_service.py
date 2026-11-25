@@ -10,6 +10,7 @@ import json
 
 SOURCE = "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/language-test.html"
 VERSION = "ircc-language-2026-10-18.v1"
+REVIEWED_ON = "2026-11-25"
 SKILLS = ("listening", "reading", "writing", "speaking")
 # Thresholds ordered CLB/NCLC 4..10. Equal lower bounds are inclusive.
 EXAMS = {
@@ -100,4 +101,6 @@ def assessment_payload(record, *, as_of=None):
             "usable": not expired and complete, "provenance": "user_reported",
             "independently_verified": False, "mapping_version": record.mapping_version,
             "source": SOURCE, "source_checked_on": "2026-10-18", "mapping_digest": MAPPING_DIGEST if supported else None,
-            "mapping_review_status": "SOURCE_TRANSCRIBED_PENDING_INDEPENDENT_REVIEW"}
+            "mapping_review_status": "SOURCE_COMPARED_INDEPENDENT_REVIEW_PENDING",
+            "mapping_reviewed_on": REVIEWED_ON, "mapping_effective_on": None,
+            "mapping_review_note": "Compared with current official tables; independent review pending. User evidence remains unverified."}

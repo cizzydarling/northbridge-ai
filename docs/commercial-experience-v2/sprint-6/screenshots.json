@@ -1,0 +1,327 @@
+[
+  {
+    "path": "assessment-regressions/study-objective.png",
+    "sha256": "05d39e5676b79fa942f03de246066d3968021fd4bff1b474bcf88023615d8347",
+    "condition": "Local synthetic account. Existing entitlements and source metadata; no production records or live payments."
+  },
+  {
+    "path": "screenshots/en-1440-career-availability.png",
+    "sha256": "92381138da5339ea71e9b5fa032a9ec2f9ce0f22465c55c5d3812d0f73a23459",
+    "condition": "Local synthetic account. Existing entitlements and source metadata; no production records or live payments."
+  },
+  {
+    "path": "screenshots/en-1440-career-methodology.png",
+    "sha256": "e61b9a1db977f62ca6062f44d559a52fc7c51c50289e402795a3914a58f6c03e",
+    "condition": "Synthetic Pro; recorded occupation and provisional NOC; official searches, no configured live feed, no suitability scores/wages."
+  },
+  {
+    "path": "screenshots/en-1440-citizenship.png",
+    "sha256": "3685befee7f5cea83e120de39fb196db8d998f9351a0761a797871e6fb37e9fe",
+    "condition": "Local synthetic account. Existing entitlements and source metadata; no production records or live payments."
+  },
+  {
+    "path": "screenshots/en-1440-context-assessment.png",
+    "sha256": "42fcdfabf65555b94af81916916ed6ebe46f23c268d0ed5f1e793fd8f20bada5",
+    "condition": "Synthetic local user; provider-success explanation is deliberately mocked and marked synthetic. Not genuine provider acceptance. Current workspace stays mounted."
+  },
+  {
+    "path": "screenshots/en-1440-context-career.png",
+    "sha256": "90bff7dd27dd4709120e707d4be48e8d224661985a35c4bb32ed2f3899ec1da8",
+    "condition": "Synthetic local user; provider-success explanation is deliberately mocked and marked synthetic. Not genuine provider acceptance. Current workspace stays mounted."
+  },
+  {
+    "path": "screenshots/en-1440-context-preparation.png",
+    "sha256": "575c9d0ff2552c9e3281da5d04776cd1d8ce5b1f1df464ab03bfbfe4de5dbdcf",
+    "condition": "Synthetic local user; provider-success explanation is deliberately mocked and marked synthetic. Not genuine provider acceptance. Current workspace stays mounted."
+  },
+  {
+    "path": "screenshots/en-1440-express-entry.png",
+    "sha256": "894ce57c7665a8f9baf915fa2ead4d16b44fe13e61ffe068dc7d0a12379cf80a",
+    "condition": "Synthetic test-environment historical source fixture or honest unavailable state. No production import or real-time draw claim."
+  },
+  {
+    "path": "screenshots/en-1440-full-assistant-mocked.png",
+    "sha256": "cfa104f3c70c8a4fb4ba00f274f248dd99661c4b48905036654788cef46f702c",
+    "condition": "Synthetic local user; provider-success explanation is deliberately mocked and marked synthetic. Not genuine provider acceptance. Current workspace stays mounted."
+  },
+  {
+    "path": "screenshots/en-1440-learning-assistance.png",
+    "sha256": "9d4460d59c40b941157b4039d8918b84385f8c8578479a5022c293cc7ffb7bf6",
+    "condition": "Local synthetic account. Existing entitlements and source metadata; no production records or live payments."
+  },
+  {
+    "path": "screenshots/en-1440-mapping-review.png",
+    "sha256": "6b1239a553d31d7453f96e498a3f9c049d68c433f3499bd99eeb8052fa9aafb0",
+    "condition": "Synthetic Pro; user-reported IELTS record. Mapping comparison is not independent verification of the user."
+  },
+  {
+    "path": "screenshots/en-1440-premium-unavailable.png",
+    "sha256": "4fcc9b21c30e15d03c9645976556c06fb18a9efc32f7865e9d49f9648af740ef",
+    "condition": "Synthetic Free; mock-exam entitlement denied; plan information only, no purchase control."
+  },
+  {
+    "path": "screenshots/en-1440-processing-stale.png",
+    "sha256": "4f4d52aba40f7fa88a7ad8512154a5a22b2c828deb1c3bdc717d2ad9bcbc7ed0",
+    "condition": "Synthetic entitled user; explicitly mocked stale source acquired 2026-10-01. No live estimate invented."
+  },
+  {
+    "path": "screenshots/en-1440-provider-unavailable.png",
+    "sha256": "72e9a01cfd481408f43e77f89f34a16a83a93f41ab096882cf7584a8699d7cd7",
+    "condition": "Synthetic Free; actual local API with provider key absent. Fallback is labelled unavailable."
+  },
+  {
+    "path": "screenshots/en-1440-roadmap.png",
+    "sha256": "f5cd88f4778896e1a8b6fb291273877b9ee91a21a348cc86227c20af30023526",
+    "condition": "Local synthetic account. Existing entitlements and source metadata; no production records or live payments."
+  },
+  {
+    "path": "screenshots/en-1440-source-unavailable.png",
+    "sha256": "c0cb2349003f8bfc61c8238123e47c230c21c0fd722b43e398f1879d8586ca5b",
+    "condition": "Synthetic entitled user; source API deliberately returns 503; no false empty-history claim."
+  },
+  {
+    "path": "screenshots/en-1440-updates.png",
+    "sha256": "e86cc513c2b2f8c3c163e593a64866ac970fc021bd597ee4174c53cb1c163415",
+    "condition": "Local synthetic account. Existing entitlements and source metadata; no production records or live payments."
+  },
+  {
+    "path": "screenshots/en-390-career-availability.png",
+    "sha256": "c843c4efd3b75ddfeab6e34b313ec1f745dbe12c7760247ed76824ac0afc0426",
+    "condition": "Local synthetic account. Existing entitlements and source metadata; no production records or live payments."
+  },
+  {
+    "path": "screenshots/en-390-career-methodology.png",
+    "sha256": "ee751f8e71b443dab0f3a47e7c2fb336ecc0a69488e14f63aba92e1eefde6306",
+    "condition": "Synthetic Pro; recorded occupation and provisional NOC; official searches, no configured live feed, no suitability scores/wages."
+  },
+  {
+    "path": "screenshots/en-390-citizenship.png",
+    "sha256": "e6e986383303184b4d0d8b17881f9e1067f29cb8b34900e2c326fcc1e9027b85",
+    "condition": "Local synthetic account. Existing entitlements and source metadata; no production records or live payments."
+  },
+  {
+    "path": "screenshots/en-390-context-assessment.png",
+    "sha256": "b1e114471b4cda069822fc4b957617cd6a5ee406924413e6ed943857ddde877e",
+    "condition": "Synthetic local user; provider-success explanation is deliberately mocked and marked synthetic. Not genuine provider acceptance. Current workspace stays mounted."
+  },
+  {
+    "path": "screenshots/en-390-context-career.png",
+    "sha256": "4f09420bc15593893e23aa9b2d97b810a735a178d1f2d3f4c321e401a4ccb46b",
+    "condition": "Synthetic local user; provider-success explanation is deliberately mocked and marked synthetic. Not genuine provider acceptance. Current workspace stays mounted."
+  },
+  {
+    "path": "screenshots/en-390-context-preparation.png",
+    "sha256": "56f1ef32451d9430f2d408117cba8663013016d30d10a13202e7092ec20eada8",
+    "condition": "Synthetic local user; provider-success explanation is deliberately mocked and marked synthetic. Not genuine provider acceptance. Current workspace stays mounted."
+  },
+  {
+    "path": "screenshots/en-390-express-entry.png",
+    "sha256": "6f372a965f3bdd59dd272a78fe020257aa2eb071ed7a045d04b24107c8bfce2c",
+    "condition": "Synthetic test-environment historical source fixture or honest unavailable state. No production import or real-time draw claim."
+  },
+  {
+    "path": "screenshots/en-390-full-assistant-mocked.png",
+    "sha256": "712a4c7b96f0bb0764614642d5b9321b806e59c9cbd8e852682300ef434040a6",
+    "condition": "Synthetic local user; provider-success explanation is deliberately mocked and marked synthetic. Not genuine provider acceptance. Current workspace stays mounted."
+  },
+  {
+    "path": "screenshots/en-390-learning-assistance.png",
+    "sha256": "214cbecaad13f954cf7582cd040b147a9931acd35bf34e907e1f3e376258e674",
+    "condition": "Local synthetic account. Existing entitlements and source metadata; no production records or live payments."
+  },
+  {
+    "path": "screenshots/en-390-mapping-review.png",
+    "sha256": "1e498e63df27549224fa346505579422fdb6330e9734e415df6071976c56e6fd",
+    "condition": "Synthetic Pro; user-reported IELTS record. Mapping comparison is not independent verification of the user."
+  },
+  {
+    "path": "screenshots/en-390-premium-unavailable.png",
+    "sha256": "f998f69c4f48f67b8488e5b050497d73eadd3917bb5c3c5184540badc19f5fdd",
+    "condition": "Synthetic Free; mock-exam entitlement denied; plan information only, no purchase control."
+  },
+  {
+    "path": "screenshots/en-390-processing-stale.png",
+    "sha256": "8fcb686fa83ffb5a70642509cecbe1789930935f286039222e9436dd110c4c4a",
+    "condition": "Synthetic entitled user; explicitly mocked stale source acquired 2026-10-01. No live estimate invented."
+  },
+  {
+    "path": "screenshots/en-390-provider-unavailable.png",
+    "sha256": "6be0a81bac5676afab870723662704f3dac8ae9858300ec68c0e53de7d3114e2",
+    "condition": "Synthetic Free; actual local API with provider key absent. Fallback is labelled unavailable."
+  },
+  {
+    "path": "screenshots/en-390-roadmap.png",
+    "sha256": "800df6399aff65a16b26d5322b4332fcd619d018bca9d5b98693f4762c8ef620",
+    "condition": "Local synthetic account. Existing entitlements and source metadata; no production records or live payments."
+  },
+  {
+    "path": "screenshots/en-390-source-unavailable.png",
+    "sha256": "a021707546c206c67419156e8a6285e3310a2bc7b1b53f828bdb8913c1c92841",
+    "condition": "Synthetic entitled user; source API deliberately returns 503; no false empty-history claim."
+  },
+  {
+    "path": "screenshots/en-390-updates.png",
+    "sha256": "e961dca4593fdc7958157ab255034753857e7698e49dc50b93e33069c44dc795",
+    "condition": "Local synthetic account. Existing entitlements and source metadata; no production records or live payments."
+  },
+  {
+    "path": "screenshots/fr-1440-career-availability.png",
+    "sha256": "22e5f3d16cca4c0525051683d60cf070d4790ba8519f85c9b91def2fa1ee9aea",
+    "condition": "Local synthetic account. Existing entitlements and source metadata; no production records or live payments."
+  },
+  {
+    "path": "screenshots/fr-1440-career-methodology.png",
+    "sha256": "a1c170b590576a83787300db99520678a3620fc61cfbc4d52c1ed2a6f1a84f5f",
+    "condition": "Synthetic Pro; recorded occupation and provisional NOC; official searches, no configured live feed, no suitability scores/wages."
+  },
+  {
+    "path": "screenshots/fr-1440-citizenship.png",
+    "sha256": "c87ec4b3b4283fa090925ceb4aa4db47bced0043c4b35d35c14a99bb3627472f",
+    "condition": "Local synthetic account. Existing entitlements and source metadata; no production records or live payments."
+  },
+  {
+    "path": "screenshots/fr-1440-context-assessment.png",
+    "sha256": "98429b6a2b6140d58cea13635f6ffc92ad5e015713a4fed2b577261301d62292",
+    "condition": "Synthetic local user; provider-success explanation is deliberately mocked and marked synthetic. Not genuine provider acceptance. Current workspace stays mounted."
+  },
+  {
+    "path": "screenshots/fr-1440-context-career.png",
+    "sha256": "5321f9f69ceaf66e8071ca09d3bc0f3e86c5979a5e439cdc44bb4305390c77c1",
+    "condition": "Synthetic local user; provider-success explanation is deliberately mocked and marked synthetic. Not genuine provider acceptance. Current workspace stays mounted."
+  },
+  {
+    "path": "screenshots/fr-1440-context-preparation.png",
+    "sha256": "3358275bc8b35a45ce509ebe4778b39f437f0d39c83f6b830e41a45a977c0acb",
+    "condition": "Synthetic local user; provider-success explanation is deliberately mocked and marked synthetic. Not genuine provider acceptance. Current workspace stays mounted."
+  },
+  {
+    "path": "screenshots/fr-1440-express-entry.png",
+    "sha256": "728898b72ac42c4325c1822f8ae74dd666bf6499daea50fcefc87004c017266f",
+    "condition": "Synthetic test-environment historical source fixture or honest unavailable state. No production import or real-time draw claim."
+  },
+  {
+    "path": "screenshots/fr-1440-full-assistant-mocked.png",
+    "sha256": "deed9b4267a174db908438de5e265e4a5a51376f42ea2f0ea51dc8a47bfc20c6",
+    "condition": "Synthetic local user; provider-success explanation is deliberately mocked and marked synthetic. Not genuine provider acceptance. Current workspace stays mounted."
+  },
+  {
+    "path": "screenshots/fr-1440-learning-assistance.png",
+    "sha256": "1882039dff3f31c3969d986c6dde29b2d1f1f4c23af4443c5325cbda4e66c5a7",
+    "condition": "Local synthetic account. Existing entitlements and source metadata; no production records or live payments."
+  },
+  {
+    "path": "screenshots/fr-1440-mapping-review.png",
+    "sha256": "d8f59447bce8d11cd530eddcd94caa7f0613195651c41a933a98aa83da58e43f",
+    "condition": "Synthetic Pro; user-reported IELTS record. Mapping comparison is not independent verification of the user."
+  },
+  {
+    "path": "screenshots/fr-1440-premium-unavailable.png",
+    "sha256": "a88295649ce2ec158f99645e5d9e3f0031f4ac8c5e7e90fe7752cdb1c9e84fc1",
+    "condition": "Synthetic Free; mock-exam entitlement denied; plan information only, no purchase control."
+  },
+  {
+    "path": "screenshots/fr-1440-processing-stale.png",
+    "sha256": "8487f3e1dec069250dbf217e5fa6a11c33cd6231e56e3709f57d7a9a7f9e89f8",
+    "condition": "Synthetic entitled user; explicitly mocked stale source acquired 2026-10-01. No live estimate invented."
+  },
+  {
+    "path": "screenshots/fr-1440-provider-unavailable.png",
+    "sha256": "114ed2c539e95fac6e80049074e73bf72217e8c0a8f7f0654ff6ba3561f65b29",
+    "condition": "Synthetic Free; actual local API with provider key absent. Fallback is labelled unavailable."
+  },
+  {
+    "path": "screenshots/fr-1440-roadmap.png",
+    "sha256": "881aeb1d212e848348b2f7371faf43cb679bd489be583947b95a694c37af4ad6",
+    "condition": "Local synthetic account. Existing entitlements and source metadata; no production records or live payments."
+  },
+  {
+    "path": "screenshots/fr-1440-source-unavailable.png",
+    "sha256": "d11c3c80b95fc3e74ee68254d4836e2d1a068606df84f77feac1ee232228626a",
+    "condition": "Synthetic entitled user; source API deliberately returns 503; no false empty-history claim."
+  },
+  {
+    "path": "screenshots/fr-1440-updates.png",
+    "sha256": "a3d0e14bdc9967672039e3fcfcab9e3f6481bb2e87b94aec3a920b1126998860",
+    "condition": "Local synthetic account. Existing entitlements and source metadata; no production records or live payments."
+  },
+  {
+    "path": "screenshots/fr-390-career-availability.png",
+    "sha256": "412e32fd85c2d737bd8079918fb0085ef53803be6c8e1bb61fccda24a82ac3a1",
+    "condition": "Local synthetic account. Existing entitlements and source metadata; no production records or live payments."
+  },
+  {
+    "path": "screenshots/fr-390-career-methodology.png",
+    "sha256": "be7c5b6260619e280a92fffbe95768b12aeb6334bdc537580abe78ae0b51bfd4",
+    "condition": "Synthetic Pro; recorded occupation and provisional NOC; official searches, no configured live feed, no suitability scores/wages."
+  },
+  {
+    "path": "screenshots/fr-390-citizenship.png",
+    "sha256": "e44ef7c6d165163db991feb2bc0426fdcd563e40ab7c88f8a205bb33e1c0f9f9",
+    "condition": "Local synthetic account. Existing entitlements and source metadata; no production records or live payments."
+  },
+  {
+    "path": "screenshots/fr-390-context-assessment.png",
+    "sha256": "044c5135e9d2e90110510e1ed79d8907079cb0caa9f6e7cadf464e7273055ba8",
+    "condition": "Synthetic local user; provider-success explanation is deliberately mocked and marked synthetic. Not genuine provider acceptance. Current workspace stays mounted."
+  },
+  {
+    "path": "screenshots/fr-390-context-career.png",
+    "sha256": "49266cc15663f5ab3635b2c024fca156b05e8bc1eeb725bcaf9f51bbc1e0b3e0",
+    "condition": "Synthetic local user; provider-success explanation is deliberately mocked and marked synthetic. Not genuine provider acceptance. Current workspace stays mounted."
+  },
+  {
+    "path": "screenshots/fr-390-context-preparation.png",
+    "sha256": "4d6e9572cef78b7124c20cbba581e89ee36cf069832ee4aaf7bd37a8a4e73dfc",
+    "condition": "Synthetic local user; provider-success explanation is deliberately mocked and marked synthetic. Not genuine provider acceptance. Current workspace stays mounted."
+  },
+  {
+    "path": "screenshots/fr-390-express-entry.png",
+    "sha256": "d0b7f6391312cefaee92ef3643251064d17fe3784f1b58fc20d5a5a67384a833",
+    "condition": "Synthetic test-environment historical source fixture or honest unavailable state. No production import or real-time draw claim."
+  },
+  {
+    "path": "screenshots/fr-390-full-assistant-mocked.png",
+    "sha256": "f61f0f4368c893363cf427083d822d900439f8912f710b5746ebdb3b3cb04d58",
+    "condition": "Synthetic local user; provider-success explanation is deliberately mocked and marked synthetic. Not genuine provider acceptance. Current workspace stays mounted."
+  },
+  {
+    "path": "screenshots/fr-390-learning-assistance.png",
+    "sha256": "e16170ed6e41429783e3883ab0c06db7eeb196a99441d6f25154f2a1fa5a6a34",
+    "condition": "Local synthetic account. Existing entitlements and source metadata; no production records or live payments."
+  },
+  {
+    "path": "screenshots/fr-390-mapping-review.png",
+    "sha256": "6c4d9892b5853e2bb80f277732e96f085e82c3e87d09e626aae09666f49ef547",
+    "condition": "Synthetic Pro; user-reported IELTS record. Mapping comparison is not independent verification of the user."
+  },
+  {
+    "path": "screenshots/fr-390-premium-unavailable.png",
+    "sha256": "3f0249889f3f507c465e9340ab4fb413c251a9145a6901d6cae8130dedac67c1",
+    "condition": "Synthetic Free; mock-exam entitlement denied; plan information only, no purchase control."
+  },
+  {
+    "path": "screenshots/fr-390-processing-stale.png",
+    "sha256": "3ade515af6ffc611e22a5f77b1caf8325b807c30b9ef97bbb67a54bf4514f744",
+    "condition": "Synthetic entitled user; explicitly mocked stale source acquired 2026-10-01. No live estimate invented."
+  },
+  {
+    "path": "screenshots/fr-390-provider-unavailable.png",
+    "sha256": "3bd8922f2f5cc14bb7a98e955ff77473abae2a42addc4d5fa9df3f202505d0c9",
+    "condition": "Synthetic Free; actual local API with provider key absent. Fallback is labelled unavailable."
+  },
+  {
+    "path": "screenshots/fr-390-roadmap.png",
+    "sha256": "ca2d8710d8560cf2a5a37fc0cece030a09cb1fff9132a48ecdfdbf2fc96fbe62",
+    "condition": "Local synthetic account. Existing entitlements and source metadata; no production records or live payments."
+  },
+  {
+    "path": "screenshots/fr-390-source-unavailable.png",
+    "sha256": "332e51d3e20794ccae182bd2c9471a0a4175a6f9b86efd0c231225a917e01b08",
+    "condition": "Synthetic entitled user; source API deliberately returns 503; no false empty-history claim."
+  },
+  {
+    "path": "screenshots/fr-390-updates.png",
+    "sha256": "2653bb646c56ad54f838c22223556a59fc1ddbb7910972cb8cce196f6c35b932",
+    "condition": "Local synthetic account. Existing entitlements and source metadata; no production records or live payments."
+  }
+]

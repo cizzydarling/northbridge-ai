@@ -7,6 +7,7 @@ import useBillingAccess from "../hooks/useBillingAccess";
 import EntitlementStatus from "./EntitlementStatus";
 import BetaFeedback from "./BetaFeedback";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import ContextualAssistant from "./ContextualAssistant";
 import { useTranslation } from "react-i18next";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -706,6 +707,7 @@ function ResolvedLayout({ children, feedbackEnabled }) {
           </div>
         </div>
       )}
+    <ContextualAssistant />
     </div>
   );
 }

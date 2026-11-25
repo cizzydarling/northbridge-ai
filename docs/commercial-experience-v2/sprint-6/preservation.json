@@ -1,0 +1,10 @@
+{
+  "parent": "8e4ecec56f1d8ac37bc07394d2b0891b8a9c9367",
+  "branch": "codex/commercial-experience-v2",
+  "historicalSprintEvidenceUnchanged": true,
+  "protectedOfficialResourcePatchUnchanged": true,
+  "routes": 39,
+  "historicalNavigationTargets": 23,
+  "noAppRouteChanges": true,
+  "noModelsMigrationsBillingChanges": true
+}

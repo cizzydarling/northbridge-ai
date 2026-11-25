@@ -1,0 +1,283 @@
+{
+  "method": "Actual local EN/FR cold navigation request counts, with semantic readiness and network idle. Payload size is characters, not provider tokens.",
+  "baseline": {
+    "dashboard": 8,
+    "assessment": 6,
+    "preparation": 8,
+    "explore": 2,
+    "learning": 3
+  },
+  "after": {
+    "en": [
+      {
+        "name": "dashboard",
+        "calls": [
+          "/app/bootstrap",
+          "/profiles/me",
+          "/application-cases/context",
+          "/self/application/saved",
+          "/preparation/cases/18/drafts",
+          "/self-documents/",
+          "/language-assessments",
+          "/application-cases/context"
+        ]
+      },
+      {
+        "name": "assessment",
+        "calls": [
+          "/app/bootstrap",
+          "/profiles/me",
+          "/application-cases/context",
+          "/language-assessments",
+          "/preparation/cases/18/crs-inputs",
+          "/application-cases/context"
+        ]
+      },
+      {
+        "name": "preparation",
+        "calls": [
+          "/app/bootstrap",
+          "/profiles/me",
+          "/application-cases/context",
+          "/self/application/saved",
+          "/preparation/cases/18/drafts",
+          "/self-documents/",
+          "/language-assessments",
+          "/application-cases/context"
+        ]
+      },
+      {
+        "name": "explore",
+        "calls": [
+          "/app/bootstrap",
+          "/profiles/me"
+        ]
+      },
+      {
+        "name": "learning",
+        "calls": [
+          "/app/bootstrap",
+          "/language-assessments",
+          "/profiles/me"
+        ]
+      }
+    ],
+    "fr": [
+      {
+        "name": "dashboard",
+        "calls": [
+          "/app/bootstrap",
+          "/profiles/me",
+          "/application-cases/context",
+          "/self/application/saved",
+          "/preparation/cases/19/drafts",
+          "/self-documents/",
+          "/language-assessments",
+          "/application-cases/context"
+        ]
+      },
+      {
+        "name": "assessment",
+        "calls": [
+          "/app/bootstrap",
+          "/profiles/me",
+          "/application-cases/context",
+          "/language-assessments",
+          "/preparation/cases/19/crs-inputs",
+          "/application-cases/context"
+        ]
+      },
+      {
+        "name": "preparation",
+        "calls": [
+          "/app/bootstrap",
+          "/profiles/me",
+          "/application-cases/context",
+          "/self/application/saved",
+          "/preparation/cases/19/drafts",
+          "/self-documents/",
+          "/language-assessments",
+          "/application-cases/context"
+        ]
+      },
+      {
+        "name": "explore",
+        "calls": [
+          "/app/bootstrap",
+          "/profiles/me"
+        ]
+      },
+      {
+        "name": "learning",
+        "calls": [
+          "/app/bootstrap",
+          "/language-assessments",
+          "/profiles/me"
+        ]
+      }
+    ]
+  },
+  "aiRequests": [
+    {
+      "workspace": "general",
+      "language": "en",
+      "messageCharacters": 41,
+      "historyItems": 0
+    },
+    {
+      "workspace": "general",
+      "language": "en",
+      "messageCharacters": 41,
+      "historyItems": 0
+    },
+    {
+      "workspace": "assessment",
+      "language": "en",
+      "messageCharacters": 34,
+      "historyItems": 0
+    },
+    {
+      "workspace": "preparation",
+      "language": "en",
+      "messageCharacters": 34,
+      "historyItems": 0
+    },
+    {
+      "workspace": "career",
+      "language": "en",
+      "messageCharacters": 34,
+      "historyItems": 0
+    },
+    {
+      "workspace": "learning",
+      "language": "en",
+      "messageCharacters": 24,
+      "historyItems": 0
+    },
+    {
+      "workspace": "general",
+      "language": "en",
+      "messageCharacters": 41,
+      "historyItems": 0
+    },
+    {
+      "workspace": "general",
+      "language": "en",
+      "messageCharacters": 41,
+      "historyItems": 0
+    },
+    {
+      "workspace": "assessment",
+      "language": "en",
+      "messageCharacters": 34,
+      "historyItems": 0
+    },
+    {
+      "workspace": "preparation",
+      "language": "en",
+      "messageCharacters": 34,
+      "historyItems": 0
+    },
+    {
+      "workspace": "career",
+      "language": "en",
+      "messageCharacters": 34,
+      "historyItems": 0
+    },
+    {
+      "workspace": "learning",
+      "language": "en",
+      "messageCharacters": 24,
+      "historyItems": 0
+    },
+    {
+      "workspace": "general",
+      "language": "fr",
+      "messageCharacters": 42,
+      "historyItems": 0
+    },
+    {
+      "workspace": "general",
+      "language": "fr",
+      "messageCharacters": 42,
+      "historyItems": 0
+    },
+    {
+      "workspace": "assessment",
+      "language": "fr",
+      "messageCharacters": 39,
+      "historyItems": 0
+    },
+    {
+      "workspace": "preparation",
+      "language": "fr",
+      "messageCharacters": 39,
+      "historyItems": 0
+    },
+    {
+      "workspace": "career",
+      "language": "fr",
+      "messageCharacters": 39,
+      "historyItems": 0
+    },
+    {
+      "workspace": "learning",
+      "language": "fr",
+      "messageCharacters": 34,
+      "historyItems": 0
+    },
+    {
+      "workspace": "general",
+      "language": "fr",
+      "messageCharacters": 42,
+      "historyItems": 0
+    },
+    {
+      "workspace": "general",
+      "language": "fr",
+      "messageCharacters": 42,
+      "historyItems": 0
+    },
+    {
+      "workspace": "assessment",
+      "language": "fr",
+      "messageCharacters": 39,
+      "historyItems": 0
+    },
+    {
+      "workspace": "preparation",
+      "language": "fr",
+      "messageCharacters": 39,
+      "historyItems": 0
+    },
+    {
+      "workspace": "career",
+      "language": "fr",
+      "messageCharacters": 39,
+      "historyItems": 0
+    },
+    {
+      "workspace": "learning",
+      "language": "fr",
+      "messageCharacters": 34,
+      "historyItems": 0
+    }
+  ],
+  "aiOnPageLoad": 0,
+  "providerNetworkMeasured": false,
+  "realProviderCost": null,
+  "realProviderLatency": null,
+  "productionLatencyClaim": false,
+  "limits": {
+    "providerCallTimeoutSeconds": 45,
+    "clientWaitSeconds": 55,
+    "maxCompletionTokens": 1800,
+    "appAutomaticRetries": 0
+  },
+  "notes": [
+    "Existing SDK retry policy is unchanged; the per-call timeout is not a measured whole-provider latency guarantee.",
+    "Existing token accounting preserved; unknown monetary cost remains unknown.",
+    "No full documents, household profiles or history automatically submitted.",
+    "Historical full-chat source submitted supplied initial prompts automatically and sent unused history; the new path requires explicit Send. No historic provider latency baseline is invented."
+  ]
+}

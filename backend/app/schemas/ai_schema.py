@@ -14,7 +14,9 @@ class AIActionItem(BaseModel):
 
 
 class AIChatRequest(BaseModel):
-    message: str = Field(..., min_length=1)
+    message: str = Field(..., min_length=1, max_length=6000)
+    workspace: Literal["general", "overview", "explore", "assessment", "learning", "preparation", "updates", "career"] = "general"
+    case_id: Optional[int] = Field(default=None, gt=0)
     language: Literal["en", "fr"] = "en"
     chat_history: Optional[List[AIChatMessage]] = None
 

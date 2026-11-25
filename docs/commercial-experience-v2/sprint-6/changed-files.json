@@ -1,0 +1,611 @@
+{
+  "parent": "8e4ecec56f1d8ac37bc07394d2b0891b8a9c9367",
+  "hashBasis": "Local working-tree bytes before commit; repository blobs may normalize CRLF. This list excludes itself and SHA256SUMS.",
+  "files": [
+    {
+      "path": "backend/app/routes/ai_routes.py",
+      "sha256": "e7adde8cbaf6248ecd2930977ff97191e8e66b2dfa5902284e867d9428f5f5a9",
+      "bytes": 13077
+    },
+    {
+      "path": "backend/app/schemas/ai_schema.py",
+      "sha256": "af0e6917bf3b80c7b315d525bbed6b35c879b9b1cc2276f0fa3ef86f535aeb10",
+      "bytes": 1359
+    },
+    {
+      "path": "backend/app/services/ai_advisor.py",
+      "sha256": "04387311167157c47785a276e5a54ca5551bba386f75831f080ff56dd9d7023d",
+      "bytes": 36934
+    },
+    {
+      "path": "backend/app/services/ai_orchestrator.py",
+      "sha256": "4253066abc770d96e9d424af0227557d5f30e5debd5c1e48dc3e688914b74078",
+      "bytes": 37395
+    },
+    {
+      "path": "backend/app/services/assistant_context.py",
+      "sha256": "9228a9e1cba0d1a26eef930f8c7ab554c6e67564f765d725be2142e7075e4299",
+      "bytes": 1887
+    },
+    {
+      "path": "backend/app/services/chat_contract.py",
+      "sha256": "03688867f3508d755403a4e53333a8223c4d419b5ebe221c29b29c35127bbd8d",
+      "bytes": 46602
+    },
+    {
+      "path": "backend/app/services/language_assessment_service.py",
+      "sha256": "86d68768a2bb39193fef64129784ecfb2879feed962e99404a601f8647b398c3",
+      "bytes": 5550
+    },
+    {
+      "path": "backend/tests/test_chat_contract.py",
+      "sha256": "120da3a44b6fd37ffb4de116976b9798a1507620a9ed41f1a32baeb685333f6b",
+      "bytes": 14632
+    },
+    {
+      "path": "backend/tests/test_connected_ai_sprint6.py",
+      "sha256": "b245c7793b71c1bf6cf95204b7465cf2700f23849113865f3917aeff1df89800",
+      "bytes": 7162
+    },
+    {
+      "path": "docs/commercial-experience-v2/COMMERCIAL-EXPERIENCE-BACKLOG.md",
+      "sha256": "f181f0b9a6479967f2b3eaa4ce5e292dce80941ff4a392e4e0fc3c64246af716",
+      "bytes": 12785
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/ARCHITECTURE-AND-TRUST.md",
+      "sha256": "2e7a418abbccd57fb5bbe661e6aca72e863f7b666b07647e140ac631f4bf5db2",
+      "bytes": 9558
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/LANGUAGE-MAPPING-REVIEW.md",
+      "sha256": "ab98716a6cd8b6a41f5a4465d5fdd3998d6bd0611c5cae8238b463429b46c25b",
+      "bytes": 3130
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/README.md",
+      "sha256": "310914ddd6ffec23dc80905a19f765f3d5205d45707052bb4f9524b08f9dc619",
+      "bytes": 4781
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/ai-requests-en-1440.json",
+      "sha256": "6684a8985127a058e89f82f4d517d28e326269dfc96e4f77e913dce9d9db7086",
+      "bytes": 669
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/ai-requests-en-390.json",
+      "sha256": "6684a8985127a058e89f82f4d517d28e326269dfc96e4f77e913dce9d9db7086",
+      "bytes": 669
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/ai-requests-fr-1440.json",
+      "sha256": "44280ba65fd0669b114baf89bb1cea5dfe12f33304ed1ab6033480571336c517",
+      "bytes": 669
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/ai-requests-fr-390.json",
+      "sha256": "44280ba65fd0669b114baf89bb1cea5dfe12f33304ed1ab6033480571336c517",
+      "bytes": 669
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/assessment-regressions/study-objective.png",
+      "sha256": "05d39e5676b79fa942f03de246066d3968021fd4bff1b474bcf88023615d8347",
+      "bytes": 159209
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/backend-results.xml",
+      "sha256": "e73e9e7aaef453ec9454158920013b8a5f0f5531f854540d227e34b5d8e57c18",
+      "bytes": 164918
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/browser-results.json",
+      "sha256": "fc9752c4091721a0e673be5975fa1dce5e2f5386e2057bb87062a0204b1f4cdf",
+      "bytes": 5576
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/cleanup.json",
+      "sha256": "62933234b03ee4aa35b7e42f65fb4666a9009a7d673d0316d57d790f9d7ae672",
+      "bytes": 174
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/gallery.html",
+      "sha256": "ffdaa3fb6380714eb8a2c007ddd774c6368b34f1a8503a338dfb6019040cac61",
+      "bytes": 28865
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/mapping-review.json",
+      "sha256": "034767e3ae58a010bf04c0a2d92b91be548b4f9982da01c5750f15bea535c129",
+      "bytes": 687
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/performance.json",
+      "sha256": "c1eba7548ffe60e3180f31421a14055ce1688749a3bf9408d18c3c1932cc64ce",
+      "bytes": 6959
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/postgres-results.xml",
+      "sha256": "d5970b79417e2f5d77e1441bcbdec31899573ac2524c42f62504a3c7f32eee02",
+      "bytes": 2573
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/preservation.json",
+      "sha256": "aef3448dfd54e505911a6389d99e5308aadb4d56349656468a5f896ef7bef57d",
+      "bytes": 337
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/request-counts-en.json",
+      "sha256": "4c15b457f6831b9afa1fb7eab2ef0a6e0ff7653d69e834cd82625f940692ee31",
+      "bytes": 1078
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/request-counts-fr.json",
+      "sha256": "2fb7ce06fca1342dd316d8eb3d6862c0c21541e35e42ec7f0c4c12676c7069cf",
+      "bytes": 1078
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots.json",
+      "sha256": "c50943e70fb7ac5fb0c6bfd62f8705ec1422f7e5144d9411a3254496369093be",
+      "bytes": 18910
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/en-1440-career-availability.png",
+      "sha256": "92381138da5339ea71e9b5fa032a9ec2f9ce0f22465c55c5d3812d0f73a23459",
+      "bytes": 7348
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/en-1440-career-methodology.png",
+      "sha256": "e61b9a1db977f62ca6062f44d559a52fc7c51c50289e402795a3914a58f6c03e",
+      "bytes": 274083
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/en-1440-citizenship.png",
+      "sha256": "3685befee7f5cea83e120de39fb196db8d998f9351a0761a797871e6fb37e9fe",
+      "bytes": 415079
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/en-1440-context-assessment.png",
+      "sha256": "42fcdfabf65555b94af81916916ed6ebe46f23c268d0ed5f1e793fd8f20bada5",
+      "bytes": 185454
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/en-1440-context-career.png",
+      "sha256": "90bff7dd27dd4709120e707d4be48e8d224661985a35c4bb32ed2f3899ec1da8",
+      "bytes": 189172
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/en-1440-context-preparation.png",
+      "sha256": "575c9d0ff2552c9e3281da5d04776cd1d8ce5b1f1df464ab03bfbfe4de5dbdcf",
+      "bytes": 177784
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/en-1440-express-entry.png",
+      "sha256": "894ce57c7665a8f9baf915fa2ead4d16b44fe13e61ffe068dc7d0a12379cf80a",
+      "bytes": 160485
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/en-1440-full-assistant-mocked.png",
+      "sha256": "cfa104f3c70c8a4fb4ba00f274f248dd99661c4b48905036654788cef46f702c",
+      "bytes": 114385
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/en-1440-learning-assistance.png",
+      "sha256": "9d4460d59c40b941157b4039d8918b84385f8c8578479a5022c293cc7ffb7bf6",
+      "bytes": 154050
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/en-1440-mapping-review.png",
+      "sha256": "6b1239a553d31d7453f96e498a3f9c049d68c433f3499bd99eeb8052fa9aafb0",
+      "bytes": 148405
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/en-1440-premium-unavailable.png",
+      "sha256": "4fcc9b21c30e15d03c9645976556c06fb18a9efc32f7865e9d49f9648af740ef",
+      "bytes": 91568
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/en-1440-processing-stale.png",
+      "sha256": "4f4d52aba40f7fa88a7ad8512154a5a22b2c828deb1c3bdc717d2ad9bcbc7ed0",
+      "bytes": 118997
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/en-1440-provider-unavailable.png",
+      "sha256": "72e9a01cfd481408f43e77f89f34a16a83a93f41ab096882cf7584a8699d7cd7",
+      "bytes": 102473
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/en-1440-roadmap.png",
+      "sha256": "f5cd88f4778896e1a8b6fb291273877b9ee91a21a348cc86227c20af30023526",
+      "bytes": 144626
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/en-1440-source-unavailable.png",
+      "sha256": "c0cb2349003f8bfc61c8238123e47c230c21c0fd722b43e398f1879d8586ca5b",
+      "bytes": 106631
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/en-1440-updates.png",
+      "sha256": "e86cc513c2b2f8c3c163e593a64866ac970fc021bd597ee4174c53cb1c163415",
+      "bytes": 121594
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/en-390-career-availability.png",
+      "sha256": "c843c4efd3b75ddfeab6e34b313ec1f745dbe12c7760247ed76824ac0afc0426",
+      "bytes": 3564
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/en-390-career-methodology.png",
+      "sha256": "ee751f8e71b443dab0f3a47e7c2fb336ecc0a69488e14f63aba92e1eefde6306",
+      "bytes": 255035
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/en-390-citizenship.png",
+      "sha256": "e6e986383303184b4d0d8b17881f9e1067f29cb8b34900e2c326fcc1e9027b85",
+      "bytes": 344337
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/en-390-context-assessment.png",
+      "sha256": "b1e114471b4cda069822fc4b957617cd6a5ee406924413e6ed943857ddde877e",
+      "bytes": 120275
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/en-390-context-career.png",
+      "sha256": "4f09420bc15593893e23aa9b2d97b810a735a178d1f2d3f4c321e401a4ccb46b",
+      "bytes": 118360
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/en-390-context-preparation.png",
+      "sha256": "56f1ef32451d9430f2d408117cba8663013016d30d10a13202e7092ec20eada8",
+      "bytes": 105185
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/en-390-express-entry.png",
+      "sha256": "6f372a965f3bdd59dd272a78fe020257aa2eb071ed7a045d04b24107c8bfce2c",
+      "bytes": 139208
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/en-390-full-assistant-mocked.png",
+      "sha256": "712a4c7b96f0bb0764614642d5b9321b806e59c9cbd8e852682300ef434040a6",
+      "bytes": 70794
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/en-390-learning-assistance.png",
+      "sha256": "214cbecaad13f954cf7582cd040b147a9931acd35bf34e907e1f3e376258e674",
+      "bytes": 87672
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/en-390-mapping-review.png",
+      "sha256": "1e498e63df27549224fa346505579422fdb6330e9734e415df6071976c56e6fd",
+      "bytes": 108688
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/en-390-premium-unavailable.png",
+      "sha256": "f998f69c4f48f67b8488e5b050497d73eadd3917bb5c3c5184540badc19f5fdd",
+      "bytes": 45356
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/en-390-processing-stale.png",
+      "sha256": "8fcb686fa83ffb5a70642509cecbe1789930935f286039222e9436dd110c4c4a",
+      "bytes": 75352
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/en-390-provider-unavailable.png",
+      "sha256": "6be0a81bac5676afab870723662704f3dac8ae9858300ec68c0e53de7d3114e2",
+      "bytes": 59891
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/en-390-roadmap.png",
+      "sha256": "800df6399aff65a16b26d5322b4332fcd619d018bca9d5b98693f4762c8ef620",
+      "bytes": 100312
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/en-390-source-unavailable.png",
+      "sha256": "a021707546c206c67419156e8a6285e3310a2bc7b1b53f828bdb8913c1c92841",
+      "bytes": 63145
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/en-390-updates.png",
+      "sha256": "e961dca4593fdc7958157ab255034753857e7698e49dc50b93e33069c44dc795",
+      "bytes": 84818
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/fr-1440-career-availability.png",
+      "sha256": "22e5f3d16cca4c0525051683d60cf070d4790ba8519f85c9b91def2fa1ee9aea",
+      "bytes": 7611
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/fr-1440-career-methodology.png",
+      "sha256": "a1c170b590576a83787300db99520678a3620fc61cfbc4d52c1ed2a6f1a84f5f",
+      "bytes": 288356
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/fr-1440-citizenship.png",
+      "sha256": "c87ec4b3b4283fa090925ceb4aa4db47bced0043c4b35d35c14a99bb3627472f",
+      "bytes": 434565
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/fr-1440-context-assessment.png",
+      "sha256": "98429b6a2b6140d58cea13635f6ffc92ad5e015713a4fed2b577261301d62292",
+      "bytes": 185985
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/fr-1440-context-career.png",
+      "sha256": "5321f9f69ceaf66e8071ca09d3bc0f3e86c5979a5e439cdc44bb4305390c77c1",
+      "bytes": 195419
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/fr-1440-context-preparation.png",
+      "sha256": "3358275bc8b35a45ce509ebe4778b39f437f0d39c83f6b830e41a45a977c0acb",
+      "bytes": 182386
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/fr-1440-express-entry.png",
+      "sha256": "728898b72ac42c4325c1822f8ae74dd666bf6499daea50fcefc87004c017266f",
+      "bytes": 166710
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/fr-1440-full-assistant-mocked.png",
+      "sha256": "deed9b4267a174db908438de5e265e4a5a51376f42ea2f0ea51dc8a47bfc20c6",
+      "bytes": 120430
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/fr-1440-learning-assistance.png",
+      "sha256": "1882039dff3f31c3969d986c6dde29b2d1f1f4c23af4443c5325cbda4e66c5a7",
+      "bytes": 167322
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/fr-1440-mapping-review.png",
+      "sha256": "d8f59447bce8d11cd530eddcd94caa7f0613195651c41a933a98aa83da58e43f",
+      "bytes": 154700
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/fr-1440-premium-unavailable.png",
+      "sha256": "a88295649ce2ec158f99645e5d9e3f0031f4ac8c5e7e90fe7752cdb1c9e84fc1",
+      "bytes": 99945
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/fr-1440-processing-stale.png",
+      "sha256": "8487f3e1dec069250dbf217e5fa6a11c33cd6231e56e3709f57d7a9a7f9e89f8",
+      "bytes": 122900
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/fr-1440-provider-unavailable.png",
+      "sha256": "114ed2c539e95fac6e80049074e73bf72217e8c0a8f7f0654ff6ba3561f65b29",
+      "bytes": 107743
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/fr-1440-roadmap.png",
+      "sha256": "881aeb1d212e848348b2f7371faf43cb679bd489be583947b95a694c37af4ad6",
+      "bytes": 151876
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/fr-1440-source-unavailable.png",
+      "sha256": "d11c3c80b95fc3e74ee68254d4836e2d1a068606df84f77feac1ee232228626a",
+      "bytes": 112210
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/fr-1440-updates.png",
+      "sha256": "a3d0e14bdc9967672039e3fcfcab9e3f6481bb2e87b94aec3a920b1126998860",
+      "bytes": 130098
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/fr-390-career-availability.png",
+      "sha256": "412e32fd85c2d737bd8079918fb0085ef53803be6c8e1bb61fccda24a82ac3a1",
+      "bytes": 3827
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/fr-390-career-methodology.png",
+      "sha256": "be7c5b6260619e280a92fffbe95768b12aeb6334bdc537580abe78ae0b51bfd4",
+      "bytes": 281380
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/fr-390-citizenship.png",
+      "sha256": "e44ef7c6d165163db991feb2bc0426fdcd563e40ab7c88f8a205bb33e1c0f9f9",
+      "bytes": 351419
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/fr-390-context-assessment.png",
+      "sha256": "044c5135e9d2e90110510e1ed79d8907079cb0caa9f6e7cadf464e7273055ba8",
+      "bytes": 127005
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/fr-390-context-career.png",
+      "sha256": "49266cc15663f5ab3635b2c024fca156b05e8bc1eeb725bcaf9f51bbc1e0b3e0",
+      "bytes": 124407
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/fr-390-context-preparation.png",
+      "sha256": "4d6e9572cef78b7124c20cbba581e89ee36cf069832ee4aaf7bd37a8a4e73dfc",
+      "bytes": 114350
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/fr-390-express-entry.png",
+      "sha256": "d0b7f6391312cefaee92ef3643251064d17fe3784f1b58fc20d5a5a67384a833",
+      "bytes": 147567
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/fr-390-full-assistant-mocked.png",
+      "sha256": "f61f0f4368c893363cf427083d822d900439f8912f710b5746ebdb3b3cb04d58",
+      "bytes": 77148
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/fr-390-learning-assistance.png",
+      "sha256": "e16170ed6e41429783e3883ab0c06db7eeb196a99441d6f25154f2a1fa5a6a34",
+      "bytes": 94421
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/fr-390-mapping-review.png",
+      "sha256": "6c4d9892b5853e2bb80f277732e96f085e82c3e87d09e626aae09666f49ef547",
+      "bytes": 116749
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/fr-390-premium-unavailable.png",
+      "sha256": "3f0249889f3f507c465e9340ab4fb413c251a9145a6901d6cae8130dedac67c1",
+      "bytes": 51773
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/fr-390-processing-stale.png",
+      "sha256": "3ade515af6ffc611e22a5f77b1caf8325b807c30b9ef97bbb67a54bf4514f744",
+      "bytes": 79423
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/fr-390-provider-unavailable.png",
+      "sha256": "3bd8922f2f5cc14bb7a98e955ff77473abae2a42addc4d5fa9df3f202505d0c9",
+      "bytes": 65737
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/fr-390-roadmap.png",
+      "sha256": "ca2d8710d8560cf2a5a37fc0cece030a09cb1fff9132a48ecdfdbf2fc96fbe62",
+      "bytes": 109173
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/fr-390-source-unavailable.png",
+      "sha256": "332e51d3e20794ccae182bd2c9471a0a4175a6f9b86efd0c231225a917e01b08",
+      "bytes": 70350
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/screenshots/fr-390-updates.png",
+      "sha256": "2653bb646c56ad54f838c22223556a59fc1ddbb7910972cb8cce196f6c35b932",
+      "bytes": 91111
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-6/test-summary.json",
+      "sha256": "c6950860216dec78245fd1fe2dee5ff48a06c3534b3ec070d3e4c9d0f8533e20",
+      "bytes": 1120
+    },
+    {
+      "path": "frontend/connected-ai.test.mjs",
+      "sha256": "9f4707fc4c9b0707774f0113a0e89da398cba4135baf71ab488a7da6ea775a3e",
+      "bytes": 2375
+    },
+    {
+      "path": "frontend/e2e/connected-ai-boundaries.spec.js",
+      "sha256": "4eca733752a1bb076a28beda7857cb30607b3a57d5287117e9f02083e74edc37",
+      "bytes": 5001
+    },
+    {
+      "path": "frontend/e2e/connected-ai.spec.js",
+      "sha256": "f2f8e58bcab5c6069433e6a65e33c095f3f3546574863fbe4739fa62420c592c",
+      "bytes": 10168
+    },
+    {
+      "path": "frontend/package.json",
+      "sha256": "db86c80e3137bbf265bf629c1fa2819a63361d18432fb11b29c65ccf8bf5e7eb",
+      "bytes": 1838
+    },
+    {
+      "path": "frontend/playwright.sprint6.config.js",
+      "sha256": "0d3b66c160fa72ccee4075de3d2238381d3c1194b5e50d9a2c30fda92b2ccb2f",
+      "bytes": 552
+    },
+    {
+      "path": "frontend/src/api.js",
+      "sha256": "4e69c2bec7fc8606cddebe681a1703b55a0559f54f1e0a3a331827f3bee53d5f",
+      "bytes": 43185
+    },
+    {
+      "path": "frontend/src/components/AICopilotCard.jsx",
+      "sha256": "323a661f49a022c0876ce3860632b0e8a77ec0679abbb2c44fc8537e0a7d77c2",
+      "bytes": 813
+    },
+    {
+      "path": "frontend/src/components/AssistantConversation.jsx",
+      "sha256": "05915610ac1a80b1cc5e33feb2ce6367705d73169a5e9ad9643ec9d7e7236104",
+      "bytes": 5087
+    },
+    {
+      "path": "frontend/src/components/ContextualAssistant.jsx",
+      "sha256": "9551a55b5807168357ec0814e506a7eaedce063fcec7cfa98b22127502f409d4",
+      "bytes": 1417
+    },
+    {
+      "path": "frontend/src/components/FeatureAvailability.jsx",
+      "sha256": "5814eff5df73457ad0134b8c7fda71e5c9fd2f002a34212f61e43ff1ff3c40bd",
+      "bytes": 1230
+    },
+    {
+      "path": "frontend/src/components/Layout.jsx",
+      "sha256": "57948ba907e6760af009cfc299e231f3a55a89dfbc8fa150c89bdd59e9f1127a",
+      "bytes": 29310
+    },
+    {
+      "path": "frontend/src/components/LearningWorkspace.jsx",
+      "sha256": "967d41f4954796c62dd5930fd3212efa7c1c1559b09a9c9791e52d03093d7579",
+      "bytes": 12715
+    },
+    {
+      "path": "frontend/src/components/OfficialResourceCard.jsx",
+      "sha256": "4559799773baed38e110d70e16f997816d3c38568b9b05b477813fe55ce6ecc3",
+      "bytes": 2861
+    },
+    {
+      "path": "frontend/src/components/RuleTrust.jsx",
+      "sha256": "bb47d181f96f6527e742f8116031758cba64eb2c88f6fe54f921ab263793a1e3",
+      "bytes": 1651
+    },
+    {
+      "path": "frontend/src/components/StructuredLanguageEvidence.jsx",
+      "sha256": "4846deaa7a09a63a08e80f663e9c0778e5412676f5202dfc939ae5cc8b3508a3",
+      "bytes": 10945
+    },
+    {
+      "path": "frontend/src/components/UpdatesWorkspace.jsx",
+      "sha256": "912c11a1808213513eaf0c461135ef033c99f3e519e3ff4b687c625e8a634146",
+      "bytes": 4193
+    },
+    {
+      "path": "frontend/src/hooks/useAssistant.js",
+      "sha256": "60db3ed31192cfb5027b56422a57e6657e89fb5d8135ca27c4d825622197d4fb",
+      "bytes": 2302
+    },
+    {
+      "path": "frontend/src/pages/CareerMatchPage.jsx",
+      "sha256": "7cc1a3f3b5381dcc1b3c63a46d1cac27c41c3225cb49b1cf0a37b0b268ca2d5f",
+      "bytes": 17274
+    },
+    {
+      "path": "frontend/src/pages/ChatPage.jsx",
+      "sha256": "494327e2ffbd2a2bba656139163b9c131e3c9952d48bea5e46cbeabbfe06106d",
+      "bytes": 965
+    },
+    {
+      "path": "frontend/src/pages/CitizenshipQuizPage.jsx",
+      "sha256": "f2bbc3894b81e680c8e08ad639a69c872e23a4d1ace3c38e4f4296d408075dcb",
+      "bytes": 10868
+    },
+    {
+      "path": "frontend/src/pages/LanguagePracticePage.jsx",
+      "sha256": "d82aee35000bb3de205bc7d6d36198498e55237ca1cc2a478e4cb4a2a3023dbd",
+      "bytes": 10994
+    },
+    {
+      "path": "frontend/src/pages/OfficialFindersPage.jsx",
+      "sha256": "ecddf6897864f18188ec5f5124c023de99f8d4c11e8361e3b9ce4d48e855e113",
+      "bytes": 18216
+    },
+    {
+      "path": "frontend/src/pages/PlanningStrategyPage.jsx",
+      "sha256": "d4f7c7c2ba02aa54a0faa10e1caea77893dad16c010fd3d3f7ba764753ea8fd9",
+      "bytes": 8635
+    },
+    {
+      "path": "frontend/src/styles/assistant-workspace.css",
+      "sha256": "43381b874d247e75cc3f28be04931a8ef4986f98afd5fccc0385fdc5d5188580",
+      "bytes": 2306
+    },
+    {
+      "path": "frontend/src/utils/assistantWorkspace.js",
+      "sha256": "c235985aaa7e1c2548b341e59f1a52ac0701a8a9bbd21416ee0a10d178e93075",
+      "bytes": 1636
+    },
+    {
+      "path": "frontend/src/utils/preparationNextAction.js",
+      "sha256": "d34a1fd8e6ab9b7d19a6d1c74d2eb4e33f90a268fbd27f6dfed0cfa4f75865f8",
+      "bytes": 5304
+    },
+    {
+      "path": "frontend/src/utils/resourcePresentation.js",
+      "sha256": "4e337f9d5500702ee88146e527791dfa82e81de9edbfb412ce15c59aca2b5678",
+      "bytes": 633
+    }
+  ]
+}

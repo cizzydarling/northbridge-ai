@@ -178,3 +178,18 @@ Discovery and learning now compose the existing capabilities. This entry does no
 | 8 | Manual accessibility review | Screen reader, focus order, contrast, zoom and input methods; automated keyboard checks are not a substitute. |
 
 Premium remains unavailable for purchase and paid Checkout remains disabled. Existing valid entitlements remain authoritative.
+
+
+## Sprint 6 carry-forward — Sprint 7 commercial consistency
+
+Preserve the previously scheduled Sprint 7/8 work. Source and availability corrections are implemented without a broad visual redesign.
+
+- Career Match: finish legacy presentation consistency; no heuristic immigration ranking.
+- Province discovery: deeper permitted editorial content, subject to rights review.
+- Explore / assessment: reduce legacy overlapping reference workflows while preserving deep links.
+- Language practice: improve interaction and prompt readability without adding a new learning engine.
+- Official resources: consistent compact cards and saved-case context; retain detailed provenance.
+- Mobile: compact information density and drawer usability testing.
+- Language evidence: human-readable test names/dates and reviewed-rule versus user-evidence terminology.
+- Commercial messaging: extend the shared availability component across remaining legacy purchase prompts.
+- Manual screen-reader and keyboard review remains required; automated focus checks are bounded evidence.

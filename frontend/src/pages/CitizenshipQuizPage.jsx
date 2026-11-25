@@ -5,11 +5,10 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import Layout from "../components/Layout";
-import UpgradePrompt from "../components/UpgradePrompt";
+import FeatureAvailability from "../components/FeatureAvailability";
 import Button from "../components/ui/Button";
 import Card from "../components/ui/Card";
 import {
-  buildPremiumPricingPath,
   getCitizenshipQuestions,
   getMyAccess,
   submitCitizenshipQuiz,
@@ -121,19 +120,11 @@ function QuizContent() {
     answered: "correct answers"
   };
   const text = language === "fr" ? normalizeFrenchText(rawText) : rawText;
-  const premiumPath = buildPremiumPricingPath("citizenship", "mock");
   const mockLocked = mode === "mock" && !access?.can_take_citizenship_mock_exam;
   const notSavedText =
     language === "fr"
-      ? "Passez à Pro pour sauvegarder vos scores et suivre vos thèmes faibles."
-      : "Upgrade to Pro to save scores and track weak themes.";
-  const mockLockedTitle =
-    language === "fr" ? "Examen blanc réservé à Premium" : "Mock exams are Premium";
-  const mockLockedBody =
-    language === "fr"
-      ? "Premium débloque les examens blancs complets de 20 questions et une préparation plus approfondie."
-      : "Premium unlocks full 20-question mock exams and deeper preparation.";
-  const premiumCta = language === "fr" ? "Voir Premium" : "See Premium";
+      ? "La sauvegarde des scores nécessite des droits Pro existants. Le paiement public est désactivé."
+      : "Saving scores requires existing Pro access. Public paid Checkout is disabled.";
   if (loading) {
     return <Layout><DiscoveryNavigation learning />
         <p className="text-slate-600">{language === "fr" ? "Chargement..." : "Loading..."}</p>
@@ -158,12 +149,7 @@ function QuizContent() {
       ) : null}
 
       {mockLocked ? (
-        <UpgradePrompt
-          title={mockLockedTitle}
-          body={mockLockedBody}
-          buttonLabel={premiumCta}
-          pricingPath={premiumPath}
-        />
+        <FeatureAvailability required="premium" />
       ) : null}
 
       {result ? (
@@ -187,7 +173,7 @@ function QuizContent() {
                   navigate("/pricing?plan=pro&source=citizenship&intent=progress")
                 }
               >
-                {language === "fr" ? "Voir Pro" : "See Pro"}
+                {language === "fr" ? "Renseignements sur Pro" : "Pro information"}
               </Button>
             </div>
           ) : null}

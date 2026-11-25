@@ -1,0 +1,221 @@
+{
+  "conditions": "Local synthetic Chromium; external network denied; no live provider credentials. Success replies mocked; unavailable provider real local no-key state.",
+  "stats": {
+    "expected": 19,
+    "unexpected": 0,
+    "flaky": 0,
+    "skipped": 0,
+    "duration": 239664.72400000002
+  },
+  "cases": [
+    {
+      "title": "assessment invalidates profile, language, case, account and delayed calculation on logout",
+      "file": "assessment-workspace.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 11595
+        }
+      ]
+    },
+    {
+      "title": "newer assessment wins; case and language changes discard old results",
+      "file": "assessment-workspace.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 6783
+        }
+      ]
+    },
+    {
+      "title": "Sprint 6 trust and commercial states en 390",
+      "file": "connected-ai-boundaries.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 7829
+        }
+      ]
+    },
+    {
+      "title": "Sprint 6 trust and commercial states en 1440",
+      "file": "connected-ai-boundaries.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 8141
+        }
+      ]
+    },
+    {
+      "title": "Sprint 6 trust and commercial states fr 390",
+      "file": "connected-ai-boundaries.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 7741
+        }
+      ]
+    },
+    {
+      "title": "Sprint 6 trust and commercial states fr 1440",
+      "file": "connected-ai-boundaries.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 7446
+        }
+      ]
+    },
+    {
+      "title": "Sprint 6 pending assistant cleared on case",
+      "file": "connected-ai-boundaries.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 6065
+        }
+      ]
+    },
+    {
+      "title": "Sprint 6 pending assistant cleared on logout",
+      "file": "connected-ai-boundaries.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 4049
+        }
+      ]
+    },
+    {
+      "title": "Sprint 6 rapid submit produces one request and invalid case never falls back",
+      "file": "connected-ai-boundaries.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 4314
+        }
+      ]
+    },
+    {
+      "title": "Sprint 6 connected assistance and references en 390",
+      "file": "connected-ai.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 16467
+        }
+      ]
+    },
+    {
+      "title": "Sprint 6 connected assistance and references en 1440",
+      "file": "connected-ai.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 16507
+        }
+      ]
+    },
+    {
+      "title": "Sprint 6 connected assistance and references fr 390",
+      "file": "connected-ai.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 20860
+        }
+      ]
+    },
+    {
+      "title": "Sprint 6 connected assistance and references fr 1440",
+      "file": "connected-ai.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 17333
+        }
+      ]
+    },
+    {
+      "title": "Sprint 6 preserved initial request budgets en",
+      "file": "connected-ai.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 12677
+        }
+      ]
+    },
+    {
+      "title": "Sprint 6 preserved initial request budgets fr",
+      "file": "connected-ai.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 8135
+        }
+      ]
+    },
+    {
+      "title": "Sprint 6 stale assistant cannot cross accounts success",
+      "file": "connected-ai.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 6776
+        }
+      ]
+    },
+    {
+      "title": "Sprint 6 stale assistant cannot cross accounts error",
+      "file": "connected-ai.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 7526
+        }
+      ]
+    },
+    {
+      "title": "Sprint 4 document response cannot cross an account switch success",
+      "file": "preparation-boundaries.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 8205
+        }
+      ]
+    },
+    {
+      "title": "Sprint 4 document response cannot cross an account switch error",
+      "file": "preparation-boundaries.spec.js",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 7412
+        }
+      ]
+    }
+  ]
+}

@@ -166,7 +166,7 @@ window.addEventListener('nbai-active-case-updated', () => {
 window.addEventListener('nbai-workspace-data-updated', event => {
   if (event.detail?.domains?.includes('context')) preparationScopeRevision++;
 });
-const isPreparationRead = path => /^\/(self-documents|documents|forms|ai\/generate-document|preparation|households|application-cases|career-match|citizenship|language-assessments)(?:\/|$)/.test(path);
+const isPreparationRead = path => /^\/(ai\/chat|self-documents|documents|forms|ai\/generate-document|preparation|households|application-cases|career-match|citizenship|language-assessments)(?:\/|$)/.test(path);
 const currentPreparationCase = () => new URLSearchParams(window.location.search).get('case_id') || '';
 api.interceptors.request.use(config => {
   if (isPreparationRead(config.url || '')) config.preparationScope = {
@@ -787,14 +787,16 @@ export const getMyJourney = (language = getLanguage()) =>
 
 export const sendAIMessage = ({
   message,
-  chat_history = [],
   language = getLanguage(),
+  workspace = "general",
+  case_id,
 }) =>
   api.post("/ai/chat", {
     message: (message || "").trim(),
-    chat_history,
+    chat_history: [],
+    workspace, case_id,
     language: language === "fr" ? "fr" : "en",
-  });
+  }, {timeout:55000});
 
 /* ===============================
    AI DOCUMENT GENERATOR

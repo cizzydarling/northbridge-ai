@@ -240,6 +240,8 @@ def test_orchestrator_does_not_inject_legacy_fields(monkeypatch):
     context = dict(profile=NS(), profile_found=True, ai_context={'application': {}}, ai_plan='premium',
                    strategy={'recommended_programs': ['You qualify'], 'french_advantage': {'score': 999}})
     monkeypatch.setattr(ai_orchestrator, 'build_self_user_ai_context', lambda **kw: context)
+    from app.services import assistant_context
+    monkeypatch.setattr(assistant_context, 'build_assistant_context', lambda *args: {'workspace': 'general', 'approved_current_rule_data': []})
     client = Mock(); client.chat.completions.create.return_value = completion()
     monkeypatch.setattr(ai_advisor, '_get_openai_client', lambda: client)
     result = ai_routes.chat_with_ai(AIChatRequest(message='Draft a polite request for clarification.'), db=Mock(), current_user=NS(id=1))

@@ -1,3 +1,4 @@
+import UpdatesWorkspace from "../components/UpdatesWorkspace";
 import PreparationScope from "../components/PreparationScope";
 import DiscoveryWorkspace from "../components/DiscoveryWorkspace";
 import AssessmentWorkspace from "../components/AssessmentWorkspace";
@@ -24,6 +25,7 @@ export default function PlanningStrategyPage() {
   const copy = workspaceText(i18n.language);
   const location = useLocation();
   const simulator = location.pathname.endsWith("/simulator");
+  if (["#immigration-updates", "#processing-times"].includes(location.hash)) return <Layout><PreparationScope><UpdatesWorkspace /></PreparationScope></Layout>;
   if (assessmentEntry(location)) return <Layout><AssessmentWorkspace /></Layout>;
   if (!simulator && !location.hash) return <Layout><PreparationScope resetOnCase={false}><DiscoveryWorkspace /></PreparationScope></Layout>;
   const sources = [

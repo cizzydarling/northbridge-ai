@@ -1,3 +1,4 @@
+import {profileState} from './commandCentre.js';
 // Pure UI normalization/ranking. Server authorization and source status stay authoritative.
 const object = x => x !== null && typeof x === 'object' && !Array.isArray(x);
 export function normalizePreparationFacts({
@@ -37,17 +38,18 @@ export function normalizePreparationFacts({
     updatedAt: saved?.updated_at || null
   };
 }
+export function languageEvidenceAction(state, caseType='permanent_residence') {
+  const mapping={missing:['language-missing','recordLanguage','missingLanguageReason',300],unknown:['language-unavailable','checkLanguage','unavailableLanguageReason',500],needs_review:['language','reviewLanguage','languageReason',300]};
+  const value=mapping[state];
+  return value ? {id:value[0],label:value[1],reason:value[2],rank:caseType==='permanent_residence'?value[3]:700,path:'/profile?section=language#language-evidence'} : null;
+}
 export function preparationTasks(facts) {
   const scoped = path => path + '?case_id=' + facts.caseId;
   const tasks = [];
-  if (facts.profile && ['first_name','last_name','nationality','current_country','current_city','marital_status','preferred_language','age','education','experience_years','occupation','noc_code','preferred_province'].some(key => facts.profile[key] == null || facts.profile[key] === '')) tasks.push({
+  const languageTask=languageEvidenceAction(facts.languageState,facts.caseType);
+  if(languageTask)tasks.push(languageTask);
+  if (profileState(facts.profile) === 'incomplete') tasks.push({
     id: 'profile', rank: 50, path: '/profile', label: 'completeProfile', reason: 'profileReason'
-  });
-  if (facts.languageState === 'missing') tasks.push({
-    id: 'language-missing', rank: facts.caseType === 'permanent_residence' ? 300 : 700, path: '/profile?section=language#language-evidence', label: 'recordLanguage', reason: 'missingLanguageReason'
-  });
-  if (facts.languageState === 'unknown') tasks.push({
-    id: 'language-unavailable', rank: facts.caseType === 'permanent_residence' ? 500 : 700, path: '/profile?section=language#language-evidence', label: 'checkLanguage', reason: 'unavailableLanguageReason'
   });
   if (facts.drafts?.length) tasks.push({
     id: 'drafts',
@@ -62,13 +64,6 @@ export function preparationTasks(facts) {
     path: scoped('/forms'),
     label: 'formsSaved',
     reason: 'savedReason'
-  });
-  if (facts.languageState === 'needs_review') tasks.push({
-    id: 'language',
-    rank: facts.caseType === 'permanent_residence' ? 300 : 700,
-    path: '/profile?section=language#language-evidence',
-    label: 'reviewLanguage',
-    reason: 'languageReason'
   });
   if (facts.documents?.length) tasks.push({
     id: 'documents',

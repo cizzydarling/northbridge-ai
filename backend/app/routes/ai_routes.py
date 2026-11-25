@@ -111,8 +111,11 @@ def chat_with_ai(
         result = ask_self_user_copilot(
             db=db, current_user=current_user, message=payload.message.strip(),
             language=language, chat_history=payload.chat_history, fail_silently=True,
+            workspace=payload.workspace, case_id=payload.case_id,
         )
         return AIChatResponse(**result)
+    except HTTPException:
+        raise
     except Exception:
         return AIChatResponse(**fallback(language), language=language,
                               profile_found=False, strategy_loaded=False)

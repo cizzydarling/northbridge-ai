@@ -1,0 +1,18 @@
+{
+  "backend": 1024,
+  "postgres": 16,
+  "frontend": 47,
+  "browser": 19,
+  "lint": "passed",
+  "build": "passed",
+  "sourceRights": "No restricted imports/redistribution activated",
+  "earlierAttempts": [
+    "One outdated backend fixture expected the eager context builder; corrected and final 1024-check suite passed.",
+    "One preview startup timed out before browser tests; local startup allowance increased.",
+    "Earlier browser run: two assessment loading assertions failed; final exact-case rerun recorded here.",
+    "One budget sample reached network idle before the profile read; semantic readiness is now required before counting.",
+    "Visual inspection found the existing shell aside selector coloring the new drawer navy; scoped white background and sticky close header added.",
+    "A concurrent lint attempt encountered a disappearing Playwright artifact directory; final lint run is performed after tests.",
+    "The initial logout fixture removed storage directly and asserted UI navigation. It was corrected to click the actual Log out control; final logout race passed."
+  ]
+}
