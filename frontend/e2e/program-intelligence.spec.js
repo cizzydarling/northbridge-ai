@@ -27,6 +27,11 @@ for(const language of ['en','fr']) test('Free reviewed program references and ju
   await page.setViewportSize({width:390,height:844});
   await page.goto('/strategy#program-references');
   const programs=page.locator('#program-references');
+  await expect(programs.locator('article').first()).toBeVisible();
+  const guide=page.getByRole('button',{name:fr?'Compris':'Got it',exact:true});
+  if(await guide.count())await guide.first().click();
+  while(await programs.getByRole('button',{name:fr?'Afficher plus de références':'Show more references',exact:true}).count())await programs.getByRole('button',{name:fr?'Afficher plus de références':'Show more references',exact:true}).click();
+  for(const summary of await programs.locator('article>details>summary').all())await summary.click();
   await expect(programs.getByRole('heading',{name:fr?'Catégorie de l’expérience canadienne':'Canadian Experience Class',exact:true})).toBeVisible();
   await expect(programs).toContainText(fr?'trois années précédentes':'preceding three years');
   await expect(programs).toContainText(fr?'grille de sélection est distincte du SCG':'selection grid is not CRS');
@@ -35,10 +40,10 @@ for(const language of ['en','fr']) test('Free reviewed program references and ju
   expect(reference.eligibility).toBe('not_assessed');expect(reference.automatic_activation).toBe(false);
   expect(reference.records.filter(r=>r.identifier.startsWith('federal.')&&r.criteria)).toHaveLength(3);
   for(const jurisdiction of ['QC','NU']){
-    await programs.getByLabel(fr?'Lieu d’établissement':'Settlement jurisdiction').selectOption(jurisdiction);
+    await programs.getByRole('combobox',{name:fr?'Lieu d’établissement':'Settlement jurisdiction',exact:true}).selectOption(jurisdiction);
     await programs.getByRole('button',{name:fr?'Consulter les références':'Browse references',exact:true}).click();
     if(jurisdiction==='QC'){
-      await expect(programs).toContainText('QC · quebec_selection');
+      await expect(programs).toContainText(fr?'QC · Sélection québécoise':'QC · Quebec selection');
       await expect(programs.getByRole('heading',{name:fr?'Catégorie de l’expérience canadienne':'Canadian Experience Class',exact:true})).toHaveCount(0);
     }else await expect(programs.getByRole('heading',{name:fr?'Catégorie de l’expérience canadienne':'Canadian Experience Class',exact:true})).toBeVisible();
     const filtered=await(await request.get(api+'/program-registry?browse=true&jurisdiction='+jurisdiction,{headers})).json();

@@ -1,0 +1,166 @@
+{
+  "stats": {
+    "startTime": "2026-11-25T14:54:52.224Z",
+    "duration": 252958.714,
+    "expected": 14,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "cases": [
+    {
+      "title": "assessment invalidates profile, language, case, account and delayed calculation on logout",
+      "file": "assessment-workspace.spec.js",
+      "ok": true,
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 15973
+        }
+      ]
+    },
+    {
+      "title": "newer assessment wins; case and language changes discard old results",
+      "file": "assessment-workspace.spec.js",
+      "ok": true,
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 8518
+        }
+      ]
+    },
+    {
+      "title": "existing paid fixtures retain access gates without enabling persistent scenarios or Checkout",
+      "file": "assessment-workspace.spec.js",
+      "ok": true,
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 6026
+        }
+      ]
+    },
+    {
+      "title": "35 dashboard samples retain eight requests and assessment tabs do not reload owned context",
+      "file": "assessment-workspace.spec.js",
+      "ok": true,
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 42655
+        }
+      ]
+    },
+    {
+      "title": "Sprint 3.1 commercial intelligence en 390",
+      "file": "commercial-intelligence.spec.js",
+      "ok": true,
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 8540
+        }
+      ]
+    },
+    {
+      "title": "Sprint 3.1 commercial intelligence en 1440",
+      "file": "commercial-intelligence.spec.js",
+      "ok": true,
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 9941
+        }
+      ]
+    },
+    {
+      "title": "Sprint 3.1 commercial intelligence fr 390",
+      "file": "commercial-intelligence.spec.js",
+      "ok": true,
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 7757
+        }
+      ]
+    },
+    {
+      "title": "Sprint 3.1 commercial intelligence fr 1440",
+      "file": "commercial-intelligence.spec.js",
+      "ok": true,
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 8072
+        }
+      ]
+    },
+    {
+      "title": "Sprint 3.1 concurrent declaration revision change discards stale calculation",
+      "file": "commercial-intelligence.spec.js",
+      "ok": true,
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 5560
+        }
+      ]
+    },
+    {
+      "title": "Sprint 3.1 keyboard skip link and profile invalidation retain accessible boundaries",
+      "file": "commercial-intelligence.spec.js",
+      "ok": true,
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 7469
+        }
+      ]
+    },
+    {
+      "title": "November deterministic CRS results and detached scenario en",
+      "file": "p0-crs-recovery.spec.js",
+      "ok": true,
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 6925
+        }
+      ]
+    },
+    {
+      "title": "November deterministic CRS results and detached scenario fr",
+      "file": "p0-crs-recovery.spec.js",
+      "ok": true,
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 6795
+        }
+      ]
+    },
+    {
+      "title": "Free reviewed program references and jurisdiction safeguards en",
+      "file": "program-intelligence.spec.js",
+      "ok": true,
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 10364
+        }
+      ]
+    },
+    {
+      "title": "Free reviewed program references and jurisdiction safeguards fr",
+      "file": "program-intelligence.spec.js",
+      "ok": true,
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 7237
+        }
+      ]
+    }
+  ]
+}

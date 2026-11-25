@@ -1,0 +1,426 @@
+{
+  "parent": "8053635c59f8d6fc5f0c86a65b0040fc88e67d44",
+  "branch": "codex/commercial-experience-v2",
+  "scope": "local Sprint 3.1 refinement; no push/deployment/Stripe/production writes",
+  "hash_method": "SHA-256 of local workspace bytes, excluding this manifest; Git can normalize text line endings",
+  "validation": {
+    "backend": {
+      "focused": 70,
+      "related_regressions": 704,
+      "postgres_security_previously_skipped": 1,
+      "unique_passed": 775
+    },
+    "frontend_contracts_passed": 33,
+    "browser_unique_passed": 15,
+    "browser_main": {
+      "startTime": "2026-11-25T14:54:52.224Z",
+      "duration": 252958.714,
+      "expected": 14,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "browser_final_boundary": {
+      "startTime": "2026-11-25T15:03:05.434Z",
+      "duration": 76561.41100000001,
+      "expected": 1,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "lint": "PASS",
+    "build": "PASS"
+  },
+  "files": [
+    {
+      "path": "backend/app/services/crs_assessment_service.py",
+      "sha256_workspace_bytes": "50de3f0c4cd33f13af0e0c6faa69a3a8269b34e15d421ae9af6fc6c3fd3a1672",
+      "bytes": 9276
+    },
+    {
+      "path": "backend/tests/test_assessment_reconciliation.py",
+      "sha256_workspace_bytes": "c50e19e2a2943010a51726496941e63a434093f21f49336cc23e4de64f79f316",
+      "bytes": 2819
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/before/en-1440-crs.png",
+      "sha256_workspace_bytes": "4e465067001efe5ee4cb5b3c548dd79c394b44714c1b955b1f909fed07044f0c",
+      "bytes": 156777
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/before/en-1440-noc.png",
+      "sha256_workspace_bytes": "752a36116dda18d02d9d208d6ecdabd577fcdf349f59f2fe98b222244856883f",
+      "bytes": 137513
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/before/en-1440-overview-complete.png",
+      "sha256_workspace_bytes": "34f112a077c87f297b6cedd8f3eb7d5ff1e9c9e04f99d12a0b174e46324e1072",
+      "bytes": 152733
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/before/en-1440-pathways.png",
+      "sha256_workspace_bytes": "d2a201626df5412248e2861657afb786942714e8d8107bd63318e50a7fa565a7",
+      "bytes": 703198
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/before/en-1440-simulation.png",
+      "sha256_workspace_bytes": "5320feb16cbfcd2ca05981b376b56e07f0167fc94f3a7bd548fdb4977ab222a9",
+      "bytes": 204144
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/before/en-1440-strategy.png",
+      "sha256_workspace_bytes": "94a419c2088fc7405e15334f533a2ad39533f8f24ac0057d7b7e647421914c08",
+      "bytes": 129849
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/before/en-390-crs.png",
+      "sha256_workspace_bytes": "c684cf46b9d130371a0915a990a2179c1ccd26c1e43dea9b4253ca5d468e2b05",
+      "bytes": 106317
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/before/en-390-noc.png",
+      "sha256_workspace_bytes": "d17f323c20e661f6a913ca32ad215c438bcdd97926d67fe13b234007f9eaf5a3",
+      "bytes": 91955
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/before/en-390-overview-complete.png",
+      "sha256_workspace_bytes": "d8a872203f8bd24fc1d1beecf69c1fec8098a32b54554c847f690f6c6e3a17ca",
+      "bytes": 111304
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/before/en-390-pathways.png",
+      "sha256_workspace_bytes": "399a8fb5331ca5c06231e46f7744cdff908ab6c6340d3529a4f91510ea26774b",
+      "bytes": 642065
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/before/en-390-simulation.png",
+      "sha256_workspace_bytes": "14703a947443fa5bc11ee86740a3dbe7126916ea44bde5e0635f6fc9872c6f2c",
+      "bytes": 160971
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/before/en-390-strategy.png",
+      "sha256_workspace_bytes": "f0ffd3ff6c4be3b41642a1cb6b2418a03c807bd66864cd697cb8472ab840497e",
+      "bytes": 84842
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/before/fr-1440-crs.png",
+      "sha256_workspace_bytes": "6a9a893574ae8f6907baae79737a3675bc1cb4476d23523d767fb4e4828c3263",
+      "bytes": 161462
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/before/fr-1440-noc.png",
+      "sha256_workspace_bytes": "ce91f789c4c71095fbacf0fb127d9e699547dfded6fb8a23eabd6db889ee2cc5",
+      "bytes": 143459
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/before/fr-1440-overview-complete.png",
+      "sha256_workspace_bytes": "9c13c26d1e157a6ee72fea2f373cd6284c3bb6240bc15086c09810e5118809a1",
+      "bytes": 153593
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/before/fr-1440-pathways.png",
+      "sha256_workspace_bytes": "eebe7a7bd8415207bacf5013bb1be679a6e30edbe108d4fc8ea9b4d71cf58b18",
+      "bytes": 734335
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/before/fr-1440-simulation.png",
+      "sha256_workspace_bytes": "2a8d6cb8e4b1fde21755de854aff3cfdf8cb425949e821c19eb1ed81faab9047",
+      "bytes": 214036
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/before/fr-1440-strategy.png",
+      "sha256_workspace_bytes": "a7c86d81467a982a4d6ea12d35e9da5b433557ad8af9fd8e573055a48cfbfc32",
+      "bytes": 133546
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/before/fr-390-crs.png",
+      "sha256_workspace_bytes": "63945cc78baebf06999d8bf979864a7a364082af0b89b66188b40d0190e5e790",
+      "bytes": 113043
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/before/fr-390-noc.png",
+      "sha256_workspace_bytes": "ea311fc8f5efefb40ea34f7fd0d29013d2c0551cc16c324c7549bdcd37b6ba4b",
+      "bytes": 100927
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/before/fr-390-overview-complete.png",
+      "sha256_workspace_bytes": "d286faa3dc17ded00526cb54d7b3512d1bc3921073ee9b4c5c3bbd5ad7518850",
+      "bytes": 116019
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/before/fr-390-pathways.png",
+      "sha256_workspace_bytes": "252e5cefafe840f55f0aaa48dae98837dad2a21dd09a414211092fbd303b682a",
+      "bytes": 674119
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/before/fr-390-simulation.png",
+      "sha256_workspace_bytes": "a0652b3d111cbcd34328f30d57fc8179927d19b7f6ec06149993c29fd9b2a5e9",
+      "bytes": 174524
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/before/fr-390-strategy.png",
+      "sha256_workspace_bytes": "b83f62005d3f6d3738734a8a1c901b235c2821e889fbc04c24c2ac433943288a",
+      "bytes": 90866
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/browser-boundary.json",
+      "sha256_workspace_bytes": "be7cdff85c1ad163de0eb29fc91bd381a94ba857e0f7b8aee1496388da961eeb",
+      "bytes": 506
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/browser-results.json",
+      "sha256_workspace_bytes": "4991b3ab94a387f087f71cb7d3085b29e0dfbdda28a6be8865ec69d736bad011",
+      "bytes": 4112
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/findings.md",
+      "sha256_workspace_bytes": "fdef080f0a3d8f5fe2151ea339553aa301d3fb156437a01631c044280f034f4c",
+      "bytes": 9300
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/gallery.html",
+      "sha256_workspace_bytes": "d2e9e751efcadfc07c009faafbeafdc422d26469ae3acf3f886bd7df63796971",
+      "bytes": 16089
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/performance-summary.json",
+      "sha256_workspace_bytes": "c215d93c817bc6778a55529e44c7c335678f485640f5c1af17580d093dc04881",
+      "bytes": 252
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/performance.json",
+      "sha256_workspace_bytes": "fe218b2c8ca3156477740f48c264e842ebaceb035c0b29e61516635083cf25c8",
+      "bytes": 27796
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/screenshots/duties-and-description.png",
+      "sha256_workspace_bytes": "f030d1505c4b13f2f39132767569e3c9999fc880cc925af5f4fefc22d916c34f",
+      "bytes": 118240
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/screenshots/en-1440-conflicting-evidence.png",
+      "sha256_workspace_bytes": "fed9e09a9fbd728c11d28528227a2710ca6bd50dbc39a030806309ef87f9a0fe",
+      "bytes": 179282
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/screenshots/en-1440-crs.png",
+      "sha256_workspace_bytes": "9f0431d29198d651a3512bee3add4887376677a383d3c27c49c66983d55c2b9d",
+      "bytes": 178877
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/screenshots/en-1440-filtered-pathways.png",
+      "sha256_workspace_bytes": "995259646b1682d7db9378050468cf2b591c30231eb01573015f529773532dd1",
+      "bytes": 154568
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/screenshots/en-1440-noc.png",
+      "sha256_workspace_bytes": "254495952e00546c51e4d4b1afdbdfa6663dd66aa07c3f8b801e22c58d6b7b14",
+      "bytes": 143539
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/screenshots/en-1440-simulation.png",
+      "sha256_workspace_bytes": "ecf65e4db52eb9aca8c0ec313036b776029d666e2fd852eaa6ca202f2ec1f62c",
+      "bytes": 201447
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/screenshots/en-1440-strategy.png",
+      "sha256_workspace_bytes": "7f2aef8a64e9232f4cd2ec715407613ce0e16d4d6d043e4a49a91d0eeff39afd",
+      "bytes": 193796
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/screenshots/en-390-conflicting-evidence.png",
+      "sha256_workspace_bytes": "9322c0a0e3cb508ae51301d88c78268f0867359cdde83c11a856cc428a204f6c",
+      "bytes": 136322
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/screenshots/en-390-crs.png",
+      "sha256_workspace_bytes": "fe99b14b044e826be14e1c4895df2550f7c516523f5a76b268254b4fb78a50ca",
+      "bytes": 130128
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/screenshots/en-390-filtered-pathways.png",
+      "sha256_workspace_bytes": "e5c63af69deea61dece57d04cb39f96c0a0659f60dcaf1aec456834d11714c7e",
+      "bytes": 110508
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/screenshots/en-390-noc.png",
+      "sha256_workspace_bytes": "2025fae0b5d4261f72b3aca8342cbc77cc185457d339985bdcad304982b40f93",
+      "bytes": 99931
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/screenshots/en-390-simulation.png",
+      "sha256_workspace_bytes": "7189ad43fa977ba05e1ed7361c70d4284230c980e884acd5d12bd2ba8f8a6913",
+      "bytes": 149729
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/screenshots/en-390-strategy.png",
+      "sha256_workspace_bytes": "9b693920180b43ea83d29c2ff20821f1e1a6bf1deae175a2adfe41a8d70b78f3",
+      "bytes": 151827
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/screenshots/entitlement-free.png",
+      "sha256_workspace_bytes": "5d9e2e08403650df08acf508fa258768e8d6f66b5146dd5e49a2eefc188bdb96",
+      "bytes": 149644
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/screenshots/entitlement-individual_premium.png",
+      "sha256_workspace_bytes": "208cc409213bf749ed59d1d1770a18ef011946aa26baed229a00a920f021594e",
+      "bytes": 149803
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/screenshots/entitlement-individual_pro.png",
+      "sha256_workspace_bytes": "6d99d849b58a16f10363519af17d5fe7f53da6e6d5945897a9e29fbfa0249583",
+      "bytes": 149635
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/screenshots/fr-1440-conflicting-evidence.png",
+      "sha256_workspace_bytes": "1eebe0b8f4c2f38dd3f40a6de44d3745bb027faaee139537f0a425d9cfd37601",
+      "bytes": 184159
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/screenshots/fr-1440-crs.png",
+      "sha256_workspace_bytes": "bfa1e642382552a814ad1ab5d16808118da1ccfd6dca0ece7ed04cf2e2eae99a",
+      "bytes": 184472
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/screenshots/fr-1440-filtered-pathways.png",
+      "sha256_workspace_bytes": "04c0cb93cd486162d7c42d43c7e38ce915a1599930b2e4a377c329b23cba1a26",
+      "bytes": 157214
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/screenshots/fr-1440-noc.png",
+      "sha256_workspace_bytes": "a06a108ae07df50ce99831a17d3878de3d29d195c76ac62a2fcc81435f0f3983",
+      "bytes": 149167
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/screenshots/fr-1440-simulation.png",
+      "sha256_workspace_bytes": "3fe432f6fa97c84a00b290dba831e5bec3c10044569e0e7752e9fd2eae4dbb1b",
+      "bytes": 207552
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/screenshots/fr-1440-strategy.png",
+      "sha256_workspace_bytes": "140514a41aee2f52c057f78492c70aaf1523ae6cf11a7757909a8edf5c08d132",
+      "bytes": 205783
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/screenshots/fr-390-conflicting-evidence.png",
+      "sha256_workspace_bytes": "f13c4cdc2599a3b26994fb61a17661d1765c49bcbea203fc6d410a1d6024abc4",
+      "bytes": 142083
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/screenshots/fr-390-crs.png",
+      "sha256_workspace_bytes": "d3ad7a97182ed566be4db8159cc9df0617757f890a40b915fd51ce4d370413bd",
+      "bytes": 137186
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/screenshots/fr-390-filtered-pathways.png",
+      "sha256_workspace_bytes": "58ad953dd4e745a7fc1c598f47354172bb5a88f70679cac514056bf63b027b40",
+      "bytes": 115703
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/screenshots/fr-390-noc.png",
+      "sha256_workspace_bytes": "4b340b9410eaf2dcb606a6e0fae9c28ca6c8e59a77c37d40bc48f5a7f8e87561",
+      "bytes": 107478
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/screenshots/fr-390-simulation.png",
+      "sha256_workspace_bytes": "9baa4d09264857468c79b7174d88b5d3acf30d964994e80c887a2c716d7ace67",
+      "bytes": 157714
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/screenshots/fr-390-strategy.png",
+      "sha256_workspace_bytes": "eb08c26474555f8ee081551d61e4fa3f52e8f6ea27bb1bfcb312973ce155f9dc",
+      "bytes": 164801
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/screenshots/study-objective.png",
+      "sha256_workspace_bytes": "44f0e4dcd5d8d56aeeff32bbd30d9ce6d4318100a9d411b4ef6823278ebfa8e4",
+      "bytes": 157405
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-3.1/validation.md",
+      "sha256_workspace_bytes": "b968a987ce2ad9a82171d1a4e1c9fb869e650f3cfef416a74b7733827db12a82",
+      "bytes": 5003
+    },
+    {
+      "path": "frontend/assessment-workspace.test.mjs",
+      "sha256_workspace_bytes": "bf72000274dc8e77aadf28ee4377ae83832681fa63bb488c4f30d7c3b274a54a",
+      "bytes": 1968
+    },
+    {
+      "path": "frontend/e2e/assessment-workspace.spec.js",
+      "sha256_workspace_bytes": "b7102aff1c250eec70fbe6abfb2c7bf22a929e4e9880a1da285a943f047a598a",
+      "bytes": 19138
+    },
+    {
+      "path": "frontend/e2e/commercial-intelligence.spec.js",
+      "sha256_workspace_bytes": "ff5682cc6029636921432e12f3ed951356ddb21eea6d30483cbbbbb9e471bd01",
+      "bytes": 12489
+    },
+    {
+      "path": "frontend/e2e/program-intelligence.spec.js",
+      "sha256_workspace_bytes": "21d2d8a5972a5f8529b9c259c8b0e8b20bf5f5da3bf958735f00bbe68d113981",
+      "bytes": 4570
+    },
+    {
+      "path": "frontend/src/components/AssessmentWorkspace.jsx",
+      "sha256_workspace_bytes": "03c2ca23f4897cb8a07667090a00ea71f7c305b349f52967911add459b3e5b6e",
+      "bytes": 21218
+    },
+    {
+      "path": "frontend/src/components/CrsReadiness.jsx",
+      "sha256_workspace_bytes": "83d3ad463cce2160cf1326781cc72fe25b57ad2c8d26c4d3f0259093db27e251",
+      "bytes": 27197
+    },
+    {
+      "path": "frontend/src/components/CrsResultSummary.jsx",
+      "sha256_workspace_bytes": "ae97ce31249caf7557f5f4ffbe43dbf04865e42f63235eba3a69d41039ab33b9",
+      "bytes": 3053
+    },
+    {
+      "path": "frontend/src/components/EvidenceReconciliation.jsx",
+      "sha256_workspace_bytes": "92bda25110b894ba2f18e77c3acbb0566a9c709d87e47d1effb5dbe656858c98",
+      "bytes": 2220
+    },
+    {
+      "path": "frontend/src/components/OfficialResourceCard.jsx",
+      "sha256_workspace_bytes": "03eb9f1ac4588b577011108cb20170693ba55d774ad1c4f5b90d950578471064",
+      "bytes": 4017
+    },
+    {
+      "path": "frontend/src/components/ProgramReferences.jsx",
+      "sha256_workspace_bytes": "2619f8128129b5c877c153269c9e23931f72332d98189ff282ac9ac13e1cc542",
+      "bytes": 7086
+    },
+    {
+      "path": "frontend/src/components/StrategyInsights.jsx",
+      "sha256_workspace_bytes": "5b5196ab7c53cf181f49f46b1d2eff3bb8795cddd83dac2ae5121bbc9e15bee7",
+      "bytes": 4920
+    },
+    {
+      "path": "frontend/src/components/WorkspaceContext.jsx",
+      "sha256_workspace_bytes": "175a0cdf3768e858ff7ab40be537245dbd48482fce67e4df605019f8c6000673",
+      "bytes": 1326
+    },
+    {
+      "path": "frontend/src/hooks/useAssessmentContext.js",
+      "sha256_workspace_bytes": "453ab5456ed635685ddecd61779b5ab956373476596c4460e66f8804f18facdc",
+      "bytes": 3733
+    },
+    {
+      "path": "frontend/src/index.css",
+      "sha256_workspace_bytes": "04e2a9901e515689a885d9317e46437acf79478eac51c1cf58601766d9fe1510",
+      "bytes": 4892
+    },
+    {
+      "path": "frontend/src/styles/assessment-workspace.css",
+      "sha256_workspace_bytes": "7f6a1da81927ff65fbf230c9ea41e01510601a0091a7db5a37b8cbc862c19118",
+      "bytes": 6477
+    },
+    {
+      "path": "frontend/src/utils/assessmentEvidence.js",
+      "sha256_workspace_bytes": "9473a0ff159913135ca6b88c28288b44d23c2ff6180865f7a0f00132fff870c4",
+      "bytes": 939
+    }
+  ]
+}

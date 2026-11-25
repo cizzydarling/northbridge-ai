@@ -81,6 +81,16 @@ def review_crs_inputs(facts, language_context, *, as_of, profile_context=None):
         if type(taken) is not date or taken > as_of:
             record['usable'] = False
     ranking, provenance = authoritative_ranking_facts(snapshot, dated_language, profile_context=profile_context)
+    declared_fields = snapshot.get('ranking_facts') if snapshot.get('ranking_facts') is not None else snapshot
+    input_evidence = {
+        "facts": ranking.model_dump(mode="json"),
+        "origins": {key: "crs_declaration" if declared_fields.get(key) is not None else
+                    "profile_fallback" if getattr(ranking,key) is not None and (profile_context or {}).get(key) is not None else "missing"
+                    for key in ("age", "education")},
+        "education_qualification": "explicit_declaration_required",
+        "language_source": "hypothetical_benchmarks" if any(record.get('status')=='hypothetical_assumption'
+            for record in dated_language.values() if record) else "server_selected_evidence",
+    }
     # November qualification must run before work normalization: the old wage
     # and self-employment filter cannot erase newly qualifying remuneration.
     work, work_blockers = None, []
@@ -122,4 +132,9 @@ def review_crs_inputs(facts, language_context, *, as_of, profile_context=None):
             'offer_genuineness_review_required':True,
             'conditional_on_declared_qualifying_evidence':True,
         }
+    result["input_evidence"] = input_evidence
+    # Include resolved fallbacks: a changed profile must not retain the same
+    # fingerprint when it actually supplies an input to this calculation.
+    result["snapshot_hash"] = hashlib.sha256(json.dumps({"facts": snapshot, "language": language_context,
+        "resolved": input_evidence, "as_of": as_of, "ruleset_version": result['ruleset_version']}, sort_keys=True, default=str).encode()).hexdigest()
     return result

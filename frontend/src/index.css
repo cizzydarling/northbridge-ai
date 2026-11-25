@@ -132,6 +132,6 @@ textarea {
 .nb-journey-current { border-color:var(--nb-action); color:var(--nb-action); font-weight:600; }
 .nb-workspace :is(a, button, input, select, textarea) { scroll-margin-top: 9rem; }
 .nb-skip-link { position:fixed; top:8px; left:8px; z-index:100; transform:translateY(-200%); background:white; color:var(--nb-navy); padding:12px; }
-.nb-skip-link:focus { transform:none; }
+.nb-skip-link:focus-visible { transform:none; }
 .btn-primary { background:var(--nb-action); }
 .btn-primary:hover { background:var(--nb-action-hover); }

@@ -11,11 +11,15 @@ export default function useAssessmentContext() {
     }),
     epoch = useRef(0);
   const freshProfile = useRef(false);
+  const invalidated = useRef(false);
   const token = getToken(),
     owner = getCurrentUserLocal()?.id;
   useEffect(() => {
     const invalidate = event => {
-      if (event?.type) freshProfile.current = true;
+      if (event?.type) {
+        freshProfile.current = true;
+        invalidated.current = true;
+      }
       epoch.current++;
       setView({
         state: 'loading'
@@ -72,6 +76,7 @@ export default function useAssessmentContext() {
         if (value(2) && value(2).case_id !== context.case_id) throw new Error('Unverified declarations');
         if (valid()) setView({
           state: 'ready',
+          invalidated: invalidated.current,
           owner,
           token,
           context,

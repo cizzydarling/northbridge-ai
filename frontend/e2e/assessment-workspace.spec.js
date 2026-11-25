@@ -3,7 +3,7 @@ import { commandAccount, commandLogin } from './command-fixtures';
 import fs from 'node:fs';
 import path from 'node:path';
 const api = 'http://127.0.0.1:8010';
-const evidence = path.resolve('../docs/commercial-experience-v2/sprint-3/screenshots');
+const evidence = path.resolve('../docs/commercial-experience-v2/sprint-3.1/screenshots');
 async function complete(request, a, language) {
   const exam = language === 'fr' ? {
     language: 'fr',
@@ -168,7 +168,7 @@ for (const lang of ['en', 'fr']) for (const width of [390, 768, 1440]) test(`con
   await tabs.getByRole('link').nth(2).click();
   const review = page.waitForResponse(r => r.url() === api + '/assessments/crs' && r.request().method() === 'POST');
   await page.getByRole('button', {
-    name: lang === 'fr' ? 'Vérifier les preuves manquantes' : 'Check missing evidence',
+    name: /^(Calculate from my evidence|Compare hypothetical changes|Calculer avec mes preuves|Comparer les changements hypothétiques)$/,
     exact: true
   }).click();
   expect((await (await review).json()).baseline.score).toBe(lang === 'fr' ? 494 : 469);
@@ -185,23 +185,25 @@ for (const lang of ['en', 'fr']) for (const width of [390, 768, 1440]) test(`con
   await expect(page.locator('.assessment-content')).toContainText(`${lang === 'fr' ? 494 : 469} / 1270`);
   await shot(page, `${lang}-${width}-overview-complete`);
   await tabs.getByRole('link').nth(5).click();
+  await page.getByText(lang==='fr'?'Modifier les hypothèses':'Change hypothetical assumptions',{exact:true}).click();
   await page.getByLabel(lang === 'fr' ? 'Âge du scénario (facultatif)' : 'Scenario age (optional)', {
     exact: true
   }).fill('30');
   const simulation = page.waitForResponse(r => r.url() === api + '/assessments/crs' && r.request().method() === 'POST');
   await page.getByRole('button', {
-    name: lang === 'fr' ? 'Vérifier les preuves manquantes' : 'Check missing evidence',
+    name: /^(Calculate from my evidence|Compare hypothetical changes|Calculer avec mes preuves|Comparer les changements hypothétiques)$/,
     exact: true
   }).click();
   const compared = await (await simulation).json();
   expect(compared.score_difference).toBe(-5);
   expect(compared.writes).toBe(false);
   await shot(page, `${lang}-${width}-simulation`);
+  await page.getByText(lang==='fr'?'Modifier les hypothèses':'Change hypothetical assumptions',{exact:true}).click();
   const skills = page.locator('.assessment-scenario-inputs input[min="1"]');
   for (const field of await skills.all()) await field.fill('10');
   const assumed = page.waitForResponse(r => r.url() === api + '/assessments/crs' && r.request().method() === 'POST');
   await page.getByRole('button', {
-    name: lang === 'fr' ? 'Vérifier les preuves manquantes' : 'Check missing evidence',
+    name: /^(Calculate from my evidence|Compare hypothetical changes|Calculer avec mes preuves|Comparer les changements hypothétiques)$/,
     exact: true
   }).click();
   const assumption = await (await assumed).json();
@@ -215,7 +217,7 @@ for (const lang of ['en', 'fr']) for (const width of [390, 768, 1440]) test(`con
     name: lang === 'fr' ? 'Charger les renseignements de stratégie' : 'Load existing strategy information',
     exact: true
   }).click();
-  await expect(page.locator('.assessment-action').first()).toContainText(lang === 'fr' ? 'Service de stratégie existant chargé' : 'Existing strategy service loaded');
+  await expect(page.locator('.strategy-service-output')).toContainText(lang === 'fr' ? 'Renseignements de préparation disponibles' : 'Available planning information');
   await shot(page, `${lang}-${width}-strategy`);
   await expect(page.locator('.assessment-content a[href^="/forms?case_id="]')).toHaveAttribute('href', '/forms?case_id=' + saved.context.case_id);
   await page.goBack();
@@ -288,7 +290,7 @@ test('assessment invalidates profile, language, case, account and delayed calcul
   });
   try {
     await page.getByRole('button', {
-      name: 'Check missing evidence',
+      name: /^(Calculate from my evidence|Compare hypothetical changes)$/,
       exact: true
     }).click();
     await started;
@@ -337,7 +339,7 @@ test('newer assessment wins; case and language changes discard old results', asy
   });
   try {
     await page.getByRole('button', {
-      name: 'Check missing evidence',
+      name: /^(Calculate from my evidence|Compare hypothetical changes)$/,
       exact: true
     }).click();
     await started;
@@ -345,7 +347,7 @@ test('newer assessment wins; case and language changes discard old results', asy
       exact: true
     }).fill('30');
     await page.getByRole('button', {
-      name: 'Check missing evidence',
+      name: /^(Calculate from my evidence|Compare hypothetical changes)$/,
       exact: true
     }).click();
     await expect(page.locator('.assessment-score-table').first()).toContainText('464');
@@ -365,7 +367,7 @@ test('newer assessment wins; case and language changes discard old results', asy
     await expect(page.locator('.assessment-score-table')).toHaveCount(0);
     const reviewed = page.waitForResponse(r => r.url() === api + '/assessments/crs' && r.request().method() === 'POST');
     await page.getByRole('button', {
-      name: 'Check missing evidence',
+      name: /^(Calculate from my evidence|Compare hypothetical changes)$/,
       exact: true
     }).click();
     expect((await (await reviewed).json()).baseline.score).toBeNull();
@@ -472,7 +474,7 @@ test('35 dashboard samples retain eight requests and assessment tabs do not relo
     assessment: initial,
     tabReads: calls
   };
-  const folder = path.resolve('../docs/commercial-experience-v2/sprint-3');
+  const folder = path.resolve('../docs/commercial-experience-v2/sprint-3.1');
   fs.mkdirSync(folder, {
     recursive: true
   });

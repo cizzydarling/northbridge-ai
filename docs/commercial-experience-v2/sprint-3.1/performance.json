@@ -1,0 +1,1329 @@
+{
+  "dashboard": [
+    {
+      "readyMs": 2648,
+      "calls": [
+        {
+          "path": "/app/bootstrap",
+          "method": "GET"
+        },
+        {
+          "path": "/profiles/me",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        },
+        {
+          "path": "/self/application/saved",
+          "method": "GET"
+        },
+        {
+          "path": "/preparation/cases/8/drafts",
+          "method": "GET"
+        },
+        {
+          "path": "/self-documents/",
+          "method": "GET"
+        },
+        {
+          "path": "/language-assessments",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "readyMs": 1033,
+      "calls": [
+        {
+          "path": "/app/bootstrap",
+          "method": "GET"
+        },
+        {
+          "path": "/profiles/me",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        },
+        {
+          "path": "/self/application/saved",
+          "method": "GET"
+        },
+        {
+          "path": "/preparation/cases/8/drafts",
+          "method": "GET"
+        },
+        {
+          "path": "/self-documents/",
+          "method": "GET"
+        },
+        {
+          "path": "/language-assessments",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "readyMs": 1049,
+      "calls": [
+        {
+          "path": "/app/bootstrap",
+          "method": "GET"
+        },
+        {
+          "path": "/profiles/me",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        },
+        {
+          "path": "/self/application/saved",
+          "method": "GET"
+        },
+        {
+          "path": "/preparation/cases/8/drafts",
+          "method": "GET"
+        },
+        {
+          "path": "/self-documents/",
+          "method": "GET"
+        },
+        {
+          "path": "/language-assessments",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "readyMs": 1081,
+      "calls": [
+        {
+          "path": "/app/bootstrap",
+          "method": "GET"
+        },
+        {
+          "path": "/profiles/me",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        },
+        {
+          "path": "/self/application/saved",
+          "method": "GET"
+        },
+        {
+          "path": "/preparation/cases/8/drafts",
+          "method": "GET"
+        },
+        {
+          "path": "/self-documents/",
+          "method": "GET"
+        },
+        {
+          "path": "/language-assessments",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "readyMs": 1022,
+      "calls": [
+        {
+          "path": "/app/bootstrap",
+          "method": "GET"
+        },
+        {
+          "path": "/profiles/me",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        },
+        {
+          "path": "/self/application/saved",
+          "method": "GET"
+        },
+        {
+          "path": "/preparation/cases/8/drafts",
+          "method": "GET"
+        },
+        {
+          "path": "/self-documents/",
+          "method": "GET"
+        },
+        {
+          "path": "/language-assessments",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "readyMs": 1049,
+      "calls": [
+        {
+          "path": "/app/bootstrap",
+          "method": "GET"
+        },
+        {
+          "path": "/profiles/me",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        },
+        {
+          "path": "/self/application/saved",
+          "method": "GET"
+        },
+        {
+          "path": "/preparation/cases/8/drafts",
+          "method": "GET"
+        },
+        {
+          "path": "/self-documents/",
+          "method": "GET"
+        },
+        {
+          "path": "/language-assessments",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "readyMs": 1007,
+      "calls": [
+        {
+          "path": "/app/bootstrap",
+          "method": "GET"
+        },
+        {
+          "path": "/profiles/me",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        },
+        {
+          "path": "/self/application/saved",
+          "method": "GET"
+        },
+        {
+          "path": "/preparation/cases/8/drafts",
+          "method": "GET"
+        },
+        {
+          "path": "/self-documents/",
+          "method": "GET"
+        },
+        {
+          "path": "/language-assessments",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "readyMs": 1016,
+      "calls": [
+        {
+          "path": "/app/bootstrap",
+          "method": "GET"
+        },
+        {
+          "path": "/profiles/me",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        },
+        {
+          "path": "/self/application/saved",
+          "method": "GET"
+        },
+        {
+          "path": "/preparation/cases/8/drafts",
+          "method": "GET"
+        },
+        {
+          "path": "/self-documents/",
+          "method": "GET"
+        },
+        {
+          "path": "/language-assessments",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "readyMs": 1014,
+      "calls": [
+        {
+          "path": "/app/bootstrap",
+          "method": "GET"
+        },
+        {
+          "path": "/profiles/me",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        },
+        {
+          "path": "/self/application/saved",
+          "method": "GET"
+        },
+        {
+          "path": "/preparation/cases/8/drafts",
+          "method": "GET"
+        },
+        {
+          "path": "/self-documents/",
+          "method": "GET"
+        },
+        {
+          "path": "/language-assessments",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "readyMs": 1014,
+      "calls": [
+        {
+          "path": "/app/bootstrap",
+          "method": "GET"
+        },
+        {
+          "path": "/profiles/me",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        },
+        {
+          "path": "/self/application/saved",
+          "method": "GET"
+        },
+        {
+          "path": "/preparation/cases/8/drafts",
+          "method": "GET"
+        },
+        {
+          "path": "/self-documents/",
+          "method": "GET"
+        },
+        {
+          "path": "/language-assessments",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "readyMs": 1082,
+      "calls": [
+        {
+          "path": "/app/bootstrap",
+          "method": "GET"
+        },
+        {
+          "path": "/profiles/me",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        },
+        {
+          "path": "/self/application/saved",
+          "method": "GET"
+        },
+        {
+          "path": "/preparation/cases/8/drafts",
+          "method": "GET"
+        },
+        {
+          "path": "/self-documents/",
+          "method": "GET"
+        },
+        {
+          "path": "/language-assessments",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "readyMs": 1019,
+      "calls": [
+        {
+          "path": "/app/bootstrap",
+          "method": "GET"
+        },
+        {
+          "path": "/profiles/me",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        },
+        {
+          "path": "/self/application/saved",
+          "method": "GET"
+        },
+        {
+          "path": "/preparation/cases/8/drafts",
+          "method": "GET"
+        },
+        {
+          "path": "/self-documents/",
+          "method": "GET"
+        },
+        {
+          "path": "/language-assessments",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "readyMs": 1048,
+      "calls": [
+        {
+          "path": "/app/bootstrap",
+          "method": "GET"
+        },
+        {
+          "path": "/profiles/me",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        },
+        {
+          "path": "/self/application/saved",
+          "method": "GET"
+        },
+        {
+          "path": "/preparation/cases/8/drafts",
+          "method": "GET"
+        },
+        {
+          "path": "/self-documents/",
+          "method": "GET"
+        },
+        {
+          "path": "/language-assessments",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "readyMs": 1006,
+      "calls": [
+        {
+          "path": "/app/bootstrap",
+          "method": "GET"
+        },
+        {
+          "path": "/profiles/me",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        },
+        {
+          "path": "/self/application/saved",
+          "method": "GET"
+        },
+        {
+          "path": "/preparation/cases/8/drafts",
+          "method": "GET"
+        },
+        {
+          "path": "/self-documents/",
+          "method": "GET"
+        },
+        {
+          "path": "/language-assessments",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "readyMs": 1038,
+      "calls": [
+        {
+          "path": "/app/bootstrap",
+          "method": "GET"
+        },
+        {
+          "path": "/profiles/me",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        },
+        {
+          "path": "/self/application/saved",
+          "method": "GET"
+        },
+        {
+          "path": "/preparation/cases/8/drafts",
+          "method": "GET"
+        },
+        {
+          "path": "/self-documents/",
+          "method": "GET"
+        },
+        {
+          "path": "/language-assessments",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "readyMs": 1022,
+      "calls": [
+        {
+          "path": "/app/bootstrap",
+          "method": "GET"
+        },
+        {
+          "path": "/profiles/me",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        },
+        {
+          "path": "/self/application/saved",
+          "method": "GET"
+        },
+        {
+          "path": "/preparation/cases/8/drafts",
+          "method": "GET"
+        },
+        {
+          "path": "/self-documents/",
+          "method": "GET"
+        },
+        {
+          "path": "/language-assessments",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "readyMs": 1063,
+      "calls": [
+        {
+          "path": "/app/bootstrap",
+          "method": "GET"
+        },
+        {
+          "path": "/profiles/me",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        },
+        {
+          "path": "/self/application/saved",
+          "method": "GET"
+        },
+        {
+          "path": "/preparation/cases/8/drafts",
+          "method": "GET"
+        },
+        {
+          "path": "/self-documents/",
+          "method": "GET"
+        },
+        {
+          "path": "/language-assessments",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "readyMs": 1046,
+      "calls": [
+        {
+          "path": "/app/bootstrap",
+          "method": "GET"
+        },
+        {
+          "path": "/profiles/me",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        },
+        {
+          "path": "/self/application/saved",
+          "method": "GET"
+        },
+        {
+          "path": "/preparation/cases/8/drafts",
+          "method": "GET"
+        },
+        {
+          "path": "/self-documents/",
+          "method": "GET"
+        },
+        {
+          "path": "/language-assessments",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "readyMs": 1014,
+      "calls": [
+        {
+          "path": "/app/bootstrap",
+          "method": "GET"
+        },
+        {
+          "path": "/profiles/me",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        },
+        {
+          "path": "/self/application/saved",
+          "method": "GET"
+        },
+        {
+          "path": "/preparation/cases/8/drafts",
+          "method": "GET"
+        },
+        {
+          "path": "/self-documents/",
+          "method": "GET"
+        },
+        {
+          "path": "/language-assessments",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "readyMs": 1045,
+      "calls": [
+        {
+          "path": "/app/bootstrap",
+          "method": "GET"
+        },
+        {
+          "path": "/profiles/me",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        },
+        {
+          "path": "/self/application/saved",
+          "method": "GET"
+        },
+        {
+          "path": "/preparation/cases/8/drafts",
+          "method": "GET"
+        },
+        {
+          "path": "/self-documents/",
+          "method": "GET"
+        },
+        {
+          "path": "/language-assessments",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "readyMs": 1038,
+      "calls": [
+        {
+          "path": "/app/bootstrap",
+          "method": "GET"
+        },
+        {
+          "path": "/profiles/me",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        },
+        {
+          "path": "/self/application/saved",
+          "method": "GET"
+        },
+        {
+          "path": "/preparation/cases/8/drafts",
+          "method": "GET"
+        },
+        {
+          "path": "/self-documents/",
+          "method": "GET"
+        },
+        {
+          "path": "/language-assessments",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "readyMs": 1048,
+      "calls": [
+        {
+          "path": "/app/bootstrap",
+          "method": "GET"
+        },
+        {
+          "path": "/profiles/me",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        },
+        {
+          "path": "/self/application/saved",
+          "method": "GET"
+        },
+        {
+          "path": "/preparation/cases/8/drafts",
+          "method": "GET"
+        },
+        {
+          "path": "/self-documents/",
+          "method": "GET"
+        },
+        {
+          "path": "/language-assessments",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "readyMs": 1033,
+      "calls": [
+        {
+          "path": "/app/bootstrap",
+          "method": "GET"
+        },
+        {
+          "path": "/profiles/me",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        },
+        {
+          "path": "/self/application/saved",
+          "method": "GET"
+        },
+        {
+          "path": "/preparation/cases/8/drafts",
+          "method": "GET"
+        },
+        {
+          "path": "/self-documents/",
+          "method": "GET"
+        },
+        {
+          "path": "/language-assessments",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "readyMs": 1085,
+      "calls": [
+        {
+          "path": "/app/bootstrap",
+          "method": "GET"
+        },
+        {
+          "path": "/profiles/me",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        },
+        {
+          "path": "/self/application/saved",
+          "method": "GET"
+        },
+        {
+          "path": "/preparation/cases/8/drafts",
+          "method": "GET"
+        },
+        {
+          "path": "/self-documents/",
+          "method": "GET"
+        },
+        {
+          "path": "/language-assessments",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "readyMs": 1014,
+      "calls": [
+        {
+          "path": "/app/bootstrap",
+          "method": "GET"
+        },
+        {
+          "path": "/profiles/me",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        },
+        {
+          "path": "/self/application/saved",
+          "method": "GET"
+        },
+        {
+          "path": "/preparation/cases/8/drafts",
+          "method": "GET"
+        },
+        {
+          "path": "/self-documents/",
+          "method": "GET"
+        },
+        {
+          "path": "/language-assessments",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "readyMs": 1049,
+      "calls": [
+        {
+          "path": "/app/bootstrap",
+          "method": "GET"
+        },
+        {
+          "path": "/profiles/me",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        },
+        {
+          "path": "/self/application/saved",
+          "method": "GET"
+        },
+        {
+          "path": "/preparation/cases/8/drafts",
+          "method": "GET"
+        },
+        {
+          "path": "/self-documents/",
+          "method": "GET"
+        },
+        {
+          "path": "/language-assessments",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "readyMs": 1016,
+      "calls": [
+        {
+          "path": "/app/bootstrap",
+          "method": "GET"
+        },
+        {
+          "path": "/profiles/me",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        },
+        {
+          "path": "/self/application/saved",
+          "method": "GET"
+        },
+        {
+          "path": "/preparation/cases/8/drafts",
+          "method": "GET"
+        },
+        {
+          "path": "/self-documents/",
+          "method": "GET"
+        },
+        {
+          "path": "/language-assessments",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "readyMs": 1049,
+      "calls": [
+        {
+          "path": "/app/bootstrap",
+          "method": "GET"
+        },
+        {
+          "path": "/profiles/me",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        },
+        {
+          "path": "/self/application/saved",
+          "method": "GET"
+        },
+        {
+          "path": "/preparation/cases/8/drafts",
+          "method": "GET"
+        },
+        {
+          "path": "/self-documents/",
+          "method": "GET"
+        },
+        {
+          "path": "/language-assessments",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "readyMs": 1028,
+      "calls": [
+        {
+          "path": "/app/bootstrap",
+          "method": "GET"
+        },
+        {
+          "path": "/profiles/me",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        },
+        {
+          "path": "/self/application/saved",
+          "method": "GET"
+        },
+        {
+          "path": "/preparation/cases/8/drafts",
+          "method": "GET"
+        },
+        {
+          "path": "/self-documents/",
+          "method": "GET"
+        },
+        {
+          "path": "/language-assessments",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "readyMs": 1051,
+      "calls": [
+        {
+          "path": "/app/bootstrap",
+          "method": "GET"
+        },
+        {
+          "path": "/profiles/me",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        },
+        {
+          "path": "/self/application/saved",
+          "method": "GET"
+        },
+        {
+          "path": "/preparation/cases/8/drafts",
+          "method": "GET"
+        },
+        {
+          "path": "/self-documents/",
+          "method": "GET"
+        },
+        {
+          "path": "/language-assessments",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "readyMs": 1021,
+      "calls": [
+        {
+          "path": "/app/bootstrap",
+          "method": "GET"
+        },
+        {
+          "path": "/profiles/me",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        },
+        {
+          "path": "/self/application/saved",
+          "method": "GET"
+        },
+        {
+          "path": "/preparation/cases/8/drafts",
+          "method": "GET"
+        },
+        {
+          "path": "/self-documents/",
+          "method": "GET"
+        },
+        {
+          "path": "/language-assessments",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "readyMs": 1024,
+      "calls": [
+        {
+          "path": "/app/bootstrap",
+          "method": "GET"
+        },
+        {
+          "path": "/profiles/me",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        },
+        {
+          "path": "/self/application/saved",
+          "method": "GET"
+        },
+        {
+          "path": "/preparation/cases/8/drafts",
+          "method": "GET"
+        },
+        {
+          "path": "/self-documents/",
+          "method": "GET"
+        },
+        {
+          "path": "/language-assessments",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "readyMs": 1015,
+      "calls": [
+        {
+          "path": "/app/bootstrap",
+          "method": "GET"
+        },
+        {
+          "path": "/profiles/me",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        },
+        {
+          "path": "/self/application/saved",
+          "method": "GET"
+        },
+        {
+          "path": "/preparation/cases/8/drafts",
+          "method": "GET"
+        },
+        {
+          "path": "/self-documents/",
+          "method": "GET"
+        },
+        {
+          "path": "/language-assessments",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "readyMs": 1016,
+      "calls": [
+        {
+          "path": "/app/bootstrap",
+          "method": "GET"
+        },
+        {
+          "path": "/profiles/me",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        },
+        {
+          "path": "/self/application/saved",
+          "method": "GET"
+        },
+        {
+          "path": "/preparation/cases/8/drafts",
+          "method": "GET"
+        },
+        {
+          "path": "/self-documents/",
+          "method": "GET"
+        },
+        {
+          "path": "/language-assessments",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "readyMs": 1085,
+      "calls": [
+        {
+          "path": "/app/bootstrap",
+          "method": "GET"
+        },
+        {
+          "path": "/profiles/me",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        },
+        {
+          "path": "/self/application/saved",
+          "method": "GET"
+        },
+        {
+          "path": "/preparation/cases/8/drafts",
+          "method": "GET"
+        },
+        {
+          "path": "/self-documents/",
+          "method": "GET"
+        },
+        {
+          "path": "/language-assessments",
+          "method": "GET"
+        },
+        {
+          "path": "/application-cases/context",
+          "method": "GET"
+        }
+      ]
+    }
+  ],
+  "assessment": {
+    "readyMs": 1030,
+    "calls": [
+      {
+        "path": "/app/bootstrap",
+        "method": "GET"
+      },
+      {
+        "path": "/profiles/me",
+        "method": "GET"
+      },
+      {
+        "path": "/application-cases/context",
+        "method": "GET"
+      },
+      {
+        "path": "/language-assessments",
+        "method": "GET"
+      },
+      {
+        "path": "/preparation/cases/8/crs-inputs",
+        "method": "GET"
+      },
+      {
+        "path": "/application-cases/context",
+        "method": "GET"
+      }
+    ]
+  },
+  "tabReads": []
+}

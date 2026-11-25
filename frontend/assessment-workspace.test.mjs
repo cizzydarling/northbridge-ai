@@ -17,3 +17,12 @@ test('scenario copies retain qualifications, zero values, and dated history prec
  assert.equal(scenarioFacts({...baseline,work_periods:[]},{canadian_work_years:'3'}).canadian_work_years,0);
  assert.equal(scenarioFacts(baseline,{provincial_nomination:'false'}).provincial_nomination,false);
 });
+
+test('profile and CRS differences retain independent declarations without mutation',async()=>{
+ const {evidenceDifferences}=await import('./src/utils/assessmentEvidence.js');
+ const profile={age:28,education:'bachelor'},facts={age:29,education:'master'};
+ assert.deepEqual(evidenceDifferences(profile,facts).map(item=>item.key),['age','education']);
+ assert.deepEqual(evidenceDifferences(profile,{...profile}),[]);
+ assert.deepEqual(evidenceDifferences(null,facts),[]);
+ assert.equal(profile.age,28);assert.equal(facts.age,29);
+});
