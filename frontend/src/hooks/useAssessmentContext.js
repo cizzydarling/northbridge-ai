@@ -1,3 +1,4 @@
+import { useLocation } from 'react-router-dom';
 import { useEffect, useRef, useState } from 'react';
 import { getApplicationContext, getCrsPreparation, getMyProfile, getLanguageAssessments, getCurrentUserLocal, getToken } from '../api';
 import { normalizePreparationFacts } from '../utils/preparationNextAction';
@@ -10,6 +11,7 @@ export default function useAssessmentContext() {
       state: 'loading'
     }),
     epoch = useRef(0);
+  const requestedCase = new URLSearchParams(useLocation().search).get('case_id') || undefined;
   const freshProfile = useRef(false);
   const invalidated = useRef(false);
   const token = getToken(),
@@ -52,7 +54,7 @@ export default function useAssessmentContext() {
     const valid = () => alive && generation === epoch.current && token === getToken() && owner === getCurrentUserLocal()?.id;
     (async () => {
       try {
-        const context = (await getApplicationContext()).data;
+        const context = (await getApplicationContext(requestedCase)).data;
         normalizePreparationFacts({
           userId: owner,
           context
@@ -64,7 +66,7 @@ export default function useAssessmentContext() {
         freshProfile.current = false;
         const reads = await Promise.allSettled(readsPending);
         if (!valid()) return;
-        const latest = (await getApplicationContext()).data;
+        const latest = (await getApplicationContext(requestedCase)).data;
         if (latest.case_id !== context.case_id) throw new Error('Case changed');
         const value = i => reads[i].status === 'fulfilled' ? reads[i].value.data : null;
         const facts = normalizePreparationFacts({
@@ -96,10 +98,10 @@ export default function useAssessmentContext() {
     return () => {
       alive = false;
     };
-  }, [owner, token, revision]);
+  }, [owner, token, revision, requestedCase]);
   return {
     view,
-    ready: view.state === 'ready' && view.owner === owner && view.token === token,
+    ready: view.state === 'ready' && view.owner === owner && view.token === token && (!requestedCase || Number(requestedCase) === view.context?.case_id),
     retry: () => setRevision(n => n + 1)
   };
 }

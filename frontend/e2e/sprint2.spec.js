@@ -79,6 +79,7 @@ for (const lang of ["en", "fr"]) test(`Sprint 2 ${lang}: language to case draft 
   await expect(drafts).toContainText(fr ? "Enregistré sur le serveur" : "Saved on server");
   await drafts.getByRole("button", { name: fr ? "Réviser le brouillon enregistré" : "Review saved draft", exact: true }).click();
   await expect(drafts.getByRole("region", { name: fr ? "Révision de préparation" : "Preparation review" })).toBeVisible();
+  await drafts.getByRole("checkbox").check();
   const downloadPromise = page.waitForEvent("download");
   await drafts.getByRole("button", { name: fr ? "Exporter le DOCX enregistré" : "Export saved DOCX", exact: true }).click();
   const download = await downloadPromise;

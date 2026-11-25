@@ -1,0 +1,722 @@
+[
+  {
+    "path": "after/en-1440-empty-documents.png",
+    "stage": "after",
+    "language": "en",
+    "width": 1440,
+    "height": 1264,
+    "label": "en 1440 empty documents",
+    "fixture": "Synthetic Free, complete general profile, no language exam selected, no saved Forms/files/drafts; individual applicant."
+  },
+  {
+    "path": "after/en-1440-empty-drafts.png",
+    "stage": "after",
+    "language": "en",
+    "width": 1440,
+    "height": 3699,
+    "label": "en 1440 empty drafts",
+    "fixture": "Synthetic Free, complete general profile, no language exam selected, no saved Forms/files/drafts; individual applicant."
+  },
+  {
+    "path": "after/en-1440-empty-overview.png",
+    "stage": "after",
+    "language": "en",
+    "width": 1440,
+    "height": 1767,
+    "label": "en 1440 empty overview",
+    "fixture": "Synthetic Free, complete general profile, no language exam selected, no saved Forms/files/drafts; individual applicant."
+  },
+  {
+    "path": "after/en-1440-empty-review.png",
+    "stage": "after",
+    "language": "en",
+    "width": 1440,
+    "height": 3218,
+    "label": "en 1440 empty review",
+    "fixture": "Synthetic Free, complete general profile, no language exam selected, no saved Forms/files/drafts; individual applicant."
+  },
+  {
+    "path": "after/en-1440-filters.png",
+    "stage": "after",
+    "language": "en",
+    "width": 1440,
+    "height": 1423,
+    "label": "en 1440 filters",
+    "fixture": "Synthetic Free; saved Forms, one uploaded PDF and a separate participant checklist without a file; another owned case active."
+  },
+  {
+    "path": "after/en-1440-forms.png",
+    "stage": "after",
+    "language": "en",
+    "width": 1440,
+    "height": 2583,
+    "label": "en 1440 forms",
+    "fixture": "Synthetic Free; saved Forms, one uploaded PDF and a separate participant checklist without a file; another owned case active."
+  },
+  {
+    "path": "after/en-1440-free-readable-draft.png",
+    "stage": "after",
+    "language": "en",
+    "width": 1440,
+    "height": 3927,
+    "label": "en 1440 free readable draft",
+    "fixture": "Synthetic account downgraded to Free; retained draft readable; paid editing/export/duplication disabled; own deletion allowed."
+  },
+  {
+    "path": "after/en-1440-household.png",
+    "stage": "after",
+    "language": "en",
+    "width": 1440,
+    "height": 1322,
+    "label": "en 1440 household",
+    "fixture": "Synthetic household: SELF plus two children; only SELF and one child selected for this case; child participation unknown."
+  },
+  {
+    "path": "after/en-1440-library.png",
+    "stage": "after",
+    "language": "en",
+    "width": 1440,
+    "height": 1555,
+    "label": "en 1440 library",
+    "fixture": "Synthetic Free; saved Forms, one uploaded PDF and a separate participant checklist without a file; another owned case active."
+  },
+  {
+    "path": "after/en-1440-participants.png",
+    "stage": "after",
+    "language": "en",
+    "width": 1440,
+    "height": 1049,
+    "label": "en 1440 participants",
+    "fixture": "Synthetic household: SELF plus two children; only SELF and one child selected for this case; child participation unknown."
+  },
+  {
+    "path": "after/en-1440-premium-review.png",
+    "stage": "after",
+    "language": "en",
+    "width": 1440,
+    "height": 3693,
+    "label": "en 1440 premium review",
+    "fixture": "Existing synthetic Premium fixture; saved draft, reviewed text, PDF downloaded; Checkout disabled."
+  },
+  {
+    "path": "after/en-1440-pro-drafts.png",
+    "stage": "after",
+    "language": "en",
+    "width": 1440,
+    "height": 3820,
+    "label": "en 1440 pro drafts",
+    "fixture": "Synthetic Pro fixture; persisted case draft revision 2; no payment or provider call."
+  },
+  {
+    "path": "after/en-1440-pro-review.png",
+    "stage": "after",
+    "language": "en",
+    "width": 1440,
+    "height": 3849,
+    "label": "en 1440 pro review",
+    "fixture": "Synthetic Pro fixture; persisted case draft revision 2; no payment or provider call."
+  },
+  {
+    "path": "after/en-1440-roadmap.png",
+    "stage": "after",
+    "language": "en",
+    "width": 1440,
+    "height": 1777,
+    "label": "en 1440 roadmap",
+    "fixture": "Synthetic Free; saved Forms, one uploaded PDF and a separate participant checklist without a file; another owned case active."
+  },
+  {
+    "path": "after/en-1440-saved-family-overview.png",
+    "stage": "after",
+    "language": "en",
+    "width": 1440,
+    "height": 2062,
+    "label": "en 1440 saved family overview",
+    "fixture": "Synthetic Free; saved Forms, one uploaded PDF and a separate participant checklist without a file; another owned case active."
+  },
+  {
+    "path": "after/en-1440-unavailable-forms-source.png",
+    "stage": "after",
+    "language": "en",
+    "width": 1440,
+    "height": 1810,
+    "label": "en 1440 unavailable forms source",
+    "fixture": "Synthetic Free; an intentionally unavailable local source; no empty/completion assumption."
+  },
+  {
+    "path": "after/en-390-empty-documents.png",
+    "stage": "after",
+    "language": "en",
+    "width": 390,
+    "height": 1818,
+    "label": "en 390 empty documents",
+    "fixture": "Synthetic Free, complete general profile, no language exam selected, no saved Forms/files/drafts; individual applicant."
+  },
+  {
+    "path": "after/en-390-empty-drafts.png",
+    "stage": "after",
+    "language": "en",
+    "width": 390,
+    "height": 4783,
+    "label": "en 390 empty drafts",
+    "fixture": "Synthetic Free, complete general profile, no language exam selected, no saved Forms/files/drafts; individual applicant."
+  },
+  {
+    "path": "after/en-390-empty-overview.png",
+    "stage": "after",
+    "language": "en",
+    "width": 390,
+    "height": 2955,
+    "label": "en 390 empty overview",
+    "fixture": "Synthetic Free, complete general profile, no language exam selected, no saved Forms/files/drafts; individual applicant."
+  },
+  {
+    "path": "after/en-390-empty-review.png",
+    "stage": "after",
+    "language": "en",
+    "width": 390,
+    "height": 3941,
+    "label": "en 390 empty review",
+    "fixture": "Synthetic Free, complete general profile, no language exam selected, no saved Forms/files/drafts; individual applicant."
+  },
+  {
+    "path": "after/en-390-filters.png",
+    "stage": "after",
+    "language": "en",
+    "width": 390,
+    "height": 2131,
+    "label": "en 390 filters",
+    "fixture": "Synthetic Free; saved Forms, one uploaded PDF and a separate participant checklist without a file; another owned case active."
+  },
+  {
+    "path": "after/en-390-forms.png",
+    "stage": "after",
+    "language": "en",
+    "width": 390,
+    "height": 4064,
+    "label": "en 390 forms",
+    "fixture": "Synthetic Free; saved Forms, one uploaded PDF and a separate participant checklist without a file; another owned case active."
+  },
+  {
+    "path": "after/en-390-free-readable-draft.png",
+    "stage": "after",
+    "language": "en",
+    "width": 390,
+    "height": 4934,
+    "label": "en 390 free readable draft",
+    "fixture": "Synthetic account downgraded to Free; retained draft readable; paid editing/export/duplication disabled; own deletion allowed."
+  },
+  {
+    "path": "after/en-390-household.png",
+    "stage": "after",
+    "language": "en",
+    "width": 390,
+    "height": 1755,
+    "label": "en 390 household",
+    "fixture": "Synthetic household: SELF plus two children; only SELF and one child selected for this case; child participation unknown."
+  },
+  {
+    "path": "after/en-390-library.png",
+    "stage": "after",
+    "language": "en",
+    "width": 390,
+    "height": 2342,
+    "label": "en 390 library",
+    "fixture": "Synthetic Free; saved Forms, one uploaded PDF and a separate participant checklist without a file; another owned case active."
+  },
+  {
+    "path": "after/en-390-participants.png",
+    "stage": "after",
+    "language": "en",
+    "width": 390,
+    "height": 1307,
+    "label": "en 390 participants",
+    "fixture": "Synthetic household: SELF plus two children; only SELF and one child selected for this case; child participation unknown."
+  },
+  {
+    "path": "after/en-390-premium-review.png",
+    "stage": "after",
+    "language": "en",
+    "width": 390,
+    "height": 4636,
+    "label": "en 390 premium review",
+    "fixture": "Existing synthetic Premium fixture; saved draft, reviewed text, PDF downloaded; Checkout disabled."
+  },
+  {
+    "path": "after/en-390-pro-drafts.png",
+    "stage": "after",
+    "language": "en",
+    "width": 390,
+    "height": 5097,
+    "label": "en 390 pro drafts",
+    "fixture": "Synthetic Pro fixture; persisted case draft revision 2; no payment or provider call."
+  },
+  {
+    "path": "after/en-390-pro-review.png",
+    "stage": "after",
+    "language": "en",
+    "width": 390,
+    "height": 4912,
+    "label": "en 390 pro review",
+    "fixture": "Synthetic Pro fixture; persisted case draft revision 2; no payment or provider call."
+  },
+  {
+    "path": "after/en-390-roadmap.png",
+    "stage": "after",
+    "language": "en",
+    "width": 390,
+    "height": 2321,
+    "label": "en 390 roadmap",
+    "fixture": "Synthetic Free; saved Forms, one uploaded PDF and a separate participant checklist without a file; another owned case active."
+  },
+  {
+    "path": "after/en-390-saved-family-overview.png",
+    "stage": "after",
+    "language": "en",
+    "width": 390,
+    "height": 3170,
+    "label": "en 390 saved family overview",
+    "fixture": "Synthetic Free; saved Forms, one uploaded PDF and a separate participant checklist without a file; another owned case active."
+  },
+  {
+    "path": "after/en-390-unavailable-documents.png",
+    "stage": "after",
+    "language": "en",
+    "width": 390,
+    "height": 2058,
+    "label": "en 390 unavailable documents",
+    "fixture": "Synthetic Free; an intentionally unavailable local source; no empty/completion assumption."
+  },
+  {
+    "path": "after/fr-1440-empty-documents.png",
+    "stage": "after",
+    "language": "fr",
+    "width": 1440,
+    "height": 1264,
+    "label": "fr 1440 empty documents",
+    "fixture": "Synthetic Free, complete general profile, no language exam selected, no saved Forms/files/drafts; individual applicant."
+  },
+  {
+    "path": "after/fr-1440-empty-drafts.png",
+    "stage": "after",
+    "language": "fr",
+    "width": 1440,
+    "height": 3843,
+    "label": "fr 1440 empty drafts",
+    "fixture": "Synthetic Free, complete general profile, no language exam selected, no saved Forms/files/drafts; individual applicant."
+  },
+  {
+    "path": "after/fr-1440-empty-overview.png",
+    "stage": "after",
+    "language": "fr",
+    "width": 1440,
+    "height": 1877,
+    "label": "fr 1440 empty overview",
+    "fixture": "Synthetic Free, complete general profile, no language exam selected, no saved Forms/files/drafts; individual applicant."
+  },
+  {
+    "path": "after/fr-1440-empty-review.png",
+    "stage": "after",
+    "language": "fr",
+    "width": 1440,
+    "height": 3286,
+    "label": "fr 1440 empty review",
+    "fixture": "Synthetic Free, complete general profile, no language exam selected, no saved Forms/files/drafts; individual applicant."
+  },
+  {
+    "path": "after/fr-1440-filters.png",
+    "stage": "after",
+    "language": "fr",
+    "width": 1440,
+    "height": 1423,
+    "label": "fr 1440 filters",
+    "fixture": "Synthetic Free; saved Forms, one uploaded PDF and a separate participant checklist without a file; another owned case active."
+  },
+  {
+    "path": "after/fr-1440-forms.png",
+    "stage": "after",
+    "language": "fr",
+    "width": 1440,
+    "height": 2693,
+    "label": "fr 1440 forms",
+    "fixture": "Synthetic Free; saved Forms, one uploaded PDF and a separate participant checklist without a file; another owned case active."
+  },
+  {
+    "path": "after/fr-1440-free-readable-draft.png",
+    "stage": "after",
+    "language": "fr",
+    "width": 1440,
+    "height": 4051,
+    "label": "fr 1440 free readable draft",
+    "fixture": "Synthetic account downgraded to Free; retained draft readable; paid editing/export/duplication disabled; own deletion allowed."
+  },
+  {
+    "path": "after/fr-1440-household.png",
+    "stage": "after",
+    "language": "fr",
+    "width": 1440,
+    "height": 1322,
+    "label": "fr 1440 household",
+    "fixture": "Synthetic household: SELF plus two children; only SELF and one child selected for this case; child participation unknown."
+  },
+  {
+    "path": "after/fr-1440-library.png",
+    "stage": "after",
+    "language": "fr",
+    "width": 1440,
+    "height": 1555,
+    "label": "fr 1440 library",
+    "fixture": "Synthetic Free; saved Forms, one uploaded PDF and a separate participant checklist without a file; another owned case active."
+  },
+  {
+    "path": "after/fr-1440-participants.png",
+    "stage": "after",
+    "language": "fr",
+    "width": 1440,
+    "height": 1049,
+    "label": "fr 1440 participants",
+    "fixture": "Synthetic household: SELF plus two children; only SELF and one child selected for this case; child participation unknown."
+  },
+  {
+    "path": "after/fr-1440-premium-review.png",
+    "stage": "after",
+    "language": "fr",
+    "width": 1440,
+    "height": 3817,
+    "label": "fr 1440 premium review",
+    "fixture": "Existing synthetic Premium fixture; saved draft, reviewed text, PDF downloaded; Checkout disabled."
+  },
+  {
+    "path": "after/fr-1440-pro-drafts.png",
+    "stage": "after",
+    "language": "fr",
+    "width": 1440,
+    "height": 3912,
+    "label": "fr 1440 pro drafts",
+    "fixture": "Synthetic Pro fixture; persisted case draft revision 2; no payment or provider call."
+  },
+  {
+    "path": "after/fr-1440-pro-review.png",
+    "stage": "after",
+    "language": "fr",
+    "width": 1440,
+    "height": 3973,
+    "label": "fr 1440 pro review",
+    "fixture": "Synthetic Pro fixture; persisted case draft revision 2; no payment or provider call."
+  },
+  {
+    "path": "after/fr-1440-roadmap.png",
+    "stage": "after",
+    "language": "fr",
+    "width": 1440,
+    "height": 1821,
+    "label": "fr 1440 roadmap",
+    "fixture": "Synthetic Free; saved Forms, one uploaded PDF and a separate participant checklist without a file; another owned case active."
+  },
+  {
+    "path": "after/fr-1440-saved-family-overview.png",
+    "stage": "after",
+    "language": "fr",
+    "width": 1440,
+    "height": 2148,
+    "label": "fr 1440 saved family overview",
+    "fixture": "Synthetic Free; saved Forms, one uploaded PDF and a separate participant checklist without a file; another owned case active."
+  },
+  {
+    "path": "after/fr-1440-unavailable-forms-source.png",
+    "stage": "after",
+    "language": "fr",
+    "width": 1440,
+    "height": 1920,
+    "label": "fr 1440 unavailable forms source",
+    "fixture": "Synthetic Free; an intentionally unavailable local source; no empty/completion assumption."
+  },
+  {
+    "path": "after/fr-390-empty-documents.png",
+    "stage": "after",
+    "language": "fr",
+    "width": 390,
+    "height": 1966,
+    "label": "fr 390 empty documents",
+    "fixture": "Synthetic Free, complete general profile, no language exam selected, no saved Forms/files/drafts; individual applicant."
+  },
+  {
+    "path": "after/fr-390-empty-drafts.png",
+    "stage": "after",
+    "language": "fr",
+    "width": 390,
+    "height": 5034,
+    "label": "fr 390 empty drafts",
+    "fixture": "Synthetic Free, complete general profile, no language exam selected, no saved Forms/files/drafts; individual applicant."
+  },
+  {
+    "path": "after/fr-390-empty-overview.png",
+    "stage": "after",
+    "language": "fr",
+    "width": 390,
+    "height": 3157,
+    "label": "fr 390 empty overview",
+    "fixture": "Synthetic Free, complete general profile, no language exam selected, no saved Forms/files/drafts; individual applicant."
+  },
+  {
+    "path": "after/fr-390-empty-review.png",
+    "stage": "after",
+    "language": "fr",
+    "width": 390,
+    "height": 4116,
+    "label": "fr 390 empty review",
+    "fixture": "Synthetic Free, complete general profile, no language exam selected, no saved Forms/files/drafts; individual applicant."
+  },
+  {
+    "path": "after/fr-390-filters.png",
+    "stage": "after",
+    "language": "fr",
+    "width": 390,
+    "height": 2255,
+    "label": "fr 390 filters",
+    "fixture": "Synthetic Free; saved Forms, one uploaded PDF and a separate participant checklist without a file; another owned case active."
+  },
+  {
+    "path": "after/fr-390-forms.png",
+    "stage": "after",
+    "language": "fr",
+    "width": 390,
+    "height": 4379,
+    "label": "fr 390 forms",
+    "fixture": "Synthetic Free; saved Forms, one uploaded PDF and a separate participant checklist without a file; another owned case active."
+  },
+  {
+    "path": "after/fr-390-free-readable-draft.png",
+    "stage": "after",
+    "language": "fr",
+    "width": 390,
+    "height": 5206,
+    "label": "fr 390 free readable draft",
+    "fixture": "Synthetic account downgraded to Free; retained draft readable; paid editing/export/duplication disabled; own deletion allowed."
+  },
+  {
+    "path": "after/fr-390-household.png",
+    "stage": "after",
+    "language": "fr",
+    "width": 390,
+    "height": 1826,
+    "label": "fr 390 household",
+    "fixture": "Synthetic household: SELF plus two children; only SELF and one child selected for this case; child participation unknown."
+  },
+  {
+    "path": "after/fr-390-library.png",
+    "stage": "after",
+    "language": "fr",
+    "width": 390,
+    "height": 2466,
+    "label": "fr 390 library",
+    "fixture": "Synthetic Free; saved Forms, one uploaded PDF and a separate participant checklist without a file; another owned case active."
+  },
+  {
+    "path": "after/fr-390-participants.png",
+    "stage": "after",
+    "language": "fr",
+    "width": 400,
+    "height": 1378,
+    "label": "fr 390 participants",
+    "fixture": "Synthetic household: SELF plus two children; only SELF and one child selected for this case; child participation unknown."
+  },
+  {
+    "path": "after/fr-390-premium-review.png",
+    "stage": "after",
+    "language": "fr",
+    "width": 390,
+    "height": 4932,
+    "label": "fr 390 premium review",
+    "fixture": "Existing synthetic Premium fixture; saved draft, reviewed text, PDF downloaded; Checkout disabled."
+  },
+  {
+    "path": "after/fr-390-pro-drafts.png",
+    "stage": "after",
+    "language": "fr",
+    "width": 390,
+    "height": 5416,
+    "label": "fr 390 pro drafts",
+    "fixture": "Synthetic Pro fixture; persisted case draft revision 2; no payment or provider call."
+  },
+  {
+    "path": "after/fr-390-pro-review.png",
+    "stage": "after",
+    "language": "fr",
+    "width": 390,
+    "height": 5256,
+    "label": "fr 390 pro review",
+    "fixture": "Synthetic Pro fixture; persisted case draft revision 2; no payment or provider call."
+  },
+  {
+    "path": "after/fr-390-roadmap.png",
+    "stage": "after",
+    "language": "fr",
+    "width": 390,
+    "height": 2563,
+    "label": "fr 390 roadmap",
+    "fixture": "Synthetic Free; saved Forms, one uploaded PDF and a separate participant checklist without a file; another owned case active."
+  },
+  {
+    "path": "after/fr-390-saved-family-overview.png",
+    "stage": "after",
+    "language": "fr",
+    "width": 390,
+    "height": 3483,
+    "label": "fr 390 saved family overview",
+    "fixture": "Synthetic Free; saved Forms, one uploaded PDF and a separate participant checklist without a file; another owned case active."
+  },
+  {
+    "path": "after/fr-390-unavailable-documents.png",
+    "stage": "after",
+    "language": "fr",
+    "width": 390,
+    "height": 2206,
+    "label": "fr 390 unavailable documents",
+    "fixture": "Synthetic Free; an intentionally unavailable local source; no empty/completion assumption."
+  },
+  {
+    "path": "before/en-1440-documents.png",
+    "stage": "before",
+    "language": "en",
+    "width": 1440,
+    "height": 3128,
+    "label": "en 1440 documents",
+    "fixture": "Synthetic Free, complete general profile, no language exam selected, no saved Forms/files/drafts; individual applicant."
+  },
+  {
+    "path": "before/en-1440-drafts.png",
+    "stage": "before",
+    "language": "en",
+    "width": 1440,
+    "height": 3686,
+    "label": "en 1440 drafts",
+    "fixture": "Synthetic Free, complete general profile, no language exam selected, no saved Forms/files/drafts; individual applicant."
+  },
+  {
+    "path": "before/en-1440-overview.png",
+    "stage": "before",
+    "language": "en",
+    "width": 1440,
+    "height": 1048,
+    "label": "en 1440 overview",
+    "fixture": "Synthetic Free, complete general profile, no language exam selected, no saved Forms/files/drafts; individual applicant."
+  },
+  {
+    "path": "before/en-1440-review.png",
+    "stage": "before",
+    "language": "en",
+    "width": 1440,
+    "height": 2717,
+    "label": "en 1440 review",
+    "fixture": "Synthetic Free, complete general profile, no language exam selected, no saved Forms/files/drafts; individual applicant."
+  },
+  {
+    "path": "before/en-390-documents.png",
+    "stage": "before",
+    "language": "en",
+    "width": 390,
+    "height": 4834,
+    "label": "en 390 documents",
+    "fixture": "Synthetic Free, complete general profile, no language exam selected, no saved Forms/files/drafts; individual applicant."
+  },
+  {
+    "path": "before/en-390-drafts.png",
+    "stage": "before",
+    "language": "en",
+    "width": 390,
+    "height": 892,
+    "label": "en 390 drafts",
+    "fixture": "Synthetic Free, complete general profile, no language exam selected, no saved Forms/files/drafts; individual applicant."
+  },
+  {
+    "path": "before/en-390-overview.png",
+    "stage": "before",
+    "language": "en",
+    "width": 390,
+    "height": 892,
+    "label": "en 390 overview",
+    "fixture": "Synthetic Free, complete general profile, no language exam selected, no saved Forms/files/drafts; individual applicant."
+  },
+  {
+    "path": "before/en-390-review.png",
+    "stage": "before",
+    "language": "en",
+    "width": 390,
+    "height": 3218,
+    "label": "en 390 review",
+    "fixture": "Synthetic Free, complete general profile, no language exam selected, no saved Forms/files/drafts; individual applicant."
+  },
+  {
+    "path": "before/fr-1440-documents.png",
+    "stage": "before",
+    "language": "fr",
+    "width": 1440,
+    "height": 3128,
+    "label": "fr 1440 documents",
+    "fixture": "Synthetic Free, complete general profile, no language exam selected, no saved Forms/files/drafts; individual applicant."
+  },
+  {
+    "path": "before/fr-1440-drafts.png",
+    "stage": "before",
+    "language": "fr",
+    "width": 1440,
+    "height": 3884,
+    "label": "fr 1440 drafts",
+    "fixture": "Synthetic Free, complete general profile, no language exam selected, no saved Forms/files/drafts; individual applicant."
+  },
+  {
+    "path": "before/fr-1440-overview.png",
+    "stage": "before",
+    "language": "fr",
+    "width": 1440,
+    "height": 1363,
+    "label": "fr 1440 overview",
+    "fixture": "Synthetic Free, complete general profile, no language exam selected, no saved Forms/files/drafts; individual applicant."
+  },
+  {
+    "path": "before/fr-1440-review.png",
+    "stage": "before",
+    "language": "fr",
+    "width": 1440,
+    "height": 2761,
+    "label": "fr 1440 review",
+    "fixture": "Synthetic Free, complete general profile, no language exam selected, no saved Forms/files/drafts; individual applicant."
+  },
+  {
+    "path": "before/fr-390-documents.png",
+    "stage": "before",
+    "language": "fr",
+    "width": 390,
+    "height": 5048,
+    "label": "fr 390 documents",
+    "fixture": "Synthetic Free, complete general profile, no language exam selected, no saved Forms/files/drafts; individual applicant."
+  },
+  {
+    "path": "before/fr-390-drafts.png",
+    "stage": "before",
+    "language": "fr",
+    "width": 390,
+    "height": 5066,
+    "label": "fr 390 drafts",
+    "fixture": "Synthetic Free, complete general profile, no language exam selected, no saved Forms/files/drafts; individual applicant."
+  },
+  {
+    "path": "before/fr-390-overview.png",
+    "stage": "before",
+    "language": "fr",
+    "width": 390,
+    "height": 2140,
+    "label": "fr 390 overview",
+    "fixture": "Synthetic Free, complete general profile, no language exam selected, no saved Forms/files/drafts; individual applicant."
+  },
+  {
+    "path": "before/fr-390-review.png",
+    "stage": "before",
+    "language": "fr",
+    "width": 390,
+    "height": 3298,
+    "label": "fr 390 review",
+    "fixture": "Synthetic Free, complete general profile, no language exam selected, no saved Forms/files/drafts; individual applicant."
+  }
+]

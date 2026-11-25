@@ -2,14 +2,12 @@ import { createWorkspaceReadPool } from './utils/workspaceReads';
 import { beginEntitlements, finishEntitlements, failEntitlements, resetEntitlements, getEntitlementState } from "./entitlementStore";
 import axios from "axios";
 import { rememberFeedbackAIStatus } from './feedbackContext';
-
 const api = axios.create({
   baseURL:
     import.meta.env.VITE_API_BASE_URL ||
     import.meta.env.VITE_API_URL ||
     "http://127.0.0.1:8000",
 });
-
 export const submitBetaFeedback = async (payload) => {
   const { data } = await api.post('/feedback', payload);
   return data;
@@ -32,11 +30,9 @@ export const saveToken = (token) => {
   }
   localStorage.setItem("token", token);
 };
-
 export const setToken = (token) => {
   saveToken(token);
 };
-
 export const removeToken = () => {
   workspaceReads.reset();
   rememberFeedbackAIStatus(null);
@@ -45,7 +41,6 @@ export const removeToken = () => {
   localStorage.removeItem("token");
   localStorage.removeItem("nbai_active_application_case_id");
 };
-
 export const getCurrentUserLocal = () => {
   const raw =
     localStorage.getItem("current_user") || localStorage.getItem("user");
@@ -65,7 +60,6 @@ window.addEventListener('focus', () => workspaceReads.invalidate('profile'));
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') workspaceReads.invalidate('profile');
 });
-
 export const getCachedBillingAccess = () => getEntitlementState().access;
 
 // Kept private: user records and persisted browser data are not entitlements.
@@ -75,7 +69,6 @@ function verifiedAccess(raw) {
   }
   return normalizeAccess(raw);
 }
-
 function humanizeEmailName(email) {
   const localPart = String(email || "").split("@")[0]?.trim();
   if (!localPart) return "";
@@ -87,7 +80,6 @@ function humanizeEmailName(email) {
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
     .join(" ");
 }
-
 export const getUserDisplayName = (user, fallback = "User") => {
   const firstName =
     user?.first_name?.trim?.() ||
@@ -122,7 +114,6 @@ export const getUserDisplayName = (user, fallback = "User") => {
     fallback
   );
 };
-
 export const saveCurrentUser = (user, { invalidateAccess = true } = {}) => {
   const previous = getCurrentUserLocal();
   if (invalidateAccess && previous?.email !== user?.email) resetEntitlements(getToken());
@@ -131,11 +122,9 @@ export const saveCurrentUser = (user, { invalidateAccess = true } = {}) => {
 
   window.dispatchEvent(new Event("userUpdated"));
 };
-
 export const setCurrentUserLocal = (user) => {
   saveCurrentUser(user);
 };
-
 export const removeCurrentUserLocal = () => {
   workspaceReads.reset();
   resetEntitlements();
@@ -143,7 +132,6 @@ export const removeCurrentUserLocal = () => {
   localStorage.removeItem("user");
   localStorage.removeItem(ACCESS_CACHE_KEY);
 };
-
 export const logoutUser = () => {
   removeToken();
   removeCurrentUserLocal();
@@ -159,7 +147,6 @@ window.addEventListener("storage", (event) => {
     window.dispatchEvent(new Event("nbai-bootstrap-refresh"));
   }
 });
-
 export const getLanguage = () => {
   const raw =
     localStorage.getItem("i18nextLng") ||
@@ -172,22 +159,43 @@ export const getLanguage = () => {
    ATTACH TOKEN
 ========================= */
 
-api.interceptors.request.use((config) => {
+let preparationScopeRevision = 0;
+window.addEventListener('nbai-active-case-updated', () => {
+  preparationScopeRevision++;
+});
+window.addEventListener('nbai-workspace-data-updated', event => {
+  if (event.detail?.domains?.includes('context')) preparationScopeRevision++;
+});
+const isPreparationRead = path => /^\/(self-documents|documents|forms|ai\/generate-document|preparation|households|application-cases)(?:\/|$)/.test(path);
+const currentPreparationCase = () => new URLSearchParams(window.location.search).get('case_id') || '';
+api.interceptors.request.use(config => {
+  if (isPreparationRead(config.url || '')) config.preparationScope = {
+    token: getToken(),
+    owner: getCurrentUserLocal()?.id,
+    revision: preparationScopeRevision,
+    case: currentPreparationCase()
+  };
+  if (config.data && /^(\/ai\/generate-document(?:\/docx)?|\/documents\/review)$/.test(config.url || '') && currentPreparationCase()) {
+    const id = Number(currentPreparationCase());
+    if (!Number.isInteger(id) || id <= 0) throw new Error('Invalid case context');
+    config.data = {
+      ...config.data,
+      case_id: id
+    };
+  }
   const mutation = !['get','head','options'].includes((config.method || 'get').toLowerCase());
   const path = config.url || '';
   config.workspaceDomains = mutation ? [
     ...(path.startsWith('/profiles/me') ? ['profile'] : []),
     ...(/^\/(application-cases|households)(?:\/|$)/.test(path) ? ['context'] : [])
   ] : [];
-  config.workspaceMutation = mutation && /^\/(profiles\/me|application-cases|households|language-assessments|preparation|self-documents|self\/workspace)(?:\/|$)/.test(path);
+  config.workspaceMutation = mutation && (/^\/(profiles\/me|application-cases|households|language-assessments|preparation|self-documents|self\/workspace)(?:\/|$)/.test(path) || /^\/documents(?:\/\d+(?:\/duplicate)?|\/?)$/.test(path) || path === '/ai/generate-document');
   for (const domain of config.workspaceDomains) workspaceReads.invalidate(domain);
   const token = getToken();
-
   if (token) {
     config.headers = config.headers || {};
     config.headers.Authorization = `Bearer ${token}`;
   }
-
   return config;
 });
 
@@ -195,19 +203,25 @@ api.interceptors.request.use((config) => {
    RESPONSE HANDLING
 ========================= */
 
-api.interceptors.response.use(
-  (response) => {
-    if (response.config.workspaceMutation && response.config.headers?.Authorization === `Bearer ${getToken()}`) {
-      for (const domain of response.config.workspaceDomains) workspaceReads.invalidate(domain);
-      if (response.config.workspaceDomains.includes('profile')) window.dispatchEvent(new Event('nbai-profile-updated'));
-      window.dispatchEvent(new Event('nbai-workspace-data-updated'));
-    }
-    if (response.config.url === '/ai/chat' && response.config.headers?.Authorization === `Bearer ${getToken()}`) {
+api.interceptors.response.use(response => {
+  const scope = response.config.preparationScope;
+  if (scope && (scope.token !== getToken() || scope.owner !== getCurrentUserLocal()?.id || scope.revision !== preparationScopeRevision || scope.case !== currentPreparationCase())) throw new Error('Preparation context changed');
+  if (response.config.workspaceMutation && response.config.headers?.Authorization === `Bearer ${getToken()}`) {
+    for (const domain of response.config.workspaceDomains) workspaceReads.invalidate(domain);
+    if (response.config.workspaceDomains.includes('profile')) window.dispatchEvent(new Event('nbai-profile-updated'));
+    window.dispatchEvent(new CustomEvent('nbai-workspace-data-updated', {
+      detail: {
+        domains: response.config.workspaceDomains,
+        path: response.config.url
+      }
+    }));
+  }
+  if (response.config.url === '/ai/generate-document') window.dispatchEvent(new CustomEvent('nbai-generated-drafts-updated'));
+  if (response.config.url === '/ai/chat' && response.config.headers?.Authorization === `Bearer ${getToken()}`) {
       rememberFeedbackAIStatus(response.data?.ai_status);
     }
-    return response;
-  },
-  (error) => {
+  return response;
+}, (error) => {
     const status = error.response?.status;
 
     const token = getToken();
@@ -218,9 +232,7 @@ api.interceptors.response.use(
     }
 
     return Promise.reject(error);
-  }
-);
-
+  });
 export default api;
 
 /* =========================
@@ -354,7 +366,6 @@ function normalizeAccess(raw) {
       isPro,
   };
 }
-
 let accessRequest = null;
 export const getBillingAccess = () => {
   const token = getToken();
@@ -374,9 +385,7 @@ export const getBillingAccess = () => {
   accessRequest = request;
   return request.promise;
 };
-
 export const getMyAccess = getBillingAccess;
-
 export const getAppBootstrap = async () => {
   const token = getToken();
   const ticket = beginEntitlements(token);
@@ -400,7 +409,6 @@ export const getAppBootstrap = async () => {
 
 export const getCitizenshipStudyGuide = (language = getLanguage()) =>
   api.get("/citizenship/study-guide", { params: { language } });
-
 export const getCitizenshipQuestions = ({
   language = getLanguage(),
   mode = "practice",
@@ -415,19 +423,14 @@ export const getCitizenshipQuestions = ({
       ...(section ? { section } : {}),
     },
   });
-
 export const submitCitizenshipQuiz = (payload) =>
   api.post("/citizenship/quiz-attempts", payload);
-
 export const getCitizenshipProgress = () =>
   api.get("/citizenship/progress");
-
 export const getLanguagePracticePrompts = (language = getLanguage()) =>
   api.get("/citizenship/language-prompts", { params: { language } });
-
 export const getLanguagePracticeSessions = () =>
   api.get("/citizenship/language-sessions");
-
 export const createLanguagePracticeSession = (payload) =>
   api.post("/citizenship/language-sessions", payload);
 
@@ -437,13 +440,10 @@ export const createLanguagePracticeSession = (payload) =>
 
 export const runCareerMatch = (payload) =>
   api.post("/career-match/match", payload);
-
 export const getSavedCareerJobs = () =>
   api.get("/career-match/saved-jobs");
-
 export const saveCareerJob = (payload) =>
   api.post("/career-match/saved-jobs", payload);
-
 export const deleteSavedCareerJob = (jobId) =>
   api.delete(`/career-match/saved-jobs/${jobId}`);
 
@@ -453,16 +453,12 @@ export const deleteSavedCareerJob = (jobId) =>
 
 export const acceptDisclosure = (payload) =>
   api.post("/disclosures/accept", payload);
-
 export const getDisclosureRequirements = () =>
   api.get("/disclosures/requirements");
-
 export const getDisclosureStatus = (params = {}) =>
   api.get("/disclosures/status", { params });
-
 export const getMyDisclosures = (params = {}) =>
   api.get("/disclosures/mine", { params });
-
 export const getLatestDisclosureAcceptance = ({
   disclosure_type,
   client_id,
@@ -488,7 +484,6 @@ export const requestPasswordReset = (email) =>
   api.post("/auth/request-password-reset", { email });
 export const resetPassword = ({ token, password }) =>
   api.post("/auth/reset-password", { token, password });
-
 export const loginUser = async ({ email, password }) => {
   const formData = new URLSearchParams();
   formData.append("username", email);
@@ -510,9 +505,7 @@ export const loginUser = async ({ email, password }) => {
 
   return res;
 };
-
 export const getMe = () => api.get("/auth/me");
-
 export const refreshCurrentUser = async () => {
   const token = getToken();
   const response = await getMe();
@@ -527,12 +520,9 @@ export const refreshCurrentUser = async () => {
 ========================= */
 
 export const getBillingStatus = () => api.get("/billing/me");
-
 export const getAvailablePlans = () => api.get("/billing/plans");
 export const getBillingPlans = getAvailablePlans;
-
 export const getBillingTransactions = () => api.get("/billing/transactions");
-
 export const devSetPlan = (planOrPayload, subscription_status = "active") => {
   const payload =
     typeof planOrPayload === "object" && planOrPayload !== null
@@ -541,7 +531,6 @@ export const devSetPlan = (planOrPayload, subscription_status = "active") => {
 
   return api.post("/billing/dev/set-plan", payload);
 };
-
 export const createCheckoutSession = (planOrPayload) => {
   const payload =
     typeof planOrPayload === "object" && planOrPayload !== null
@@ -550,27 +539,19 @@ export const createCheckoutSession = (planOrPayload) => {
 
   return api.post("/billing/create-checkout-session", payload);
 };
-
 export const syncCheckoutSession = (sessionId) =>
   api.post("/billing/sync-checkout-session", { session_id: sessionId });
-
 export const createPortalSession = () =>
   api.post("/billing/create-portal-session");
-
 export const createBillingPortalSession = createPortalSession;
-
 export const cancelSubscription = () =>
   api.post("/billing/cancel-subscription");
-
 export const redeemPromoCode = (code) =>
   api.post("/billing/redeem-code", { code });
-
 export const getAdminPromoCodes = () =>
   api.get("/billing/admin/promo-codes");
-
 export const createAdminPromoCode = (payload) =>
   api.post("/billing/admin/promo-codes", payload);
-
 export const updateAdminPromoCode = (promoCodeIdentifier, payload) =>
   api.patch(
     `/billing/admin/promo-codes/${encodeURIComponent(promoCodeIdentifier)}`,
@@ -655,16 +636,13 @@ export const normalizeProfilePayload = (payload = {}) => {
   return Object.fromEntries(Object.entries(normalized).filter(([key]) =>
     Object.prototype.hasOwnProperty.call(payload, key) && payload[key] !== undefined));
 };
-
 export const getMyProfile = ({ fresh = false } = {}) => workspaceReads.read("profile", () => api.get("/profiles/me"), { maxAge: 2000, fresh });
 
 /* Auto-created at registration now */
 export const createProfile = (payload) =>
   api.put("/profiles/me", normalizeProfilePayload(payload));
-
 export const saveMyProfile = (payload) =>
   api.put("/profiles/me", normalizeProfilePayload(payload));
-
 export const updateMyProfile = (payload) =>
   api.patch("/profiles/me", normalizeProfilePayload(payload));
 
@@ -673,22 +651,16 @@ export const updateMyProfile = (payload) =>
 ========================= */
 
 export const getSelfApplicationContext = () => api.get("/self/application");
-
 export const runSelfEligibility = (payload) =>
   api.post("/self/eligibility", payload);
-
 export const runSelfFormsAssistant = (payload) =>
   api.post("/self/forms-assistant", payload);
-
 export const runSelfChecklist = (payload) =>
   api.post("/self/checklist", payload);
-
 export const runSelfWorkspace = (payload, language = getLanguage()) =>
   api.post(`/self/workspace?language=${language}`, payload);
-
 export const getSavedSelfApplication = (caseId) =>
   api.get("/self/application/saved", { params: caseId ? { case_id: caseId } : {} });
-
 export async function saveSelfApplication(
   payload,
   language = getLanguage()
@@ -722,7 +694,6 @@ export const buildProPricingPath = (
   source = "app",
   intent = "upgrade"
 ) => `/pricing?plan=pro&source=${source}&intent=${intent}`;
-
 export const buildPremiumPricingPath = (
   source = "app",
   intent = "export"
@@ -736,16 +707,12 @@ export const getSelfDocuments = (matterType) =>
   api.get("/self-documents/", {
     params: matterType ? { matter_type: matterType } : {},
   });
-
 export const createSelfDocument = (payload) =>
   api.post("/self-documents/", payload);
-
 export const updateSelfDocument = (documentId, payload) =>
   api.put(`/self-documents/${documentId}`, payload);
-
 export const deleteSelfDocument = (documentId) =>
   api.delete(`/self-documents/${documentId}`);
-
 export const uploadSelfDocumentFile = (documentId, file) => {
   const formData = new FormData();
   formData.append("file", file);
@@ -756,15 +723,12 @@ export const uploadSelfDocumentFile = (documentId, file) => {
     },
   });
 };
-
 export const downloadSelfDocumentFile = (documentId) =>
   api.get(`/self-documents/${documentId}/file`, {
     responseType: "blob",
   });
-
 export const removeSelfDocumentFile = (documentId) =>
   api.delete(`/self-documents/${documentId}/file`);
-
 export const getDocuments = () => {
   return api.get("/documents/");
 };
@@ -776,31 +740,25 @@ export const getDocuments = () => {
 function strategyParams(language = getLanguage()) {
   return { language };
 }
-
 export const getMyStrategy = (language = getLanguage()) =>
   api.get("/self/strategy", {
     params: strategyParams(language),
   });
-
 export const refreshStrategy = (language = getLanguage()) =>
   getMyStrategy(language);
-
 export const exportMyStrategyPdf = (language = getLanguage()) =>
   api.get("/self/strategy/export-pdf", {
     params: strategyParams(language),
     responseType: "blob",
   });
-
 export const downloadStrategyReport = exportMyStrategyPdf;
 
 // Compatibility alias: Strategy has one endpoint; this is not a fallback request.
 export const getMyStrategyLite = getMyStrategy;
-
 export const getImmigrationIntelligence = (language = getLanguage()) =>
   api.get("/immigration-intelligence/summary", {
     params: { language },
   });
-
 export const getImmigrationProcessingTimes = (
   { application_type, country } = {},
   language = getLanguage()
@@ -841,40 +799,42 @@ export const sendAIMessage = ({
    AI DOCUMENT GENERATOR
 =============================== */
 
-export const generateAIDocument = (payload) =>
-  api.post("/ai/generate-document", payload);
-
+export const generateAIDocument = async payload => {
+  const token = getToken(),
+    owner = getCurrentUserLocal()?.id,
+    scope = currentPreparationCase();
+  const context = (await getApplicationContext(scope || undefined)).data;
+  if (token !== getToken() || owner !== getCurrentUserLocal()?.id || scope !== currentPreparationCase()) throw new Error("Preparation context changed");
+  return api.post("/ai/generate-document", {
+    ...payload,
+    case_id: context.case_id
+  });
+};
 export const downloadAIDocumentDocx = (payload) =>
   api.post("/ai/generate-document/docx", payload, {
     responseType: "blob",
   });
-
 export const generateDocument = generateAIDocument;
-
 export const fixAIDocumentIssues = (payload) =>
   api.post("/ai/generate-document", {
     ...payload,
     mode: "fix_all",
   });
-
 export const improveAIDocumentIntro = (payload) =>
   api.post("/ai/generate-document", {
     ...payload,
     mode: "improve_intro",
   });
-
 export const improveAIDocumentBody = (payload) =>
   api.post("/ai/generate-document", {
     ...payload,
     mode: "improve_body",
   });
-
 export const improveAIDocumentConclusion = (payload) =>
   api.post("/ai/generate-document", {
     ...payload,
     mode: "improve_conclusion",
   });
-
 export const scoreAIDocumentConfidence = (payload) =>
   api.post("/ai/generate-document", {
     ...payload,
@@ -890,13 +850,11 @@ export const explainAIDocument = (payload) =>
     ...payload,
     mode: "explain",
   });
-
 export const makeAIDocumentOfficerReady = (payload) =>
   api.post("/ai/generate-document", {
     ...payload,
     mode: "officer_ready",
   });
-
 export const generateAIDocumentSections = (payload) =>
   api.post("/ai/generate-document", {
     ...payload,
@@ -916,38 +874,25 @@ export const exportAIDocumentPdf = (payload) =>
   api.post("/ai/generate-document/pdf", payload, {
     responseType: "blob",
   });
-
 export const exportDocumentPdf = exportAIDocumentPdf;
 
 /* =========================
    DOCUMENT REVIEW AI
 ========================= */
 
-export const reviewAIDocument = async (payload) => {
-  try {
-    return await api.post("/documents/review", payload);
-  } catch (err) {
-    console.error("Document review failed", err);
-    throw err;
-  }
-};
+export const reviewAIDocument = payload => api.post("/documents/review", payload);
 
 /* =========================
    SAVED GENERATED DOCUMENTS
 ========================= */
 
 export const getSavedDocuments = () => api.get("/documents");
-
 export const getDocument = (id) => api.get(`/documents/${id}`);
-
 export const createDocument = (payload) => api.post("/documents", payload);
-
 export const updateDocument = (id, payload) =>
   api.put(`/documents/${id}`, payload);
-
 export const duplicateDocument = (id) =>
   api.post(`/documents/${id}/duplicate`);
-
 export const deleteDocument = (id) => api.delete(`/documents/${id}`);
 
 /* =========================
@@ -956,10 +901,8 @@ export const deleteDocument = (id) => api.delete(`/documents/${id}`);
 
 export const getFormsApplicationTypes = (language = getLanguage()) =>
   api.get(`/forms/application-types?language=${language}`);
-
 export const previewFormsPackage = (payload) =>
   api.post("/forms/package/preview", payload);
-
 export const downloadFormsPackage = (payload) =>
   api.post("/forms/package/download", payload, {
     responseType: "blob",
@@ -977,7 +920,6 @@ function getSavedAppLanguage() {
     "en";
   return String(savedLanguage).toLowerCase().startsWith("fr") ? "fr" : "en";
 }
-
 export const suggestNOC = (payload) =>
   api.post("/noc/suggest", {
     occupation: payload?.occupation?.trim() || "",
@@ -990,7 +932,6 @@ export const suggestNOC = (payload) =>
     top_k: payload?.top_k || 3,
     language: payload?.language || getSavedAppLanguage(),
   });
-
 export const getNOCDetails = (nocCode) => api.get(`/noc/${nocCode}`);
 
 /* =========================
@@ -998,16 +939,11 @@ export const getNOCDetails = (nocCode) => api.get(`/noc/${nocCode}`);
 ========================= */
 
 export const getClients = () => api.get("/clients/");
-
 export const getClientById = (clientId) => api.get(`/clients/${clientId}`);
-
 export const createClient = (payload) => api.post("/clients/", payload);
-
 export const updateClient = (clientId, payload) =>
   api.put(`/clients/${clientId}`, payload);
-
 export const deleteClient = (clientId) => api.delete(`/clients/${clientId}`);
-
 export const getClientOverview = (clientId) =>
   api.get(`/clients/${clientId}/overview`);
 
@@ -1017,7 +953,6 @@ export const getClientOverview = (clientId) =>
 
 export const verifyClientDocument = (clientId, documentId) =>
   updateClientDocument(clientId, documentId, { status: "Verified" });
-
 export const unverifyClientDocument = (clientId, documentId) =>
   updateClientDocument(clientId, documentId, { status: "Uploaded" });
 
@@ -1027,13 +962,10 @@ export const unverifyClientDocument = (clientId, documentId) =>
 
 export const getClientProfile = (clientId) =>
   api.get(`/clients/${clientId}/profile`);
-
 export const createClientProfile = (clientId, payload) =>
   api.post(`/clients/${clientId}/profile`, payload);
-
 export const updateClientProfile = (clientId, payload) =>
   api.put(`/clients/${clientId}/profile`, payload);
-
 export const deleteClientProfile = (clientId) =>
   api.delete(`/clients/${clientId}/profile`);
 
@@ -1043,7 +975,6 @@ export const deleteClientProfile = (clientId) =>
 
 export const getClientStrategy = (clientId) =>
   api.get(`/client-strategy/${clientId}`);
-
 export const downloadClientStrategyReport = (clientId) =>
   api.get(`/client-strategy/${clientId}/report`, {
     responseType: "blob",
@@ -1058,19 +989,14 @@ export const downloadClientStrategyReport = (clientId) =>
 
 export const getClientDocuments = (clientId) =>
   api.get(`/client-documents/${clientId}`);
-
 export const createClientDocument = (clientId, payload) =>
   api.post(`/client-documents/${clientId}`, payload);
-
 export const updateClientDocument = (clientId, documentId, payload) =>
   api.put(`/client-documents/${clientId}/${documentId}`, payload);
-
 export const deleteClientDocument = (clientId, documentId) =>
   api.delete(`/client-documents/${clientId}/${documentId}`);
-
 export const generateMatterDocuments = (clientId, matterId, payload) =>
   api.post(`/client-documents/${clientId}/matters/${matterId}/generate`, payload);
-
 export const uploadClientDocumentFile = (clientId, documentId, file) => {
   const formData = new FormData();
   formData.append("file", file);
@@ -1081,12 +1007,10 @@ export const uploadClientDocumentFile = (clientId, documentId, file) => {
     },
   });
 };
-
 export const downloadClientDocumentFile = (clientId, documentId) =>
   api.get(`/client-documents/${clientId}/${documentId}/file`, {
     responseType: "blob",
   });
-
 export const removeClientDocumentFile = (clientId, documentId) =>
   api.delete(`/client-documents/${clientId}/${documentId}/file`);
 
@@ -1096,25 +1020,18 @@ export const removeClientDocumentFile = (clientId, documentId) =>
 
 export const runClientSimulation = (clientId, payload) =>
   api.post(`/client-simulations/${clientId}/run`, payload);
-
 export const getClientSimulations = (clientId) =>
   api.get(`/clients/${clientId}/simulations`);
-
 export const getClientSimulationById = (clientId, simulationId) =>
   api.get(`/clients/${clientId}/simulations/${simulationId}`);
-
 export const createClientSimulation = (clientId, payload) =>
   api.post(`/clients/${clientId}/simulations`, payload);
-
 export const updateClientSimulation = (clientId, simulationId, payload) =>
   api.put(`/clients/${clientId}/simulations/${simulationId}`, payload);
-
 export const deleteClientSimulation = (clientId, simulationId) =>
   api.delete(`/clients/${clientId}/simulations/${simulationId}`);
-
 export const compareClientSimulations = (clientId, payload) =>
   api.post(`/clients/${clientId}/simulations/compare`, payload);
-
 export const downloadClientSimulationReport = (clientId, simulationId) =>
   api.get(`/clients/${clientId}/simulations/${simulationId}/report`, {
     responseType: "blob",
@@ -1122,7 +1039,6 @@ export const downloadClientSimulationReport = (clientId, simulationId) =>
       Accept: "application/pdf",
     },
   });
-
 export const downloadSimulationComparisonReport = (clientId, payload) =>
   api.post(`/clients/${clientId}/simulations/compare/report`, payload, {
     responseType: "blob",
@@ -1137,16 +1053,12 @@ export const downloadSimulationComparisonReport = (clientId, payload) =>
 
 export const getClientMatters = (clientId) =>
   api.get(`/clients/${clientId}/matters`);
-
 export const getClientMatterById = (clientId, matterId) =>
   api.get(`/clients/${clientId}/matters/${matterId}`);
-
 export const createClientMatter = (clientId, payload) =>
   api.post(`/clients/${clientId}/matters`, payload);
-
 export const updateClientMatter = (clientId, matterId, payload) =>
   api.put(`/clients/${clientId}/matters/${matterId}`, payload);
-
 export const deleteClientMatter = (clientId, matterId) =>
   api.delete(`/clients/${clientId}/matters/${matterId}`);
 
@@ -1155,7 +1067,6 @@ export const deleteClientMatter = (clientId, matterId) =>
 ========================= */
 
 export const getClient = getClientById;
-
 export const saveClientProfile = async (clientId, payload) => {
   try {
     return await updateClientProfile(clientId, payload);
@@ -1172,16 +1083,12 @@ export const saveClientProfile = async (clientId, payload) => {
 ========================= */
 
 export const getMyHousehold = () => api.get("/households/me");
-
 export const createHousehold = (payload) =>
   api.post("/households", payload);
-
 export const getHouseholdMembers = () =>
   api.get("/households/members");
-
 export const addHouseholdMember = (payload) =>
   api.post("/households/members", payload);
-
 export const updateHouseholdMember = (memberId, payload) =>
   api.put(`/households/members/${memberId}`, payload);
 
@@ -1191,16 +1098,12 @@ export const updateHouseholdMember = (memberId, payload) =>
 
 export const getApplicationCases = () =>
   api.get("/application-cases");
-
 export const createApplicationCase = (payload) =>
   api.post("/application-cases", payload);
-
 export const getApplicationCase = (caseId) =>
   api.get(`/application-cases/${caseId}`);
-
 export const updateApplicationCase = (caseId, payload) =>
   api.put(`/application-cases/${caseId}`, payload);
-
 export const archiveHouseholdMember = (id) => api.delete(`/households/members/${id}`);
 export const archiveApplicationCase = (id) => api.delete(`/application-cases/${id}`);
 export const activateApplicationCase = (id) => api.post(`/application-cases/${id}/activate`);
@@ -1220,14 +1123,12 @@ export const reviewCrsInputs = body => api.post("/assessments/crs", body);
 export const getRulesReviewQueue = () => api.get("/admin/rules-review");
 export const getProgramReferences = () => api.get("/program-registry");
 export const recordRulesReview = (id, data) => api.post(`/admin/rules-review/${id}/decisions`, data);
-
 export const getCrsPreparation = caseId => api.get(`/preparation/cases/${caseId}/crs-inputs`);
 export const saveCrsPreparation = (caseId, body) => api.put(`/preparation/cases/${caseId}/crs-inputs`, body);
 // Prepared contracts only; server release gates preserve current paid access.
 export const getCrsScenarios = caseId => api.get(`/preparation/cases/${caseId}/crs-scenarios`);
 export const saveCrsScenarios = (caseId, body) => api.put(`/preparation/cases/${caseId}/crs-scenarios`, body);
 export const recordProductActivity = (event, surface) => api.post("/product/activity", { event, surface }).catch(() => null);
-
 
 // Explicit official-reference mode never requests Premium analytical summaries.
 export const getOfficialProcessingTimes = params => api.get('/immigration-intelligence/processing-times', {params:{...params,scope:'official_reference',language:getLanguage()}});

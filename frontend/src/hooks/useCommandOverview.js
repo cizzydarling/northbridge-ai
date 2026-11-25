@@ -4,7 +4,7 @@ import { normalizePreparationFacts } from '../utils/preparationNextAction';
 import { getApplicationContext, getCaseDrafts, getCurrentUserLocal, getLanguageAssessments, getMyProfile, getSavedSelfApplication, getSelfDocuments, getToken, invalidateWorkspaceReads } from '../api';
 
 // Composition of existing owned reads. No assessment, write or entitlement owner.
-export default function useCommandOverview() {
+export default function useCommandOverview(requestedCase) {
   const location=useLocation(), epoch=useRef(0);
   const [reload,setReload]=useState(0),[view,setView]=useState({state:'loading'});
   const token=getToken(),userId=getCurrentUserLocal()?.id;
@@ -23,26 +23,51 @@ export default function useCommandOverview() {
       document.removeEventListener('visibilitychange',visible);
     };
   },[]);
-  useEffect(()=>{
-    const generation=++epoch.current;let alive=true;
+  useEffect(() => {
+    const generation = ++epoch.current;
+    let alive = true;
     const valid=()=>alive && generation===epoch.current && getToken()===token && getCurrentUserLocal()?.id===userId;
-    async function load(){
-      setView({state:'loading'});
+    async function load() {
+      setView({
+        state: 'loading'
+      });
       try {
-        const context=(await getApplicationContext()).data;if(!valid())return;
+        const context = (await getApplicationContext(requestedCase)).data;
+        if (!valid()) return;
         normalizePreparationFacts({userId,context});
         const results=await Promise.allSettled([getMyProfile(),getSavedSelfApplication(context.case_id),getCaseDrafts(context.case_id),getSelfDocuments('case_'+context.case_id),getLanguageAssessments()]);
-        if(!valid())return;
+        if (!valid()) return;
         // Intentionally fresh, sequential read. Never replace with a TTL cache.
-        const latest=(await getApplicationContext()).data;if(!valid())return;
+        const latest = (await getApplicationContext(requestedCase)).data;
+        if (!valid()) return;
         if(latest.case_id!==context.case_id)throw new Error('Case changed during loading');
         const value=i=>results[i].status==='fulfilled'?results[i].value.data:null;
-        const facts=normalizePreparationFacts({userId,context,profile:value(0),saved:value(1),savedState:results[1].status==='fulfilled'||results[1].reason?.response?.status===404?'absent':'unknown',drafts:value(2),documents:value(3),language:value(4)});
-        setView({state:'ready',token,userId,context,facts,partial:results.some(r=>r.status==='rejected'&&r.reason?.response?.status!==404)});
-      }catch{if(valid())setView({state:'error',token,userId});}
+        const savedAbsent=results[1].status==='rejected' && results[1].reason?.response?.status===404 && results[1].reason?.response?.data?.detail==='No saved self application found.';
+        const facts = normalizePreparationFacts({
+          userId,
+          context: latest,
+          profile: value(0),
+          saved: value(1),
+          savedState:savedAbsent?'absent':'unknown',
+          drafts: value(2),
+          documents: value(3),
+          language: value(4)
+        });
+        setView({
+          state: 'ready',
+          token,
+          userId,
+          context: latest,
+          facts,
+          partial:results.some((r,index)=>r.status==='rejected' && !(index===1 && savedAbsent))
+        });
+      } catch{if(valid())setView({state:'error',token,userId});}
     }
-    load();return()=>{alive=false;};
-  },[token,userId,reload,location.pathname]);
-  const ready=view.state==='ready'&&view.token===token&&view.userId===userId;
+    load();
+    return () => {
+      alive = false;
+    };
+  }, [token, userId, reload, location.pathname, requestedCase]);
+  const ready = view.state==='ready'&&view.token===token&&view.userId===userId && (!requestedCase || Number(requestedCase) === view.context?.case_id);
   return {view,ready,retry:()=>{invalidateWorkspaceReads();setReload(n=>n+1);}};
 }

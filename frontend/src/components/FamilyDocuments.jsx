@@ -6,9 +6,12 @@ import Button from "./ui/Button";
 import Card from "./ui/Card";
 import { Alert, EmptyState, LoadingState } from "./ui/Feedback";
 import { documentError } from "../utils/documentErrors";
-
-export default function FamilyDocuments({ caseId }) {
-  const { i18n } = useTranslation();
+export default function FamilyDocuments({
+  caseId
+}) {
+  const {
+    i18n
+  } = useTranslation();
   const fr = i18n.language.startsWith("fr");
   const t = (en, french) => fr ? french : en;
   const [data, setData] = useState(null);
@@ -18,7 +21,6 @@ export default function FamilyDocuments({ caseId }) {
   const [pendingReview, setPendingReview] = useState(null);
   const [loading, setLoading] = useState(true);
   const generation = useRef(0);
-
   const load = useCallback(async () => {
     const attempt = ++generation.current;
     setLoading(true); setError(null); setPrevious([]);
@@ -37,13 +39,11 @@ export default function FamilyDocuments({ caseId }) {
       if (attempt === generation.current) setLoading(false);
     }
   }, [caseId]);
-
   useEffect(() => {
     const counter = generation;
     setData(null); load();
     return () => { counter.current++; };
   }, [load]);
-
   async function act(item, file, completed = false) {
     if (!data || busy) return;
     setBusy(true); setError(null);
@@ -57,7 +57,6 @@ export default function FamilyDocuments({ caseId }) {
     } catch (cause) { setError({ cause, operation: "save" }); }
     finally { setPendingReview(null); setBusy(false); }
   }
-
   async function download(item) {
     try {
       const response = await downloadSelfDocumentFile(item.document.id);
@@ -67,12 +66,10 @@ export default function FamilyDocuments({ caseId }) {
       anchor.click(); URL.revokeObjectURL(url);
     } catch (cause) { setError({ cause, operation: "download" }); }
   }
-
   const message = error && (error.operation === "save"
     ? t("Unable to save. Changes have not been confirmed by the server.", "Enregistrement impossible. Les modifications ne sont pas confirmées par le serveur.")
     : error.operation === "download" ? t("Unable to download the document.", "Téléchargement du document impossible.")
     : documentError(error.cause, error.operation, fr));
-
   if (error?.cause?.response?.status === 401) return <Navigate to="/auth" replace />;
   return <Card className="my-5 space-y-4" as="section">
     <h2 className="text-xl font-semibold">{t("Family documents", "Documents familiaux")}</h2>
@@ -90,7 +87,7 @@ export default function FamilyDocuments({ caseId }) {
         <div><dt className="font-medium">{t("Application", "Demande")}</dt><dd>{item.document.matter_type}</dd></div>
         <div><dt className="font-medium">{t("File", "Fichier")}</dt><dd>{item.document.file_name || t("No file uploaded", "Aucun fichier téléversé")}</dd></div>
       </dl><p>{t("Download to inspect the file. This preview shows saved metadata only.", "Téléchargez le fichier pour le consulter. Cet aperçu présente uniquement les métadonnées enregistrées.")}</p></details>}
-      <label className="block"><input type="checkbox" disabled={busy || loading} aria-busy={busy} aria-describedby={busy ? "family-save-pending" : undefined} checked={pendingReview?.id === item.id ? pendingReview.completed : !!item.document?.completed} onChange={e => act(item, null, e.target.checked)} /> {t("Reviewed for this member", "Examiné pour ce membre")}</label>
+      <label className="block"><input type="checkbox" disabled={busy || loading} aria-busy={busy} aria-describedby={busy ? "family-save-pending" : undefined} checked={pendingReview?.id === item.id ? pendingReview.completed : !!item.document?.completed} onChange={e => act(item, null, e.target.checked)} /> {t("Marked complete for this member (workspace only)", "Marqué terminé pour ce membre (espace seulement)")}</label>
     </div>)}
     {previous.length > 0 && <details><summary>{t("Saved documents from previous workspaces", "Documents conservés des espaces précédents")}</summary><p>{t("These records are preserved separately from the active application.", "Ces dossiers sont conservés séparément de la demande active.")}</p><ul>{previous.map(d => <li key={d.id}>{d.document_name} — {d.matter_type} {d.file_name && <Button variant="secondary" onClick={() => download({ document: d })}>{d.file_name}</Button>}</li>)}</ul></details>}
   </Card>;

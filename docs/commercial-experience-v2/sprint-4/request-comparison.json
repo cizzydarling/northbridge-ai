@@ -1,0 +1,149 @@
+{
+  "conditions": "Local synthetic Free accounts, same complete general profile, no saved Forms/files/drafts. Full page navigation. Timings include network idle and screenshot; descriptive only, not production latency benchmarks.",
+  "samples": [
+    {
+      "language": "en",
+      "viewport": 390,
+      "surface": "overview",
+      "before_requests": 7,
+      "after_requests": 8,
+      "before_ready_and_capture_ms": 17078,
+      "after_ready_and_capture_ms": 1583
+    },
+    {
+      "language": "en",
+      "viewport": 390,
+      "surface": "documents",
+      "before_requests": 8,
+      "after_requests": 8,
+      "before_ready_and_capture_ms": 2754,
+      "after_ready_and_capture_ms": 1253
+    },
+    {
+      "language": "en",
+      "viewport": 390,
+      "surface": "drafts",
+      "before_requests": 5,
+      "after_requests": 8,
+      "before_ready_and_capture_ms": 1692,
+      "after_ready_and_capture_ms": 1236
+    },
+    {
+      "language": "en",
+      "viewport": 390,
+      "surface": "review",
+      "before_requests": 4,
+      "after_requests": 6,
+      "before_ready_and_capture_ms": 1571,
+      "after_ready_and_capture_ms": 1120
+    },
+    {
+      "language": "en",
+      "viewport": 1440,
+      "surface": "overview",
+      "before_requests": 7,
+      "after_requests": 8,
+      "before_ready_and_capture_ms": 1838,
+      "after_ready_and_capture_ms": 1611
+    },
+    {
+      "language": "en",
+      "viewport": 1440,
+      "surface": "documents",
+      "before_requests": 8,
+      "after_requests": 8,
+      "before_ready_and_capture_ms": 1625,
+      "after_ready_and_capture_ms": 1311
+    },
+    {
+      "language": "en",
+      "viewport": 1440,
+      "surface": "drafts",
+      "before_requests": 8,
+      "after_requests": 8,
+      "before_ready_and_capture_ms": 1431,
+      "after_ready_and_capture_ms": 1366
+    },
+    {
+      "language": "en",
+      "viewport": 1440,
+      "surface": "review",
+      "before_requests": 3,
+      "after_requests": 6,
+      "before_ready_and_capture_ms": 1213,
+      "after_ready_and_capture_ms": 1270
+    },
+    {
+      "language": "fr",
+      "viewport": 390,
+      "surface": "overview",
+      "before_requests": 7,
+      "after_requests": 8,
+      "before_ready_and_capture_ms": 1608,
+      "after_ready_and_capture_ms": 1840
+    },
+    {
+      "language": "fr",
+      "viewport": 390,
+      "surface": "documents",
+      "before_requests": 8,
+      "after_requests": 8,
+      "before_ready_and_capture_ms": 1383,
+      "after_ready_and_capture_ms": 1233
+    },
+    {
+      "language": "fr",
+      "viewport": 390,
+      "surface": "drafts",
+      "before_requests": 8,
+      "after_requests": 8,
+      "before_ready_and_capture_ms": 1413,
+      "after_ready_and_capture_ms": 1509
+    },
+    {
+      "language": "fr",
+      "viewport": 390,
+      "surface": "review",
+      "before_requests": 3,
+      "after_requests": 6,
+      "before_ready_and_capture_ms": 1112,
+      "after_ready_and_capture_ms": 1245
+    },
+    {
+      "language": "fr",
+      "viewport": 1440,
+      "surface": "overview",
+      "before_requests": 7,
+      "after_requests": 8,
+      "before_ready_and_capture_ms": 1692,
+      "after_ready_and_capture_ms": 2128
+    },
+    {
+      "language": "fr",
+      "viewport": 1440,
+      "surface": "documents",
+      "before_requests": 8,
+      "after_requests": 8,
+      "before_ready_and_capture_ms": 1565,
+      "after_ready_and_capture_ms": 1350
+    },
+    {
+      "language": "fr",
+      "viewport": 1440,
+      "surface": "drafts",
+      "before_requests": 8,
+      "after_requests": 8,
+      "before_ready_and_capture_ms": 1382,
+      "after_ready_and_capture_ms": 1362
+    },
+    {
+      "language": "fr",
+      "viewport": 1440,
+      "surface": "review",
+      "before_requests": 3,
+      "after_requests": 6,
+      "before_ready_and_capture_ms": 1230,
+      "after_ready_and_capture_ms": 1327
+    }
+  ]
+}

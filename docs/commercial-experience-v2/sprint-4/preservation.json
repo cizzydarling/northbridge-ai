@@ -1,0 +1,27 @@
+{
+  "historical_routes": 39,
+  "historical_navigation_targets": 23,
+  "migration_added": false,
+  "models_changed": false,
+  "billing_changes": false,
+  "official_resource_patch_unchanged": [
+    {
+      "path": "backend/app/routes/immigration_intelligence_routes.py",
+      "sha256": "ea539e434fa973cbc8246d6f1d7b53de17a28d36cafc185505624db5336d45b8"
+    },
+    {
+      "path": "backend/tests/test_official_resources.py",
+      "sha256": "add328d0ee805f6598373bbc22d48bf0ee6b265865b5d6bf25bc39474d068019"
+    },
+    {
+      "path": "docs/official-resource-snapshots.md",
+      "sha256": "8ba924b50bb38efcddee771701ce2ffe8ebf35a1f79be21da0829b82df29cdaf"
+    },
+    {
+      "path": "docs/resource-source-reuse.md",
+      "sha256": "4fac39db1f3f71001ee258dd84de3b7c1734ec603a19a9fed752a4d187c1134e"
+    }
+  ],
+  "production_access": false,
+  "push_or_deployment": false
+}

@@ -1,3 +1,5 @@
+import PreparationScope from '../components/PreparationScope';
+import PreparationNavigation from '../components/PreparationNavigation';
 import PreparationNotice from "../components/PreparationNotice";
 import CaseDraftWorkspace from "../components/CaseDraftWorkspace";
 import useBillingAccess from "../hooks/useBillingAccess";
@@ -19,12 +21,13 @@ import {
   getBillingAccess,
   getDocument,
   getSavedDocuments,
+  getToken,
+  getCurrentUserLocal,
   improveAIDocumentBody,
   improveAIDocumentConclusion,
   improveAIDocumentIntro,
   updateDocument,
 } from "../api";
-
 const DOCUMENT_TYPES = [
   {
     value: "letter_of_explanation",
@@ -53,19 +56,15 @@ const DOCUMENT_TYPES = [
     fr: "Lettre d’explication de la relation",
   },
 ];
-
 const COMPLETION_STORAGE_KEY = "nbai_document_completion_engine_v1";
 const GENERATOR_USAGE_KEY = "nbai_doc_generator_usage_v1";
 const FREE_GENERATOR_LIMIT = 3;
-
 function buildProPricingPath(source = "documents", intent = "execute") {
   return `/pricing?plan=pro&source=${source}&intent=${intent}`;
 }
-
 function buildPremiumPricingPath(source = "documents", intent = "export") {
   return `/pricing?plan=premium&source=${source}&intent=${intent}`;
 }
-
 function PageHeader({ brand, title, subtitle }) {
   return (
     <div className="mb-6 overflow-hidden rounded-lg border border-slate-900/10 bg-[#172033] px-5 py-6 text-white shadow-[0_24px_80px_rgba(15,23,42,0.18)] sm:px-6">
@@ -83,7 +82,6 @@ function PageHeader({ brand, title, subtitle }) {
     </div>
   );
 }
-
 function SectionIntro({ eyebrow, title, body }) {
   return (
     <div>
@@ -97,7 +95,6 @@ function SectionIntro({ eyebrow, title, body }) {
     </div>
   );
 }
-
 function readCompletionEngine() {
   try {
     return JSON.parse(localStorage.getItem(COMPLETION_STORAGE_KEY) || "{}");
@@ -105,16 +102,13 @@ function readCompletionEngine() {
     return {};
   }
 }
-
 function writeCompletionEngine(value) {
   localStorage.setItem(COMPLETION_STORAGE_KEY, JSON.stringify(value));
   window.dispatchEvent(new Event("nbai-document-engine-updated"));
 }
-
 function buildCompletionKey({ matterType, checklistId, documentType }) {
   return `${matterType || "general"}::${checklistId || "unknown"}::${documentType || "document"}`;
 }
-
 function updateCompletionRecord({
   matterType,
   checklistId,
@@ -140,7 +134,6 @@ function updateCompletionRecord({
 
   writeCompletionEngine(all);
 }
-
 function readGeneratorUsage() {
   try {
     return Number(localStorage.getItem(GENERATOR_USAGE_KEY) || 0);
@@ -148,11 +141,9 @@ function readGeneratorUsage() {
     return 0;
   }
 }
-
 function writeGeneratorUsage(value) {
   localStorage.setItem(GENERATOR_USAGE_KEY, String(value));
 }
-
 function buildContextualInstructions({
   baseInstructions,
   sourceContext,
@@ -203,11 +194,9 @@ function buildContextualInstructions({
 
   return sections.filter(Boolean).join("\n\n");
 }
-
 function normalizeParagraphs(value) {
   return String(value || "").replace(/\r/g, "").trim();
 }
-
 function splitContentIntoSections(content) {
   const text = normalizeParagraphs(content);
 
@@ -246,7 +235,6 @@ function splitContentIntoSections(content) {
     conclusion: paragraphs[paragraphs.length - 1] || "",
   };
 }
-
 function buildCombinedContentFromSections(sections) {
   const intro = normalizeParagraphs(sections?.intro);
   const body = normalizeParagraphs(sections?.body);
@@ -254,7 +242,6 @@ function buildCombinedContentFromSections(sections) {
 
   return [intro, body, conclusion].filter(Boolean).join("\n\n");
 }
-
 function scoreDocument({
   content,
   additionalInstructions,
@@ -481,7 +468,6 @@ function scoreDocument({
     checklist: checklist.slice(0, 3),
   };
 }
-
 function ScorePanel({ scoring, language }) {
   const text =
     language === "fr"
@@ -600,7 +586,6 @@ function ScorePanel({ scoring, language }) {
     </Card>
   );
 }
-
 function SectionBuilder({
   sections,
   setSections,
@@ -742,7 +727,6 @@ function SectionBuilder({
     </Card>
   );
 }
-
 function WhyThisWorksPanel({ explanation, language }) {
   const text =
     language === "fr"
@@ -771,7 +755,6 @@ function WhyThisWorksPanel({ explanation, language }) {
     </Card>
   );
 }
-
 function ConfidencePanel({ report, language }) {
   return (
     <Card variant="soft" padding="lg">
@@ -796,7 +779,6 @@ function ConfidencePanel({ report, language }) {
     </Card>
   );
 }
-
 function PremiumCommandBar({
   language,
   documentTypeLabel,
@@ -846,32 +828,33 @@ function PremiumCommandBar({
     </Card>
   );
 }
-
-export default function DocumentGeneratorPage() {
-  const { i18n } = useTranslation();
+function DocumentGeneratorPageContent() {
+  const {
+    i18n
+  } = useTranslation();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const pathway = searchParams.get("pathway") || "";
   const language = i18n.language === "fr" ? "fr" : "en";
-
   const { access } = useBillingAccess();
   const [documentType, setDocumentType] = useState("letter_of_explanation");
   const [tone, setTone] = useState("professional");
   const [additionalInstructions, setAdditionalInstructions] = useState("");
   const [result, setResult] = useState(null);
+  const [exportReviewed, setExportReviewed] = useState(false);
   const [drafts, setDrafts] = useState([]);
   const [selectedDraftId, setSelectedDraftId] = useState(null);
   const [generatorUsage, setGeneratorUsage] = useState(0);
-
   const [sections, setSections] = useState({
     intro: "",
     body: "",
     conclusion: "",
   });
-
+  useEffect(() => {
+    setExportReviewed(false);
+  }, [result, sections]);
   const [whyThisWorks, setWhyThisWorks] = useState("");
   const [confidenceReport, setConfidenceReport] = useState("");
-
   const [sourceContext, setSourceContext] = useState({
     source: "",
     label: "",
@@ -881,7 +864,6 @@ export default function DocumentGeneratorPage() {
     checklistId: "",
     matterType: "general",
   });
-
   const [loading, setLoading] = useState(false);
   const [downloading, setDownloading] = useState(false);
   const [downloadingPdf, setDownloadingPdf] = useState(false);
@@ -893,33 +875,26 @@ export default function DocumentGeneratorPage() {
   const [fixingAll, setFixingAll] = useState(false);
   const [improvingSection, setImprovingSection] = useState("");
   const [message, setMessage] = useState("");
-
   const loadDrafts = useCallback(async () => {
     try {
       const res = await getSavedDocuments();
       setDrafts((res.data || []).filter(doc => doc.application_case_id == null));
-    } catch (err) {
-      console.error(err);
+    } catch {// Keep the existing safe fallback; do not log request content or credentials.
     }
   }, []);
-
   const loadAccess = useCallback(async () => {
     try {
       await getBillingAccess();
-    } catch (err) {
-      console.error(err);
+    } catch {// Keep the existing safe fallback; do not log request content or credentials.
     }
   }, []);
-
   const loadPage = useCallback(async () => {
     setGeneratorUsage(readGeneratorUsage());
     await Promise.all([loadDrafts(), loadAccess()]);
   }, [loadAccess, loadDrafts]);
-
   useEffect(() => {
     loadPage();
   }, [loadPage]);
-
   useEffect(() => {
     const queryDocumentType = searchParams.get("document_type");
     const source = searchParams.get("source") || "";
@@ -971,7 +946,6 @@ export default function DocumentGeneratorPage() {
       );
     }
   }, [searchParams, language]);
-
   useEffect(() => {
     if (!result?.content) {
       setSections({
@@ -993,28 +967,23 @@ export default function DocumentGeneratorPage() {
 
     setSections(splitContentIntoSections(result.content));
   }, [result]);
-
   const selectedDocumentMeta =
     DOCUMENT_TYPES.find((item) => item.value === documentType) ||
     DOCUMENT_TYPES[0];
-
   const documentTypeLabel =
     language === "fr" ? selectedDocumentMeta.fr : selectedDocumentMeta.en;
-
   const locked = Boolean(result?.locked);
   const upgradeReason =
     result?.upgrade_reason ||
     (language === "fr"
       ? "Passez à Pro pour débloquer la génération complète, puis à Premium pour les exports PDF."
       : "Upgrade to Pro to unlock full generation, then Premium for PDF exports.");
-
   const canPreviewGenerator = Boolean(access?.can_preview_document_generator);
   const canGenerateDocumentsFull = Boolean(access?.can_generate_documents_full);
   const canDownloadDocx = Boolean(access?.can_download_document_docx);
   const canExportPdf = Boolean(access?.can_export_pdf);
   const canReviewDocumentsFull = Boolean(access?.can_review_documents_full);
   const hasAdvancedCopilot = Boolean(access?.can_use_advanced_ai);
-
   const remainingFreeGenerations = Math.max(
     FREE_GENERATOR_LIMIT - generatorUsage,
     0
@@ -1027,14 +996,11 @@ export default function DocumentGeneratorPage() {
     remainingFreeGenerations <= 1;
   const canGenerateMore =
     canPreviewGenerator && (canGenerateDocumentsFull || !limitReached);
-
   const proPath = buildProPricingPath("documents", "execute");
   const premiumPath = buildPremiumPricingPath("documents", "export");
-
   function getCurrentDraftContent() {
     return buildCombinedContentFromSections(sections) || result?.content || "";
   }
-
   function updateResultContentFromSections(nextSections) {
     const combined = buildCombinedContentFromSections(nextSections);
 
@@ -1050,7 +1016,6 @@ export default function DocumentGeneratorPage() {
       },
     }));
   }
-
   function applyInstructionPreset(text) {
     setAdditionalInstructions((prev) => {
       const current = String(prev || "").trim();
@@ -1059,7 +1024,6 @@ export default function DocumentGeneratorPage() {
       return `${current}\n\n${text}`;
     });
   }
-
   async function handleGenerate() {
     if (!canGenerateMore) {
       setResult({
@@ -1071,7 +1035,6 @@ export default function DocumentGeneratorPage() {
       });
       return;
     }
-
     try {
       setLoading(true);
       setMessage("");
@@ -1119,7 +1082,6 @@ export default function DocumentGeneratorPage() {
         language === "fr" ? "Document généré." : "Document generated."
       );
     } catch (err) {
-      console.error(err);
       setMessage(
         err?.response?.data?.detail ||
           (language === "fr"
@@ -1130,15 +1092,12 @@ export default function DocumentGeneratorPage() {
       setLoading(false);
     }
   }
-
   async function handleCopy() {
     if (!result?.content) return;
-
     try {
       await navigator.clipboard.writeText(getCurrentDraftContent());
       setMessage(language === "fr" ? "Document copié." : "Document copied.");
-    } catch (err) {
-      console.error(err);
+    } catch {
       setMessage(
         language === "fr"
           ? "Impossible de copier le document."
@@ -1146,12 +1105,11 @@ export default function DocumentGeneratorPage() {
       );
     }
   }
-
   async function handleDownloadWord() {
+    if (!exportReviewed) return;
     try {
       setDownloading(true);
       setMessage("");
-
       if (!canDownloadDocx) {
         setMessage(
           language === "fr"
@@ -1160,41 +1118,36 @@ export default function DocumentGeneratorPage() {
         );
         return;
       }
-
       const contextualInstructions = buildContextualInstructions({
         baseInstructions: additionalInstructions,
         sourceContext,
         language,
       });
-
       const res = await downloadAIDocumentDocx({
         document_type: documentType,
         language,
         tone,
-        additional_instructions: contextualInstructions,
+        reviewed_content: buildCombinedContentFromSections(sections) || result.content,
+        reviewed_title: result.title,
+        additional_instructions: contextualInstructions
       });
-
       const blob = res.data;
       const url = window.URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
       link.download =
         language === "fr" ? "document_genere.docx" : "generated_document.docx";
-
       document.body.appendChild(link);
       link.click();
       link.remove();
       window.URL.revokeObjectURL(url);
-
       setMessage(
         language === "fr"
           ? "Document Word téléchargé."
           : "Word document downloaded."
       );
     } catch (err) {
-      console.error(err);
       const status = err?.response?.status;
-
       if (status === 403) {
         setMessage(
           err?.response?.data?.detail ||
@@ -1204,7 +1157,6 @@ export default function DocumentGeneratorPage() {
         );
         return;
       }
-
       setMessage(
         err?.response?.data?.detail ||
           (language === "fr"
@@ -1215,10 +1167,10 @@ export default function DocumentGeneratorPage() {
       setDownloading(false);
     }
   }
-
   async function handleDownloadPdf() {
+    if (!exportReviewed) return;
     if (!result?.content) return;
-
+    const scope = {token: getToken(), owner: getCurrentUserLocal()?.id, href: window.location.href};
     try {
       setDownloadingPdf(true);
       setMessage("");
@@ -1233,6 +1185,7 @@ export default function DocumentGeneratorPage() {
       }
 
       const { exportDocumentToPdf } = await import("../utils/documentPdf");
+      if (scope.token !== getToken() || scope.owner !== getCurrentUserLocal()?.id || scope.href !== window.location.href) return;
 
       exportDocumentToPdf({
         title: result?.title || documentTypeLabel,
@@ -1247,8 +1200,7 @@ export default function DocumentGeneratorPage() {
           ? "Document PDF téléchargé."
           : "PDF document downloaded."
       );
-    } catch (err) {
-      console.error(err);
+    } catch {
       setMessage(
         language === "fr"
           ? "Échec du téléchargement PDF."
@@ -1258,7 +1210,6 @@ export default function DocumentGeneratorPage() {
       setDownloadingPdf(false);
     }
   }
-
   async function handleOpenDraft(docId) {
     try {
       setMessage("");
@@ -1280,7 +1231,6 @@ export default function DocumentGeneratorPage() {
 
       setMessage(language === "fr" ? "Brouillon chargé." : "Draft loaded.");
     } catch (err) {
-      console.error(err);
       setMessage(
         err?.response?.data?.detail ||
           (language === "fr"
@@ -1289,10 +1239,8 @@ export default function DocumentGeneratorPage() {
       );
     }
   }
-
   async function handleSaveDraft() {
     if (!selectedDraftId || !result?.content) return;
-
     try {
       setSavingDraft(true);
       setMessage("");
@@ -1335,7 +1283,6 @@ export default function DocumentGeneratorPage() {
 
       setMessage(language === "fr" ? "Brouillon enregistré." : "Draft saved.");
     } catch (err) {
-      console.error(err);
       setMessage(
         err?.response?.data?.detail ||
           (language === "fr"
@@ -1346,10 +1293,8 @@ export default function DocumentGeneratorPage() {
       setSavingDraft(false);
     }
   }
-
   async function handleDuplicateDraft() {
     if (!selectedDraftId) return;
-
     try {
       setDuplicatingDraft(true);
       setMessage("");
@@ -1360,7 +1305,6 @@ export default function DocumentGeneratorPage() {
 
       setMessage(language === "fr" ? "Brouillon dupliqué." : "Draft duplicated.");
     } catch (err) {
-      console.error(err);
       setMessage(
         err?.response?.data?.detail ||
           (language === "fr"
@@ -1371,10 +1315,8 @@ export default function DocumentGeneratorPage() {
       setDuplicatingDraft(false);
     }
   }
-
   async function handleDeleteDraft() {
     if (!selectedDraftId) return;
-
     try {
       setDeletingDraft(true);
       setMessage("");
@@ -1394,7 +1336,6 @@ export default function DocumentGeneratorPage() {
 
       setMessage(language === "fr" ? "Brouillon supprimé." : "Draft deleted.");
     } catch (err) {
-      console.error(err);
       setMessage(
         err?.response?.data?.detail ||
           (language === "fr"
@@ -1405,7 +1346,6 @@ export default function DocumentGeneratorPage() {
       setDeletingDraft(false);
     }
   }
-
   async function handleOpenReview() {
     const params = new URLSearchParams();
     params.set("document_type", documentType);
@@ -1426,11 +1366,9 @@ export default function DocumentGeneratorPage() {
 
     navigate(`/documents/review?${params.toString()}`);
   }
-
   async function handleExplainWhyThisWorks() {
     const content = getCurrentDraftContent();
     if (!content) return;
-
     try {
       setExplaining(true);
       setMessage("");
@@ -1448,8 +1386,7 @@ export default function DocumentGeneratorPage() {
           ? "Explication générée."
           : "Explanation generated."
       );
-    } catch (err) {
-      console.error(err);
+    } catch {
       setMessage(
         language === "fr"
           ? "Impossible de générer l’explication."
@@ -1459,7 +1396,6 @@ export default function DocumentGeneratorPage() {
       setExplaining(false);
     }
   }
-
   async function handleSyncSectionsToDraft() {
     try {
       setSyncingSections(true);
@@ -1481,8 +1417,7 @@ export default function DocumentGeneratorPage() {
           ? "Sections fusionnées dans le brouillon."
           : "Sections merged into the draft."
       );
-    } catch (err) {
-      console.error(err);
+    } catch {
       setMessage(
         language === "fr"
           ? "Impossible de synchroniser les sections."
@@ -1492,16 +1427,13 @@ export default function DocumentGeneratorPage() {
       setSyncingSections(false);
     }
   }
-
   async function handleFixAllIssues() {
     const content = getCurrentDraftContent();
     if (!content) return;
-
     if (!hasAdvancedCopilot) {
       navigate(proPath);
       return;
     }
-
     try {
       setFixingAll(true);
       setMessage("");
@@ -1531,8 +1463,7 @@ export default function DocumentGeneratorPage() {
           ? "Le brouillon a été amélioré automatiquement."
           : "The draft was improved automatically."
       );
-    } catch (err) {
-      console.error(err);
+    } catch {
       setMessage(
         language === "fr"
           ? "Impossible de corriger automatiquement le document."
@@ -1542,22 +1473,18 @@ export default function DocumentGeneratorPage() {
       setFixingAll(false);
     }
   }
-
   async function handleImproveSection(sectionKey) {
     const sectionValue = sections?.[sectionKey];
     if (!sectionValue?.trim()) return;
-
     if (!hasAdvancedCopilot) {
       navigate(proPath);
       return;
     }
-
     const apiMap = {
       intro: improveAIDocumentIntro,
       body: improveAIDocumentBody,
       conclusion: improveAIDocumentConclusion,
     };
-
     try {
       setImprovingSection(sectionKey);
       setMessage("");
@@ -1584,8 +1511,7 @@ export default function DocumentGeneratorPage() {
           ? "Section améliorée."
           : "Section improved."
       );
-    } catch (err) {
-      console.error(err);
+    } catch {
       setMessage(
         language === "fr"
           ? "Impossible d’améliorer cette section."
@@ -1595,7 +1521,6 @@ export default function DocumentGeneratorPage() {
       setImprovingSection("");
     }
   }
-
   const instructionPresets = useMemo(() => {
     if (language === "fr") {
       return [
@@ -1619,7 +1544,6 @@ export default function DocumentGeneratorPage() {
         : null,
     ].filter(Boolean);
   }, [language, sourceContext]);
-
   const pageText = useMemo(() => {
     if (language === "fr") {
       return {
@@ -1821,7 +1745,6 @@ export default function DocumentGeneratorPage() {
       confidenceScoring: "Analyzing...",
     };
   }, [language, generatorUsage]);
-
   const scoring = useMemo(() => {
     if (!result?.content || locked) return null;
 
@@ -1832,9 +1755,7 @@ export default function DocumentGeneratorPage() {
       language,
     });
   }, [result, additionalInstructions, sourceContext, language, locked]);
-
-  return (
-    <Layout>
+  return <Layout><PreparationNavigation />
       <PreparationNotice />
       <CaseDraftWorkspace />
       {message && (
@@ -2124,41 +2045,26 @@ export default function DocumentGeneratorPage() {
                   {loading ? pageText.generating : pageText.generate}
                 </Button>
 
-                {canDownloadDocx ? (
-                  <Button
-                    variant="secondary"
-                    onClick={handleDownloadWord}
-                    disabled={downloading || !result?.content}
-                  >
+                {result?.content && <label className="prep-review-ack"><input type="checkbox" checked={exportReviewed} onChange={e => setExportReviewed(e.target.checked)} />{language === "fr" ? "J’ai vérifié les faits et les espaces réservés avant l’export de ce brouillon." : "I reviewed the facts and placeholders before exporting this draft."}</label>}
+                {canDownloadDocx ? <Button variant="secondary" onClick={handleDownloadWord} disabled={downloading || !result?.content || !exportReviewed}>
                     {downloading ? pageText.downloading : pageText.downloadWord}
-                  </Button>
-                ) : (
-                  <Button
+                  </Button> : <Button
                     variant="secondary"
                     onClick={() => navigate(proPath)}
                     disabled={!result?.content}
                   >
                     {pageText.downloadWord}
-                  </Button>
-                )}
+                  </Button>}
 
-                {canExportPdf ? (
-                  <Button
-                    variant="secondary"
-                    onClick={handleDownloadPdf}
-                    disabled={downloadingPdf || !result?.content}
-                  >
+                {canExportPdf ? <Button variant="secondary" onClick={handleDownloadPdf} disabled={downloadingPdf || !result?.content || !exportReviewed}>
                     {downloadingPdf ? pageText.downloadingPdf : pageText.downloadPdf}
-                  </Button>
-                ) : (
-                  <Button
+                  </Button> : <Button
                     variant="secondary"
                     onClick={() => navigate(premiumPath)}
                     disabled={!result?.content}
                   >
                     {pageText.downloadPdf}
-                  </Button>
-                )}
+                  </Button>}
               </div>
 
               {!canDownloadDocx && (
@@ -2441,6 +2347,8 @@ export default function DocumentGeneratorPage() {
           )}
         </div>
       </div>
-    </Layout>
-  );
+    </Layout>;
+}
+export default function DocumentGeneratorPage() {
+  return <PreparationScope resetOnCase={true}><DocumentGeneratorPageContent /></PreparationScope>;
 }

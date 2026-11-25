@@ -1,10 +1,11 @@
+import PreparationScope from '../components/PreparationScope';
+import PreparationNavigation from '../components/PreparationNavigation';
 import PreparationNotice from "../components/PreparationNotice";
-import PreparationJourney from "../components/PreparationJourney";
 import { Alert } from "../components/ui/Feedback";
 import { documentError } from "../utils/documentErrors";
 import useBillingAccess from "../hooks/useBillingAccess";
+import PreparationDocumentLibrary from "../components/PreparationDocumentLibrary";
 import FamilyDocuments from "../components/FamilyDocuments";
-import ApplicationContextBanner from "../components/ApplicationContextBanner";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Navigate, useNavigate, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -26,9 +27,7 @@ import {
   removeSelfDocumentFile,
   sendAIMessage,
 } from "../api";
-
 const COMPLETION_STORAGE_KEY = "nbai_document_completion_engine_v1";
-
 const DOCUMENT_LIBRARY = [
   {
     id: "passport_identity",
@@ -175,15 +174,12 @@ const DOCUMENT_LIBRARY = [
     },
   },
 ];
-
 function buildProPricingPath(source = "documents", intent = "execute") {
   return `/pricing?plan=pro&source=${source}&intent=${intent}`;
 }
-
 function buildPremiumPricingPath(source = "documents", intent = "export") {
   return `/pricing?plan=premium&source=${source}&intent=${intent}`;
 }
-
 function readCompletionEngine(caseId) {
   try {
     return JSON.parse(localStorage.getItem(`${COMPLETION_STORAGE_KEY}:${getCurrentUserLocal()?.id}:${caseId}`) || "{}");
@@ -191,12 +187,10 @@ function readCompletionEngine(caseId) {
     return {};
   }
 }
-
 function writeCompletionEngine(value, caseId) {
   localStorage.setItem(`${COMPLETION_STORAGE_KEY}:${getCurrentUserLocal()?.id}:${caseId}`, JSON.stringify(value || {}));
   window.dispatchEvent(new Event("nbai-document-engine-updated"));
 }
-
 function getDocumentState(engine, id) {
   return (
     engine?.[id] || {
@@ -206,7 +200,6 @@ function getDocumentState(engine, id) {
     }
   );
 }
-
 function getCategoryOrder() {
   return [
     "identity",
@@ -218,7 +211,6 @@ function getCategoryOrder() {
     "travel",
   ];
 }
-
 function getCategoryLabel(category, language) {
   const labels = {
     identity: { en: "Identity", fr: "Identité" },
@@ -232,7 +224,6 @@ function getCategoryLabel(category, language) {
 
   return labels?.[category]?.[language] || category;
 }
-
 function PageHeader({ brand, title, subtitle }) {
   return (
     <div className="mb-6 overflow-hidden rounded-lg border border-slate-900/10 bg-[#172033] px-5 py-6 text-white shadow-[0_24px_80px_rgba(15,23,42,0.18)] sm:px-6">
@@ -250,7 +241,6 @@ function PageHeader({ brand, title, subtitle }) {
     </div>
   );
 }
-
 function StatPill({ active, children }) {
   return (
     <span
@@ -264,7 +254,6 @@ function StatPill({ active, children }) {
     </span>
   );
 }
-
 function CategoryNavButton({ active, label, count, onClick }) {
   return (
     <button
@@ -286,7 +275,6 @@ function CategoryNavButton({ active, label, count, onClick }) {
     </button>
   );
 }
-
 function SummaryStatCard({ label, value }) {
   return (
     <Card padding="lg">
@@ -299,7 +287,6 @@ function SummaryStatCard({ label, value }) {
     </Card>
   );
 }
-
 function ProgressBadge({ value, text }) {
   const percentage = Math.max(0, Math.min(100, Number(value || 0)));
 
@@ -323,7 +310,6 @@ function ProgressBadge({ value, text }) {
     </Card>
   );
 }
-
 function FirstRunHero({
   isPro,
   isPremium,
@@ -382,7 +368,6 @@ function FirstRunHero({
     </Card>
   );
 }
-
 function NextStepCard({ text, firstIncompleteDoc, onStart, onForms, onReview }) {
   return (
     <Card padding="lg" className="border-slate-200 bg-white">
@@ -410,7 +395,6 @@ function NextStepCard({ text, firstIncompleteDoc, onStart, onForms, onReview }) 
     </Card>
   );
 }
-
 function DashboardSectionTitle({ children }) {
   return (
     <h2 className="text-xl font-semibold tracking-tight text-slate-900">
@@ -418,7 +402,6 @@ function DashboardSectionTitle({ children }) {
     </h2>
   );
 }
-
 function DocumentCard({
   doc,
   state,
@@ -549,12 +532,10 @@ function DocumentCard({
     </Card>
   );
 }
-
 function formatDocumentBannerValue(value) {
   if (value === null || typeof value === "undefined" || value === "") return "--";
   return value;
 }
-
 function getStrategyPathwayName(strategy, pathway) {
   return (
     pathway ||
@@ -567,7 +548,6 @@ function getStrategyPathwayName(strategy, pathway) {
     null
   );
 }
-
 function getStrategyNocLabel(strategy) {
   const noc =
     strategy?.noc_profile ||
@@ -590,7 +570,6 @@ function getStrategyNocLabel(strategy) {
   if (code && title) return `${code} - ${title}`;
   return code || title || null;
 }
-
 function PathwayBanner({ pathway, strategy, activeCaseId, language }) {
   const pathwayName = getStrategyPathwayName(strategy, pathway);
   const nocLabel = getStrategyNocLabel(strategy);
@@ -651,7 +630,6 @@ function PathwayBanner({ pathway, strategy, activeCaseId, language }) {
     </Card>
   );
 }
-
 function DocumentsAIDrawer({
   open,
   onClose,
@@ -887,7 +865,6 @@ function DocumentsAIDrawer({
     </>
   );
 }
-
 function MiniDrawerStat({ label, value }) {
   return (
     <div className="rounded-2xl border border-slate-200 bg-slate-50 p-3 text-center">
@@ -898,7 +875,6 @@ function MiniDrawerStat({ label, value }) {
     </div>
   );
 }
-
 function getSmartMomentum({
   stats,
   overallProgress,
@@ -946,14 +922,10 @@ function getSmartMomentum({
     tone: "info",
   };
 }
-
-
-
 function detectCriticalDocumentGaps() {
   // Applicability is not verified: do not infer document requirements from strategy.
   return [];
 }
-
 function buildSubmissionReadiness({
   stats,
   familyRequirements,
@@ -1050,7 +1022,6 @@ function buildSubmissionReadiness({
         : "Review final package"),
   };
 }
-
 function parseFixPlan(raw) {
   if (!raw) return {};
 
@@ -1062,36 +1033,41 @@ function parseFixPlan(raw) {
     targetId: idMatch?.[1] || null,
   };
 }
-
-export default function SelfDocumentsPage() {
+function SelfDocumentsPageContent() {
   const navigate = useNavigate();
   const location = useLocation();
-  const { i18n } = useTranslation();
+  const {
+    i18n
+  } = useTranslation();
   const language = i18n.language === "fr" ? "fr" : "en";
   const [strategy, setStrategy] = useState(null);
-
   const [activeCaseId, setActiveCaseId] = useState(null);
-  useEffect(() => { getApplicationContext().then(r => setActiveCaseId(r.data.case_id)).catch(error => { if (error?.response?.status === 401) setListError(error); setUploadMessage(language === "fr" ? "Contexte indisponible" : "Application context unavailable"); }); }, [language]);
+  useEffect(() => {
+    getApplicationContext(new URLSearchParams(location.search).get("case_id") || undefined).then(r => setActiveCaseId(r.data.case_id)).catch(error => {
+      setListError(error);
+      setRecordsLoading(false);
+      setUploadMessage(language === "fr" ? "Contexte indisponible" : "Application context unavailable");
+    });
+  }, [language, location.search]);
   const [fixingCase, setFixingCase] = useState(false);
   const [fixCaseResult, setFixCaseResult] = useState("");
   const [fixCaseAction, setFixCaseAction] = useState(null);
   const [suggestedAction, setSuggestedAction] = useState(null);
   const [highlightedDocId, setHighlightedDocId] = useState(null);
-
   const pathway = useMemo(() => {
     const params = new URLSearchParams(location.search);
     return params.get("pathway");
   }, [location.search]);
-
   const [engineVersion, setEngineVersion] = useState(0);
   const { access } = useBillingAccess();
   const [activeCategory, setActiveCategory] = useState(getCategoryOrder()[0]);
   const [aiDrawerOpen, setAiDrawerOpen] = useState(false);
   const [uploadedDocuments, setUploadedDocuments] = useState({});
+  const [documentRecords, setDocumentRecords] = useState([]);
+  const [recordsLoading, setRecordsLoading] = useState(true);
   const [listError, setListError] = useState(null);
   const [uploadingDocumentId, setUploadingDocumentId] = useState(null);
   const [uploadMessage, setUploadMessage] = useState("");
-
   const loadAccess = useCallback(async () => {
     try {
       const [_accessRes, strategyLiteRes] = await Promise.allSettled([
@@ -1109,12 +1085,10 @@ export default function SelfDocumentsPage() {
           setStrategy(null);
         }
       }
-    } catch (err) {
-      console.error(err);
-      setStrategy(null);
-    }
+    } catch {
+          setStrategy(null);
+        }
   }, [language]);
-
   useEffect(() => {
     loadAccess();
 
@@ -1131,31 +1105,37 @@ export default function SelfDocumentsPage() {
       );
     };
   }, [language, loadAccess]);
-
   const loadUploadedDocuments = useCallback(async () => {
     try {
       if (!activeCaseId) return;
       setListError(null);
+      setRecordsLoading(true);
       const response = await getSelfDocuments(`case_${activeCaseId}`);
+      if (!Array.isArray(response.data) || response.data.some(item => item.user_id !== getCurrentUserLocal()?.id || item.matter_type !== `case_${activeCaseId}`)) throw new Error("Unverified document records");
       const byKey = {};
-
       for (const item of response.data || []) {
         if (item?.document_key) {
           byKey[item.document_key] = item;
         }
       }
-
       setUploadedDocuments(byKey);
+      setDocumentRecords(response.data || []);
+      setRecordsLoading(false);
     } catch (err) {
       setUploadedDocuments({});
+      setDocumentRecords([]);
+      setRecordsLoading(false);
       setListError(err);
     }
   }, [activeCaseId]);
-
   useEffect(() => {
+    const updated = event => {
+      if (event.detail?.path?.startsWith("/self-documents")) loadUploadedDocuments();
+    };
+    window.addEventListener("nbai-workspace-data-updated", updated);
     loadUploadedDocuments();
+    return () => window.removeEventListener("nbai-workspace-data-updated", updated);
   }, [loadUploadedDocuments]);
-
   const engine = useMemo(() => {
     void engineVersion;
     return readCompletionEngine(activeCaseId);
@@ -1167,7 +1147,6 @@ export default function SelfDocumentsPage() {
         : [],
     [strategy?.family_document_requirements]
   );
-
   const readFormsPreview = useCallback(() => {
     try {
       return JSON.parse(localStorage.getItem(`nbai_forms_preview_planning_v2:${getCurrentUserLocal()?.id}:${activeCaseId}`) || "null");
@@ -1175,14 +1154,11 @@ export default function SelfDocumentsPage() {
       return null;
     }
   }, [activeCaseId]);
-
   const familyRequirementIds = useMemo(() => {
     return new Set(familyRequirements.map((item) => item.id));
   }, [familyRequirements]);
-
   const isPro = Boolean(access?.is_pro || access?.is_premium);
   const isPremium = Boolean(access?.is_premium);
-
   const criticalGaps = useMemo(() => {
   return detectCriticalDocumentGaps({
     strategy,
@@ -1190,7 +1166,6 @@ export default function SelfDocumentsPage() {
     language,
   });
 }, [strategy, engine, language]);
-
   const stats = useMemo(() => {
     const states = DOCUMENT_LIBRARY.map((doc) =>
       getDocumentState(engine, doc.id)
@@ -1203,12 +1178,10 @@ export default function SelfDocumentsPage() {
       completed: states.filter((item) => item.completed).length,
     };
   }, [engine]);
-
   const formsPreview = useMemo(() => {
     void engineVersion;
     return readFormsPreview();
   }, [engineVersion, readFormsPreview]);
-
   const submissionReadiness = useMemo(() => {
     return buildSubmissionReadiness({
       stats,
@@ -1219,13 +1192,11 @@ export default function SelfDocumentsPage() {
       language,
     });
   }, [stats, familyRequirements, engine, strategy, formsPreview, language]);
-
   const overallProgress = useMemo(() => {
     const totalPossible = DOCUMENT_LIBRARY.length * 3;
     const done = stats.drafted + stats.reviewed + stats.completed;
     return totalPossible > 0 ? Math.round((done / totalPossible) * 100) : 0;
   }, [stats]);
-
   const groupedDocuments = useMemo(() => {
     return getCategoryOrder().map((category) => ({
       category,
@@ -1242,14 +1213,12 @@ export default function SelfDocumentsPage() {
         }),
     }));
   }, [language, criticalGaps]);
-
   const activeGroup = useMemo(() => {
     return (
       groupedDocuments.find((group) => group.category === activeCategory) ||
       groupedDocuments[0]
     );
   }, [groupedDocuments, activeCategory]);
-
   const activeGroupStats = useMemo(() => {
     const documents = activeGroup?.documents || [];
     const completed = documents.filter(
@@ -1262,7 +1231,6 @@ export default function SelfDocumentsPage() {
       remaining: Math.max(0, documents.length - completed),
     };
   }, [activeGroup, engine]);
-
   const firstIncompleteDoc = useMemo(() => {
     const priorityMap = {
       "Express Entry": [
@@ -1291,7 +1259,6 @@ export default function SelfDocumentsPage() {
         return !state.completed;
       });
   }, [engine, pathway]);
-
   const smartMomentum = useMemo(() => {
     return getSmartMomentum({
       stats,
@@ -1300,7 +1267,6 @@ export default function SelfDocumentsPage() {
       language,
     });
   }, [stats, overallProgress, firstIncompleteDoc, language]);
-
   function updateDocument(id, patch) {
     const current = readCompletionEngine(activeCaseId);
     const existing = current[id] || {
@@ -1320,18 +1286,15 @@ export default function SelfDocumentsPage() {
 
     writeCompletionEngine(next, activeCaseId);
   }
-
   function resetDocument(id) {
     const current = readCompletionEngine(activeCaseId);
     const next = { ...current };
     delete next[id];
     writeCompletionEngine(next, activeCaseId);
   }
-
   function handleMarkReviewed(id) {
     updateDocument(id, { drafted: true, reviewed: true });
   }
-
   function handleMarkCompleted(id) {
     updateDocument(id, {
       drafted: true,
@@ -1339,7 +1302,6 @@ export default function SelfDocumentsPage() {
       completed: true,
     });
   }
-
   function focusEvidenceDocument(id) {
     const target = DOCUMENT_LIBRARY.find((doc) => doc.id === id);
     if (!target) return;
@@ -1354,13 +1316,12 @@ export default function SelfDocumentsPage() {
         ?.scrollIntoView({ behavior: "smooth", block: "center" });
     }, 100);
   }
-
   async function ensureSelfDocument(doc) {
     if (!activeCaseId) throw new Error("Application context unavailable");
+    if (doc.savedRecord) return doc.savedRecord;
     if (uploadedDocuments[doc.id]) {
       return uploadedDocuments[doc.id];
     }
-
     const response = await createSelfDocument({
       matter_type: activeCaseId ? `case_${activeCaseId}` : "personal_workspace",
       document_key: doc.id,
@@ -1369,7 +1330,6 @@ export default function SelfDocumentsPage() {
       required: false,
       notes: doc.description[language] || doc.description.en,
     });
-
     const saved = response.data;
     setUploadedDocuments((prev) => ({
       ...prev,
@@ -1377,16 +1337,15 @@ export default function SelfDocumentsPage() {
     }));
     return saved;
   }
-
   async function handleUploadEvidence(doc, file) {
     if (!file) return;
-
     try {
       setUploadingDocumentId(doc.id);
       setUploadMessage("");
       const savedDoc = await ensureSelfDocument(doc);
       const response = await uploadSelfDocumentFile(savedDoc.id, file);
       const uploaded = response.data;
+      setDocumentRecords(rows => [uploaded, ...rows.filter(r => r.id !== uploaded.id)]);
       setUploadedDocuments((prev) => ({
         ...prev,
         [doc.id]: uploaded,
@@ -1402,7 +1361,6 @@ export default function SelfDocumentsPage() {
           : "Document uploaded successfully."
       );
     } catch (err) {
-      console.error("Self document upload failed:", err);
       setUploadMessage(
         err?.response?.data?.detail ||
           (language === "fr"
@@ -1413,11 +1371,9 @@ export default function SelfDocumentsPage() {
       setUploadingDocumentId(null);
     }
   }
-
   async function handleDownloadEvidence(doc) {
-    const savedDoc = uploadedDocuments[doc.id];
+    const savedDoc = doc.savedRecord || uploadedDocuments[doc.id];
     if (!savedDoc?.id) return;
-
     try {
       const response = await downloadSelfDocumentFile(savedDoc.id);
       const blobUrl = window.URL.createObjectURL(response.data);
@@ -1428,8 +1384,7 @@ export default function SelfDocumentsPage() {
       link.click();
       link.remove();
       window.URL.revokeObjectURL(blobUrl);
-    } catch (err) {
-      console.error("Self document download failed:", err);
+    } catch {
       setUploadMessage(
         language === "fr"
           ? "Impossible de telecharger ce document."
@@ -1437,17 +1392,16 @@ export default function SelfDocumentsPage() {
       );
     }
   }
-
   async function handleRemoveEvidence(doc) {
-    const savedDoc = uploadedDocuments[doc.id];
+    const savedDoc = doc.savedRecord || uploadedDocuments[doc.id];
     if (!savedDoc?.id) return;
-
     try {
       const response = await removeSelfDocumentFile(savedDoc.id);
       setUploadedDocuments((prev) => ({
         ...prev,
         [doc.id]: response.data,
       }));
+      setDocumentRecords(rows => rows.map(r => r.id === response.data.id ? response.data : r));
       updateDocument(doc.id, {
         drafted: false,
         reviewed: false,
@@ -1458,8 +1412,7 @@ export default function SelfDocumentsPage() {
           ? "Fichier retire du document."
           : "File removed from document."
       );
-    } catch (err) {
-      console.error("Self document remove failed:", err);
+    } catch {
       setUploadMessage(
         language === "fr"
           ? "Impossible de retirer ce fichier."
@@ -1467,7 +1420,6 @@ export default function SelfDocumentsPage() {
       );
     }
   }
-
   async function handleFixMyCase() {
     try {
       setFixingCase(true);
@@ -1564,8 +1516,7 @@ export default function SelfDocumentsPage() {
           setActiveCategory(targetDoc.category);
         }
       }
-    } catch (err) {
-      console.error(err);
+    } catch {
       setFixCaseResult(
         language === "fr"
           ? "Impossible de générer le plan de correction pour le moment."
@@ -1575,7 +1526,6 @@ export default function SelfDocumentsPage() {
       setFixingCase(false);
     }
   }
-
   const text = useMemo(() => {
     if (language === "fr") {
       return {
@@ -1583,7 +1533,7 @@ export default function SelfDocumentsPage() {
         brand: "NorthBridgeAI",
         title: "Mes documents",
         subtitle:
-          "Téléversez, organisez et suivez les pièces justificatives requises pour votre dossier.",
+          "Téléversez, organisez et suivez vos documents. Cette liste ne confirme pas les pièces obligatoires.",
         upgradeTitle: "Débloquez les outils de rédaction IA",
         upgradeBody:
           "Passez à Pro pour rédiger et réviser des lettres, plans d’études et explications avec l’IA.",
@@ -1695,17 +1645,18 @@ export default function SelfDocumentsPage() {
       reviewAction: "AI Review",
     };
   }, [language]);
-
   if (listError?.response?.status === 401) return <Navigate to="/auth" replace />;
-  return (
-    <Layout>
+  return <Layout><PreparationNavigation />
       <PageHeader brand={text.brand} title={text.title} subtitle={text.subtitle} />
       <PreparationNotice />
-      <PreparationJourney />
-      <ApplicationContextBanner />
+
+
+      <PreparationDocumentLibrary records={documentRecords} caseId={activeCaseId} language={language} loading={recordsLoading} error={listError} onUpload={handleUploadEvidence} onDownload={handleDownloadEvidence} onRemove={handleRemoveEvidence} busy={uploadingDocumentId} />
+      {uploadMessage && <p role="status">{uploadMessage}</p>}
       {activeCaseId && <FamilyDocuments key={activeCaseId} caseId={activeCaseId} />}
       {listError && <Alert onRetry={loadUploadedDocuments} retryLabel={language === "fr" ? "Réessayer" : "Retry"}>{documentError(listError, "list", language === "fr")}</Alert>}
 
+      <details className="preparation-guided-tools"><summary>{language === "fr" ? "Planification documentaire facultative et outils existants" : "Optional document planning and existing tools"}</summary><p className="preparation-caption">{language === "fr" ? "Les marques de planification sont déclarées par vous ; elles ne vérifient pas les preuves ni la préparation officielle." : "Planning marks are user-reported; they do not verify evidence or official completeness."}</p>
       {!isPremium && (
         <PathwayBanner
           pathway={pathway}
@@ -2237,6 +2188,9 @@ export default function SelfDocumentsPage() {
           navigate(path);
         }}
       />
-    </Layout>
-  );
+      </details>
+    </Layout>;
+}
+export default function SelfDocumentsPage() {
+  return <PreparationScope resetOnCase={true}><SelfDocumentsPageContent /></PreparationScope>;
 }

@@ -73,7 +73,7 @@ export function preparationTasks(facts) {
   if (facts.documents?.length) tasks.push({
     id: 'documents',
     rank: 400,
-    path: '/documents',
+    path: scoped('/documents'),
     label: 'reviewDocuments',
     reason: 'documentsReason'
   });

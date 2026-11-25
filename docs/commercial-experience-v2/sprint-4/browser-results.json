@@ -1,0 +1,340 @@
+{
+  "runs": [
+    {
+      "run": "all",
+      "stats": {
+        "startTime": "2026-11-25T15:54:29.753Z",
+        "duration": 587983.917,
+        "expected": 38,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      }
+    },
+    {
+      "run": "final",
+      "stats": {
+        "startTime": "2026-11-25T16:06:40.185Z",
+        "duration": 325765.905,
+        "expected": 14,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    {
+      "run": "source-status",
+      "stats": {
+        "startTime": "2026-11-25T16:12:24.445Z",
+        "duration": 60699.083,
+        "expected": 2,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    {
+      "run": "french",
+      "stats": {
+        "startTime": "2026-11-25T16:16:31.632Z",
+        "duration": 109730.78600000001,
+        "expected": 2,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    }
+  ],
+  "latest_unique_cases": [
+    {
+      "file": "assessment-workspace.spec.js",
+      "title": "35 dashboard samples retain eight requests and assessment tabs do not reload owned context",
+      "status": "passed",
+      "duration_ms": 42356,
+      "last_verified_run": "final"
+    },
+    {
+      "file": "forms-preservation.spec.js",
+      "title": "Forms en: failed read blocks every write; retry hydrates without saving",
+      "status": "passed",
+      "duration_ms": 21198,
+      "last_verified_run": "all"
+    },
+    {
+      "file": "forms-preservation.spec.js",
+      "title": "Forms fr: failed read blocks every write; retry hydrates without saving",
+      "status": "passed",
+      "duration_ms": 10762,
+      "last_verified_run": "all"
+    },
+    {
+      "file": "forms-preservation.spec.js",
+      "title": "Forms: incomplete successful response is a failed load, never absence",
+      "status": "passed",
+      "duration_ms": 7374,
+      "last_verified_run": "all"
+    },
+    {
+      "file": "forms-preservation.spec.js",
+      "title": "Forms: confirmed absence requires a genuine edit and preserves omitted server fields",
+      "status": "passed",
+      "duration_ms": 8565,
+      "last_verified_run": "all"
+    },
+    {
+      "file": "forms-preservation.spec.js",
+      "title": "Forms: leaving before debounce cancels the write",
+      "status": "passed",
+      "duration_ms": 7256,
+      "last_verified_run": "all"
+    },
+    {
+      "file": "forms-preservation.spec.js",
+      "title": "Forms: active case change rejects queued edit and retry loads only the new case",
+      "status": "passed",
+      "duration_ms": 8004,
+      "last_verified_run": "all"
+    },
+    {
+      "file": "forms-preservation.spec.js",
+      "title": "Forms: late failed GET from superseded load cannot replace a successful retry",
+      "status": "passed",
+      "duration_ms": 8709,
+      "last_verified_run": "final"
+    },
+    {
+      "file": "forms-preservation.spec.js",
+      "title": "Forms: case change during GET rejects stale hydration",
+      "status": "passed",
+      "duration_ms": 8418,
+      "last_verified_run": "all"
+    },
+    {
+      "file": "forms-preservation.spec.js",
+      "title": "Forms: session invalidation cancels pending edit without sending it as another account",
+      "status": "passed",
+      "duration_ms": 7262,
+      "last_verified_run": "all"
+    },
+    {
+      "file": "forms-preservation.spec.js",
+      "title": "Forms: account switch isolates pending debounce",
+      "status": "passed",
+      "duration_ms": 10970,
+      "last_verified_run": "all"
+    },
+    {
+      "file": "forms-preservation.spec.js",
+      "title": "Forms: account switch isolates in-flight response",
+      "status": "passed",
+      "duration_ms": 12984,
+      "last_verified_run": "all"
+    },
+    {
+      "file": "household-v1.spec.js",
+      "title": "Household V1 en: members, cases, documents and recovery",
+      "status": "passed",
+      "duration_ms": 18573,
+      "last_verified_run": "final"
+    },
+    {
+      "file": "household-v1.spec.js",
+      "title": "Household V1 fr: members, cases, documents and recovery",
+      "status": "passed",
+      "duration_ms": 17083,
+      "last_verified_run": "final"
+    },
+    {
+      "file": "premium-workspace.spec.js",
+      "title": "saved Forms and draft links remain case-scoped without Overview writes",
+      "status": "passed",
+      "duration_ms": 5175,
+      "last_verified_run": "all"
+    },
+    {
+      "file": "premium-workspace.spec.js",
+      "title": "My Preparation never regenerates from unavailable saved Forms",
+      "status": "passed",
+      "duration_ms": 4766,
+      "last_verified_run": "all"
+    },
+    {
+      "file": "premium-workspace.spec.js",
+      "title": "My Preparation Retry recovers after saved Forms errors without changing saved Forms",
+      "status": "passed",
+      "duration_ms": 5856,
+      "last_verified_run": "all"
+    },
+    {
+      "file": "premium-workspace.spec.js",
+      "title": "My Preparation Retry recovers after workspace errors without changing saved Forms",
+      "status": "passed",
+      "duration_ms": 6318,
+      "last_verified_run": "all"
+    },
+    {
+      "file": "premium-workspace.spec.js",
+      "title": "My Preparation rejects delayed Case A success and renders only active Case B",
+      "status": "passed",
+      "duration_ms": 5469,
+      "last_verified_run": "all"
+    },
+    {
+      "file": "premium-workspace.spec.js",
+      "title": "My Preparation rejects delayed Case A error and renders only active Case B",
+      "status": "passed",
+      "duration_ms": 4764,
+      "last_verified_run": "all"
+    },
+    {
+      "file": "premium-workspace.spec.js",
+      "title": "My Preparation rejects delayed Case A success without focus and renders only active Case B",
+      "status": "passed",
+      "duration_ms": 4914,
+      "last_verified_run": "all"
+    },
+    {
+      "file": "premium-workspace.spec.js",
+      "title": "My Preparation rejects delayed Case A error without focus and renders only active Case B",
+      "status": "passed",
+      "duration_ms": 5655,
+      "last_verified_run": "all"
+    },
+    {
+      "file": "premium-workspace.spec.js",
+      "title": "My Preparation ignores old-account success after account switching",
+      "status": "passed",
+      "duration_ms": 7882,
+      "last_verified_run": "all"
+    },
+    {
+      "file": "premium-workspace.spec.js",
+      "title": "My Preparation ignores old-account error after account switching",
+      "status": "passed",
+      "duration_ms": 7874,
+      "last_verified_run": "all"
+    },
+    {
+      "file": "premium-workspace.spec.js",
+      "title": "My Preparation rejects pending workspace completion after logout",
+      "status": "passed",
+      "duration_ms": 3992,
+      "last_verified_run": "all"
+    },
+    {
+      "file": "premium-workspace.spec.js",
+      "title": "My Preparation same-case focus revalidation does not duplicate workspace writes",
+      "status": "passed",
+      "duration_ms": 5282,
+      "last_verified_run": "all"
+    },
+    {
+      "file": "premium-workspace.spec.js",
+      "title": "review: My Preparation recovers after transient saved-Forms failure",
+      "status": "passed",
+      "duration_ms": 5390,
+      "last_verified_run": "all"
+    },
+    {
+      "file": "premium-workspace.spec.js",
+      "title": "review: My Preparation rejects old case after delayed workspace response",
+      "status": "passed",
+      "duration_ms": 5698,
+      "last_verified_run": "all"
+    },
+    {
+      "file": "preparation-boundaries.spec.js",
+      "title": "Sprint 4 keyboard navigation and honest unavailable documents en",
+      "status": "passed",
+      "duration_ms": 7178,
+      "last_verified_run": "final"
+    },
+    {
+      "file": "preparation-boundaries.spec.js",
+      "title": "Sprint 4 keyboard navigation and honest unavailable documents fr",
+      "status": "passed",
+      "duration_ms": 8652,
+      "last_verified_run": "final"
+    },
+    {
+      "file": "preparation-boundaries.spec.js",
+      "title": "Sprint 4 document response cannot cross an account switch success",
+      "status": "passed",
+      "duration_ms": 8390,
+      "last_verified_run": "final"
+    },
+    {
+      "file": "preparation-boundaries.spec.js",
+      "title": "Sprint 4 document response cannot cross an account switch error",
+      "status": "passed",
+      "duration_ms": 7318,
+      "last_verified_run": "final"
+    },
+    {
+      "file": "preparation-workspace.spec.js",
+      "title": "Sprint 4 connected preparation en 390",
+      "status": "passed",
+      "duration_ms": 30838,
+      "last_verified_run": "final"
+    },
+    {
+      "file": "preparation-workspace.spec.js",
+      "title": "Sprint 4 connected preparation en 1440",
+      "status": "passed",
+      "duration_ms": 27593,
+      "last_verified_run": "final"
+    },
+    {
+      "file": "preparation-workspace.spec.js",
+      "title": "Sprint 4 connected preparation fr 390",
+      "status": "passed",
+      "duration_ms": 35101,
+      "last_verified_run": "french"
+    },
+    {
+      "file": "preparation-workspace.spec.js",
+      "title": "Sprint 4 connected preparation fr 1440",
+      "status": "passed",
+      "duration_ms": 30960,
+      "last_verified_run": "french"
+    },
+    {
+      "file": "sprint2.spec.js",
+      "title": "Sprint 2 en: language to case draft review export logout and retrieve",
+      "status": "passed",
+      "duration_ms": 14813,
+      "last_verified_run": "final"
+    },
+    {
+      "file": "sprint2.spec.js",
+      "title": "Sprint 2 fr: language to case draft review export logout and retrieve",
+      "status": "passed",
+      "duration_ms": 15301,
+      "last_verified_run": "final"
+    },
+    {
+      "file": "sprint2.spec.js",
+      "title": "Sprint 2 Free cannot create case drafts and failed reads never enable editing",
+      "status": "passed",
+      "duration_ms": 6922,
+      "last_verified_run": "all"
+    },
+    {
+      "file": "preparation-source-status.spec.js",
+      "title": "Sprint 4 unexpected source 404 is unavailable, never empty en",
+      "status": "passed",
+      "duration_ms": 7424,
+      "last_verified_run": "source-status"
+    },
+    {
+      "file": "preparation-source-status.spec.js",
+      "title": "Sprint 4 unexpected source 404 is unavailable, never empty fr",
+      "status": "passed",
+      "duration_ms": 7273,
+      "last_verified_run": "source-status"
+    }
+  ],
+  "passed": 41,
+  "failed": 0,
+  "external_network": "blocked by existing browser/backend test guards; zero external attempts asserted per case"
+}

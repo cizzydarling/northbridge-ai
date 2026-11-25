@@ -1,0 +1,16 @@
+{
+  "test_ports_closed": {
+    "8010": true,
+    "4173": true,
+    "56531": true
+  },
+  "ignored_synthetic_database_removed": true,
+  "synthetic_rows_before_cleanup": {
+    "users": 4,
+    "households": 2,
+    "application_cases": 4,
+    "generated_documents": 0,
+    "self_documents": 4
+  },
+  "production_access": false
+}

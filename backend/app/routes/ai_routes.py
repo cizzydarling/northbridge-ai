@@ -135,7 +135,7 @@ def generate_document(
     if not profile:
         raise HTTPException(status_code=404, detail="Profile not found.")
 
-    context = resolve_application_context(db, current_user)
+    context = resolve_application_context(db, current_user, payload.case_id)
     application = context.application
 
     strategy = build_strategy(profile, language=language, household_members=context.members, application_case=context.case)
@@ -255,6 +255,9 @@ def generate_document(
         language=result["language"],
         content=result["content"],
         tone=payload.tone,
+        # Persisting a full case draft follows the existing paid case-draft policy.
+        # Free generation keeps its historical preview/unassigned-draft behavior.
+        application_case_id=context.case.id if payload.case_id is not None and is_premium else None,
     )
     db.add(saved_doc)
     db.commit()
@@ -292,8 +295,18 @@ def generate_document_docx(
     if not profile:
         raise HTTPException(status_code=404, detail="Profile not found.")
 
-    context = resolve_application_context(db, current_user)
+    context = resolve_application_context(db, current_user, payload.case_id)
     application = context.application
+
+    if payload.reviewed_content is not None:
+        docx_bytes = build_generated_document_docx(
+            title=payload.reviewed_title or payload.document_type.replace("_", " "),
+            content=payload.reviewed_content,
+            language=language,
+            disclaimer=_t("Preparation draft. Verify all facts and official requirements before use.", "Brouillon de préparation. Vérifiez les faits et les exigences officielles avant utilisation.", language),
+        )
+        return StreamingResponse(BytesIO(docx_bytes), media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            headers={"Content-Disposition": f'attachment; filename="{document_filename(payload.document_type, language)}"'})
 
     strategy = build_strategy(profile, language=language, household_members=context.members, application_case=context.case)
 

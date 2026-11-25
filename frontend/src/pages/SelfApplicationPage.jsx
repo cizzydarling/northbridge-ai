@@ -1,3 +1,6 @@
+import PreparationWorkspace from '../components/PreparationWorkspace';
+import PreparationNavigation from '../components/PreparationNavigation';
+import { useLocation } from 'react-router-dom';
 import { Link } from 'react-router-dom';
 import { Alert, LoadingState } from '../components/ui/Feedback';
 import { CaseHero, WorkflowLinks, WorkspaceHeading } from '../components/PremiumWorkspacePrimitives';
@@ -49,11 +52,12 @@ function getProfileIntake(profile) {
     preferred_province: profile.preferred_province || ""
   };
 }
-export default function SelfApplicationPage() {
+function SavedPreparationTools() {
   const {
     i18n
   } = useTranslation();
   const navigate = useNavigate();
+  const requestedCase = new URLSearchParams(useLocation().search).get('case_id') || undefined;
   const language = i18n.language === "fr" ? "fr" : "en";
   const [workspace, setWorkspace] = useState(null);
   const token = getToken();
@@ -99,7 +103,7 @@ export default function SelfApplicationPage() {
     setLoading(true);
     let context = null;
     const stillCurrentCase = async () => {
-      const latest = (await getApplicationContext()).data;
+      const latest = (await getApplicationContext(requestedCase)).data;
       if (!valid()) return false;
       validateContext(latest);
       if (latest.case_id !== context.case_id) {
@@ -109,7 +113,7 @@ export default function SelfApplicationPage() {
       return true;
     };
     try {
-      const response = await getApplicationContext();
+      const response = await getApplicationContext(requestedCase);
       if (!valid()) return;
       context = validateContext(response.data);
       activeCaseId.current = context.case_id;
@@ -152,7 +156,7 @@ export default function SelfApplicationPage() {
     } finally {
       if (valid()) setLoading(false);
     }
-  }, [language, token, userId, clearWorkspace, restartForCase, validateContext]);
+  }, [language, token, userId, clearWorkspace, restartForCase, validateContext, requestedCase]);
   useEffect(() => {
     const requests = requestEpoch;
     const checks = contextCheck;
@@ -175,7 +179,7 @@ export default function SelfApplicationPage() {
       if (!valid()) return;
       setCheckingCase(true);
       try {
-        const response = await getApplicationContext();
+        const response = await getApplicationContext(requestedCase);
         if (!valid()) return;
         const context = validateContext(response.data);
         if (activeCaseId.current !== null && context.case_id !== activeCaseId.current) restartForCase();
@@ -202,10 +206,14 @@ export default function SelfApplicationPage() {
       window.removeEventListener('blur', hide);
       document.removeEventListener('visibilitychange', visibility);
     };
-  }, [language, token, userId, clearWorkspace, restartForCase, validateContext]);
+  }, [language, token, userId, clearWorkspace, restartForCase, validateContext, requestedCase]);
   const verified = caseContext?.verifiedToken === token && caseContext?.verifiedUser === userId;
   function handleApplicationTypeChange() {
     navigate('/applications');
   }
-  return <Layout><div className="premium-core premium-preparation"><WorkspaceHeading title={copy.prepTitle}>{copy.prepIntro}</WorkspaceHeading>{loading || checkingCase ? <LoadingState>{copy.loading}</LoadingState> : message ? <Alert onRetry={() => loadPage(retryRegeneration.current)} retryLabel={copy.retry}>{message}</Alert> : verified && <><CaseHero context={caseContext} /><WorkflowLinks caseId={caseContext.case_id} /><p className="premium-notice">{copy.workflowNote}</p><Card className="mb-6"><h2>{copy.type}</h2><div className="flex flex-wrap gap-2">{APPLICATION_TYPES.map(item => <Button key={item.value} variant={selectedApplicationType === item.value ? 'primary' : 'secondary'} onClick={handleApplicationTypeChange}>{language === 'fr' ? item.fr : item.en}</Button>)}</div><p>{workspace?.application ? copy.readOnlyPreparation : copy.noSavedPreparation}</p><Button variant="secondary" onClick={() => loadPage(true)}>{copy.refreshPreparation}</Button><p>{copy.refreshExplanation}</p></Card><section className="premium-resource-grid"><Card><h2>{copy.formsSaved}</h2><p>{copy.notComplete}</p><Link to={'/forms?case_id=' + caseContext.case_id}>{copy.forms} →</Link></Card><Card><h2>{copy.documents}</h2><p>{copy.known}</p><Link to="/documents">{copy.docsLink} →</Link></Card><Card><h2>{copy.export}</h2><p>{language === 'fr' ? 'Les brouillons conservent leurs versions. Pro est requis pour créer, modifier, réviser et exporter en DOCX.' : 'Drafts retain their revisions. Pro is required to create, edit, review and export DOCX.'}</p><Link to={'/documents/generator?case_id=' + caseContext.case_id}>{copy.export} →</Link></Card></section>{workspace?.application?.updated_at && <p>{copy.activity}: {new Date(workspace.application.updated_at).toLocaleDateString(language)}</p>}<nav className="premium-workflow" aria-label={copy.case}><Link to="/household">{copy.caseLink}</Link><Link to="/strategy">{copy.resources}</Link><Link to="/chat">{copy.assistantNote}</Link></nav></>}</div></Layout>;
+  return <Layout><PreparationNavigation caseId={caseContext?.case_id} /><div className="premium-core premium-preparation"><WorkspaceHeading title={copy.prepTitle}>{copy.prepIntro}</WorkspaceHeading>{loading || checkingCase ? <LoadingState>{copy.loading}</LoadingState> : message ? <Alert onRetry={() => loadPage(retryRegeneration.current)} retryLabel={copy.retry}>{message}</Alert> : verified && <><CaseHero context={caseContext} /><WorkflowLinks caseId={caseContext.case_id} /><p className="premium-notice">{copy.workflowNote}</p><Card className="mb-6"><h2>{copy.type}</h2><div className="flex flex-wrap gap-2">{APPLICATION_TYPES.map(item => <Button key={item.value} variant={selectedApplicationType === item.value ? 'primary' : 'secondary'} onClick={handleApplicationTypeChange}>{language === 'fr' ? item.fr : item.en}</Button>)}</div><p>{workspace?.application ? copy.readOnlyPreparation : copy.noSavedPreparation}</p><Button variant="secondary" onClick={() => loadPage(true)}>{copy.refreshPreparation}</Button><p>{copy.refreshExplanation}</p></Card><section className="premium-resource-grid"><Card><h2>{copy.formsSaved}</h2><p>{copy.notComplete}</p><Link to={'/forms?case_id=' + caseContext.case_id}>{copy.forms} →</Link></Card><Card><h2>{copy.documents}</h2><p>{copy.known}</p><Link to="/documents">{copy.docsLink} →</Link></Card><Card><h2>{copy.export}</h2><p>{language === 'fr' ? 'Les brouillons conservent leurs versions. Pro est requis pour créer, modifier, réviser et exporter en DOCX.' : 'Drafts retain their revisions. Pro is required to create, edit, review and export DOCX.'}</p><Link to={'/documents/generator?case_id=' + caseContext.case_id}>{copy.export} →</Link></Card></section>{workspace?.application?.updated_at && <p>{copy.activity}: {new Date(workspace.application.updated_at).toLocaleDateString(language)}</p>}<nav className="premium-workflow" aria-label={copy.case}><Link to="/household">{copy.caseLink}</Link><Link to="/strategy">{copy.resources}</Link><Link to="/chat">{copy.assistantNote}</Link></nav></>}</div></Layout>;
+}
+export default function SelfApplicationPage() {
+  const location = useLocation();
+  return new URLSearchParams(location.search).get("preparation") === "tools" ? <SavedPreparationTools /> : <PreparationWorkspace />;
 }

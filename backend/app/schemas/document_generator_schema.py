@@ -25,6 +25,7 @@ class DocumentMeta(BaseModel):
 
 
 class DocumentGeneratorRequest(BaseModel):
+    case_id: Optional[int] = Field(default=None, gt=0, strict=True)
     document_type: DocumentType
     language: Literal["en", "fr"] = "en"
     tone: Literal["professional", "formal", "clear"] = "professional"
@@ -32,6 +33,9 @@ class DocumentGeneratorRequest(BaseModel):
     pathway: Optional[str] = None
     context_overrides: Optional[Dict[str, Any]] = Field(default_factory=dict)
     mode: Optional[str] = "generate"
+    # Explicit reviewed text is used only by the existing DOCX export action.
+    reviewed_content: Optional[str] = Field(default=None, min_length=1, max_length=50000)
+    reviewed_title: Optional[str] = Field(default=None, min_length=1, max_length=160)
 
 
 class DocumentGeneratorResponse(BaseModel):

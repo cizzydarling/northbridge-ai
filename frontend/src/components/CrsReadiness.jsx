@@ -7,6 +7,7 @@ import { getCurrentUserLocal, getToken, getApplicationContext, getCrsPreparation
 import RuleTrust from "./RuleTrust";
 import { scenarioFacts } from '../utils/assessmentWorkspace';
 export default function CrsReadiness({
+  caseId,
   profile = null,
   comparison = false,
   connected = false,
@@ -123,7 +124,7 @@ export default function CrsReadiness({
     setResult(null);
     onResult?.(null);
     try {
-      const context = (await getApplicationContext()).data;
+      const context = (await getApplicationContext(caseId)).data;
       const saved = (await getCrsPreparation(context.case_id)).data;
       if (saved.case_id !== context.case_id) throw new Error("Case context changed");
       const facts = {
@@ -149,7 +150,7 @@ export default function CrsReadiness({
           assumed_first_language: Object.fromEntries(['listening', 'reading', 'writing', 'speaking'].map(skill => [skill, assumedSkills[skill] == null || assumedSkills[skill] === '' ? null : Number(assumedSkills[skill])]))
         } : {})
       });
-      const latest = (await getApplicationContext()).data;
+      const latest = (await getApplicationContext(caseId)).data;
       if (latest.case_id !== context.case_id) throw new Error("Case context changed");
       const latestSaved = (await getCrsPreparation(context.case_id)).data;
       if (latestSaved.revision !== saved.revision) throw new Error('Declaration revision changed');

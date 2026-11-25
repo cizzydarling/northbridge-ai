@@ -1,12 +1,15 @@
+import PreparationScope from '../components/PreparationScope';
+import PreparationNavigation from '../components/PreparationNavigation';
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import Layout from "../components/Layout";
 import { getHouseholdMembers, addHouseholdMember, updateHouseholdMember, archiveHouseholdMember } from "../api";
-
 const empty = { first_name: "", last_name: "", relationship_to_primary: "spouse", date_of_birth: "", nationality: "", current_country: "", email: "" };
-export default function HouseholdPage() {
-  const { i18n } = useTranslation();
+function HouseholdPageContent() {
+  const {
+    i18n
+  } = useTranslation();
   const fr = i18n.language.startsWith("fr");
   const t = (en, french) => fr ? french : en;
   const [members, setMembers] = useState([]);
@@ -20,7 +23,9 @@ export default function HouseholdPage() {
     catch { setError(t("Unable to load household. Please retry.", "Impossible de charger le ménage. Réessayez.")); }
     finally { setLoading(false); }
   }
-  useEffect(() => { load(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    load();
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const label = (r) => ({ self: t("YOU — Primary applicant", "VOUS — Demandeur principal"), spouse: t("Spouse", "Époux / épouse"), common_law_partner: t("Common-law partner", "Conjoint de fait"), child: t("Child", "Enfant") }[r]);
   async function save(e) {
     e.preventDefault(); setSaving(true); setError("");
@@ -36,7 +41,7 @@ export default function HouseholdPage() {
     setError("");
     try { await archiveHouseholdMember(m.id); await load(); } catch { setError(t("Unable to remove member.", "Impossible de retirer le membre.")); }
   }
-  return <Layout><main className="mx-auto max-w-4xl space-y-6">
+  return <Layout><PreparationNavigation /><main className="mx-auto max-w-4xl space-y-6">
     <h1 className="text-3xl font-bold">{t("Household", "Ménage")}</h1>
     <nav className="flex gap-5"><Link to="/profile">{t("Profile", "Profil")}</Link><Link to="/applications">{t("Continue to application", "Continuer vers la demande")} →</Link></nav>
     <p>{t("Your account remains the primary applicant. Select who accompanies you in each application. Missing information remains unknown.", "Votre compte reste le demandeur principal. Indiquez qui vous accompagne dans chaque demande. Les renseignements manquants restent inconnus.")}</p>
@@ -56,4 +61,7 @@ export default function HouseholdPage() {
       {editing && <button type="button" onClick={()=>{setEditing(null);setForm(empty);}}>{t("Cancel", "Annuler")}</button>}
     </form>
   </main></Layout>;
+}
+export default function HouseholdPage() {
+  return <PreparationScope resetOnCase={true}><HouseholdPageContent /></PreparationScope>;
 }

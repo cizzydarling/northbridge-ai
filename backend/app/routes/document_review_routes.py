@@ -57,7 +57,7 @@ def review_document(
     if not profile:
         raise HTTPException(status_code=404, detail="Profile not found.")
 
-    context = resolve_application_context(db, current_user)
+    context = resolve_application_context(db, current_user, payload.case_id)
     application = context.application
 
     strategy = build_strategy(profile, language=language, household_members=context.members, application_case=context.case)

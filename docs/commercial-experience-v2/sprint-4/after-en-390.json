@@ -1,0 +1,150 @@
+[
+  {
+    "name": "overview",
+    "condition": "Synthetic Free; same complete general profile; no saved Forms/files/drafts",
+    "calls": [
+      {
+        "path": "/app/bootstrap",
+        "method": "GET"
+      },
+      {
+        "path": "/profiles/me",
+        "method": "GET"
+      },
+      {
+        "path": "/application-cases/context",
+        "method": "GET"
+      },
+      {
+        "path": "/self/application/saved",
+        "method": "GET"
+      },
+      {
+        "path": "/preparation/cases/15/drafts",
+        "method": "GET"
+      },
+      {
+        "path": "/self-documents/",
+        "method": "GET"
+      },
+      {
+        "path": "/language-assessments",
+        "method": "GET"
+      },
+      {
+        "path": "/application-cases/context",
+        "method": "GET"
+      }
+    ],
+    "readyAndCaptureMs": 1583
+  },
+  {
+    "name": "documents",
+    "condition": "Synthetic Free; same complete general profile; no saved Forms/files/drafts",
+    "calls": [
+      {
+        "path": "/app/bootstrap",
+        "method": "GET"
+      },
+      {
+        "path": "/billing/access",
+        "method": "GET"
+      },
+      {
+        "path": "/self/strategy",
+        "method": "GET"
+      },
+      {
+        "path": "/profiles/me",
+        "method": "GET"
+      },
+      {
+        "path": "/application-cases/context",
+        "method": "GET"
+      },
+      {
+        "path": "/self-documents/family-context",
+        "method": "GET"
+      },
+      {
+        "path": "/self-documents/",
+        "method": "GET"
+      },
+      {
+        "path": "/self-documents/",
+        "method": "GET"
+      }
+    ],
+    "readyAndCaptureMs": 1253
+  },
+  {
+    "name": "drafts",
+    "condition": "Synthetic Free; same complete general profile; no saved Forms/files/drafts",
+    "calls": [
+      {
+        "path": "/app/bootstrap",
+        "method": "GET"
+      },
+      {
+        "path": "/documents",
+        "method": "GET"
+      },
+      {
+        "path": "/billing/access",
+        "method": "GET"
+      },
+      {
+        "path": "/profiles/me",
+        "method": "GET"
+      },
+      {
+        "path": "/application-cases/context",
+        "method": "GET"
+      },
+      {
+        "path": "/documents/",
+        "method": "GET"
+      },
+      {
+        "path": "/preparation/cases/15/drafts",
+        "method": "GET"
+      },
+      {
+        "path": "/preparation/cases/15/drafts",
+        "method": "GET"
+      }
+    ],
+    "readyAndCaptureMs": 1236
+  },
+  {
+    "name": "review",
+    "condition": "Synthetic Free; same complete general profile; no saved Forms/files/drafts",
+    "calls": [
+      {
+        "path": "/app/bootstrap",
+        "method": "GET"
+      },
+      {
+        "path": "/billing/access",
+        "method": "GET"
+      },
+      {
+        "path": "/profiles/me",
+        "method": "GET"
+      },
+      {
+        "path": "/application-cases/context",
+        "method": "GET"
+      },
+      {
+        "path": "/preparation/cases/15/drafts",
+        "method": "GET"
+      },
+      {
+        "path": "/preparation/cases/15/drafts",
+        "method": "GET"
+      }
+    ],
+    "readyAndCaptureMs": 1120
+  }
+]

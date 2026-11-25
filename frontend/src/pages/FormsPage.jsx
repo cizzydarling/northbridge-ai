@@ -1,10 +1,12 @@
+import PreparationScope from '../components/PreparationScope';
+import PreparationNavigation from '../components/PreparationNavigation';
 import PreparationNotice from "../components/PreparationNotice";
 import { Alert, Progress } from "../components/ui/Feedback";
 import useBillingAccess from "../hooks/useBillingAccess";
 import ApplicationContextBanner from "../components/ApplicationContextBanner";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import Layout from "../components/Layout";
 import Card from "../components/ui/Card";
 import Button from "../components/ui/Button";
@@ -19,7 +21,6 @@ import api, {
   getSavedSelfApplication,
   runSelfWorkspace,
 } from "../api";
-
 const LOCAL_FORMS_DRAFT_KEY = "nbai_forms_studio_draft_v1";
 const PROFILE_SYNC_FIELDS = [
   "first_name",
@@ -37,15 +38,12 @@ const PROFILE_SYNC_FIELDS = [
   "noc_code",
   "preferred_province",
 ];
-
 function buildProPricingPath(source = "forms", intent = "execute") {
   return `/pricing?plan=pro&source=${source}&intent=${intent}`;
 }
-
 function buildPremiumPricingPath(source = "forms", intent = "export") {
   return `/pricing?plan=premium&source=${source}&intent=${intent}`;
 }
-
 function PageHeader({ brand, title, subtitle }) {
   return (
     <div className="mb-6 overflow-hidden rounded-lg border border-slate-900/10 bg-[#172033] px-5 py-6 text-white shadow-[0_24px_80px_rgba(15,23,42,0.18)] sm:px-6">
@@ -67,7 +65,6 @@ function PageHeader({ brand, title, subtitle }) {
     </div>
   );
 }
-
 function SectionIntro({ eyebrow, title, body }) {
   return (
     <div>
@@ -83,7 +80,6 @@ function SectionIntro({ eyebrow, title, body }) {
     </div>
   );
 }
-
 function StepHeader({ step, title, body }) {
   return (
     <div className="mb-4">
@@ -97,7 +93,6 @@ function StepHeader({ step, title, body }) {
     </div>
   );
 }
-
 function ProgressBadge({ score }) {
   let className = "border-red-200 bg-red-50 text-red-700";
 
@@ -117,13 +112,10 @@ function ProgressBadge({ score }) {
     </span>
   );
 }
-
 function draftKey(caseId) { return `${LOCAL_FORMS_DRAFT_KEY}:${getCurrentUserLocal()?.id}:${caseId}`; }
-
 function writeLocalDraft(value, caseId) {
   if (caseId) localStorage.setItem(draftKey(caseId), JSON.stringify(value || {}));
 }
-
 function getProfileApplicationData(profile) {
   return PROFILE_SYNC_FIELDS.reduce((acc, key) => {
     const value = profile?.[key];
@@ -133,7 +125,6 @@ function getProfileApplicationData(profile) {
     return acc;
   }, {});
 }
-
 function FieldInput({ field, value, onChange }) {
   const commonClassName =
     "w-full rounded-lg border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-blue-300 focus:ring-4 focus:ring-blue-100";
@@ -175,7 +166,6 @@ function FieldInput({ field, value, onChange }) {
     />
   );
 }
-
 function PlanPill({ active = false, children }) {
   return (
     <span
@@ -189,7 +179,6 @@ function PlanPill({ active = false, children }) {
     </span>
   );
 }
-
 function StudioTabButton({ active, children, onClick }) {
   return (
     <button
@@ -205,7 +194,6 @@ function StudioTabButton({ active, children, onClick }) {
     </button>
   );
 }
-
 function ApplicationTypeButton({ active, disabled, label, onClick, statusLabel }) {
   return (
     <button
@@ -229,7 +217,6 @@ function ApplicationTypeButton({ active, disabled, label, onClick, statusLabel }
     </button>
   );
 }
-
 function MonetizationCard({ title, subtitle, items, accent = "default" }) {
   const accentClass =
     accent === "featured"
@@ -258,7 +245,6 @@ function MonetizationCard({ title, subtitle, items, accent = "default" }) {
     </div>
   );
 }
-
 function SummaryMetric({ label, value, accent = "default" }) {
   const accentClass =
     accent === "good"
@@ -278,12 +264,10 @@ function SummaryMetric({ label, value, accent = "default" }) {
     </div>
   );
 }
-
 function CompletionBar({ score }) {
   const { i18n } = useTranslation();
   return <Progress value={score || 0} max={100} label={i18n.language.startsWith("fr") ? "Champs de préparation remplis" : "Preparation fields completed"} />;
 }
-
 function StudioMetric({ label, value, detail }) {
   return (
     <div className="rounded-lg border border-stone-200 bg-white px-4 py-3">
@@ -297,7 +281,6 @@ function StudioMetric({ label, value, detail }) {
     </div>
   );
 }
-
 function FormsStudioHero({
   pageText,
   activeCase,
@@ -380,7 +363,6 @@ function FormsStudioHero({
     </section>
   );
 }
-
 function getFallbackApplicationTypes(language) {
   if (language === "fr") {
     return [
@@ -402,7 +384,6 @@ function getFallbackApplicationTypes(language) {
     { value: "pr_pathway", label: "Permanent Residence Pathway" },
   ];
 }
-
 function normalizeApplicationTypesPayload(data, language) {
   const fallback = getFallbackApplicationTypes(language);
 
@@ -455,7 +436,6 @@ function normalizeApplicationTypesPayload(data, language) {
 
   return normalized.length > 0 ? normalized : fallback;
 }
-
 function buildApplicationFields(language) {
   const t = {
     school_name: language === "fr" ? "Établissement / école" : "School / Institution",
@@ -547,26 +527,25 @@ function buildApplicationFields(language) {
     ],
   };
 }
-
 function mapApplicationTypeToMatterType(applicationType) {
   if (applicationType === "express_entry" || applicationType === "pr_pathway") {
     return "permanent_residence";
   }
   return applicationType || "permanent_residence";
 }
-
-export default function FormsPage() {
-  const { i18n } = useTranslation();
+function FormsPageContent() {
+  const {
+    i18n
+  } = useTranslation();
   const language = i18n.language === "fr" ? "fr" : "en";
   const navigate = useNavigate();
-
+  const location = useLocation();
+  const requestedCase = new URLSearchParams(location.search).get("case_id") || undefined;
   const [applicationTypes, setApplicationTypes] = useState([]);
   const [selectedApplicationType, setSelectedApplicationType] = useState("");
   const [representativeUsed, setRepresentativeUsed] = useState(false);
-
   const [savedApplicationData, setSavedApplicationData] = useState({});
   const [inlineApplicationData, setInlineApplicationData] = useState({});
-
   const [preview, setPreview] = useState(null);
   const [message, setMessage] = useState("");
   const [loadingTypes, setLoadingTypes] = useState(true);
@@ -580,17 +559,14 @@ export default function FormsPage() {
   const [activeCase, setActiveCase] = useState(null);
   const [activeStudioTab, setActiveStudioTab] = useState("setup");
   const [activeResultTab, setActiveResultTab] = useState("summary");
-
   const [loadState, setLoadState] = useState("LOADING");
   const [dirtyFields, setDirtyFields] = useState({});
   const loadScopeRef = useRef(null);
   const saveTimerRef = useRef(null);
   const saveRevisionRef = useRef(0);
   const saveQueueRef = useRef(Promise.resolve());
-
   const fieldMap = useMemo(() => buildApplicationFields(language), [language]);
   const activeFields = fieldMap[selectedApplicationType] || [];
-
   const mergedApplicationData = useMemo(() => {
     return {
       ...(savedApplicationData || {}),
@@ -604,13 +580,11 @@ export default function FormsPage() {
     selectedApplicationType,
     representativeUsed,
   ]);
-
   useEffect(() => {
     loadApplicationTypes();
     loadAccess();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [language]);
-
   useEffect(() => {
     loadSavedSelfApplication();
     const invalidate = () => {
@@ -625,15 +599,13 @@ export default function FormsPage() {
       window.removeEventListener("nbai-bootstrap-refresh", refresh);
     };
     // The verified-session gate unmounts the route on account changes.
-  }, [language]);
-
+  }, [language]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (preview) {
       setActiveStudioTab("results");
       setActiveResultTab("summary");
     }
   }, [preview]);
-
   useEffect(() => {
     if (!selectedApplicationType || loadingSavedApp || !activeCase ||
         !["LOADED_EXISTING", "CONFIRMED_ABSENT"].includes(loadState) ||
@@ -656,18 +628,14 @@ export default function FormsPage() {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dirtyFields, selectedApplicationType, loadingSavedApp, activeCase, loadState]);
-
   async function loadAccess() {
     try {
       setAccessLoading(true);
       await getBillingAccess();
-    } catch (err) {
-      console.error(err);
-    } finally {
+    } catch { /* server save succeeded */ } finally {
       setAccessLoading(false);
     }
   }
-
   async function loadApplicationTypes() {
     try {
       setLoadingTypes(true);
@@ -680,12 +648,8 @@ export default function FormsPage() {
 
 
     } catch (err) {
-      console.error(err);
-
       const fallback = getFallbackApplicationTypes(language);
       setApplicationTypes(fallback);
-
-
       setMessage(
         err?.response?.data?.detail ||
           (language === "fr"
@@ -696,19 +660,24 @@ export default function FormsPage() {
       setLoadingTypes(false);
     }
   }
-
   async function loadSavedSelfApplication() {
     const scope = { token: localStorage.getItem("token"), userId: getCurrentUserLocal()?.id, caseId: null };
     loadScopeRef.current = scope;
     saveRevisionRef.current++;
     clearTimeout(saveTimerRef.current);
-    setLoadingSavedApp(true); setLoadState("LOADING"); setDirtyFields({});
-    setSaveStatus("idle"); setSavingInline(false); setActiveCase(null);
-    setSavedApplicationData({}); setInlineApplicationData({}); setRepresentativeUsed(false);
+    setLoadingSavedApp(true);
+    setLoadState("LOADING");
+    setDirtyFields({});
+    setSaveStatus("idle");
+    setSavingInline(false);
+    setActiveCase(null);
+    setSavedApplicationData({});
+    setInlineApplicationData({});
+    setRepresentativeUsed(false);
     const current = () => loadScopeRef.current === scope && scope.token &&
       scope.token === localStorage.getItem("token") && scope.userId === getCurrentUserLocal()?.id;
     try {
-      const context = (await getApplicationContext()).data;
+      const context = (await getApplicationContext(requestedCase)).data;
       if (!current()) return;
       if (!context?.case_id || context.case?.id !== context.case_id) throw new Error("Invalid case context");
       scope.caseId = context.case_id;
@@ -727,7 +696,7 @@ export default function FormsPage() {
       }
       let defaults = {};
       try { defaults = getProfileApplicationData((await getMyProfile()).data || {}); } catch { /* optional defaults */ }
-      const latest = (await getApplicationContext()).data;
+      const latest = (await getApplicationContext(requestedCase)).data;
       if (!current()) return;
       if (latest.case_id !== scope.caseId) throw new Error("Application changed during loading");
       setActiveCase(context.case);
@@ -743,7 +712,6 @@ export default function FormsPage() {
       if (current()) setLoadingSavedApp(false);
     }
   }
-
   async function handleAutoSave(revision = saveRevisionRef.current) {
     const scope = loadScopeRef.current;
     const current = () => scope && loadScopeRef.current === scope &&
@@ -751,13 +719,15 @@ export default function FormsPage() {
       scope.caseId === activeCase?.id && revision === saveRevisionRef.current;
     if (!current() || loadingSavedApp ||
         !["LOADED_EXISTING", "CONFIRMED_ABSENT"].includes(loadState) || !Object.keys(dirtyFields).length) return;
-    const intake = { ...dirtyFields };
+    const intake = {
+      ...dirtyFields
+    };
     const save = async () => {
       if (!current()) return;
       setSavingInline(true);
       try {
         // A case changed in another tab must not receive a queued edit from this page.
-        const context = (await getApplicationContext()).data;
+        const context = (await getApplicationContext(requestedCase)).data;
         if (!current()) return;
         if (context.case_id !== scope.caseId) {
           setLoadState("FAILED"); setSaveStatus("idle");
@@ -786,16 +756,13 @@ export default function FormsPage() {
     saveQueueRef.current = saveQueueRef.current.then(save, save);
     await saveQueueRef.current;
   }
-
   function handleInlineFieldChange(name, value) {
     if (!["LOADED_EXISTING", "CONFIRMED_ABSENT"].includes(loadState)) return;
     setDirtyFields(prev => ({ ...prev, [name]: value }));
     setInlineApplicationData(prev => ({ ...prev, [name]: value }));
   }
-
   async function handlePreviewPackage() {
     if (!selectedApplicationType || !["LOADED_EXISTING", "CONFIRMED_ABSENT"].includes(loadState)) return;
-
     try {
       setPreviewLoading(true);
       setMessage("");
@@ -816,7 +783,6 @@ export default function FormsPage() {
         JSON.stringify(res.data || null)
       );
     } catch (err) {
-      console.error(err);
       setMessage(
         err?.response?.data?.detail ||
           (language === "fr"
@@ -827,10 +793,8 @@ export default function FormsPage() {
       setPreviewLoading(false);
     }
   }
-
   async function handleDownloadPackage() {
     if (!selectedApplicationType || !["LOADED_EXISTING", "CONFIRMED_ABSENT"].includes(loadState)) return;
-
     try {
       setDownloadLoading(true);
       setMessage("");
@@ -867,7 +831,6 @@ export default function FormsPage() {
       link.remove();
       window.URL.revokeObjectURL(url);
     } catch (err) {
-      console.error(err);
       setMessage(
         err?.response?.data?.detail ||
           (language === "fr"
@@ -878,7 +841,6 @@ export default function FormsPage() {
       setDownloadLoading(false);
     }
   }
-
   const currentPlanLabel = useMemo(() => {
     if (!access) return "";
 
@@ -892,21 +854,17 @@ export default function FormsPage() {
 
     return language === "fr" ? "Gratuit" : "Free";
   }, [access, language]);
-
   const canDownloadForms = Boolean(access?.can_download_forms);
   const canUseFormsAI = Boolean(access?.can_use_forms_ai_assistant);
   const previewAllowsDownload = Boolean(preview?.download_enabled);
   const showDownloadButton =
     Boolean(preview && canDownloadForms && previewAllowsDownload);
   const shouldShowUpgradePrompt = Boolean(preview && !showDownloadButton);
-
   const aiMissingCount = Array.isArray(preview?.missing_fields)
     ? preview.missing_fields.length
     : 0;
-
   const proPath = buildProPricingPath("forms", "execute");
   const premiumPath = buildPremiumPricingPath("forms", "export");
-
   const pageText = useMemo(() => {
     if (language === "fr") {
       return {
@@ -1155,17 +1113,14 @@ export default function FormsPage() {
       docsShort: "docs",
     };
   }, [language]);
-
   const selectedApplicationLabel =
     applicationTypes.find((item) => item.value === selectedApplicationType)
       ?.label ||
     selectedApplicationType ||
     pageText.selectApplicationType;
-
-  return (
-    <Layout>
+  return <Layout><PreparationNavigation />
       <PreparationNotice />
-      <ApplicationContextBanner />
+      <ApplicationContextBanner caseId={requestedCase} />
       {message && (
         <div className="mb-6 rounded-lg border border-blue-200 bg-blue-50 px-5 py-4 text-sm text-blue-800">
           {message}
@@ -1726,6 +1681,8 @@ export default function FormsPage() {
           )}
         </div>
       </div>
-    </Layout>
-  );
+    </Layout>;
+}
+export default function FormsPage() {
+  return <PreparationScope resetOnCase={true}><FormsPageContent /></PreparationScope>;
 }

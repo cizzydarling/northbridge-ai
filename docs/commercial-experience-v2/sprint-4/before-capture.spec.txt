@@ -1,0 +1,50 @@
+import { test } from './fixtures';
+import { commandAccount, commandLogin } from './command-fixtures';
+import fs from 'node:fs';
+import path from 'node:path';
+const out = path.resolve('../docs/commercial-experience-v2/sprint-4');
+for (const lang of ['en', 'fr']) for (const width of [390, 1440]) test(`preparation before ${lang} ${width}`, async ({
+  page,
+  request
+}) => {
+  test.setTimeout(180000);
+  const a = await commandAccount(request, 'prep-before-' + lang + width);
+  await commandLogin(page, a.session, lang);
+  await page.setViewportSize({
+    width,
+    height: width === 390 ? 844 : 1000
+  });
+  fs.mkdirSync(path.join(out, 'before'), {
+    recursive: true
+  });
+  const data = [];
+  let calls = [];
+  page.on('request', r => {
+    if (r.url().startsWith('http://127.0.0.1:8010')) calls.push({
+      path: new URL(r.url()).pathname,
+      method: r.method()
+    });
+  });
+  for (const [name, url] of [['overview', '/self/application'], ['documents', '/documents'], ['drafts', '/documents/generator'], ['review', '/documents/review']]) {
+    calls = [];
+    const start = Date.now();
+    await page.goto(url);
+    await page.waitForLoadState('networkidle');
+    await page.locator('main').first().waitFor();
+    await page.evaluate(() => {
+      document.activeElement?.blur();
+      window.scrollTo(0, 0);
+    });
+    await page.screenshot({
+      path: path.join(out, 'before', `${lang}-${width}-${name}.png`),
+      fullPage: true
+    });
+    data.push({
+      name,
+      condition: 'Synthetic Free; complete general profile; no saved Forms, files or drafts',
+      calls: [...calls],
+      readyAndCaptureMs: Date.now() - start
+    });
+  }
+  fs.writeFileSync(path.join(out, `before-${lang}-${width}.json`), JSON.stringify(data, null, 2));
+});

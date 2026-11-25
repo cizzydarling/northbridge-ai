@@ -11,7 +11,8 @@
     "test:e2e": "playwright test",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test": "node --test entitlement-contract.test.mjs chat-contract.test.mjs language-contract.test.mjs sprint1-contract.test.mjs shell-navigation.test.mjs workspace-reads.test.mjs command-centre.test.mjs assessment-workspace.test.mjs"
+    "test": "node --test entitlement-contract.test.mjs chat-contract.test.mjs language-contract.test.mjs sprint1-contract.test.mjs shell-navigation.test.mjs workspace-reads.test.mjs command-centre.test.mjs assessment-workspace.test.mjs preparation-workspace.test.mjs",
+    "test:e2e:sprint4": "playwright test --config playwright.sprint4.config.js"
   },
   "dependencies": {
     "@tailwindcss/vite": "4.3.3",

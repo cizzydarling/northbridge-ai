@@ -1,0 +1,11 @@
+{
+  "passed": 16,
+  "failed": 0,
+  "skipped": 0,
+  "tests": [
+    "backend/tests/test_household_v1.py",
+    "backend/tests/test_strategy_request_security.py"
+  ],
+  "database": "isolated local PostgreSQL 18; migrated disposable databases; cluster stopped",
+  "production_access": false
+}

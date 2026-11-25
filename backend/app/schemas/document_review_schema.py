@@ -4,6 +4,7 @@ from pydantic import BaseModel, Field, model_validator
 
 
 class DocumentReviewRequest(BaseModel):
+    case_id: Optional[int] = Field(default=None, gt=0, strict=True)
     content: str = Field(..., min_length=20)
     document_type: str = Field(..., min_length=1)
     language: Literal["en", "fr"] = "en"

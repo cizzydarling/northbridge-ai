@@ -1,0 +1,62 @@
+{
+  "dashboard": [
+    {
+      "path": "/app/bootstrap",
+      "method": "GET"
+    },
+    {
+      "path": "/profiles/me",
+      "method": "GET"
+    },
+    {
+      "path": "/application-cases/context",
+      "method": "GET"
+    },
+    {
+      "path": "/self/application/saved",
+      "method": "GET"
+    },
+    {
+      "path": "/preparation/cases/2/drafts",
+      "method": "GET"
+    },
+    {
+      "path": "/self-documents/",
+      "method": "GET"
+    },
+    {
+      "path": "/language-assessments",
+      "method": "GET"
+    },
+    {
+      "path": "/application-cases/context",
+      "method": "GET"
+    }
+  ],
+  "assessment": [
+    {
+      "path": "/app/bootstrap",
+      "method": "GET"
+    },
+    {
+      "path": "/profiles/me",
+      "method": "GET"
+    },
+    {
+      "path": "/application-cases/context",
+      "method": "GET"
+    },
+    {
+      "path": "/language-assessments",
+      "method": "GET"
+    },
+    {
+      "path": "/preparation/cases/2/crs-inputs",
+      "method": "GET"
+    },
+    {
+      "path": "/application-cases/context",
+      "method": "GET"
+    }
+  ]
+}

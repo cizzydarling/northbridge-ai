@@ -1,3 +1,6 @@
+import CaseDraftWorkspace from "../components/CaseDraftWorkspace";
+import PreparationScope from '../components/PreparationScope';
+import PreparationNavigation from '../components/PreparationNavigation';
 import PreparationNotice from "../components/PreparationNotice";
 import useBillingAccess from "../hooks/useBillingAccess";
 import { useEffect, useMemo, useState } from "react";
@@ -9,7 +12,6 @@ import Button from "../components/ui/Button";
 import AICopilotCard from "../components/AICopilotCard";
 import UpgradePrompt from "../components/UpgradePrompt";
 import { getBillingAccess, reviewAIDocument } from "../api";
-
 const DOCUMENT_TYPES = [
   {
     value: "letter_of_explanation",
@@ -43,15 +45,12 @@ const DOCUMENT_TYPES = [
     fr: "Autre",
   },
 ];
-
 const COMPLETION_STORAGE_KEY = "nbai_document_completion_engine_v1";
 const REVIEW_USAGE_KEY = "nbai_doc_review_usage_v1";
 const FREE_REVIEW_LIMIT = 2;
-
 function buildPremiumPricingPath(source = "review", intent = "export") {
   return `/pricing?plan=premium&source=${source}&intent=${intent}`;
 }
-
 function PageHeader({ brand, title, subtitle }) {
   return (
     <div className="mb-8 max-w-3xl">
@@ -65,7 +64,6 @@ function PageHeader({ brand, title, subtitle }) {
     </div>
   );
 }
-
 function SectionIntro({ eyebrow, title, body }) {
   return (
     <div>
@@ -79,7 +77,6 @@ function SectionIntro({ eyebrow, title, body }) {
     </div>
   );
 }
-
 function readCompletionEngine() {
   try {
     return JSON.parse(localStorage.getItem(COMPLETION_STORAGE_KEY) || "{}");
@@ -87,16 +84,13 @@ function readCompletionEngine() {
     return {};
   }
 }
-
 function writeCompletionEngine(value) {
   localStorage.setItem(COMPLETION_STORAGE_KEY, JSON.stringify(value));
   window.dispatchEvent(new Event("nbai-document-engine-updated"));
 }
-
 function buildCompletionKey({ matterType, checklistId, documentType }) {
   return `${matterType || "general"}::${checklistId || "unknown"}::${documentType || "document"}`;
 }
-
 function updateCompletionRecord({
   matterType,
   checklistId,
@@ -122,7 +116,6 @@ function updateCompletionRecord({
 
   writeCompletionEngine(all);
 }
-
 function readReviewUsage() {
   try {
     return Number(localStorage.getItem(REVIEW_USAGE_KEY) || 0);
@@ -130,11 +123,9 @@ function readReviewUsage() {
     return 0;
   }
 }
-
 function writeReviewUsage(value) {
   localStorage.setItem(REVIEW_USAGE_KEY, String(value));
 }
-
 function buildImportedContext({ label, reason, noc, context, language }) {
   const sections = [];
 
@@ -162,7 +153,6 @@ function buildImportedContext({ label, reason, noc, context, language }) {
 
   return sections.filter(Boolean).join("\n\n");
 }
-
 function buildFinalAdditionalContext({
   additionalContext,
   sourceContext,
@@ -205,7 +195,6 @@ function buildFinalAdditionalContext({
 
   return sections.filter(Boolean).join("\n\n");
 }
-
 function scoreReviewedDocument({ content, language }) {
   const text = String(content || "").trim();
   const wordCount = text ? text.split(/\s+/).filter(Boolean).length : 0;
@@ -306,7 +295,6 @@ function scoreReviewedDocument({ content, language }) {
     improvements: improvements.slice(0, 4),
   };
 }
-
 function ReviewListCard({ title, items, emptyText, tone = "default" }) {
   const safeItems = Array.isArray(items) ? items : [];
 
@@ -344,7 +332,6 @@ function ReviewListCard({ title, items, emptyText, tone = "default" }) {
     </Card>
   );
 }
-
 function ScorePanel({ scoring, language }) {
   const text =
     language === "fr"
@@ -424,13 +411,13 @@ function ScorePanel({ scoring, language }) {
     </Card>
   );
 }
-
-export default function DocumentReviewPage() {
-  const { i18n } = useTranslation();
+function DocumentReviewPageContent() {
+  const {
+    i18n
+  } = useTranslation();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const language = i18n.language === "fr" ? "fr" : "en";
-
   const { access } = useBillingAccess();
   const [documentType, setDocumentType] = useState("letter_of_explanation");
   const [reviewDepth, setReviewDepth] = useState("standard");
@@ -438,7 +425,6 @@ export default function DocumentReviewPage() {
   const [additionalContext, setAdditionalContext] = useState("");
   const [result, setResult] = useState(null);
   const [reviewUsage, setReviewUsage] = useState(0);
-
   const [sourceContext, setSourceContext] = useState({
     label: "",
     reason: "",
@@ -447,15 +433,12 @@ export default function DocumentReviewPage() {
     checklistId: "",
     matterType: "general",
   });
-
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
-
   useEffect(() => {
     loadAccess();
     setReviewUsage(readReviewUsage());
   }, []);
-
   useEffect(() => {
     const queryDocumentType = searchParams.get("document_type");
     const label = searchParams.get("label") || "";
@@ -518,26 +501,20 @@ export default function DocumentReviewPage() {
       );
     }
   }, [searchParams, language]);
-
   async function loadAccess() {
     try {
       await getBillingAccess();
-    } catch (err) {
-      console.error(err);
+    } catch {// Keep the existing safe fallback; do not log request content or credentials.
     }
   }
-
   const selectedDocumentMeta =
     DOCUMENT_TYPES.find((item) => item.value === documentType) ||
     DOCUMENT_TYPES[0];
-
   const documentTypeLabel =
     language === "fr" ? selectedDocumentMeta.fr : selectedDocumentMeta.en;
-
   const canPreviewReview = Boolean(access?.can_preview_document_review);
   const canReviewDocumentsFull = Boolean(access?.can_review_documents_full);
   const hasAdvancedCopilot = Boolean(access?.can_use_advanced_ai);
-
   const remainingFreeReviews = Math.max(FREE_REVIEW_LIMIT - reviewUsage, 0);
   const reviewLimitReached =
     !canReviewDocumentsFull && remainingFreeReviews <= 0;
@@ -546,9 +523,7 @@ export default function DocumentReviewPage() {
     remainingFreeReviews > 0 &&
     remainingFreeReviews <= 1;
   const canReviewNow = canPreviewReview && !reviewLimitReached;
-
   const premiumPath = buildPremiumPricingPath("review", "export");
-
   const pageText = useMemo(() => {
     if (language === "fr") {
       return {
@@ -693,7 +668,6 @@ export default function DocumentReviewPage() {
         "PDF export is not included in the Pro offer. Premium is not offered for sale.",
     };
   }, [language, reviewUsage]);
-
   const contextPresets = useMemo(() => {
     if (language === "fr") {
       return [
@@ -711,7 +685,6 @@ export default function DocumentReviewPage() {
       "I want to make sure the facts strongly support my main objective.",
     ];
   }, [language]);
-
   async function handleReview() {
     if (!canReviewNow) {
       setMessage(
@@ -721,7 +694,6 @@ export default function DocumentReviewPage() {
       );
       return;
     }
-
     try {
       setLoading(true);
       setMessage("");
@@ -761,7 +733,6 @@ export default function DocumentReviewPage() {
         });
       }
     } catch (err) {
-      console.error(err);
       setMessage(
         err?.response?.data?.detail ||
           (language === "fr"
@@ -772,7 +743,6 @@ export default function DocumentReviewPage() {
       setLoading(false);
     }
   }
-
   function handleMarkReviewed() {
     if (!sourceContext?.checklistId) {
       setMessage(
@@ -799,7 +769,6 @@ export default function DocumentReviewPage() {
         : "Document marked as reviewed."
     );
   }
-
   function handleApplyImprovements() {
     if (!result?.improvement_actions?.length) {
       navigate("/documents/generator");
@@ -837,7 +806,6 @@ export default function DocumentReviewPage() {
 
     navigate(`/documents/generator?${params.toString()}`);
   }
-
   function applyContextPreset(text) {
     setAdditionalContext((prev) => {
       const current = String(prev || "").trim();
@@ -846,14 +814,12 @@ export default function DocumentReviewPage() {
       return `${current}\n\n${text}`;
     });
   }
-
   const locked = Boolean(result?.locked);
   const upgradeReason =
     result?.upgrade_reason ||
     (language === "fr"
       ? "Passez à Pro pour débloquer la révision complète."
       : "Upgrade to Pro to unlock the full review.");
-
   const scoring = useMemo(() => {
     if (!result?.reviewed_document_preview || locked) return null;
     return scoreReviewedDocument({
@@ -861,9 +827,12 @@ export default function DocumentReviewPage() {
       language,
     });
   }, [result, language, locked]);
-
-  return (
-    <Layout>
+  return <Layout><PreparationNavigation /><CaseDraftWorkspace onUseDraft={text => {
+      if (content.trim() && !window.confirm(language === "fr" ? "Remplacer le texte de révision non enregistré par ce brouillon ?" : "Replace the unsaved review text with this saved draft?")) return;
+      setContent(text);
+      setResult(null);
+      window.requestAnimationFrame(() => document.getElementById("preparation-review-content")?.focus());
+    }} />
       <PreparationNotice />
       {message && (
         <div className="mb-6 rounded-[24px] border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-800">
@@ -1047,13 +1016,7 @@ export default function DocumentReviewPage() {
                 <label className="mb-2 block text-sm font-medium text-slate-700">
                   {pageText.documentToReview}
                 </label>
-                <textarea
-                  rows={12}
-                  value={content}
-                  onChange={(e) => setContent(e.target.value)}
-                  className="w-full rounded-2xl border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-blue-300 focus:ring-4 focus:ring-blue-100"
-                  placeholder={pageText.documentPlaceholder}
-                />
+                <textarea id="preparation-review-content" rows={12} value={content} onChange={(e) => setContent(e.target.value)} className="w-full rounded-2xl border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-blue-300 focus:ring-4 focus:ring-blue-100" placeholder={pageText.documentPlaceholder} />
               </div>
 
               <div>
@@ -1245,6 +1208,8 @@ export default function DocumentReviewPage() {
           )}
         </div>
       </div>
-    </Layout>
-  );
+    </Layout>;
+}
+export default function DocumentReviewPage() {
+  return <PreparationScope resetOnCase={true}><DocumentReviewPageContent /></PreparationScope>;
 }

@@ -1,0 +1,555 @@
+{
+  "branch": "codex/commercial-experience-v2",
+  "parent": "a6a0073e6dfcbc4b28fb059590851784e5286a07",
+  "hash_format": "SHA-256 of current local file bytes; excludes this manifest itself",
+  "files": [
+    {
+      "path": "backend/app/routes/ai_routes.py",
+      "sha256": "2e01eb64e2b241bcae95950d96aeb07361cc8289a67368602a6fecb77e262f83"
+    },
+    {
+      "path": "backend/app/routes/document_review_routes.py",
+      "sha256": "b78aa644f81a8a38d8cd24cb3a2eca1840681beb36ffaa7702c4959871a08001"
+    },
+    {
+      "path": "backend/app/schemas/document_generator_schema.py",
+      "sha256": "8e64af49d4c79d1ea106ae7c23b2e78d49bdff3d6478469ad322719f61949091"
+    },
+    {
+      "path": "backend/app/schemas/document_review_schema.py",
+      "sha256": "b25dca5954f91fb9cea8fe6d84c28fceb986266c1c8d3dc62f5dff3e0555de84"
+    },
+    {
+      "path": "backend/tests/test_preparation_workspace_sprint4.py",
+      "sha256": "c92b8db4823e7846a455acd7e5406fb03f98ba0eeaf912db83014ffc655bab7f"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/README.md",
+      "sha256": "d002afa1b46d436b0dd7a09c725a26e966f54e6cae7078aca949c8ce6fa5dc3e"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after-en-1440.json",
+      "sha256": "913161466192a6661d039f0dcba7daab378d1e053e385570fac6b54a04b3b3c5"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after-en-390.json",
+      "sha256": "933bf68b6caf10ff6c52baf6a1cc03258436c24913375981790c50e1a7d4bb7d"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after-fr-1440.json",
+      "sha256": "81a904a9e403a0590cf9ae66cbd09f717e1e3ce5917d169b0962a9dd3eedd846"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after-fr-390.json",
+      "sha256": "7ca445d38ae7a7d5713563d1b0a1b9e222b67f6f1ddbe858bf4c7525bc45af5c"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/en-1440-empty-documents.png",
+      "sha256": "e597c85aec212803dd9b6db96471888681c8406f14171e7604a690732ae4b837"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/en-1440-empty-drafts.png",
+      "sha256": "e3271c104ad338182220b184aaef76d8bac1dc5c0663a9352f39c4df9ac9ec59"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/en-1440-empty-overview.png",
+      "sha256": "801e1027c05a4a345fb699d37ef40391db349c790c57eaffed8e005efb8cd681"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/en-1440-empty-review.png",
+      "sha256": "fcb02b2ee0988026f33f3678c02f1377da4d5f8a7bddc21ef78dadf35063904a"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/en-1440-filters.png",
+      "sha256": "f0550677a88d87dc5cecba469ea838a51c5fb12f5d7c9efeb9da71ce5ddfd0c4"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/en-1440-forms.png",
+      "sha256": "34e184815a352a38fcd4c52216fcd2b316525609145c3aebd683156d72e9ce94"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/en-1440-free-readable-draft.png",
+      "sha256": "8a70a40aa11022afba6d5b59c0d655025489be3a3c2d474c9db62309f528b46d"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/en-1440-household.png",
+      "sha256": "d8671c6aa4e79c093924f466459016032985f8934f74a58fcabf4d7b2c349c8b"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/en-1440-library.png",
+      "sha256": "19058e6b2721c97d88bbbcf58c373c7abdb5bd8d5802bcc68211c3c880f28f6c"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/en-1440-participants.png",
+      "sha256": "0416234bd140bdca3176022a0d5938c596fd747f6fc0c4ef58951340f6fec256"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/en-1440-premium-review.png",
+      "sha256": "ef715fa15bcfa3d9ffed2a49a8ec93dc5a20fd9e53a38f6d7bb30a9f25bedee9"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/en-1440-pro-drafts.png",
+      "sha256": "0a1bcab3634a2a3b20d792cabe162bf383861b2d1e1bcf6865dc3ac9e07edc9b"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/en-1440-pro-review.png",
+      "sha256": "a4da525c80309e391b2cac85f23ea49370492f11e05f6a8c30ed6fe7825f781a"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/en-1440-roadmap.png",
+      "sha256": "9d89be146e55358dbec7d8e4b3ea00b02da410fe5d630d72366d2fd5db322a54"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/en-1440-saved-family-overview.png",
+      "sha256": "2fd65213897ce1122f8e6ea59777b6eacbaa158e4a8491583123220c4c3ccb7f"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/en-1440-unavailable-forms-source.png",
+      "sha256": "af966438655cbb6a54f03050405c9123855fb30fdffb6a96c08deb5735c75196"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/en-390-empty-documents.png",
+      "sha256": "e95f2a763e784444187916e2d48d4879589ea2a5bc0bd11b021a51d5d8f6ea8d"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/en-390-empty-drafts.png",
+      "sha256": "d1aecc5e3f369ae0ddcb52b299aec34a904e879633525cc04fb6c21f6908b6b1"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/en-390-empty-overview.png",
+      "sha256": "e9a211264fc2c20c055e79edfc6122e861dc88c51938319e39fe8cb57de3f5be"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/en-390-empty-review.png",
+      "sha256": "b53cc691a4e465da5ae80a189ee413d2fb64b30b743017273d8b6d1f00434f94"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/en-390-filters.png",
+      "sha256": "566903d649fff3504ac0f665cded23c6e4b66e6ecbdf3cd8b18f54f72efaf993"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/en-390-forms.png",
+      "sha256": "cea545062fdebc8bca8795f357d0272beb5291b873fdd175ec7239adba6a52ea"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/en-390-free-readable-draft.png",
+      "sha256": "ba9bdba791caf058ae82d81a6856ea3747149b97877c5c13001b926a3ecbf4ab"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/en-390-household.png",
+      "sha256": "814a190256f066afed085123f3810849e1dbc499a4c6de415d6493ade7e32e9f"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/en-390-library.png",
+      "sha256": "9d4c8a9e8d832c36d6d17ab4a5f629de6edaed9bb8d5fe77f8ce765ffa4e9ebe"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/en-390-participants.png",
+      "sha256": "9acbf916c08c07e3c0bec669241e0301e2c79844b1bc9ba6df3c913ec6df0ce2"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/en-390-premium-review.png",
+      "sha256": "1d27756dbda8c4cae5e9f44440066c3b75b363a3b1e362fe5d38821c1cd7e821"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/en-390-pro-drafts.png",
+      "sha256": "1e8bc9705111922437ccb4bc1f1371bf4388e73e071eceee02be621036d9f325"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/en-390-pro-review.png",
+      "sha256": "347a5145ad0d34c31c03d15413591a6d1294dfb24c92ba6bdd550457f8657db1"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/en-390-roadmap.png",
+      "sha256": "0d0bcac92d597f9d9cf79acd48f059695e4a79a23e1417eb1a5106d82e9a20c3"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/en-390-saved-family-overview.png",
+      "sha256": "f5be8c3eaffcc66f348b141832018d47e62e6c28a31e244c8c986890bb5a0660"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/en-390-unavailable-documents.png",
+      "sha256": "c93e9485060ff5d1be19e6d08a45c5842e57c662a4a34c065a6e704e84a56ccd"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/fr-1440-empty-documents.png",
+      "sha256": "672662471ea8b1b8d09133c16530cd501ead5fa4d242f86ee1453e68c4c40553"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/fr-1440-empty-drafts.png",
+      "sha256": "662ea82e352f67a13a28082821427b70d13f888cb8f98ecaea8735a5dc0ed3ed"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/fr-1440-empty-overview.png",
+      "sha256": "13ccee8820018769aa9761b7d1cad7ebfed626ba4875a8f7842d7094f46a9070"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/fr-1440-empty-review.png",
+      "sha256": "3135e924d5fce535b72242602a7fb47d0bc5fda67568f076f8329aaff8773599"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/fr-1440-filters.png",
+      "sha256": "b281fd18a4596085965bb2a01697dfdc9c533854198f3de2347b4fa3772e140c"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/fr-1440-forms.png",
+      "sha256": "a48463f84e9552a9215815a468dc93fefdcc530bbe1921a5fc2d61556a73bc39"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/fr-1440-free-readable-draft.png",
+      "sha256": "67f082c4b5179f29650598414528b2202e9ac66182adacbcdc57ec6566809b25"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/fr-1440-household.png",
+      "sha256": "90ca68cf37f48313a2b460c5202e1504bf1249b75c319b0f7f84b52c4da833b9"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/fr-1440-library.png",
+      "sha256": "4a51396a9bcf7bcee31cce167d3a8cbd50dd20590f39f592b3b98483ca69b53a"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/fr-1440-participants.png",
+      "sha256": "ac465ed9e8d7b4ab807e822cb308b925bb01e81e46035661c3ef67133b79897b"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/fr-1440-premium-review.png",
+      "sha256": "884f990e7bc492a49f6dc9e034d9eead0238747f8b71fd1c92258ac21a761efd"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/fr-1440-pro-drafts.png",
+      "sha256": "00a795e13408674937e4642b5b0ab331f0affe3a496b0349ba37f40330ee85df"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/fr-1440-pro-review.png",
+      "sha256": "955fa1fdeff6df382a9e00b7af0d62d42c3d10dbccc02ed385157362969a680d"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/fr-1440-roadmap.png",
+      "sha256": "aea3d8334d9a6eb2b48c85048cf30737a43f3dd7b5f8aeb0d067c91ee29cbed9"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/fr-1440-saved-family-overview.png",
+      "sha256": "1bbcde5dfcf579f7548710f1bb7c04bd2b10c68e209ba019c6740fd69277b7f8"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/fr-1440-unavailable-forms-source.png",
+      "sha256": "d4e277443846cd6211c3aa66e155c2f0000e0ff1a10659a86a88bf159c5af9a2"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/fr-390-empty-documents.png",
+      "sha256": "12d2923cdc0d37f754fb55fa322fa069ef162a941b04dbc29877584e463ab5de"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/fr-390-empty-drafts.png",
+      "sha256": "211785a1e8fb7348baf234aac0d5d21a2040f55bd89eac927828f965358c3926"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/fr-390-empty-overview.png",
+      "sha256": "aa8059abb3745d5423255986d61e3a4148ad26d3a74b25f02f339b3472cb17fd"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/fr-390-empty-review.png",
+      "sha256": "645bbeb7810a46b1f42472c37cc56016f6447c44961a4e935ee80316d49285f8"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/fr-390-filters.png",
+      "sha256": "8b6054d97a6a8192183c9e092200b302975926b725cd8aaf52bd4989f09ec4f9"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/fr-390-forms.png",
+      "sha256": "d178f3271651c5e305080883e5f601e7c00fdda0fef183149be301c6916d4a8b"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/fr-390-free-readable-draft.png",
+      "sha256": "f673bff8cffce317c296bc373e7193e20295ac6d0db6b233a655a85ea8e066d8"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/fr-390-household.png",
+      "sha256": "ead2d5faeefcee5cae707c26191510738f3709cc46c96fe9b1ead4fe6f080a54"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/fr-390-library.png",
+      "sha256": "205c3fdfd16e45dda33c508b7df35da9ead4109594eae56dcbe4a162616d70d7"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/fr-390-participants.png",
+      "sha256": "b49850683a8ddb716d91f3884a780e80af78c6ff76a40c61f66d12da18fdfeee"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/fr-390-premium-review.png",
+      "sha256": "9e21c6efc585be76bc0164345bd0366da40c12351098b3220e566144205b793a"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/fr-390-pro-drafts.png",
+      "sha256": "def3cb167570816ec1ba923fbea3dee65f217956c15bead83a1ec6a5f0650ba2"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/fr-390-pro-review.png",
+      "sha256": "dc5be881956a9c20cc658f47e8d6eaa626c11ac88706044c03a1af4feafce9b6"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/fr-390-roadmap.png",
+      "sha256": "c7565059e3fcf7cd3dd4b4f06aa655ff877a2106a20353b7331da3448ff6d89a"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/fr-390-saved-family-overview.png",
+      "sha256": "34160eeb90c8ba34ad3c89696fa048b8754fdc5a30a15bc0222461904ddbf175"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/after/fr-390-unavailable-documents.png",
+      "sha256": "5effcd5242d9cb33fe51f252dbc20dc398689e90b7ae1ac32452ce2f1818198c"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/backend-results.xml",
+      "sha256": "114e822d0dd694c0f0b2328f61ad07ba1f5196bf98c951a3d53b93e051bfd251"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/before-capture.spec.txt",
+      "sha256": "a9a8d3ff8fe4fc8234decf6d1dd743d9fc8ffa6c08d1ec151045a2f3373a13b9"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/before-en-1440.json",
+      "sha256": "bcd81949e6aa8486ea871c66c9c667d11558c2ace910792f76513d1988e09f69"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/before-en-390.json",
+      "sha256": "188b9de4b4ca7985fad83fbb63270f6e7c810aadf2fe68b8bc6c69c2fbb32903"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/before-fr-1440.json",
+      "sha256": "c208bc1e0431fef8a6c1730718dd57e71a029970074ed1ede7cf676b8a9b5c4a"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/before-fr-390.json",
+      "sha256": "8803f9ee47ea3735150899788a2dfb4c73e0c24a652cf9678905f53166486ee6"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/before/en-1440-documents.png",
+      "sha256": "b1e8c74f0e0dd541480abc37ff012ba9d607425846cb130c63a51971f4f3a0ee"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/before/en-1440-drafts.png",
+      "sha256": "373989a06b392d718aaff28cd9ae67462d08c24d00be5221eb0cfc849d3f8eb6"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/before/en-1440-overview.png",
+      "sha256": "15e69b45c7eb8cbcd8af7dc5d2fef01f01d6623aaddb8c5a33e9b67bf748c11c"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/before/en-1440-review.png",
+      "sha256": "bd9a1845b93552d9983e65bd9acbeb21ac26e83b34a7402426cc454ee70f3a0a"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/before/en-390-documents.png",
+      "sha256": "eabf2d73b6bcddfeceef44852f1583513be1245b06a3aff3232fd9400256179b"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/before/en-390-drafts.png",
+      "sha256": "c357fe60def88d30fdd22e6fe8e041fac85c4a267210fca9243c1c572a39d031"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/before/en-390-overview.png",
+      "sha256": "c5412fb6740e2df7579a3f83542d51075390200bb2350fc09776981aad592f27"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/before/en-390-review.png",
+      "sha256": "a92d07f73017d64742cd13e0667be704da18574b3ecb48aa529c2bee2235ba57"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/before/fr-1440-documents.png",
+      "sha256": "b21e5190aea7555612c156d474f600ac4e19fbd2d4377cf2d943482a9bd4b8e1"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/before/fr-1440-drafts.png",
+      "sha256": "f96e7756b99f7c0f21bc4185b74f09c40356bcb7145b9b015bd539a45b1bd47a"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/before/fr-1440-overview.png",
+      "sha256": "280b2a2b5620ad3dcd8a01a0503dd6c9db1ff11b3279d332513dfb89e81e88f8"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/before/fr-1440-review.png",
+      "sha256": "2db54d4c432f3b392c9e2b331adf7241b05214e2a2aca831e08a19936299ceeb"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/before/fr-390-documents.png",
+      "sha256": "099adb3b7f9d1783e293155e8dc3035b487bd38e1bf9d4f9d8af4f68d09b55ba"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/before/fr-390-drafts.png",
+      "sha256": "25ca224360051f73e4504d28a6f607cd47dc9fc08965eb5477857e9f3989861a"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/before/fr-390-overview.png",
+      "sha256": "73215531f240e8c3fea1f20989e3ebee46251294d21c5bdc25426df712b1365b"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/before/fr-390-review.png",
+      "sha256": "97cd4b9309b0782ebd26f46961adbbaee6304607f20da4c12086e68146434ea8"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/browser-results.json",
+      "sha256": "059fda879e0af20d273e39d32502dcb80f9d90b8ae23ecb072c75d20e8cfb952"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/cleanup.json",
+      "sha256": "60bb8a14fbcdad997784fa8319b7150c5e7cbb0e9c10b6a61c8abe2ad91f5ff4"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/gallery.html",
+      "sha256": "06fdc69dc22d1a090169d1c093aa027d958501ae4e8b282df62bff3681f764c8"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/performance.json",
+      "sha256": "ad69d3f2949c6a41ebe11600398336eb2bbb6bc504edca54cfa89f332161686a"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/postgres-results.json",
+      "sha256": "396a49fd14b6b023ce9de5d9edd1bce777c33e7764cec28b35823caeb1f97473"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/preservation.json",
+      "sha256": "1292c2495d789c113fc66f47685856a01c32a26d327a1870db39da42ca2a109a"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/request-comparison.json",
+      "sha256": "a6c1f78144c2ac632b4baa48b9c52f6c67f827b6bb1d295ef86ff67c59d778f2"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/screenshots.json",
+      "sha256": "d8c57753fbf888b835addd403ff1d4f7544aefdacc9e522b510acc31b1eeda1f"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/source-status-en.json",
+      "sha256": "c7a488e966d0e3c44c87b57088757537c7001e67271193f3facfc97470758a4e"
+    },
+    {
+      "path": "docs/commercial-experience-v2/sprint-4/source-status-fr.json",
+      "sha256": "227a74954e873a54b983e83bad86ea0bdfad4d569121735fe0de28125cd8f879"
+    },
+    {
+      "path": "frontend/e2e/assessment-workspace.spec.js",
+      "sha256": "f1e9bb75dcd189663c1b3d183bad1fef8a8bebd89cb26328a4aa2bf489a7b8e0"
+    },
+    {
+      "path": "frontend/e2e/premium-workspace.spec.js",
+      "sha256": "f05923e86a8cd25dbb548e0f8b3dba8802627984e1a71e88d2e94006e408293a"
+    },
+    {
+      "path": "frontend/e2e/preparation-boundaries.spec.js",
+      "sha256": "7b0a0449cd1639cf54821c59ab9652977c8f491f093c4673fb7dc175be18af2e"
+    },
+    {
+      "path": "frontend/e2e/preparation-source-status.spec.js",
+      "sha256": "cd52be1a86ccdae41030b4f81e09479e9a2900b23cc276bd10c2d95331973b5f"
+    },
+    {
+      "path": "frontend/e2e/preparation-workspace.spec.js",
+      "sha256": "9b484aacea229908cd36cd7b782e635b5a22b863a893ab293a0fe58c51df42b3"
+    },
+    {
+      "path": "frontend/e2e/sprint2.spec.js",
+      "sha256": "fc0198e5765bf6abbabc166bdfd95b3cce055834a80fdefa5429541ab1a1faf5"
+    },
+    {
+      "path": "frontend/package.json",
+      "sha256": "ea6e26730b3daf14eba2bd47efa69b68f8160e0da4dd9d938c6b26e74c603649"
+    },
+    {
+      "path": "frontend/playwright.sprint4.config.js",
+      "sha256": "cd0e00628f07ccd3b0703a8f54ad13ad83a509f1401cc12c3fffd302a477485c"
+    },
+    {
+      "path": "frontend/preparation-workspace.test.mjs",
+      "sha256": "c17c862dac0f3a5f0e179e944957566ddd50bebdfb00262dcafc597de6822594"
+    },
+    {
+      "path": "frontend/src/api.js",
+      "sha256": "43712fc364568a309a0d634f99e960fc6296fa76ad99ceae8c0db37badfbde44"
+    },
+    {
+      "path": "frontend/src/components/ApplicationContextBanner.jsx",
+      "sha256": "d20ad3279c9f80f0810d29a0b1dee5c949acdcca6b77c98110599b1a4f923edb"
+    },
+    {
+      "path": "frontend/src/components/AssessmentWorkspace.jsx",
+      "sha256": "1ed693ebb1374af6b39f365f629c2142c68bad00d912983dae69bae52baf3ea0"
+    },
+    {
+      "path": "frontend/src/components/CaseDraftWorkspace.jsx",
+      "sha256": "b0efee3d3865cbf8c5b9678fcce6e9fbf49d4bdeb40e305c864f0811e829dd88"
+    },
+    {
+      "path": "frontend/src/components/CrsReadiness.jsx",
+      "sha256": "ebe253f7d5df2b820b88e2b5f8fa9923a054a053388e54af61466ec15a940992"
+    },
+    {
+      "path": "frontend/src/components/FamilyDocuments.jsx",
+      "sha256": "93568f8df3716f78d198825f60927fe0916868bf2c73fdf968bcece9d228ad71"
+    },
+    {
+      "path": "frontend/src/components/PreparationDocumentLibrary.jsx",
+      "sha256": "4caccc75e87d64c6f13622a33a69bdaa48af436c06db4761c8a314e319e9eae5"
+    },
+    {
+      "path": "frontend/src/components/PreparationNavigation.jsx",
+      "sha256": "afecc8dd9f6a18d42bfaac20cb145c543479130e134b65c15a8b6ebf1f764a25"
+    },
+    {
+      "path": "frontend/src/components/PreparationScope.jsx",
+      "sha256": "4aef84e46c91b533cd3d94ee524a0728068e0d2c51a0a6681a72d2f120aeede8"
+    },
+    {
+      "path": "frontend/src/components/PreparationWorkspace.jsx",
+      "sha256": "e964ce0a13bc426fb9de0e6a8c0768f3c97d6d7086d38bf2ae9007f4e78ab8e3"
+    },
+    {
+      "path": "frontend/src/hooks/useAssessmentContext.js",
+      "sha256": "5344d61eb66cd6d01cf04969029a192d9e3f82bbccbae07662608c6a9a478f03"
+    },
+    {
+      "path": "frontend/src/hooks/useCommandOverview.js",
+      "sha256": "934ccb20c2055bdc4097206ff5369b6d211d0f6afce3adf23da4d24be1f52a3e"
+    },
+    {
+      "path": "frontend/src/pages/ApplicationCasesPage.jsx",
+      "sha256": "6de8533faffb85d0f2bc3c945f6c3949ed998354c76d8f7f6a66c1466b510603"
+    },
+    {
+      "path": "frontend/src/pages/DocumentGeneratorPage.jsx",
+      "sha256": "44a173f1990cda0c96ef66a8bf8199d5c299324e9630b9ea36f6e3c2b5608e69"
+    },
+    {
+      "path": "frontend/src/pages/DocumentReviewPage.jsx",
+      "sha256": "762d944eff9c33cb23152a8aeb15a3bd357b5a885a912ac7f8ecb299b870e58c"
+    },
+    {
+      "path": "frontend/src/pages/FormsPage.jsx",
+      "sha256": "a48628507912339c03e55de00ed9fde8eb61b7bdc401e15ab08100de9627e164"
+    },
+    {
+      "path": "frontend/src/pages/HouseholdPage.jsx",
+      "sha256": "ab22a303ad985056128eac130ec4f8907ee4c240d617faaf5b5b0ffb3ed0b3e9"
+    },
+    {
+      "path": "frontend/src/pages/SelfApplicationPage.jsx",
+      "sha256": "cff7caea4016b109bb574fc850056b0a4c539d6c8213a654e95b05e8bfb9b93b"
+    },
+    {
+      "path": "frontend/src/pages/SelfDocumentsPage.jsx",
+      "sha256": "564e00e3fc65694ae5367ccfd2a6363b5f35ac6deb4671c6544aff9baf537fb8"
+    },
+    {
+      "path": "frontend/src/styles/preparation-workspace.css",
+      "sha256": "4226d136689075f9226b7595ac70877a116caa126a7c43e4198d1912ac7b9230"
+    },
+    {
+      "path": "frontend/src/utils/preparationNextAction.js",
+      "sha256": "c7ce05aa3ac35109e4a0aa082b14f7b6b4788ac8630bdf306f9c9319ea024d0b"
+    },
+    {
+      "path": "frontend/src/utils/preparationWorkspace.js",
+      "sha256": "48f612d796c5b12474136d14d9163cb3ca4325940cee3c6e34cca523617a1ed3"
+    }
+  ]
+}

@@ -474,7 +474,7 @@ test('35 dashboard samples retain eight requests and assessment tabs do not relo
     assessment: initial,
     tabReads: calls
   };
-  const folder = path.resolve('../docs/commercial-experience-v2/sprint-3.1');
+  const folder = path.resolve('../docs/commercial-experience-v2/sprint-4');
   fs.mkdirSync(folder, {
     recursive: true
   });
