@@ -196,6 +196,11 @@ def normalize_work_periods(periods, *, as_of):
                 if end >= anniversary:
                     break
                 years -= 1
+            # Contain the unresolved interrupted-history boundary without
+            # changing hours or year arithmetic: gaps must not silently turn
+            # a sub-anniversary amount of qualifying work into a public total.
+            if years and sum((b - a).days for a, b in spans[kind]) < (anniversary - first).days:
+                blockers.append(kind + "_work_calendar_boundary_requires_review")
         summary[kind] = {"credited_hours": float(round(hours, 6)), "completed_years": years}
     return {"window_start": window.isoformat(), "end_exclusive": as_of.isoformat(),
             "hours_per_week_cap": 30, "periods": len(periods), "work": summary,

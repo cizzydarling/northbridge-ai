@@ -1,0 +1,14 @@
+{
+  "parent_sha": "c754c20977ad216461b3d3be4bf9c4fb9a780398",
+  "branch": "codex/soft-launch-work-boundary-containment",
+  "candidate_identity": "Containing commit, externally pinned after commit",
+  "backend_passed": 437,
+  "failed": 0,
+  "manual_accessibility": "DEFERRED BY OWNER — NOT FULLY VERIFIED",
+  "independent_rule_signoff": false,
+  "normalization_arithmetic_changed": false,
+  "scope": "Fail-closed public-score guard for supplied gap-dependent work boundaries, including high-wage subsets",
+  "production_operations": 0,
+  "published": false,
+  "deployed": false
+}

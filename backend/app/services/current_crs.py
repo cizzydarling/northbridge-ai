@@ -75,6 +75,7 @@ def calculate_current_crs(raw, *, as_of):
                     missing.append('unknown_work_noc')
                     break
                 normalized = normalize_work_periods(subset, as_of=as_of)
+                missing.extend(normalized['blockers'])
                 if normalized['work']['canadian']['completed_years'] >= 1:
                     high_wage = points
                     break

@@ -37,6 +37,11 @@
       "sha256": "f29c589a04bc7fff57c9967ce1058ea9444354839ebdb32b6621a404ca9ac285"
     },
     {
+      "path": "backend/app/services/current_crs.py",
+      "bytes": 6669,
+      "sha256": "3a07755bc3da0da9465f05e7daa55f8b3c682cf133120db70ed6fda5faa776ff"
+    },
+    {
       "path": "backend/app/services/document_generator_service.py",
       "bytes": 16703,
       "sha256": "5656303183d5703e9fe3f7f6ba2ef37864515068478e34f7313c0ea7a7c39951"
@@ -50,6 +55,11 @@
       "path": "backend/app/services/language_assessment_service.py",
       "bytes": 5558,
       "sha256": "fd2b62873d315f51d03aa1346f60ccd0c6703ab0f3115f06321c84442b36dfbb"
+    },
+    {
+      "path": "backend/app/services/official_crs.py",
+      "bytes": 21044,
+      "sha256": "4cbe9ec26230d66a2ba3cb91467479f687c69cdbb6861005b26a3a79cbcb2c3d"
     },
     {
       "path": "backend/e2e_server.py",
@@ -75,6 +85,11 @@
       "path": "backend/tests/test_standalone_drafts_sprint7.py",
       "bytes": 3377,
       "sha256": "cef8bf437482ba48270b7252c9b79807137e463b3c90a5a622f01a9edea1409d"
+    },
+    {
+      "path": "backend/tests/test_work_boundary_containment.py",
+      "bytes": 4518,
+      "sha256": "70d70d3817f6c13ad70d0bb645326c821879ff19c57f187a3effa680cf165c26"
     },
     {
       "path": "docs/commercial-experience-v2/language-date-correction/README.md",
@@ -132,9 +147,29 @@
       "sha256": "9292777e40e2fc908c2406d02a4358fe9eaa86c4f7335f3f25f55fc052642b1d"
     },
     {
+      "path": "docs/commercial-experience-v2/soft-launch-containment/README.md",
+      "bytes": 4804,
+      "sha256": "6ed8fbda63e4881f2b6b0fa7180472fe7798942f4548383a375227c633e3999e"
+    },
+    {
+      "path": "docs/commercial-experience-v2/soft-launch-containment/acceptance-summary.json",
+      "bytes": 581,
+      "sha256": "ff974ef94cfbd98b483fba3a6f72f7422c84c07dc36e6a716088bd75073caa50"
+    },
+    {
+      "path": "docs/commercial-experience-v2/soft-launch-containment/backend-results.xml",
+      "bytes": 61855,
+      "sha256": "5b8f37ad6f775363f753cae4afa97f7d9c45410c8d91a881c3b984a42b12f4cc"
+    },
+    {
+      "path": "docs/commercial-experience-v2/soft-launch-containment/retained-work-boundary-inputs.json",
+      "bytes": 2425,
+      "sha256": "9292777e40e2fc908c2406d02a4358fe9eaa86c4f7335f3f25f55fc052642b1d"
+    },
+    {
       "path": "docs/commercial-experience-v2/sprint-8/DEPLOYMENT-RUNBOOK.md",
-      "bytes": 6928,
-      "sha256": "1abbffb690459ddc8d1a3b2edbe6c9509d5161b1d57cbf5eb886aaf6fb51e833"
+      "bytes": 8447,
+      "sha256": "2a90346d1ea1c5b7643f294628338343238323837fb273481ac5143c888f2b59"
     },
     {
       "path": "docs/commercial-experience-v2/sprint-8/ENTITLEMENTS.md",
@@ -143,8 +178,8 @@
     },
     {
       "path": "docs/commercial-experience-v2/sprint-8/IMMIGRATION-RULE-REVIEW.md",
-      "bytes": 4025,
-      "sha256": "fcf82f3115f2c2969d9939952e4bc00556cd50d3cd56f0c2da5604e6491944b7"
+      "bytes": 5544,
+      "sha256": "f9c0850e24b4ae4c697c94ec42b8095169f09daa184f0769473ea706267f49f4"
     },
     {
       "path": "docs/commercial-experience-v2/sprint-8/MANUAL-ACCESSIBILITY.md",
@@ -587,6 +622,6 @@
       "sha256": "9be552b4a4869deb271005d6b0f6c2139bcabdf15f56d2ca1d7ac52b86e7d2ec"
     }
   ],
-  "replacement_baseline": "93fa89e81eb9014bee6f24ea0953274cea3690a4",
+  "replacement_baseline": "c754c20977ad216461b3d3be4bf9c4fb9a780398",
   "candidate_identity": "The containing immutable Git commit; exact SHA is recorded in the external release-candidate.json after commit, avoiding a self-hash cycle."
 }
