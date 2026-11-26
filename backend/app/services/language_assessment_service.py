@@ -88,17 +88,18 @@ def assessment_payload(record, *, as_of=None):
     supported = record.mapping_version == VERSION
     try:
         skills = convert(record.exam, record.edition, record.raw_scores) if supported else {}
-    except ValueError:
+    except (TypeError, ValueError):
         supported, skills = False, {}
     if not supported:
         skills = {s: {"benchmark": None, "at_least": False, "status": "unsupported_mapping"} for s in SKILLS}
     expired = as_of >= expiry
+    future_dated = record.test_date > as_of
     complete = all(x["benchmark"] is not None for x in skills.values())
     return {"id": record.id, "language": record.language, "exam": record.exam,
             "edition": record.edition, "test_date": record.test_date,
             "expires_on": expiry, "raw_scores": record.raw_scores, "skills": skills,
-            "status": "unsupported_mapping" if not supported else "expired" if expired else "current" if complete else "below_published_range",
-            "usable": not expired and complete, "provenance": "user_reported",
+            "status": "unsupported_mapping" if not supported else "future_dated" if future_dated else "expired" if expired else "current" if complete else "below_published_range",
+            "usable": not future_dated and not expired and complete, "provenance": "user_reported",
             "independently_verified": False, "mapping_version": record.mapping_version,
             "source": SOURCE, "source_checked_on": "2026-10-18", "mapping_digest": MAPPING_DIGEST if supported else None,
             "mapping_review_status": "SOURCE_COMPARED_INDEPENDENT_REVIEW_PENDING",

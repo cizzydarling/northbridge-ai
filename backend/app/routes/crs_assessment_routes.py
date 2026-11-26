@@ -48,19 +48,19 @@ class ScenarioRequest(BaseModel):
         return self
 
 
-def language_context(db, user):
+def language_context(db, user, *, as_of):
     result = {}
     for selection in db.query(LanguageSelection).filter_by(user_id=user.id):
         record = db.query(LanguageAssessment).filter_by(id=selection.assessment_id, user_id=user.id, language=selection.language).first()
         if record:
-            result[selection.language] = assessment_payload(record)
+            result[selection.language] = assessment_payload(record, as_of=as_of)
     return result
 
 
 @router.post("")
 def assess_inputs(payload: ScenarioRequest, db: Session = Depends(get_db), user=Depends(require_self_user)):
-    evidence = language_context(db, user)
     as_of = payload.as_of or today()
+    evidence = language_context(db, user, as_of=as_of)
     # Current evidence never becomes valid by selecting a historical/future scenario date.
     profile = db.query(Profile).filter_by(user_id=user.id).first()
     profile_context = {key: getattr(profile, key, None) for key in ("age", "education")} if profile else {}

@@ -44,7 +44,8 @@ def catalog():
 def list_assessments(db: Session = Depends(get_db), user=Depends(require_self_user)):
     records = db.query(LanguageAssessment).filter_by(user_id=user.id).order_by(LanguageAssessment.id.desc()).all()
     selected = {r.language: r.assessment_id for r in db.query(LanguageSelection).filter_by(user_id=user.id)}
-    return {"assessments": [assessment_payload(r) for r in records], "selected": selected,
+    as_of = today()
+    return {"assessments": [assessment_payload(r, as_of=as_of) for r in records], "selected": selected,
             "unknown": [lang for lang in ("en", "fr") if not selected.get(lang)]}
 
 
@@ -57,7 +58,7 @@ def create_assessment(payload: AssessmentInput, db: Session = Depends(get_db), u
     db.add(record)
     db.commit()
     db.refresh(record)
-    return assessment_payload(record)
+    return assessment_payload(record, as_of=today())
 
 
 @router.put("/current/{language}")
@@ -67,7 +68,7 @@ def select_assessment(language: Literal["en", "fr"], payload: SelectionInput, db
         record = db.query(LanguageAssessment).filter_by(id=payload.assessment_id, user_id=user.id, language=language).first()
         if not record:
             raise HTTPException(404, "Assessment not found")
-        if not assessment_payload(record)["usable"]:
+        if not assessment_payload(record, as_of=today())["usable"]:
             raise HTTPException(409, "Assessment is expired or outside the published mapping range")
     selection = db.get(LanguageSelection, (user.id, language))
     if selection is None:

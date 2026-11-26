@@ -57,7 +57,7 @@ def response(case_id, saved, *, db=None, user=None):
         context["profile"] = {key: getattr(profile, key, None) for key in ("age", "education")}
         context["selected_languages"] = {language: {key: record.get(key) for key in
             ("id", "status", "usable", "skills", "expires_on", "mapping_version", "source")}
-            for language, record in language_context(db, user).items()}
+            for language, record in language_context(db, user, as_of=as_of).items()}
     return {"case_id": case_id, "revision": saved.get("revision", 0), "facts": facts.model_dump(),
             "score": None, "missing_inputs": missing_evidence(facts), "validation_status": "REVIEW_REQUIRED",
             "ruleset_version": rule.version, "effective_date": rule.effective_from,
@@ -130,11 +130,11 @@ def save_scenario_preparation(db, user, case_id, body):
         raise HTTPException(409, "Scenarios changed; reload before saving")
     from app.services.language_assessment_service import today
     from app.routes.crs_assessment_routes import language_context
-    evidence = language_context(db, user)
+    as_of = today()
+    evidence = language_context(db, user, as_of=as_of)
     provenance = {language: {key: value[key].isoformat() if isinstance(value.get(key), date) else value.get(key)
                              for key in ("id", "mapping_version", "mapping_digest", "expires_on", "status")}
                   for language, value in evidence.items()}
-    as_of = today()
     rule = candidate_for(as_of)
     prepared = []
     for item in body.items:

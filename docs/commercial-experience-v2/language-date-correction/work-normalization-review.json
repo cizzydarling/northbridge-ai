@@ -1,0 +1,91 @@
+{
+  "baseline_sha": "93fa89e81eb9014bee6f24ea0953274cea3690a4",
+  "algorithm_changed": false,
+  "independent_review": "REQUIRED",
+  "provenance": "Retained bounded reconciliation observations; not rerun for this correction",
+  "as_of": "2026-11-25",
+  "cases": [
+    {
+      "id": "contiguous-364-days",
+      "inputs": [
+        {
+          "country": "CA",
+          "start_date": "2025-01-01",
+          "end_date": "2025-12-31",
+          "weekly_hours": 30,
+          "noc_code": "21231",
+          "paid": true,
+          "authorized": true,
+          "full_time_student": false,
+          "self_employed": false,
+          "duties_match": true
+        }
+      ],
+      "observed": {
+        "window_start": "2016-11-25",
+        "end_exclusive": "2026-11-25",
+        "hours_per_week_cap": 30,
+        "periods": 1,
+        "work": {
+          "canadian": {
+            "credited_hours": 1560.0,
+            "completed_years": 0
+          },
+          "foreign": {
+            "credited_hours": 0.0,
+            "completed_years": 0
+          }
+        },
+        "blockers": [],
+        "evidence_status": "declared_not_independently_verified"
+      }
+    },
+    {
+      "id": "interrupted-equivalent-hours",
+      "inputs": [
+        {
+          "country": "CA",
+          "start_date": "2024-01-01",
+          "end_date": "2024-07-01",
+          "weekly_hours": 30,
+          "noc_code": "21231",
+          "paid": true,
+          "authorized": true,
+          "full_time_student": false,
+          "self_employed": false,
+          "duties_match": true
+        },
+        {
+          "country": "CA",
+          "start_date": "2025-01-01",
+          "end_date": "2025-07-02",
+          "weekly_hours": 30,
+          "noc_code": "21231",
+          "paid": true,
+          "authorized": true,
+          "full_time_student": false,
+          "self_employed": false,
+          "duties_match": true
+        }
+      ],
+      "observed": {
+        "window_start": "2016-11-25",
+        "end_exclusive": "2026-11-25",
+        "hours_per_week_cap": 30,
+        "periods": 2,
+        "work": {
+          "canadian": {
+            "credited_hours": 1560.0,
+            "completed_years": 1
+          },
+          "foreign": {
+            "credited_hours": 0.0,
+            "completed_years": 0
+          }
+        },
+        "blockers": [],
+        "evidence_status": "declared_not_independently_verified"
+      }
+    }
+  ]
+}

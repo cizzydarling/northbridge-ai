@@ -13,3 +13,8 @@ Independent expected examples use listening/reading/writing/speaking order: IELT
 The active numerical route uses `current_crs.py` through the assessment service. The older `official_crs.py` candidate/`crs_versions.py` pending-review registry is not itself evidence that current numerical ranking is disabled. AI does not calculate or repeat totals.
 
 **Outstanding gate:** a qualified independent human reviewer must reconcile the full supported scope, NOC schedules, effective dates, exceptional remuneration, spouse rules, work normalization, transferability and language boundaries against official sources; record reviewer identity, findings and approval of the pinned implementation digests. Until then IMMIGRATION RULE ACCEPTANCE remains BLOCKED. Do not silently switch rules or represent estimates as official results.
+
+
+## Replacement candidate: targeted language-date correction
+
+The commit containing [the correction package](../language-date-correction/README.md) replaces frozen93fa89e81eb9014bee6f24ea0953274cea3690a4. The final complete SHA is pinned in the external release handoff; this document does not self-certify that SHA. Requested-date payload construction and future classification are corrected; numerical rules/tables/review flags are unchanged. EN469/FR494 historical results, expiry boundaries and owned selection/scenario regressions passed. Independent rule acceptance remains BLOCKED. Review [the retained complete interrupted/contiguous work boundary evidence](../language-date-correction/work-normalization-review.json) before accepting that numerical scope. No work algorithm or containment changed.

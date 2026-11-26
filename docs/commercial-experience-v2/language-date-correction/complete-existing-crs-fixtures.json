@@ -1,0 +1,321 @@
+{
+  "frozen_sha": "93fa89e81eb9014bee6f24ea0953274cea3690a4",
+  "provenance": "Literal materialization of BASE and updates in existing test_current_crs.py, no calculations or tests executed for this export",
+  "fixtures": [
+    {
+      "test": "test_better_offer_or_work_never_add_both",
+      "as_of": "2026-11-22",
+      "inputs": {
+        "age": 29,
+        "education": "master",
+        "education_evidence_current": true,
+        "spouse_status": "none",
+        "first_language": "en",
+        "english": {
+          "listening": 9,
+          "reading": 9,
+          "writing": 9,
+          "speaking": 9
+        },
+        "no_second_language_test": true,
+        "language_evidence_current": true,
+        "canadian_work_years": 0,
+        "foreign_work_years": 3,
+        "foreign_work_qualified": true,
+        "certificate_of_qualification": false,
+        "provincial_nomination": false,
+        "canadian_education": "none",
+        "sibling_in_canada": false,
+        "additional_evidence_qualified": true,
+        "has_qualifying_offer": true,
+        "canadian_work_qualified": true,
+        "canadian_work_single_noc": "21231",
+        "qualifying_offer_noc": "41200",
+        "qualifying_offer_requirements_confirmed": true
+      },
+      "expected_work_option": 0,
+      "expected_offer_option": 100,
+      "expected_selected": 100,
+      "expected_score": 569
+    },
+    {
+      "test": "test_better_offer_or_work_never_add_both",
+      "as_of": "2026-11-22",
+      "inputs": {
+        "age": 29,
+        "education": "master",
+        "education_evidence_current": true,
+        "spouse_status": "none",
+        "first_language": "en",
+        "english": {
+          "listening": 9,
+          "reading": 9,
+          "writing": 9,
+          "speaking": 9
+        },
+        "no_second_language_test": true,
+        "language_evidence_current": true,
+        "canadian_work_years": 1,
+        "foreign_work_years": 3,
+        "foreign_work_qualified": true,
+        "certificate_of_qualification": false,
+        "provincial_nomination": false,
+        "canadian_education": "none",
+        "sibling_in_canada": false,
+        "additional_evidence_qualified": true,
+        "has_qualifying_offer": true,
+        "canadian_work_qualified": true,
+        "canadian_work_single_noc": "21231",
+        "qualifying_offer_noc": "41200",
+        "qualifying_offer_requirements_confirmed": true
+      },
+      "expected_work_option": 80,
+      "expected_offer_option": 100,
+      "expected_selected": 100,
+      "expected_score": 569
+    },
+    {
+      "test": "test_better_offer_or_work_never_add_both",
+      "as_of": "2026-11-22",
+      "inputs": {
+        "age": 29,
+        "education": "master",
+        "education_evidence_current": true,
+        "spouse_status": "none",
+        "first_language": "en",
+        "english": {
+          "listening": 9,
+          "reading": 9,
+          "writing": 9,
+          "speaking": 9
+        },
+        "no_second_language_test": true,
+        "language_evidence_current": true,
+        "canadian_work_years": 2,
+        "foreign_work_years": 3,
+        "foreign_work_qualified": true,
+        "certificate_of_qualification": false,
+        "provincial_nomination": false,
+        "canadian_education": "none",
+        "sibling_in_canada": false,
+        "additional_evidence_qualified": true,
+        "has_qualifying_offer": true,
+        "canadian_work_qualified": true,
+        "canadian_work_single_noc": "21231",
+        "qualifying_offer_noc": "41200",
+        "qualifying_offer_requirements_confirmed": true
+      },
+      "expected_work_option": 93,
+      "expected_offer_option": 100,
+      "expected_selected": 100,
+      "expected_score": 569
+    },
+    {
+      "test": "test_better_offer_or_work_never_add_both",
+      "as_of": "2026-11-22",
+      "inputs": {
+        "age": 29,
+        "education": "master",
+        "education_evidence_current": true,
+        "spouse_status": "none",
+        "first_language": "en",
+        "english": {
+          "listening": 9,
+          "reading": 9,
+          "writing": 9,
+          "speaking": 9
+        },
+        "no_second_language_test": true,
+        "language_evidence_current": true,
+        "canadian_work_years": 3,
+        "foreign_work_years": 3,
+        "foreign_work_qualified": true,
+        "certificate_of_qualification": false,
+        "provincial_nomination": false,
+        "canadian_education": "none",
+        "sibling_in_canada": false,
+        "additional_evidence_qualified": true,
+        "has_qualifying_offer": true,
+        "canadian_work_qualified": true,
+        "canadian_work_single_noc": "21231",
+        "qualifying_offer_noc": "41200",
+        "qualifying_offer_requirements_confirmed": true
+      },
+      "expected_work_option": 104,
+      "expected_offer_option": 100,
+      "expected_selected": 104,
+      "expected_score": 573
+    },
+    {
+      "test": "test_better_offer_or_work_never_add_both",
+      "as_of": "2026-11-22",
+      "inputs": {
+        "age": 29,
+        "education": "master",
+        "education_evidence_current": true,
+        "spouse_status": "none",
+        "first_language": "en",
+        "english": {
+          "listening": 9,
+          "reading": 9,
+          "writing": 9,
+          "speaking": 9
+        },
+        "no_second_language_test": true,
+        "language_evidence_current": true,
+        "canadian_work_years": 4,
+        "foreign_work_years": 3,
+        "foreign_work_qualified": true,
+        "certificate_of_qualification": false,
+        "provincial_nomination": false,
+        "canadian_education": "none",
+        "sibling_in_canada": false,
+        "additional_evidence_qualified": true,
+        "has_qualifying_offer": true,
+        "canadian_work_qualified": true,
+        "canadian_work_single_noc": "21231",
+        "qualifying_offer_noc": "41200",
+        "qualifying_offer_requirements_confirmed": true
+      },
+      "expected_work_option": 112,
+      "expected_offer_option": 100,
+      "expected_selected": 112,
+      "expected_score": 581
+    },
+    {
+      "test": "test_better_offer_or_work_never_add_both",
+      "as_of": "2026-11-22",
+      "inputs": {
+        "age": 29,
+        "education": "master",
+        "education_evidence_current": true,
+        "spouse_status": "none",
+        "first_language": "en",
+        "english": {
+          "listening": 9,
+          "reading": 9,
+          "writing": 9,
+          "speaking": 9
+        },
+        "no_second_language_test": true,
+        "language_evidence_current": true,
+        "canadian_work_years": 5,
+        "foreign_work_years": 3,
+        "foreign_work_qualified": true,
+        "certificate_of_qualification": false,
+        "provincial_nomination": false,
+        "canadian_education": "none",
+        "sibling_in_canada": false,
+        "additional_evidence_qualified": true,
+        "has_qualifying_offer": true,
+        "canadian_work_qualified": true,
+        "canadian_work_single_noc": "21231",
+        "qualifying_offer_noc": "41200",
+        "qualifying_offer_requirements_confirmed": true
+      },
+      "expected_work_option": 120,
+      "expected_offer_option": 100,
+      "expected_selected": 120,
+      "expected_score": 589
+    },
+    {
+      "test": "test_current_section_caps_and_1270",
+      "as_of": "2026-11-22",
+      "inputs": {
+        "age": 29,
+        "education": "doctorate",
+        "education_evidence_current": true,
+        "spouse_status": "none",
+        "first_language": "en",
+        "english": {
+          "listening": 12,
+          "reading": 12,
+          "writing": 12,
+          "speaking": 12
+        },
+        "no_second_language_test": false,
+        "language_evidence_current": true,
+        "canadian_work_years": 5,
+        "foreign_work_years": 3,
+        "foreign_work_qualified": true,
+        "certificate_of_qualification": true,
+        "provincial_nomination": true,
+        "canadian_education": "three_or_more_years",
+        "sibling_in_canada": true,
+        "additional_evidence_qualified": true,
+        "has_qualifying_offer": false,
+        "french": {
+          "listening": 12,
+          "reading": 12,
+          "writing": 12,
+          "speaking": 12
+        },
+        "canadian_work_qualified": true,
+        "canadian_work_single_noc": "41200"
+      },
+      "expected_section_totals": {
+        "core": 570,
+        "spouse": 0,
+        "transferability": 100,
+        "additional": 600
+      },
+      "expected_score": 1270,
+      "note": "Direct engine cap fixture uses benchmark12 declarations; public owned test conversions cap the top published band at10. This is not evidence a language exam awards benchmark12."
+    },
+    {
+      "test": "test_current_section_caps_and_1270",
+      "as_of": "2026-11-22",
+      "inputs": {
+        "age": 29,
+        "education": "doctorate",
+        "education_evidence_current": true,
+        "spouse_status": "accompanying",
+        "first_language": "en",
+        "english": {
+          "listening": 12,
+          "reading": 12,
+          "writing": 12,
+          "speaking": 12
+        },
+        "no_second_language_test": false,
+        "language_evidence_current": true,
+        "canadian_work_years": 5,
+        "foreign_work_years": 3,
+        "foreign_work_qualified": true,
+        "certificate_of_qualification": true,
+        "provincial_nomination": true,
+        "canadian_education": "three_or_more_years",
+        "sibling_in_canada": true,
+        "additional_evidence_qualified": true,
+        "has_qualifying_offer": false,
+        "french": {
+          "listening": 12,
+          "reading": 12,
+          "writing": 12,
+          "speaking": 12
+        },
+        "canadian_work_qualified": true,
+        "canadian_work_single_noc": "41200",
+        "spouse_education": "doctorate",
+        "spouse_education_evidence_current": true,
+        "spouse_language": {
+          "listening": 12,
+          "reading": 12,
+          "writing": 12,
+          "speaking": 12
+        },
+        "spouse_language_evidence_current": true,
+        "spouse_canadian_work_years": 5,
+        "spouse_work_qualified": true
+      },
+      "expected_section_totals": {
+        "core": 530,
+        "spouse": 40,
+        "transferability": 100,
+        "additional": 600
+      },
+      "expected_score": 1270,
+      "note": "Direct engine cap fixture uses benchmark12 declarations; public owned test conversions cap the top published band at10. This is not evidence a language exam awards benchmark12."
+    }
+  ]
+}

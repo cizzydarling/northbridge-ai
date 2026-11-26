@@ -1,0 +1,189 @@
+{
+  "baseline_sha": "93fa89e81eb9014bee6f24ea0953274cea3690a4",
+  "candidate_identity": "Containing Git commit; exact SHA pinned in external release-candidate.json after commit to avoid self-reference",
+  "before_correction": {
+    "command": "pytest backend/tests/test_language_evidence_dates.py -k historical_expired_today -q",
+    "failed": 2,
+    "observed_scores": {
+      "en": null,
+      "fr": null
+    },
+    "expected_scores": {
+      "en": 469,
+      "fr": 494
+    }
+  },
+  "targeted": {
+    "passed": 214,
+    "failed": 0,
+    "skipped": 0
+  },
+  "final_backend": {
+    "passed": 597,
+    "failed": 0,
+    "skipped": 0
+  },
+  "frontend_contracts": {
+    "passed": 49,
+    "failed": 0
+  },
+  "lint": "PASS",
+  "production_build": "PASS (Playwright local web server npx vite build)",
+  "browser": {
+    "passed": 6,
+    "failed": 0
+  },
+  "preserved_routes": 39,
+  "historical_navigation_targets": 23,
+  "workspace_request_budgets": [
+    {
+      "language": "en",
+      "workspace": "dashboard",
+      "condition": "cold",
+      "get_requests": 8,
+      "budget": 8
+    },
+    {
+      "language": "en",
+      "workspace": "dashboard",
+      "condition": "warm",
+      "get_requests": 8,
+      "budget": 8
+    },
+    {
+      "language": "en",
+      "workspace": "assessment",
+      "condition": "cold",
+      "get_requests": 6,
+      "budget": 6
+    },
+    {
+      "language": "en",
+      "workspace": "assessment",
+      "condition": "warm",
+      "get_requests": 0,
+      "budget": 6
+    },
+    {
+      "language": "en",
+      "workspace": "preparation",
+      "condition": "cold",
+      "get_requests": 8,
+      "budget": 8
+    },
+    {
+      "language": "en",
+      "workspace": "preparation",
+      "condition": "warm",
+      "get_requests": 8,
+      "budget": 8
+    },
+    {
+      "language": "en",
+      "workspace": "explore",
+      "condition": "cold",
+      "get_requests": 2,
+      "budget": 2
+    },
+    {
+      "language": "en",
+      "workspace": "explore",
+      "condition": "warm",
+      "get_requests": 2,
+      "budget": 2
+    },
+    {
+      "language": "en",
+      "workspace": "learning",
+      "condition": "cold",
+      "get_requests": 3,
+      "budget": 3
+    },
+    {
+      "language": "en",
+      "workspace": "learning",
+      "condition": "warm",
+      "get_requests": 3,
+      "budget": 3
+    },
+    {
+      "language": "fr",
+      "workspace": "dashboard",
+      "condition": "cold",
+      "get_requests": 8,
+      "budget": 8
+    },
+    {
+      "language": "fr",
+      "workspace": "dashboard",
+      "condition": "warm",
+      "get_requests": 8,
+      "budget": 8
+    },
+    {
+      "language": "fr",
+      "workspace": "assessment",
+      "condition": "cold",
+      "get_requests": 6,
+      "budget": 6
+    },
+    {
+      "language": "fr",
+      "workspace": "assessment",
+      "condition": "warm",
+      "get_requests": 0,
+      "budget": 6
+    },
+    {
+      "language": "fr",
+      "workspace": "preparation",
+      "condition": "cold",
+      "get_requests": 8,
+      "budget": 8
+    },
+    {
+      "language": "fr",
+      "workspace": "preparation",
+      "condition": "warm",
+      "get_requests": 8,
+      "budget": 8
+    },
+    {
+      "language": "fr",
+      "workspace": "explore",
+      "condition": "cold",
+      "get_requests": 2,
+      "budget": 2
+    },
+    {
+      "language": "fr",
+      "workspace": "explore",
+      "condition": "warm",
+      "get_requests": 2,
+      "budget": 2
+    },
+    {
+      "language": "fr",
+      "workspace": "learning",
+      "condition": "cold",
+      "get_requests": 3,
+      "budget": 3
+    },
+    {
+      "language": "fr",
+      "workspace": "learning",
+      "condition": "warm",
+      "get_requests": 3,
+      "budget": 3
+    }
+  ],
+  "initial_runs": {
+    "sandbox_frontend_browser": "spawn EPERM before application checks; authorized retry succeeded",
+    "targeted_intermediate": "213 passed / 1 failed (null raw-score payload handling); corrected existing helper catch, final targeted214 passed"
+  },
+  "payments": 0,
+  "production_writes": 0,
+  "provider_calls": 0,
+  "independent_rule_signoff": false,
+  "manual_accessibility": "OUTSTANDING"
+}

@@ -25,3 +25,8 @@ IMMIGRATION RULE ACCEPTANCE: BLOCKED
 PRODUCTION DEPLOYMENT: BLOCKED
 
 PAID COMMERCIAL LAUNCH: BLOCKED
+
+
+## Superseding targeted language-date candidate
+
+The prior accepted implementation is superseded only for the confirmed language-date path by [this correction](../language-date-correction/README.md). Historical frozen93fa89e81eb9014bee6f24ea0953274cea3690a4 evidence remains available. Candidate identity is the containing replacement commit, reported with a complete SHA in the external handoff. The new package records affected-scope revalidation and remaining independent/manual gates; prior totals are not silently claimed as new runs.

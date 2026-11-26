@@ -1,0 +1,852 @@
+{
+  "conditions": "Local Chromium production build; synthetic SQLite; networkidle readiness; first navigation versus immediate repeat, no network throttling",
+  "measurements": [
+    {
+      "name": "dashboard",
+      "condition": "cold",
+      "readiness_ms": 2091,
+      "requests": [
+        {
+          "path": "/app/bootstrap",
+          "status": 200,
+          "method": "GET",
+          "timing": {
+            "startTime": 1795664737098.8171,
+            "domainLookupStart": 0.245,
+            "domainLookupEnd": 0.256,
+            "connectStart": 0.256,
+            "secureConnectionStart": -1,
+            "connectEnd": 0.891,
+            "requestStart": 1.003,
+            "responseStart": 10.988,
+            "responseEnd": 17.9
+          }
+        },
+        {
+          "path": "/profiles/me",
+          "status": 200,
+          "method": "GET",
+          "timing": {
+            "startTime": 1795664737580.535,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.365,
+            "responseStart": 7.758,
+            "responseEnd": 15.126
+          }
+        },
+        {
+          "path": "/application-cases/context",
+          "status": 200,
+          "method": "GET",
+          "timing": {
+            "startTime": 1795664737584.312,
+            "domainLookupStart": 0.229,
+            "domainLookupEnd": 0.24,
+            "connectStart": 0.24,
+            "secureConnectionStart": -1,
+            "connectEnd": 0.568,
+            "requestStart": 0.636,
+            "responseStart": 16.478,
+            "responseEnd": 26.933
+          }
+        },
+        {
+          "path": "/preparation/cases/1/drafts",
+          "status": 200,
+          "method": "GET",
+          "timing": {
+            "startTime": 1795664737617.244,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.526,
+            "responseStart": 245.422,
+            "responseEnd": 259.097
+          }
+        },
+        {
+          "path": "/self-documents/",
+          "status": 200,
+          "method": "GET",
+          "timing": {
+            "startTime": 1795664737618.9028,
+            "domainLookupStart": 0.866,
+            "domainLookupEnd": 0.877,
+            "connectStart": 0.877,
+            "secureConnectionStart": -1,
+            "connectEnd": 1.526,
+            "requestStart": 1.599,
+            "responseStart": 245.235,
+            "responseEnd": 260.099
+          }
+        },
+        {
+          "path": "/language-assessments",
+          "status": 200,
+          "method": "GET",
+          "timing": {
+            "startTime": 1795664737619.565,
+            "domainLookupStart": 0.159,
+            "domainLookupEnd": 0.159,
+            "connectStart": 0.159,
+            "secureConnectionStart": -1,
+            "connectEnd": 1.189,
+            "requestStart": 1.257,
+            "responseStart": 253.34,
+            "responseEnd": 268.362
+          }
+        },
+        {
+          "path": "/self/application/saved",
+          "status": 404,
+          "method": "GET",
+          "timing": {
+            "startTime": 1795664737617.099,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.389,
+            "responseStart": 266.403,
+            "responseEnd": 280.124
+          }
+        },
+        {
+          "path": "/application-cases/context",
+          "status": 200,
+          "method": "GET",
+          "timing": {
+            "startTime": 1795664737927.685,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.314,
+            "responseStart": 10.353,
+            "responseEnd": 16.379
+          }
+        }
+      ],
+      "budget": 8
+    },
+    {
+      "name": "dashboard",
+      "condition": "warm",
+      "readiness_ms": 1171,
+      "requests": [
+        {
+          "path": "/app/bootstrap",
+          "status": 200,
+          "method": "GET",
+          "timing": {
+            "startTime": 1795664739126.3042,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.435,
+            "responseStart": 8.649,
+            "responseEnd": 20.887
+          }
+        },
+        {
+          "path": "/profiles/me",
+          "status": 200,
+          "method": "GET",
+          "timing": {
+            "startTime": 1795664739480.928,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 1.002,
+            "responseStart": 15.945,
+            "responseEnd": 36.405
+          }
+        },
+        {
+          "path": "/application-cases/context",
+          "status": 200,
+          "method": "GET",
+          "timing": {
+            "startTime": 1795664739485.181,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.775,
+            "responseStart": 20.035,
+            "responseEnd": 43.737
+          }
+        },
+        {
+          "path": "/preparation/cases/1/drafts",
+          "status": 200,
+          "method": "GET",
+          "timing": {
+            "startTime": 1795664739519.5242,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.373,
+            "responseStart": 15.902,
+            "responseEnd": 28.974
+          }
+        },
+        {
+          "path": "/language-assessments",
+          "status": 200,
+          "method": "GET",
+          "timing": {
+            "startTime": 1795664739523.349,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.264,
+            "responseStart": 13.174,
+            "responseEnd": 28.519
+          }
+        },
+        {
+          "path": "/self-documents/",
+          "status": 200,
+          "method": "GET",
+          "timing": {
+            "startTime": 1795664739519.653,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.489,
+            "responseStart": 18.242,
+            "responseEnd": 30.031
+          }
+        },
+        {
+          "path": "/self/application/saved",
+          "status": 404,
+          "method": "GET",
+          "timing": {
+            "startTime": 1795664739515.1428,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.461,
+            "responseStart": 26.477,
+            "responseEnd": 34.531
+          }
+        },
+        {
+          "path": "/application-cases/context",
+          "status": 200,
+          "method": "GET",
+          "timing": {
+            "startTime": 1795664739548.164,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.325,
+            "responseStart": 8.506,
+            "responseEnd": 13.085
+          }
+        }
+      ],
+      "budget": 8
+    },
+    {
+      "name": "assessment",
+      "condition": "cold",
+      "readiness_ms": 1079,
+      "requests": [
+        {
+          "path": "/app/bootstrap",
+          "status": 200,
+          "method": "GET",
+          "timing": {
+            "startTime": 1795664740209.682,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 1.098,
+            "responseStart": 11.75,
+            "responseEnd": 19.494
+          }
+        },
+        {
+          "path": "/profiles/me",
+          "status": 200,
+          "method": "GET",
+          "timing": {
+            "startTime": 1795664740558.676,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.303,
+            "responseStart": 13.044,
+            "responseEnd": 18.295
+          }
+        },
+        {
+          "path": "/application-cases/context",
+          "status": 200,
+          "method": "GET",
+          "timing": {
+            "startTime": 1795664740561.5818,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.656,
+            "responseStart": 20.386,
+            "responseEnd": 28.042
+          }
+        },
+        {
+          "path": "/preparation/cases/1/crs-inputs",
+          "status": 200,
+          "method": "GET",
+          "timing": {
+            "startTime": 1795664740592.1882,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.408,
+            "responseStart": 11.43,
+            "responseEnd": 19.793
+          }
+        },
+        {
+          "path": "/language-assessments",
+          "status": 200,
+          "method": "GET",
+          "timing": {
+            "startTime": 1795664740592.1172,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.283,
+            "responseStart": 11.965,
+            "responseEnd": 20.691
+          }
+        },
+        {
+          "path": "/application-cases/context",
+          "status": 200,
+          "method": "GET",
+          "timing": {
+            "startTime": 1795664740610.668,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.36,
+            "responseStart": 10.154,
+            "responseEnd": 15.118
+          }
+        }
+      ],
+      "budget": 6
+    },
+    {
+      "name": "assessment",
+      "condition": "warm",
+      "readiness_ms": 34,
+      "requests": [],
+      "budget": 6
+    },
+    {
+      "name": "preparation",
+      "condition": "cold",
+      "readiness_ms": 1173,
+      "requests": [
+        {
+          "path": "/app/bootstrap",
+          "status": 200,
+          "method": "GET",
+          "timing": {
+            "startTime": 1795664741390.398,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.294,
+            "responseStart": 9.631,
+            "responseEnd": 23.63
+          }
+        },
+        {
+          "path": "/profiles/me",
+          "status": 200,
+          "method": "GET",
+          "timing": {
+            "startTime": 1795664741785.8428,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.992,
+            "responseStart": 18.255,
+            "responseEnd": 38.183
+          }
+        },
+        {
+          "path": "/application-cases/context",
+          "status": 200,
+          "method": "GET",
+          "timing": {
+            "startTime": 1795664741793.1638,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.895,
+            "responseStart": 21.7,
+            "responseEnd": 47.824
+          }
+        },
+        {
+          "path": "/self/application/saved",
+          "status": 404,
+          "method": "GET",
+          "timing": {
+            "startTime": 1795664741826.92,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.288,
+            "responseStart": 22.125,
+            "responseEnd": 31.308
+          }
+        },
+        {
+          "path": "/self-documents/",
+          "status": 200,
+          "method": "GET",
+          "timing": {
+            "startTime": 1795664741831.169,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.393,
+            "responseStart": 20.823,
+            "responseEnd": 33.634
+          }
+        },
+        {
+          "path": "/preparation/cases/1/drafts",
+          "status": 200,
+          "method": "GET",
+          "timing": {
+            "startTime": 1795664741831.0552,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.295,
+            "responseStart": 22.43,
+            "responseEnd": 35.611
+          }
+        },
+        {
+          "path": "/language-assessments",
+          "status": 200,
+          "method": "GET",
+          "timing": {
+            "startTime": 1795664741835.47,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.277,
+            "responseStart": 18.392,
+            "responseEnd": 35.34
+          }
+        },
+        {
+          "path": "/application-cases/context",
+          "status": 200,
+          "method": "GET",
+          "timing": {
+            "startTime": 1795664741860.6519,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.291,
+            "responseStart": 9.2,
+            "responseEnd": 14.049
+          }
+        }
+      ],
+      "budget": 8
+    },
+    {
+      "name": "preparation",
+      "condition": "warm",
+      "readiness_ms": 1086,
+      "requests": [
+        {
+          "path": "/app/bootstrap",
+          "status": 200,
+          "method": "GET",
+          "timing": {
+            "startTime": 1795664742518.372,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.282,
+            "responseStart": 8.651,
+            "responseEnd": 24.269
+          }
+        },
+        {
+          "path": "/profiles/me",
+          "status": 200,
+          "method": "GET",
+          "timing": {
+            "startTime": 1795664742870.996,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.486,
+            "responseStart": 12.531,
+            "responseEnd": 29.88
+          }
+        },
+        {
+          "path": "/application-cases/context",
+          "status": 200,
+          "method": "GET",
+          "timing": {
+            "startTime": 1795664742875.107,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.478,
+            "responseStart": 25.125,
+            "responseEnd": 44.793
+          }
+        },
+        {
+          "path": "/self/application/saved",
+          "status": 404,
+          "method": "GET",
+          "timing": {
+            "startTime": 1795664742912.976,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.41,
+            "responseStart": 16.197,
+            "responseEnd": 27.421
+          }
+        },
+        {
+          "path": "/self-documents/",
+          "status": 200,
+          "method": "GET",
+          "timing": {
+            "startTime": 1795664742919.27,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.463,
+            "responseStart": 15.009,
+            "responseEnd": 32.175
+          }
+        },
+        {
+          "path": "/language-assessments",
+          "status": 200,
+          "method": "GET",
+          "timing": {
+            "startTime": 1795664742919.3152,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.549,
+            "responseStart": 19.155,
+            "responseEnd": 35.65
+          }
+        },
+        {
+          "path": "/preparation/cases/1/drafts",
+          "status": 200,
+          "method": "GET",
+          "timing": {
+            "startTime": 1795664742919.1602,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.353,
+            "responseStart": 19.69,
+            "responseEnd": 36.78
+          }
+        },
+        {
+          "path": "/application-cases/context",
+          "status": 200,
+          "method": "GET",
+          "timing": {
+            "startTime": 1795664742946.39,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.335,
+            "responseStart": 9.625,
+            "responseEnd": 15.657
+          }
+        }
+      ],
+      "budget": 8
+    },
+    {
+      "name": "explore",
+      "condition": "cold",
+      "readiness_ms": 1252,
+      "requests": [
+        {
+          "path": "/app/bootstrap",
+          "status": 200,
+          "method": "GET",
+          "timing": {
+            "startTime": 1795664743582.5981,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.292,
+            "responseStart": 8.813,
+            "responseEnd": 23.862
+          }
+        },
+        {
+          "path": "/profiles/me",
+          "status": 200,
+          "method": "GET",
+          "timing": {
+            "startTime": 1795664744175.2751,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.408,
+            "responseStart": 7.359,
+            "responseEnd": 14.588
+          }
+        }
+      ],
+      "budget": 2
+    },
+    {
+      "name": "explore",
+      "condition": "warm",
+      "readiness_ms": 1014,
+      "requests": [
+        {
+          "path": "/app/bootstrap",
+          "status": 200,
+          "method": "GET",
+          "timing": {
+            "startTime": 1795664744862.4092,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.317,
+            "responseStart": 19.084,
+            "responseEnd": 31.796
+          }
+        },
+        {
+          "path": "/profiles/me",
+          "status": 200,
+          "method": "GET",
+          "timing": {
+            "startTime": 1795664745212.7002,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.347,
+            "responseStart": 5.886,
+            "responseEnd": 11.333
+          }
+        }
+      ],
+      "budget": 2
+    },
+    {
+      "name": "learning",
+      "condition": "cold",
+      "readiness_ms": 1059,
+      "requests": [
+        {
+          "path": "/app/bootstrap",
+          "status": 200,
+          "method": "GET",
+          "timing": {
+            "startTime": 1795664745854.403,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.32,
+            "responseStart": 8.566,
+            "responseEnd": 23.28
+          }
+        },
+        {
+          "path": "/profiles/me",
+          "status": 200,
+          "method": "GET",
+          "timing": {
+            "startTime": 1795664746212.0503,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.576,
+            "responseStart": 25.635,
+            "responseEnd": 33.977
+          }
+        },
+        {
+          "path": "/language-assessments",
+          "status": 200,
+          "method": "GET",
+          "timing": {
+            "startTime": 1795664746211.941,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.371,
+            "responseStart": 27.196,
+            "responseEnd": 35.746
+          }
+        }
+      ],
+      "budget": 3
+    },
+    {
+      "name": "learning",
+      "condition": "warm",
+      "readiness_ms": 1049,
+      "requests": [
+        {
+          "path": "/app/bootstrap",
+          "status": 200,
+          "method": "GET",
+          "timing": {
+            "startTime": 1795664746911.919,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.304,
+            "responseStart": 11.099,
+            "responseEnd": 20.254
+          }
+        },
+        {
+          "path": "/profiles/me",
+          "status": 200,
+          "method": "GET",
+          "timing": {
+            "startTime": 1795664747273.26,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.734,
+            "responseStart": 10.453,
+            "responseEnd": 27.632
+          }
+        },
+        {
+          "path": "/language-assessments",
+          "status": 200,
+          "method": "GET",
+          "timing": {
+            "startTime": 1795664747272.328,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.544,
+            "responseStart": 12.814,
+            "responseEnd": 29.097
+          }
+        }
+      ],
+      "budget": 3
+    }
+  ]
+}

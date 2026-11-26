@@ -2,6 +2,28 @@ import { test, expect } from "./fixtures";
 // Initialize the worker browser outside the first application's 90-second budget.
 test.beforeAll(async ({browser}) => { await browser.version(); });
 const api = "http://127.0.0.1:8010";
+
+for (const language of ["en", "fr"]) {
+  test(`language date status remains visible and unselectable ${language}`, async ({page, request}) => {
+    await owner(page, request, language);
+    let selections = 0;
+    await page.route("**/language-assessments", route => route.fulfill({json:{
+      assessments: [{id: 701, language:"en", exam:"ielts_general", edition:"general_training_original",
+        test_date:"2099-01-01", expires_on:"2101-01-01", status:"future_dated", usable:false,
+        raw_scores:{listening:8,reading:7,writing:7,speaking:7},
+        skills:Object.fromEntries(["listening","reading","writing","speaking"].map(s => [s,{benchmark:9,at_least:false}])),
+        mapping_version:"ircc-language-2026-10-18.v1"}],
+      selected:{}, unknown:["en","fr"],
+    }}));
+    page.on("request", r => { if (r.method() === "PUT" && r.url().includes("/language-assessments/current/")) selections++; });
+    await page.goto("/profile?section=language#language-evidence");
+    await page.getByRole("button", {name:language === "fr" ? "Compris" : "Got it", exact:true}).click();
+    await expect(page.getByText(language === "fr" ? "Test daté dans le futur" : "Future-dated test", {exact:false})).toBeVisible();
+    await expect(page.getByRole("button", {name:language === "fr" ? "Utiliser actuellement" : "Use as current", exact:true})).toBeDisabled();
+    expect(selections).toBe(0);
+  });
+}
+
 async function owner(page, request, language) {
   const email = `language-${Date.now()}-${Math.random().toString(16).slice(2)}@example.com`;
   const password = "Synthetic-language-2026!";

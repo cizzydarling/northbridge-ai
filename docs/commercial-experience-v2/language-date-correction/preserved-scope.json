@@ -1,0 +1,52 @@
+{
+  "baseline_sha": "93fa89e81eb9014bee6f24ea0953274cea3690a4",
+  "unchanged_files": {
+    "backend/app/services/current_crs.py": {
+      "unchanged": true,
+      "sha256": "c03fa4788c0eabd7fe853bc5d3578a1140c8c9334d322b59281d6e54d0906840"
+    },
+    "backend/app/services/official_crs.py": {
+      "unchanged": true,
+      "sha256": "d8b68ea06d43379cd552b46c3622cfbb68304dcfcfb08a395836f8f4b9e7a8c9"
+    },
+    "backend/app/rules/crs_versions.py": {
+      "unchanged": true,
+      "sha256": "3903d1bbc467482dffe5f2cd40e11f8377464b1033542b824e285301dedf6f6c"
+    },
+    "backend/app/rules/registry.py": {
+      "unchanged": true,
+      "sha256": "43e7fe9730c5cf9a9a57adef7b55e99419f1a235d16c202c7ca51dcdb35104ec"
+    },
+    "backend/app/rules/source_review.py": {
+      "unchanged": true,
+      "sha256": "cd7c88831304538d8a23434c9669b6b25f8db0758cf630b535f4855d038a439f"
+    },
+    "backend/app/core/access_control.py": {
+      "unchanged": true,
+      "sha256": "15fdb398a3c294000a2c7610579fd6200502564a98d0acc191da63556b682ebf"
+    },
+    "frontend/src/App.jsx": {
+      "unchanged": true,
+      "sha256": "228b7c6c15c25c265bf26fa30c478ec38df75ee33d65b4c224d45ce248560038"
+    },
+    "frontend/src/pages/PricingPage.jsx": {
+      "unchanged": true,
+      "sha256": "a520e6878ef9f5142d81afd7db8955105b678e9911ac429bbd0eaa420745b62e"
+    }
+  },
+  "unchanged_language_definitions": [
+    "SOURCE",
+    "VERSION",
+    "REVIEWED_ON",
+    "SKILLS",
+    "EXAMS",
+    "MAPPING_DIGEST",
+    "today",
+    "expires_on",
+    "convert"
+  ],
+  "model_and_migration_diff": [],
+  "rule_review_flags_changed": false,
+  "prices_entitlements_changed": false,
+  "production_changes": false
+}

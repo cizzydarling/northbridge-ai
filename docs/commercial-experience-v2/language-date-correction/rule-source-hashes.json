@@ -1,0 +1,15 @@
+{
+  "baseline_sha": "93fa89e81eb9014bee6f24ea0953274cea3690a4",
+  "candidate_identity": "Containing replacement commit; exact SHA bound in external release handoff",
+  "hash_basis": "Git-normalized LF source bytes",
+  "files": {
+    "backend/app/services/current_crs.py": "c03fa4788c0eabd7fe853bc5d3578a1140c8c9334d322b59281d6e54d0906840",
+    "backend/app/services/official_crs.py": "d8b68ea06d43379cd552b46c3622cfbb68304dcfcfb08a395836f8f4b9e7a8c9",
+    "backend/app/rules/crs_versions.py": "3903d1bbc467482dffe5f2cd40e11f8377464b1033542b824e285301dedf6f6c",
+    "backend/app/services/language_assessment_service.py": "fd2b62873d315f51d03aa1346f60ccd0c6703ab0f3115f06321c84442b36dfbb",
+    "backend/app/services/crs_assessment_service.py": "c47b3209119e11fa0d9f92bdd8742b10ca8570c6a8b002f12e90df6cae03a696",
+    "backend/app/routes/crs_assessment_routes.py": "d26985e284fe6ee89914a5d82b3002cd20451b19b4bba0a1d410e6b3a5a33fb2",
+    "backend/app/routes/language_assessment_routes.py": "7de21f874914cedad2a5c50e52af9744b33c325d0857325476250a04102fd9e1",
+    "backend/app/routes/commercial_workspace_routes.py": "61d867080365f86dccfee1c1ea2230f5a87fbe578afc21f736d95f30907c5ad0"
+  }
+}

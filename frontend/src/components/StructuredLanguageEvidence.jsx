@@ -61,7 +61,7 @@ export default function StructuredLanguageEvidence({ summary = false }) {
     } finally { if (version === epoch.current) setBusy(false); }
   }
   const selectedExam = exams.find(x => x[0] === exam);
-  const statusLabel = value => ({ current: tr("Current date", "Date valide"), expired: tr("Expired", "Expiré"), below_published_range: tr("Below published range", "Sous la plage publiée"), unsupported_mapping: tr("Mapping unavailable", "Conversion indisponible") }[value] || tr("Unknown", "Inconnu"));
+  const statusLabel = value => ({ current: tr("Current date", "Date valide"), future_dated: tr("Future-dated test", "Test daté dans le futur"), expired: tr("Expired", "Expiré"), below_published_range: tr("Below published range", "Sous la plage publiée"), unsupported_mapping: tr("Mapping unavailable", "Conversion indisponible") }[value] || tr("Unknown", "Inconnu"));
   return <section ref={evidenceRef} tabIndex={-1} id={summary ? undefined : "language-evidence"} className="scroll-mt-32 col-span-full space-y-4 rounded-xl border border-slate-200 bg-white p-4" aria-label={tr("Test evidence", "Résultats d’examen")} onKeyDown={e => {
     // This section sits inside the legacy Profile form. Enter in an assessment
     // input must not silently submit unrelated Profile fields.

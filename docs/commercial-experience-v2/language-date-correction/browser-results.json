@@ -1,0 +1,71 @@
+{
+  "completed_passes": 6,
+  "first_run_provenance": "Observed Playwright stdout from the first authorized browser run before it was stopped; interrupted runner did not finalize its JSON report. These two cases were not rerun.",
+  "first_run_retained_cases": [
+    {
+      "title": "connected assessment en 390: criteria, CRS, scenarios, NOC and preparation",
+      "file": "assessment-workspace.spec.js",
+      "passed": true,
+      "reported_duration": "1.2m"
+    },
+    {
+      "title": "connected assessment fr 390: criteria, CRS, scenarios, NOC and preparation",
+      "file": "assessment-workspace.spec.js",
+      "passed": true,
+      "reported_duration": "9.6s"
+    }
+  ],
+  "remaining_run_stats": {
+    "startTime": "2026-11-26T03:44:38.404Z",
+    "duration": 85782.256,
+    "expected": 4,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "remaining_cases": [
+    {
+      "title": "language date status remains visible and unselectable en",
+      "file": "language-phase1.spec.js",
+      "passed": true,
+      "results": [
+        {
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "title": "language date status remains visible and unselectable fr",
+      "file": "language-phase1.spec.js",
+      "passed": true,
+      "results": [
+        {
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "title": "Sprint 8 cold and warm workspace latency en",
+      "file": "release-acceptance.spec.js",
+      "passed": true,
+      "results": [
+        {
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "title": "Sprint 8 cold and warm workspace latency fr",
+      "file": "release-acceptance.spec.js",
+      "passed": true,
+      "results": [
+        {
+          "status": "passed"
+        }
+      ]
+    }
+  ],
+  "initial_fixture_issue": "Run stopped after two passed assessment journeys: initial future-record mock omitted API skill fields. Corrected fixture and ran only remaining four checks. No application correction was required for that fixture issue.",
+  "external_access": "Blocked by existing networkGuard/isolation fixtures; synthetic localhost only",
+  "genuine_provider_calls": 0
+}

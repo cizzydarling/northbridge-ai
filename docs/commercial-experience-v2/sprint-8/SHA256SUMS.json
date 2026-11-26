@@ -12,6 +12,21 @@
       "sha256": "e6d8bc22677710ee06eb5ae15593c2955c978229826094085d1f85aee2cad0b7"
     },
     {
+      "path": "backend/app/routes/commercial_workspace_routes.py",
+      "bytes": 8375,
+      "sha256": "61d867080365f86dccfee1c1ea2230f5a87fbe578afc21f736d95f30907c5ad0"
+    },
+    {
+      "path": "backend/app/routes/crs_assessment_routes.py",
+      "bytes": 4747,
+      "sha256": "d26985e284fe6ee89914a5d82b3002cd20451b19b4bba0a1d410e6b3a5a33fb2"
+    },
+    {
+      "path": "backend/app/routes/language_assessment_routes.py",
+      "bytes": 3689,
+      "sha256": "7de21f874914cedad2a5c50e52af9744b33c325d0857325476250a04102fd9e1"
+    },
+    {
       "path": "backend/app/schemas/document_generator_schema.py",
       "bytes": 1996,
       "sha256": "1820786d3e2abfd20ca5244fb69de7f9be6bf5f61875d7ad8375bc60b29012f0"
@@ -32,6 +47,11 @@
       "sha256": "bcad8ab9468bf5fc215b64479f8ef9582a22c13e544b199857ebde392cff51dd"
     },
     {
+      "path": "backend/app/services/language_assessment_service.py",
+      "bytes": 5558,
+      "sha256": "fd2b62873d315f51d03aa1346f60ccd0c6703ab0f3115f06321c84442b36dfbb"
+    },
+    {
       "path": "backend/e2e_server.py",
       "bytes": 8877,
       "sha256": "e9e17f49091dcb13a9f380d63db90b10d5c67f331b3366fbedc0ce240c1f2e89"
@@ -40,6 +60,11 @@
       "path": "backend/scripts/release_candidate_preflight.py",
       "bytes": 1591,
       "sha256": "4a35ee373dc055cbe8e9a708816da31dbbcff591e2f603232b04107a7d659144"
+    },
+    {
+      "path": "backend/tests/test_language_evidence_dates.py",
+      "bytes": 9610,
+      "sha256": "54ad098f95dc765b423dbfae5d3f34f937a0c567e262a4f9061f11c01bb4a8c3"
     },
     {
       "path": "backend/tests/test_release_acceptance_sprint8.py",
@@ -52,9 +77,64 @@
       "sha256": "cef8bf437482ba48270b7252c9b79807137e463b3c90a5a622f01a9edea1409d"
     },
     {
+      "path": "docs/commercial-experience-v2/language-date-correction/README.md",
+      "bytes": 5384,
+      "sha256": "87e9adff07cd647d56d1c9c413128afad4355c27d1f7719f9cb9aaad1d7abaf8"
+    },
+    {
+      "path": "docs/commercial-experience-v2/language-date-correction/acceptance-summary.json",
+      "bytes": 4146,
+      "sha256": "55d1f147b1bbdd0a55ce202b963955d5ba5ed3fcdaf998e1c1edb57458687179"
+    },
+    {
+      "path": "docs/commercial-experience-v2/language-date-correction/browser-results.json",
+      "bytes": 2157,
+      "sha256": "00803446adf5bbd1274c06dd9fe1b953aad3b489fe852b8ef7581784e26eb093"
+    },
+    {
+      "path": "docs/commercial-experience-v2/language-date-correction/complete-existing-crs-fixtures.json",
+      "bytes": 10506,
+      "sha256": "5c7c5c4bb40633234e5a7d164e4357215d9baef40c8dcc2a697e254214ac75e2"
+    },
+    {
+      "path": "docs/commercial-experience-v2/language-date-correction/en-request-budgets.json",
+      "bytes": 24350,
+      "sha256": "f5297601151b04c2ebd3a504401d18898c80c9ca7815c214a923a8c44f6599ed"
+    },
+    {
+      "path": "docs/commercial-experience-v2/language-date-correction/final-backend-results.xml",
+      "bytes": 84914,
+      "sha256": "993462c2a97777ec0591fcd67f4f61773d1fe86b844640c03975a02b439d55bb"
+    },
+    {
+      "path": "docs/commercial-experience-v2/language-date-correction/fr-request-budgets.json",
+      "bytes": 24337,
+      "sha256": "50671d46617e06f95bdd7f5d11bf335104142de098263437501bebae66460cfc"
+    },
+    {
+      "path": "docs/commercial-experience-v2/language-date-correction/preserved-scope.json",
+      "bytes": 1675,
+      "sha256": "fb075cb33c46a86797c0c6cd0a0bbd19e2d4929f7508b035c3a9a9c8bc8d4c98"
+    },
+    {
+      "path": "docs/commercial-experience-v2/language-date-correction/rule-source-hashes.json",
+      "bytes": 1183,
+      "sha256": "ef56df63bca88d11413136dc8b7a8ce478f9ad5f9c644298f93bc4e4c7fe3c59"
+    },
+    {
+      "path": "docs/commercial-experience-v2/language-date-correction/targeted-backend-results.xml",
+      "bytes": 35782,
+      "sha256": "20735fbb0c3e87e150405c7ca985d2905fb6a8d7d9445392421fb66d5bb24611"
+    },
+    {
+      "path": "docs/commercial-experience-v2/language-date-correction/work-normalization-review.json",
+      "bytes": 2425,
+      "sha256": "9292777e40e2fc908c2406d02a4358fe9eaa86c4f7335f3f25f55fc052642b1d"
+    },
+    {
       "path": "docs/commercial-experience-v2/sprint-8/DEPLOYMENT-RUNBOOK.md",
-      "bytes": 5122,
-      "sha256": "a8677ed093a664382b02de59c1fce2719a4ced3dbddb46c8c74db125e90b5139"
+      "bytes": 6928,
+      "sha256": "1abbffb690459ddc8d1a3b2edbe6c9509d5161b1d57cbf5eb886aaf6fb51e833"
     },
     {
       "path": "docs/commercial-experience-v2/sprint-8/ENTITLEMENTS.md",
@@ -63,8 +143,8 @@
     },
     {
       "path": "docs/commercial-experience-v2/sprint-8/IMMIGRATION-RULE-REVIEW.md",
-      "bytes": 3217,
-      "sha256": "c49a962d52dd172199a3848ed1e40c9fa857e514526e59e7c084acf82c81e452"
+      "bytes": 4025,
+      "sha256": "fcf82f3115f2c2969d9939952e4bc00556cd50d3cd56f0c2da5604e6491944b7"
     },
     {
       "path": "docs/commercial-experience-v2/sprint-8/MANUAL-ACCESSIBILITY.md",
@@ -78,8 +158,8 @@
     },
     {
       "path": "docs/commercial-experience-v2/sprint-8/README.md",
-      "bytes": 3885,
-      "sha256": "e1901c9b4b1da91c075f01ea3d333cc248d6f950d6545d175310ec32637e5fb8"
+      "bytes": 4427,
+      "sha256": "77a50122da6b6ef70bd6ba98011209a1f59bf5a245fc5d7cea7c18afa47c043c"
     },
     {
       "path": "docs/commercial-experience-v2/sprint-8/REPRODUCING.md",
@@ -407,6 +487,11 @@
       "sha256": "04c480bde332f72ec4d6598310442f4aa2a02754a01cd6a5e786b0ad3dd66f6b"
     },
     {
+      "path": "frontend/e2e/language-phase1.spec.js",
+      "bytes": 11697,
+      "sha256": "44c83e2a94e09c29ea1bac4f793629c275d5d376007020873e6626273eb4d6ad"
+    },
+    {
       "path": "frontend/e2e/preparation-workspace.spec.js",
       "bytes": 14739,
       "sha256": "19b23a2f5bdad7a89c3486c0aaa5166016faee4496825561b388da25cef5764b"
@@ -445,6 +530,11 @@
       "path": "frontend/src/components/PreparationNavigation.jsx",
       "bytes": 1131,
       "sha256": "77bc989b6e8845c0f3c539a4f8c185183fc2c89047331fc910fa85e00f8a6abd"
+    },
+    {
+      "path": "frontend/src/components/StructuredLanguageEvidence.jsx",
+      "bytes": 11218,
+      "sha256": "7b66d2e6912d41ce81fe2f259e89951189a11191359dbb84b68f2a201d63771d"
     },
     {
       "path": "frontend/src/locales/en.json",
@@ -496,5 +586,7 @@
       "bytes": 18535,
       "sha256": "9be552b4a4869deb271005d6b0f6c2139bcabdf15f56d2ca1d7ac52b86e7d2ec"
     }
-  ]
+  ],
+  "replacement_baseline": "93fa89e81eb9014bee6f24ea0953274cea3690a4",
+  "candidate_identity": "The containing immutable Git commit; exact SHA is recorded in the external release-candidate.json after commit, avoiding a self-hash cycle."
 }
